@@ -1,11 +1,15 @@
 /* SRP Service Worker - Beranda SRP PWA - FIX v3 */
-const CACHE = 'srp-v3';
+const CACHE = 'srp-v4';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './favicon-32.png',
+  './favicon-48.png',
+  './icon-192-maskable.png',
+  './icon-512-maskable.png'
 ];
 
 self.addEventListener('install', (e) => {
