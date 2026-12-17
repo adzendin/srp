@@ -44,3 +44,18 @@ Nama **Surabayarp** dimaknai secara filosofis dari akar kata:
 * **P** — Pahlawan
 
 *Satu nama, satu rumah, satu kerja bersama dari Surabaya untuk Indonesia.*
+
+
+## Pusat Aplikasi Bantu
+
+- **Pusat aplikasi:** [aplikasi-bantu/](https://surabayarp.my.id/aplikasi-bantu/)
+- Setiap aplikasi memiliki halaman ringkas dan pintu masuk panduan di foldernya masing-masing.
+- Panduan lama di `/panduan/` tetap dipertahankan agar tautan yang sudah beredar tidak rusak.
+
+## Kangmas Sabdo
+
+Dokumentasi integrasi widget dan Worker: `kangmas-sabdo/dokumentasi/`. Kode sumber Worker Cloudflare tidak termasuk dalam arsip repository yang diperiksa; dokumentasi mencatat batas audit tersebut.
+
+## Standar versi halaman index
+
+Setiap `index.html` menampilkan footer versi. Halaman baru dimulai dari `Version 1.0.0`; versi yang sudah ada dinaikkan sesuai tingkat perubahan.
