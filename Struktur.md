@@ -53,11 +53,14 @@ srp-main/
 - Halaman turunan menampilkan breadcrumb agar pengunjung dapat kembali ke Beranda atau halaman induk dalam satu klik.
 - Semua tautan navigasi utama menuju halaman/folder tujuan, bukan anchor scroll pada beranda.
 - Pengecualian: `ujian/ujian.html` adalah halaman pelaksanaan ujian dan tidak disentuh oleh pembaruan header universal.
+- Header universal memakai logo `/utility/iconsrp/logo-header.png` dan slogan “Dari Surabaya, Berkarya untuk Indonesia.”
 - Header universal menggunakan tautan absolut dari root domain agar tetap benar pada folder bertingkat.
+- Tautan yang sama boleh muncul pada konteks berbeda jika fungsinya berbeda; tautan navigasi yang hanya mengulang header tanpa manfaat tambahan dihindari.
 
 ## Prinsip penataan
 
-- Karya SRP memiliki halaman induk di `karya/index.html`.
+- Karya SRP memiliki halaman induk di `karya/index.html` dan dipahami sebagai ruang luas bagi hasil cipta, gagasan, pemikiran, serta penerapan; bukan sinonim seni atau sejarah.
+- Kategori yang tampil saat ini adalah ruang yang tersedia, bukan batas keseluruhan makna Karya SRP.
 - Karya novella dan KIMO tetap berada di `karya/novella/`; URL yang sudah ada dipertahankan.
 - Karya edukasi bergambar memiliki ruang tersendiri di `karya/bergambar/`.
 - Folder pratinjau dan berkas unduhan dibuat saat aset karya terkait sudah tersedia, bukan sebagai folder kosong.
@@ -92,4 +95,4 @@ Kode sumber Cloudflare Worker Kangmas Sabdo berada di layanan Cloudflare dan tid
 
 ---
 
-SURABAYA RUMAH PAHLAWAN @adzendin [Struktur Repository / Version 1.1.5]
+SURABAYA RUMAH PAHLAWAN @adzendin [Struktur Repository / Version 1.1.6]
