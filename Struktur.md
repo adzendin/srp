@@ -46,6 +46,15 @@ srp-main/
     └── kelas-*/                # Halaman ujian per kelas
 ```
 
+## Navigasi universal SRP
+
+- Seluruh halaman indeks `index.html` memakai header utama yang konsisten: Beranda, Karya, Ujian Mandiri, Aplikasi Bantu, Tentang SRP, dan Kotak Saran.
+- Navigasi desktop tampil horizontal; pada perangkat seluler berubah menjadi menu hamburger.
+- Halaman turunan menampilkan breadcrumb agar pengunjung dapat kembali ke Beranda atau halaman induk dalam satu klik.
+- Semua tautan navigasi utama menuju halaman/folder tujuan, bukan anchor scroll pada beranda.
+- Pengecualian: `ujian/ujian.html` adalah halaman pelaksanaan ujian dan tidak disentuh oleh pembaruan header universal.
+- Header universal menggunakan tautan absolut dari root domain agar tetap benar pada folder bertingkat.
+
 ## Prinsip penataan
 
 - Karya SRP memiliki halaman induk di `karya/index.html`.
@@ -83,4 +92,4 @@ Kode sumber Cloudflare Worker Kangmas Sabdo berada di layanan Cloudflare dan tid
 
 ---
 
-SURABAYA RUMAH PAHLAWAN @adzendin [Struktur Repository / Version 1.1.4]
+SURABAYA RUMAH PAHLAWAN @adzendin [Struktur Repository / Version 1.1.5]
