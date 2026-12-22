@@ -48,7 +48,7 @@ srp-main/
 
 ## Navigasi universal SRP
 
-- Seluruh halaman indeks `index.html` memakai header utama yang konsisten: Beranda, Karya, Ujian Mandiri, Aplikasi Bantu, Tentang SRP, dan Kotak Saran.
+- Seluruh halaman indeks `index.html` memakai header utama yang konsisten: logo menuju Beranda, lalu navigasi Karya, Ujian Mandiri, Aplikasi Bantu, Tentang SRP, dan Kotak Saran.
 - Navigasi desktop tampil horizontal; pada perangkat seluler berubah menjadi menu hamburger.
 - Halaman turunan menampilkan breadcrumb agar pengunjung dapat kembali ke Beranda atau halaman induk dalam satu klik.
 - Semua tautan navigasi utama menuju halaman/folder tujuan, bukan anchor scroll pada beranda.
@@ -95,4 +95,4 @@ Kode sumber Cloudflare Worker Kangmas Sabdo berada di layanan Cloudflare dan tid
 
 ---
 
-SURABAYA RUMAH PAHLAWAN @adzendin [Struktur Repository / Version 1.1.6]
+SURABAYA RUMAH PAHLAWAN @adzendin [Struktur Repository / Version 1.1.7]
