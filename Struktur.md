@@ -21,32 +21,39 @@ srp-main/
 ├── favicon-*.png               # Ikon tab browser
 ├── icon-*.png                  # Ikon PWA
 ├── og-image.jpg                # Gambar pratinjau berbagi
+├── karya/
+│   ├── index.html              # Katalog utama Karya SRP
+│   ├── novella/
+│   │   └── index.html          # Novella, cerita, dan KIMO
+│   └── bergambar/
+│       └── index.html          # Pusat Karya Edukasi Bergambar
 ├── aplikasi-bantu/
 │   ├── index.html              # Pusat Aplikasi Bantu
 │   ├── raka/                   # Halaman, panduan, dan APK RAKA
 │   ├── raiki/                  # Halaman, panduan, dan APK RAIKI
 │   ├── rt-terpadu/             # Halaman, panduan, dan APK RT Terpadu
 │   └── bendahara-rt-terpadu/   # Halaman, panduan, dan APK Bendahara
-├── karya/
-│   └── novella/                # Karya novella beserta aset
 ├── utility/
 │   ├── iconsrp/                # Logo dan ikon SRP
 │   └── kangmas-sabdo/          # Widget, knowledge, aturan, avatar, dokumentasi
 ├── panduan/                    # Pengalihan URL panduan lama
 └── ujian/
     ├── index.html              # Pusat Ujian
-    ├── ujian.html               # Halaman ujian
-    ├── sitemap.xml              # Sitemap khusus Ujian
-    ├── README.MD                # Dokumentasi Ujian
-    ├── bank/                    # Bank soal JSON
-    └── kelas-*/                 # Halaman ujian per kelas
+    ├── ujian.html              # Halaman ujian
+    ├── sitemap.xml             # Sitemap khusus Ujian
+    ├── README.MD               # Dokumentasi Ujian
+    ├── bank/                   # Bank soal JSON
+    └── kelas-*/                # Halaman ujian per kelas
 ```
 
 ## Prinsip penataan
 
+- Karya SRP memiliki halaman induk di `karya/index.html`.
+- Karya novella dan KIMO tetap berada di `karya/novella/`; URL yang sudah ada dipertahankan.
+- Karya edukasi bergambar memiliki ruang tersendiri di `karya/bergambar/`.
+- Folder pratinjau dan berkas unduhan dibuat saat aset karya terkait sudah tersedia, bukan sebagai folder kosong.
 - Setiap aplikasi menyimpan halaman, panduan, APK, dan aset khususnya di folder aplikasi masing-masing.
 - Aset identitas SRP dan aset Kangmas Sabdo berada di bawah `utility/`.
-- Karya novella berada di `karya/novella/`.
 - Seluruh halaman, bank soal, dan sitemap khusus Ujian berada di `ujian/`.
 - Root hanya menampung halaman utama dan berkas konfigurasi/SEO/PWA yang dibutuhkan website.
 
@@ -55,12 +62,14 @@ srp-main/
 - Sitemap utama: `https://surabayarp.my.id/sitemap.xml`
 - Sitemap Ujian: `https://surabayarp.my.id/ujian/sitemap.xml`
 - Kedua sitemap diumumkan melalui `robots.txt`.
-- Sitemap utama memuat URL kanonis novella di `/karya/novella/` dan panduan aktif di folder masing-masing aplikasi.
+- Pembaruan sitemap untuk halaman Karya SRP menjadi pekerjaan audit SEO berikutnya.
 
 ## Kompatibilitas URL
 
 - Folder `panduan/` di root dipertahankan sementara sebagai pengalihan dari URL panduan lama ke lokasi panduan baru. Jangan hapus sebelum tautan lama dan kebutuhan indeks Google dipastikan aman.
-- Karya novella menggunakan URL baru `/karya/novella/`.
+- Karya novella menggunakan URL `/karya/novella/` dan tetap dipertahankan.
+- Halaman induk Karya SRP menggunakan URL `/karya/`.
+- Karya Edukasi Bergambar menggunakan URL `/karya/bergambar/`.
 - Sitemap Ujian berada di `/ujian/sitemap.xml`; sitemap duplikat di root tidak digunakan.
 - Beranda memanggil logo dari `/utility/iconsrp/` dan widget Kangmas Sabdo dari `/utility/kangmas-sabdo/`.
 
@@ -74,4 +83,4 @@ Kode sumber Cloudflare Worker Kangmas Sabdo berada di layanan Cloudflare dan tid
 
 ---
 
-SURABAYA RUMAH PAHLAWAN @adzendin [Struktur Repository / Version 1.1.3]
+SURABAYA RUMAH PAHLAWAN @adzendin [Struktur Repository / Version 1.1.4]
