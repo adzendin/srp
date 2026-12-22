@@ -15,8 +15,38 @@ a{color:inherit}.wrap{max-width:1050px;margin:auto;padding:28px 18px 42px}
 footer{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;text-align:center;color:var(--muted);font-size:12px}
 footer a{margin:0 7px;text-decoration:none;border-bottom:1px solid #c8b9a8}
 @media(max-width:480px){.wrap{padding:22px 14px 32px}.card{padding:16px}}
-</style></head><body><main class="wrap">
-<header><div class="brand">SURABAYA RUMAH PAHLAWAN</div><div class="credit">Digagas dan dikembangkan oleh Adzendin (Kang Prabu)</div><h1 style="font-size:clamp(25px,4vw,36px);margin:28px 0 0">Pusat Aplikasi Bantu</h1><p class="intro">Kumpulan aplikasi SRP untuk membantu pekerjaan administrasi dan kegiatan lingkungan. Pilih aplikasi untuk melihat panduan atau mengunduh berkasnya.</p></header>
+</style><style id="srp-universal-header-style">
+:root{--srp-navy:#172A43;--srp-red:#963F38;--srp-gold:#C49A50;--srp-ivory:#F5F0E6}
+.srp-site-header{position:sticky;top:0;z-index:9999;background:rgba(245,240,230,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(23,42,67,.12);box-shadow:0 5px 22px rgba(23,42,67,.07);color:var(--srp-navy);font:inherit}
+.srp-header-inner{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.srp-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--srp-navy);min-width:0}
+.srp-brand-mark{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:12px;background:var(--srp-navy);color:var(--srp-ivory);font-size:14px;font-weight:850;letter-spacing:.06em;border:1px solid rgba(196,154,80,.8)}
+.srp-brand-copy{display:block;font-size:13px;line-height:1.2;font-weight:850;letter-spacing:.045em}
+.srp-brand-copy small{display:block;margin-top:4px;font-size:10px;font-weight:600;letter-spacing:.08em;color:#776c5d}
+.srp-nav{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap}
+.srp-nav a{display:inline-flex;align-items:center;min-height:38px;padding:8px 11px;border-radius:999px;text-decoration:none;color:var(--srp-navy);font-size:13px;font-weight:700;transition:background .18s,color .18s}
+.srp-nav a:hover,.srp-nav a[aria-current=page]{background:var(--srp-navy);color:var(--srp-ivory)}
+.srp-nav a.srp-nav-contact{background:var(--srp-red);color:white}
+.srp-menu-toggle{display:none;align-items:center;gap:8px;border:1px solid rgba(23,42,67,.2);border-radius:999px;padding:9px 13px;background:white;color:var(--srp-navy);font-weight:750;font-size:13px;cursor:pointer}
+.srp-breadcrumb-wrap{max-width:1180px;margin:auto;padding:0 20px 10px}
+.srp-breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:#786e61}
+.srp-breadcrumb a{color:#43556b;text-decoration:none;font-weight:700}
+.srp-breadcrumb a:hover{text-decoration:underline}
+.srp-breadcrumb .srp-current{color:var(--srp-red);font-weight:800}
+.srp-skip{position:absolute;left:-9999px;top:auto}.srp-skip:focus{left:12px;top:12px;z-index:10001;background:white;padding:10px;border-radius:8px}
+@media(max-width:760px){.srp-header-inner{padding:10px 14px;flex-wrap:wrap}.srp-brand-mark{width:38px;height:38px}.srp-brand-copy{font-size:11px}.srp-brand-copy small{font-size:9px}.srp-menu-toggle{display:inline-flex}.srp-nav{display:none;width:100%;padding:8px 0 3px;align-items:stretch;flex-direction:column;gap:3px}.srp-nav.is-open{display:flex}.srp-nav a{border-radius:10px;padding:11px 13px;background:rgba(23,42,67,.045)}.srp-nav a.srp-nav-contact{background:var(--srp-red)}.srp-breadcrumb-wrap{padding:0 14px 9px}}
+@media(prefers-reduced-motion:reduce){.srp-nav a{transition:none}}
+</style></head><body><a class="srp-skip" href="#srp-main-content">Lewati navigasi</a>
+<header class="srp-site-header" id="srp-site-header"><div class="srp-header-inner">
+<a class="srp-brand" href="/" aria-label="Surabaya Rumah Pahlawan — Beranda utama"><span class="srp-brand-mark" aria-hidden="true">SRP</span><span class="srp-brand-copy">SURABAYA RUMAH PAHLAWAN<small>RUMAH KARYA DAN PENGETAHUAN</small></span></a>
+<button class="srp-menu-toggle" type="button" aria-expanded="false" aria-controls="srp-main-nav"><span aria-hidden="true">☰</span> Menu</button>
+<nav class="srp-nav" id="srp-main-nav" aria-label="Navigasi utama"><a href="/">Beranda</a><a href="/karya/">Karya</a><a href="/ujian/">Ujian Mandiri</a><a href="/aplikasi-bantu/">Aplikasi Bantu</a><a href="/tentang-srp.html">Tentang SRP</a><a class="srp-nav-contact" href="/asaran.html">Kotak Saran</a></nav>
+</div><div class="srp-breadcrumb-wrap"><nav class="srp-breadcrumb" id="srp-breadcrumb" aria-label="Lokasi halaman"></nav></div></header>
+<script id="srp-universal-header-script">(function(){const btn=document.querySelector('.srp-menu-toggle'),nav=document.getElementById('srp-main-nav');if(btn&&nav){btn.addEventListener('click',function(){const open=nav.classList.toggle('is-open');btn.setAttribute('aria-expanded',String(open));btn.innerHTML=(open?'✕':'☰')+' Menu';});}
+const routes=[{p:'/',n:'Beranda',parent:null},{p:'/karya/',n:'Karya SRP',parent:'/'},{p:'/karya/novella/',n:'Novella',parent:'/karya/'},{p:'/karya/bergambar/',n:'Karya Bergambar',parent:'/karya/'},{p:'/ujian/',n:'Ujian Mandiri',parent:'/'},{p:'/aplikasi-bantu/',n:'Aplikasi Bantu',parent:'/'},{p:'/aplikasi-bantu/raka/',n:'RAKA',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/raiki/',n:'RAIKI',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/rt-terpadu/',n:'RT Terpadu',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/bendahara-rt-terpadu/',n:'Bendahara RT',parent:'/aplikasi-bantu/'},{p:'/utility/kangmas-sabdo/',n:'Kangmas Sabdo',parent:'/'}];
+let path=location.pathname.replace('index.html','');if(!path.endsWith('/'))path+='/';const current=routes.find(x=>x.p===path),crumb=document.getElementById('srp-breadcrumb');if(current&&crumb&&path!=='/'){const chain=[];let item=current;while(item){chain.unshift(item);item=routes.find(x=>x.p===item.parent);}crumb.innerHTML=chain.map((x,i)=>i===chain.length-1?'<span class="srp-current" aria-current="page">'+x.n+'</span>':'<a href="'+x.p+'">'+x.n+'</a><span aria-hidden="true">/</span>').join('');}else if(crumb){crumb.style.display='none';}
+const main=document.querySelector('#root main, body main, main');if(main&&!main.id)main.id='srp-main-content';})();</script><main class="wrap">
+<header><h1 style="font-size:clamp(25px,4vw,36px);margin:28px 0 0">Pusat Aplikasi Bantu</h1><p class="intro">Kumpulan aplikasi SRP untuk membantu pekerjaan administrasi dan kegiatan lingkungan. Pilih aplikasi untuk melihat panduan atau mengunduh berkasnya.</p></header>
 <section class="grid" aria-label="Daftar aplikasi">
 <article class="card"><div class="status">● Tersedia</div><h2>RAKA</h2><p>Survey lapangan — catat material.</p><div class="actions"><a class="btn primary" href="raka/RAKA.apk">↓ Unduh APK</a><a class="btn" href="raka/panduan.html">▤ Panduan</a></div></article>
 <article class="card"><div class="status">● Tersedia</div><h2>RAIKI</h2><p>RAB, invoice, dan kwitansi.</p><div class="actions"><a class="btn primary" href="raiki/raiki.apk">↓ Unduh APK</a><a class="btn" href="raiki/panduan.html">▤ Panduan</a></div></article>
@@ -27,4 +57,4 @@ footer a{margin:0 7px;text-decoration:none;border-bottom:1px solid #c8b9a8}
 <article class="card"><div class="status">Dalam pengembangan</div><h2>Bank Sampah</h2><p>Pencatatan bank sampah lingkungan.</p></article>
 <article class="card"><div class="status">Dalam pengembangan</div><h2>Takmir & Bendahara Masjid</h2><p>Pengelolaan administrasi masjid.</p></article>
 <article class="card"><div class="status">Dalam pengembangan</div><h2>Mandala Wira & Mandala Warga</h2><p>Platform digital Wira dan Warga.</p></article>
-</section><footer><strong>SURABAYA RUMAH PAHLAWAN @adzendin · Version 1.1.2</strong><br><a href="../index.html">Beranda SRP</a><a href="mailto:admin@surabayarp.my.id">✉ Hubungi SRP</a><a href="https://whatsapp.com/channel/0029Vb93MmmI7BeBgyVbtM0p" target="_blank" rel="noopener">◉ Kanal WhatsApp</a><a href="https://id.pinterest.com/adzendin/" target="_blank" rel="noopener">P Pinterest</a></footer></main></body></html>
+</section><footer><strong>SURABAYA RUMAH PAHLAWAN @adzendin · Version 1.1.3</strong><br><a href="../index.html">Beranda SRP</a><a href="mailto:admin@surabayarp.my.id">✉ Hubungi SRP</a><a href="https://whatsapp.com/channel/0029Vb93MmmI7BeBgyVbtM0p" target="_blank" rel="noopener">◉ Kanal WhatsApp</a><a href="https://id.pinterest.com/adzendin/" target="_blank" rel="noopener">P Pinterest</a></footer></main></body></html>
