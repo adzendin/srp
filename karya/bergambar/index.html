@@ -110,33 +110,20 @@ document.addEventListener('DOMContentLoaded',function(){const main=document.quer
     <h1>Karya Edukasi Bergambar</h1>
     <p class="lead animasi-kalimat">Karya Bergambar SRP adalah koleksi karya visual dalam berbagai seri, dari gambar edukatif hingga gagasan desain ruang. Galeri beserta berkas unduhannya dibuka secara bertahap.</p>
 
-    <section class="dinding">
-      <h2>Dinding Edukasi Gambar</h2>
-      <p>Pilih Rak untuk melihat Pajangannya.</p>
-    </section>
-
-    <div class="filter" role="group" aria-label="Saring seri">
-      <button type="button" data-filter="semua" aria-pressed="true">Semua</button>
-      <button type="button" data-filter="mewarnai" aria-pressed="false">Mewarnai &amp; Menebak</button>
-      <button type="button" data-filter="gunting" aria-pressed="false">Gunting &amp; Tempel</button>
-      <button type="button" data-filter="mengenal" aria-pressed="false">Belajar Mengenal</button>
-      <button type="button" data-filter="event" aria-pressed="false">Event</button>
-    </div>
-
-    <section class="grid" id="daftar-seri" aria-label="Daftar seri karya bergambar"></section>
+    <div id="daftar-dinding"></div>
 
     <section class="galeri" id="galeri-rak" hidden aria-live="polite"></section>
 
     <section class="panel alat">
       <h2>Alat yang dipakai</h2>
-      <p>Setiap seri menyebut alatnya sendiri, supaya orang tua dan guru bisa menyiapkan sebelum mulai.</p>
+      <p>Setiap Rak mencantumkan alat yang diperlukan untuk meMUDAhkan persiapan sebelum dimulai.</p>
       <ul>
         <li><strong>Mewarnai:</strong> pensil warna, crayon, kertas HVS.</li>
         <li><strong>Gunting dan tempel:</strong> gunting anak, lem stik, kertas HVS.</li>
       </ul>
     </section>
 
-    <div class="status">Koleksi ditambahkan bertahap dan ditujukan agar dapat dimanfaatkan secara gratis. Pratinjau gambar kecil tampil di halaman ini, berkas ukuran penuh diambil lewat tombol unduh pada tiap gambar.</div>
+    <div class="status">Setiap Pajangan dapat dimanfaatkan gratis, 0 rupiah, dengan pratinjau untuk dilihat dan berkas ukuran penuh untuk diunduh.</div>
   </main>
 
 <script>
@@ -145,46 +132,56 @@ var kata=el.textContent.trim().split(/\s+/);
 el.innerHTML=kata.map(function(k,i){return '<span class="kata" style="--i:'+i+'">'+k+'</span>';}).join(' ');})();
 </script>
 <script>
-const SERI=[
- {nama:"Rak KM - Karya Mewarnai Hewan",jenis:"mewarnai",label:"Mewarnai & Menebak",isi:"Pasangan sketsa dan gambar berwarna hewan untuk ditebak dan diwarnai.",alat:"Pensil warna, kertas",pajangan:[]},
- {nama:"Rak Seri Warna",jenis:"mengenal",label:"Belajar Mengenal",isi:"Gambar untuk mengenal dan membedakan warna.",alat:"Pensil warna, crayon",pajangan:[]},
- {nama:"Rak Hewan dan Makanannya",jenis:"mengenal",label:"Belajar Mengenal",isi:"Mencocokkan hewan dengan makanan yang sesuai.",alat:"Pensil warna, kertas",pajangan:[]},
- {nama:"Rak Warnai Gunting Tempel",jenis:"gunting",label:"Gunting & Tempel",isi:"Mewarnai gambar, menggunting mengikuti garis putus-putus, lalu menempelkannya pada bayangan yang sesuai.",alat:"Gunting, lem stik, kertas",pajangan:[]},
- {nama:"Rak Profesi & Cita-Cita",jenis:"mewarnai",label:"Mewarnai & Menebak",isi:"Gambar profesi tanpa teks untuk ditebak, termasuk petani modern dengan traktor dan drone semprot.",alat:"Pensil warna, kertas",pajangan:[]},
- {nama:"Rak Kendaraan",jenis:"mewarnai",label:"Mewarnai & Menebak",isi:"Sketsa berbagai kendaraan untuk ditebak namanya dan diwarnai.",alat:"Pensil warna, kertas",pajangan:[]},
- {nama:"Rak Buah dan Sayur",jenis:"mewarnai",label:"Mewarnai & Menebak",isi:"Sketsa buah dan sayur untuk ditebak namanya dan diwarnai.",alat:"Pensil warna, crayon, kertas",pajangan:[]},
- {nama:"Rak Benda Sehari-hari",jenis:"mewarnai",label:"Mewarnai & Menebak",isi:"Sketsa benda sehari-hari seperti penghapus, pensil, peta, rak buku, sapu, tas, dan tempat pensil.",alat:"Pensil warna, kertas",pajangan:[]},
- {nama:"Rak Alam Sketsa",jenis:"mewarnai",label:"Mewarnai & Menebak",isi:"Sketsa bentang alam, dari air terjun hingga waduk, untuk ditebak dan diwarnai. Judul berongga dapat ikut diwarnai.",alat:"Pensil warna, crayon, kertas",pajangan:[]},
- {nama:"Rak Alam Berwarna",jenis:"mengenal",label:"Belajar Mengenal",isi:"Gambar alam berwarna sebagai pasangan Rak Alam Sketsa dan rujukan pewarnaan.",alat:"Kertas HVS",pajangan:[]},
- {nama:"Rak Event",jenis:"event",label:"Event",isi:"Gambar bertema Kemerdekaan RI, Hari Pahlawan, Hari Ibu, dan Ramadan.",alat:"Pensil warna, kertas",pajangan:[]}
+const DINDING=[
+ {nama:"Dinding Mewarnai & Menebak",rak:[
+  {nama:"Rak KM - Karya Mewarnai Hewan",isi:"Pasangan sketsa dan gambar berwarna hewan untuk ditebak dan diwarnai.",alat:"Pensil warna, kertas",pajangan:[]},
+  {nama:"Rak Profesi & Cita-Cita",isi:"Gambar profesi tanpa teks untuk ditebak dan diwarnai, termasuk petani modern dengan traktor dan drone semprot.",alat:"Pensil warna, kertas",pajangan:[]},
+  {nama:"Rak Kendaraan",isi:"Sketsa berbagai kendaraan untuk ditebak namanya dan diwarnai.",alat:"Pensil warna, kertas",pajangan:[]},
+  {nama:"Rak Buah dan Sayur",isi:"Sketsa buah dan sayur untuk ditebak namanya dan diwarnai.",alat:"Pensil warna, crayon, kertas",pajangan:[]},
+  {nama:"Rak Benda Sehari-hari",isi:"Sketsa benda sehari-hari seperti penghapus, pensil, peta, rak buku, sapu, tas, dan tempat pensil, untuk ditebak dan diwarnai.",alat:"Pensil warna, kertas",pajangan:[]},
+  {nama:"Rak Alam Sketsa",isi:"Sketsa bentang alam, dari air terjun hingga waduk, untuk ditebak dan diwarnai. Judul berongga dapat ikut diwarnai.",alat:"Pensil warna, crayon, kertas",pajangan:[]}
+ ]},
+ {nama:"Dinding Gunting & Tempel",rak:[
+  {nama:"Rak Warnai Gunting Tempel",isi:"Mewarnai gambar, menggunting mengikuti garis putus-putus, lalu menempelkannya pada bayangan yang sesuai.",alat:"Gunting, lem stik, kertas",pajangan:[]}
+ ]},
+ {nama:"Dinding Belajar Mengenal",rak:[
+  {nama:"Rak Seri Warna",isi:"Gambar untuk mengenal dan membedakan warna.",alat:"Pensil warna, crayon",pajangan:[]},
+  {nama:"Rak Hewan dan Makanannya",isi:"Mencocokkan hewan dengan makanan yang sesuai.",alat:"Pensil warna, kertas",pajangan:[]},
+  {nama:"Rak Alam Berwarna",isi:"Gambar alam berwarna sebagai pasangan Rak Alam Sketsa dan rujukan pewarnaan.",alat:"Kertas HVS",pajangan:[]}
+ ]},
+ {nama:"Dinding Event",rak:[
+  {nama:"Rak Kemerdekaan RI",isi:"Gambar bertema Kemerdekaan RI untuk digunting dan ditempel.",alat:"Gunting, lem stik, kertas",pajangan:[]},
+  {nama:"Rak Hari Pahlawan",isi:"Gambar bertema Hari Pahlawan untuk digunting dan ditempel.",alat:"Gunting, lem stik, kertas",pajangan:[]},
+  {nama:"Rak Hari Guru",isi:"Gambar bertema Hari Guru untuk digunting dan ditempel.",alat:"Gunting, lem stik, kertas",pajangan:[]},
+  {nama:"Rak Hari Ibu",isi:"Gambar bertema Hari Ibu untuk digunting dan ditempel.",alat:"Gunting, lem stik, kertas",pajangan:[]},
+  {nama:"Rak Ramadan",isi:"Gambar bertema Ramadan untuk digunting dan ditempel.",alat:"Gunting, lem stik, kertas",pajangan:[]}
+ ]}
 ];
-const wadah=document.getElementById('daftar-seri');
+const wadah=document.getElementById('daftar-dinding');
 const galeri=document.getElementById('galeri-rak');
-function bukaRak(s, kartu){
+function bukaRak(s,kartu){
  document.querySelectorAll('.card').forEach(k=>k.setAttribute('aria-expanded','false'));
  kartu.setAttribute('aria-expanded','true');
  galeri.hidden=false;
  galeri.innerHTML='<h3>'+s.nama+'</h3><p>'+s.pajangan.length+' Pajangan</p>';
  galeri.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-function tampil(saring){
- wadah.innerHTML='';
- SERI.filter(s=>saring==='semua'||s.jenis===saring).forEach(s=>{
+DINDING.forEach(d=>{
+ const bagian=document.createElement('section');bagian.className='dinding';
+ bagian.innerHTML='<h2>'+d.nama+'</h2>';
+ const grid=document.createElement('div');grid.className='grid';
+ d.rak.forEach(s=>{
   const kartu=document.createElement('button');
   kartu.type='button';kartu.className='card';kartu.setAttribute('aria-expanded','false');
-  kartu.innerHTML='<span class="tag">'+s.label+'</span><h3>'+s.nama+'</h3><p>'+s.isi+'</p>'+
+  kartu.innerHTML='<h3>'+s.nama+'</h3><p>'+s.isi+'</p>'+
    '<div class="meta"><span><strong>'+s.pajangan.length+' Pajangan</strong></span><span>'+s.alat+'</span></div>';
   kartu.addEventListener('click',()=>bukaRak(s,kartu));
-  wadah.appendChild(kartu);
+  grid.appendChild(kartu);
  });
-}
-document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed','false'));
- b.setAttribute('aria-pressed','true');galeri.hidden=true;tampil(b.dataset.filter);
-}));
-tampil('semua');
+ bagian.appendChild(grid);wadah.appendChild(bagian);
+});
 </script>
-  <div class="wrap glosarium">Glosarium SRP: Dinding adalah kelompok tema · Rak adalah seri · Pajangan adalah gambar atau video</div>
+  <div class="wrap glosarium">Glosarium SRP: Dinding adalah kelompok Rak · Rak adalah seri · Pajangan adalah gambar atau video</div>
   <footer>
     <div class="wrap footer-grid">
       <div class="footer-kiri">
@@ -193,7 +190,7 @@ tampil('semua');
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 1.1.2</p>
+        <p>@adzendin · Version 1.1.3</p>
       </div>
       <div></div>
     </div>
