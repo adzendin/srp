@@ -67,6 +67,16 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 .pratinjau{margin-top:16px;text-align:center}
 .pratinjau img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
 .tombol-unduh{display:inline-block;margin-top:14px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;padding:12px 22px;border-radius:999px}
+
+.penanda{display:inline-block;align-self:flex-start;background:var(--navy);color:#fff;border-radius:999px;padding:2px 10px;font-size:.7rem;font-weight:800;letter-spacing:.1em}
+.pajangan .penanda{background:var(--gold);color:var(--navy)}
+.alat-cari{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 4px}
+.alat-cari input{flex:1 1 220px;border:1px solid var(--line);border-radius:999px;padding:11px 16px;font:inherit;background:#fff}
+.tombol-galeri{border:0;background:var(--red);color:#fff;border-radius:999px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer}
+.filter-dinding{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.filter-dinding button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;font-weight:750;cursor:pointer}
+.filter-dinding button[aria-pressed=true]{background:var(--navy);color:#fff}
+.hasil-cari{margin-top:18px}
 .filter{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 6px}
 .filter button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 15px;font:inherit;font-size:.9rem;font-weight:750;cursor:pointer}
 .filter button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -119,9 +129,18 @@ document.addEventListener('DOMContentLoaded',function(){const main=document.quer
     <h1>Karya Edukasi Bergambar</h1>
     <p class="lead animasi-kalimat">Karya Bergambar SRP adalah koleksi karya visual dalam berbagai seri, dari gambar edukatif hingga gagasan desain ruang. Galeri beserta berkas unduhannya dibuka secara bertahap.</p>
 
+    <div class="alat-cari">
+      <input type="search" id="cari-pajangan" placeholder="Cari Pajangan" aria-label="Cari Pajangan">
+      <button type="button" class="tombol-galeri" id="tombol-semua">Lihat Semua Pajangan</button>
+    </div>
+    <div class="filter-dinding" id="filter-dinding" role="group" aria-label="Saring menurut Dinding"></div>
+    <section class="galeri hasil-cari" id="hasil-cari" hidden></section>
+    <section class="galeri" id="galeri-semua" hidden></section>
+    <div id="tampilan-rak">
     <div id="daftar-dinding"></div>
 
     <section class="galeri" id="galeri-rak" hidden aria-live="polite"></section>
+    </div>
 
     <section class="panel alat">
       <h2>Alat yang dipakai</h2>
@@ -180,10 +199,10 @@ function bukaRak(s,kartu){
  if(sudah){galeri.hidden=true;return;}
  kartu.setAttribute('aria-expanded','true');
  galeri.hidden=false;
- let isi='<h3>'+s.nama+'</h3><p>'+s.pajangan.length+' Pajangan</p>';
+ let isi='<h3>Pajangan di '+s.nama+'</h3><p>'+s.pajangan.length+' Pajangan</p>';
  if(s.pajangan.length){
   isi+='<div class="daftar-pajangan">'+s.pajangan.map((p,i)=>
-   '<button type="button" class="pajangan" data-i="'+i+'"><img src="'+p.kecil+'" alt="Pratinjau '+p.nama+'" loading="lazy"><span>'+p.nama+'</span></button>').join('')+'</div><div class="pratinjau" hidden></div>';
+   '<button type="button" class="pajangan" data-i="'+i+'"><span class="penanda">PAJANGAN</span><img src="'+p.kecil+'" alt="Pratinjau '+p.nama+'" loading="lazy"><span>'+p.nama+'</span></button>').join('')+'</div><div class="pratinjau" hidden></div>';
  }
  galeri.innerHTML=isi;
  kartu.after(galeri);
@@ -202,13 +221,72 @@ DINDING.forEach(d=>{
  d.rak.forEach(s=>{
   const kartu=document.createElement('button');
   kartu.type='button';kartu.className='card';kartu.setAttribute('aria-expanded','false');
-  kartu.innerHTML='<h3>'+s.nama+'</h3><p>'+s.isi+'</p>'+
+  kartu.innerHTML='<span class="penanda">RAK</span><h3>'+s.nama+'</h3><p>'+s.isi+'</p>'+
    '<div class="meta"><span><strong>'+s.pajangan.length+' Pajangan</strong></span><span>'+s.alat+'</span></div>';
   kartu.addEventListener('click',()=>bukaRak(s,kartu));
   grid.appendChild(kartu);
  });
  bagian.appendChild(grid);wadah.appendChild(bagian);
 });
+// Pencarian, filter Dinding, galeri semua Pajangan
+const semuaPajangan=[];
+DINDING.forEach(d=>d.rak.forEach(s=>s.pajangan.forEach(p=>semuaPajangan.push({p:p,rak:s,dinding:d.nama}))));
+function kartuPajangan(item){
+ return '<button type="button" class="pajangan" data-nama="'+item.p.nama+'"><span class="penanda">PAJANGAN</span>'+
+  '<img src="'+item.p.kecil+'" alt="Pratinjau '+item.p.nama+'" loading="lazy"><span>'+item.p.nama+' ⬇</span>'+
+  '<small>'+item.rak.nama+'</small></button>';
+}
+function pasangKlikPajangan(wadahEl){
+ wadahEl.querySelectorAll('.pajangan').forEach(b=>b.addEventListener('click',()=>{
+  const item=semuaPajangan.find(x=>x.p.nama===b.dataset.nama);
+  let pr=wadahEl.querySelector('.pratinjau');
+  if(!pr){pr=document.createElement('div');pr.className='pratinjau';wadahEl.appendChild(pr);}
+  pr.hidden=false;
+  pr.innerHTML='<img src="'+item.p.kecil+'" alt="Pratinjau '+item.p.nama+'"><br><strong>'+item.p.nama+'</strong><br><small>'+item.rak.nama+'</small><br>'+
+   '<a class="tombol-unduh" href="'+item.p.penuh+'" download>Unduh</a>';
+  pr.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }));
+}
+const kotakCari=document.getElementById('cari-pajangan');
+const hasilCari=document.getElementById('hasil-cari');
+kotakCari.addEventListener('input',()=>{
+ const q=kotakCari.value.trim().toLowerCase();
+ if(!q){hasilCari.hidden=true;return;}
+ const hasil=semuaPajangan.filter(x=>x.p.nama.toLowerCase().includes(q)||x.rak.nama.toLowerCase().includes(q));
+ hasilCari.hidden=false;
+ hasilCari.innerHTML='<h3>Hasil pencarian</h3><p>'+hasil.length+' Pajangan</p>'+
+  (hasil.length?'<div class="daftar-pajangan">'+hasil.map(kartuPajangan).join('')+'</div>':'');
+ pasangKlikPajangan(hasilCari);
+});
+const filterEl=document.getElementById('filter-dinding');
+['Semua'].concat(DINDING.map(d=>d.nama.replace(/^Dinding /,''))).forEach((nama,i)=>{
+ const b=document.createElement('button');b.type='button';b.textContent=nama;
+ b.setAttribute('aria-pressed',i===0?'true':'false');
+ b.addEventListener('click',()=>{
+  filterEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  document.querySelectorAll('#daftar-dinding .dinding').forEach((sec,j)=>{
+   sec.style.display=(i===0||j===i-1)?'':'none';
+  });
+ });
+ filterEl.appendChild(b);
+});
+const tombolSemua=document.getElementById('tombol-semua');
+const galeriSemua=document.getElementById('galeri-semua');
+const tampilanRak=document.getElementById('tampilan-rak');
+tombolSemua.addEventListener('click',()=>{
+ const buka=galeriSemua.hidden;
+ galeriSemua.hidden=!buka;
+ tampilanRak.style.display=buka?'none':'';
+ tombolSemua.textContent=buka?'Kembali ke Rak':'Lihat Semua Pajangan';
+ if(buka){
+  galeriSemua.innerHTML='<h3>Semua Pajangan</h3><p>'+semuaPajangan.length+' Pajangan</p>'+
+   '<div class="daftar-pajangan">'+semuaPajangan.map(kartuPajangan).join('')+'</div>';
+  pasangKlikPajangan(galeriSemua);
+  galeriSemua.scrollIntoView({behavior:'smooth',block:'start'});
+ }
+});
+
 }
 (function(){var s=document.createElement("script");s.src="daftar-pajangan.js?t="+Date.now();s.onload=mulai;s.onerror=mulai;document.head.appendChild(s);})();
 </script>
@@ -221,7 +299,7 @@ DINDING.forEach(d=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 1.1.5</p>
+        <p>@adzendin · Version 1.1.6</p>
       </div>
       <div></div>
     </div>
