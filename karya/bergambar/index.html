@@ -58,6 +58,15 @@ footer .footer-tengah{justify-self:center;text-align:center}
 footer .footer-grid p{margin:0;line-height:1.55}
 footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 @media(max-width:650px){footer .footer-grid{grid-template-columns:1fr}footer .footer-kiri,footer .footer-tengah{justify-self:center;text-align:center}}
+
+.galeri{grid-column:1/-1;margin-top:4px}
+.daftar-pajangan{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.pajangan{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px;cursor:pointer;font:inherit;text-align:center}
+.pajangan img{width:100%;height:auto;display:block;border-radius:8px}
+.pajangan span{display:block;margin-top:8px;font-weight:750;color:var(--navy)}
+.pratinjau{margin-top:16px;text-align:center}
+.pratinjau img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.tombol-unduh{display:inline-block;margin-top:14px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;padding:12px 22px;border-radius:999px}
 .filter{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 6px}
 .filter button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 15px;font:inherit;font-size:.9rem;font-weight:750;cursor:pointer}
 .filter button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -131,6 +140,7 @@ document.addEventListener('DOMContentLoaded',function(){const main=document.quer
 var kata=el.textContent.trim().split(/\s+/);
 el.innerHTML=kata.map(function(k,i){return '<span class="kata" style="--i:'+i+'">'+k+'</span>';}).join(' ');})();
 </script>
+<script src="daftar-pajangan.js"></script>
 <script>
 const DINDING=[
  {nama:"Dinding Mewarnai & Menebak",rak:[
@@ -157,14 +167,33 @@ const DINDING=[
   {nama:"Rak Ramadan",isi:"Gambar bertema Ramadan untuk digunting dan ditempel.",alat:"Gunting, lem stik, kertas",pajangan:[]}
  ]}
 ];
+DINDING.forEach(d=>d.rak.forEach(s=>{
+ s.id=s.nama.replace(/^Rak /,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ s.pajangan=(window.DAFTAR_PAJANGAN&&window.DAFTAR_PAJANGAN[s.id])||[];
+}));
 const wadah=document.getElementById('daftar-dinding');
 const galeri=document.getElementById('galeri-rak');
 function bukaRak(s,kartu){
+ const sudah=kartu.getAttribute('aria-expanded')==='true';
  document.querySelectorAll('.card').forEach(k=>k.setAttribute('aria-expanded','false'));
+ galeri.remove();
+ if(sudah){galeri.hidden=true;return;}
  kartu.setAttribute('aria-expanded','true');
  galeri.hidden=false;
- galeri.innerHTML='<h3>'+s.nama+'</h3><p>'+s.pajangan.length+' Pajangan</p>';
- galeri.scrollIntoView({behavior:'smooth',block:'nearest'});
+ let isi='<h3>'+s.nama+'</h3><p>'+s.pajangan.length+' Pajangan</p>';
+ if(s.pajangan.length){
+  isi+='<div class="daftar-pajangan">'+s.pajangan.map((p,i)=>
+   '<button type="button" class="pajangan" data-i="'+i+'"><img src="'+p.kecil+'" alt="Pratinjau '+p.nama+'" loading="lazy"><span>'+p.nama+'</span></button>').join('')+'</div><div class="pratinjau" hidden></div>';
+ }
+ galeri.innerHTML=isi;
+ kartu.after(galeri);
+ galeri.querySelectorAll('.pajangan').forEach(b=>b.addEventListener('click',()=>{
+  const p=s.pajangan[Number(b.dataset.i)];
+  const pr=galeri.querySelector('.pratinjau');pr.hidden=false;
+  pr.innerHTML='<img src="'+p.kecil+'" alt="Pratinjau '+p.nama+'"><br><strong>'+p.nama+'</strong><br>'+
+   '<a class="tombol-unduh" href="'+p.penuh+'" download>Unduh</a>';
+  pr.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }));
 }
 DINDING.forEach(d=>{
  const bagian=document.createElement('section');bagian.className='dinding';
@@ -190,7 +219,7 @@ DINDING.forEach(d=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 1.1.3</p>
+        <p>@adzendin · Version 1.1.4</p>
       </div>
       <div></div>
     </div>
