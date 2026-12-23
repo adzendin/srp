@@ -140,8 +140,8 @@ document.addEventListener('DOMContentLoaded',function(){const main=document.quer
 var kata=el.textContent.trim().split(/\s+/);
 el.innerHTML=kata.map(function(k,i){return '<span class="kata" style="--i:'+i+'">'+k+'</span>';}).join(' ');})();
 </script>
-<script src="daftar-pajangan.js"></script>
 <script>
+function mulai(){
 const DINDING=[
  {nama:"Dinding Mewarnai & Menebak",rak:[
   {nama:"Rak KM - Karya Mewarnai Hewan",isi:"Pasangan sketsa dan gambar berwarna hewan untuk ditebak dan diwarnai.",alat:"Pensil warna, kertas",pajangan:[]},
@@ -209,6 +209,8 @@ DINDING.forEach(d=>{
  });
  bagian.appendChild(grid);wadah.appendChild(bagian);
 });
+}
+(function(){var s=document.createElement("script");s.src="daftar-pajangan.js?t="+Date.now();s.onload=mulai;s.onerror=mulai;document.head.appendChild(s);})();
 </script>
   <div class="wrap glosarium">Glosarium SRP: Dinding adalah kelompok Rak · Rak adalah seri · Pajangan adalah gambar atau video</div>
   <footer>
@@ -219,7 +221,7 @@ DINDING.forEach(d=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 1.1.4</p>
+        <p>@adzendin · Version 1.1.5</p>
       </div>
       <div></div>
     </div>
