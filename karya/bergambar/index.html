@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
   <link rel="manifest" href="/manifest.json">
 <title>Karya Edukasi Bergambar | SRP</title>
-  <meta name="description" content="Ruang karya edukasi bergambar SRP untuk aktivitas belajar, mewarnai, gunting-tempel, teka-teki visual, dan pengenalan lingkungan.">
+  <meta name="description" content="Karya edukasi bergambar SRP: mewarnai dan menebak hewan, buah sayur, benda, kendaraan, alam, profesi, serta warnai gunting tempel untuk anak.">
   <link rel="canonical" href="https://surabayarp.my.id/karya/bergambar/">
   <meta name="theme-color" content="#17263b">
   <style>
@@ -36,7 +36,42 @@
     footer{padding:24px 0;background:#111d2e;color:#d9dfeb;text-align:center;font-size:.86rem}
     footer a{color:#f4dcae;text-decoration:none}
     @media(min-width:650px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:30px}main{padding:62px 0 78px}}
-  </style>
+  
+
+.animasi-kalimat .kata{display:inline-block;opacity:0;transform:translateY(10px);animation:kata-masuk .55s ease forwards;animation-delay:calc(var(--i)*45ms)}
+@keyframes kata-masuk{to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.animasi-kalimat .kata{opacity:1;transform:none;animation:none}}
+
+.dinding{margin-top:34px}
+.dinding h2{margin:0}
+.dinding p{margin:4px 0 0;color:var(--muted)}
+.card{cursor:pointer;text-align:left;font:inherit;width:100%}
+.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card[aria-expanded=true]{border-color:var(--gold)}
+.galeri{margin-top:18px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.galeri h3{margin:0 0 6px;color:var(--navy)}
+.galeri p{margin:0;color:var(--muted)}
+.glosarium{padding:16px 0 4px;color:var(--muted);font-size:.86rem;text-align:center}
+footer .footer-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:16px;text-align:left}
+footer .footer-kiri{justify-self:start}
+footer .footer-tengah{justify-self:center;text-align:center}
+footer .footer-grid p{margin:0;line-height:1.55}
+footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
+@media(max-width:650px){footer .footer-grid{grid-template-columns:1fr}footer .footer-kiri,footer .footer-tengah{justify-self:center;text-align:center}}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 6px}
+.filter button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 15px;font:inherit;font-size:.9rem;font-weight:750;cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card .tag{align-self:flex-start;background:#f5f1e8;color:var(--red);border-radius:999px;padding:3px 10px;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.card h3{margin:0;color:var(--navy);font-size:1.18rem;line-height:1.3}
+.card p{margin:0;color:#4b5565;font-size:.96rem}
+.card .meta{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:.86rem;color:var(--muted)}
+.card .meta strong{color:var(--navy)}
+.alat{margin-top:30px}
+.alat ul{margin:10px 0 0;padding-left:20px;color:#4b5565}
+@media(min-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 <style id="srp-universal-header-style">
 :root{--srp-navy:#172A43;--srp-red:#963F38;--srp-gold:#C49A50;--srp-ivory:#F5F0E6}
 .srp-site-header{position:sticky;top:0;z-index:9999;background:rgba(245,240,230,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(23,42,67,.12);box-shadow:0 5px 22px rgba(23,42,67,.07);color:var(--srp-navy);font:inherit}
@@ -73,24 +108,94 @@ document.addEventListener('DOMContentLoaded',function(){const main=document.quer
   <main class="wrap">
     <p class="eyebrow">Ruang Edukasi Visual SRP</p>
     <h1>Karya Edukasi Bergambar</h1>
-    <p class="lead">Gambar dapat menjadi pintu masuk untuk mengamati, mengenali, mencoba, dan belajar. Ruang ini disiapkan untuk menghimpun karya visual SRP yang bisa digunakan dalam aktivitas anak, keluarga, maupun kegiatan belajar.</p>
-    <section class="panel">
-      <h2>Ragam aktivitas dan tema</h2>
-      <p>Koleksi dikelompokkan berdasarkan aktivitas dan isi gambar agar pengunjung lebih mudah menemukan bahan yang sesuai.</p>
-      <ul class="topics">
-        <li><strong>Mewarnai</strong><br>Buah, sayur, benda, kendaraan, hewan, dan profesi.</li>
-        <li><strong>Gunting dan tempel</strong><br>Aktivitas menyusun, mencocokkan, dan mengenali bentuk.</li>
-        <li><strong>Teka-teki visual</strong><br>Labirin, cari bayangan, dan latihan pengamatan.</li>
-        <li><strong>Belajar mengenal</strong><br>Warna, angka, lingkungan, hewan, serta benda sehari-hari.</li>
+    <p class="lead animasi-kalimat">Karya Bergambar SRP adalah koleksi karya visual dalam berbagai seri, dari gambar edukatif hingga gagasan desain ruang. Galeri beserta berkas unduhannya dibuka secara bertahap.</p>
+
+    <section class="dinding">
+      <h2>Dinding Edukasi Gambar</h2>
+      <p>Pilih Rak untuk melihat Pajangannya.</p>
+    </section>
+
+    <div class="filter" role="group" aria-label="Saring seri">
+      <button type="button" data-filter="semua" aria-pressed="true">Semua</button>
+      <button type="button" data-filter="mewarnai" aria-pressed="false">Mewarnai &amp; Menebak</button>
+      <button type="button" data-filter="gunting" aria-pressed="false">Gunting &amp; Tempel</button>
+      <button type="button" data-filter="mengenal" aria-pressed="false">Belajar Mengenal</button>
+      <button type="button" data-filter="event" aria-pressed="false">Event</button>
+    </div>
+
+    <section class="grid" id="daftar-seri" aria-label="Daftar seri karya bergambar"></section>
+
+    <section class="galeri" id="galeri-rak" hidden aria-live="polite"></section>
+
+    <section class="panel alat">
+      <h2>Alat yang dipakai</h2>
+      <p>Setiap seri menyebut alatnya sendiri, supaya orang tua dan guru bisa menyiapkan sebelum mulai.</p>
+      <ul>
+        <li><strong>Mewarnai:</strong> pensil warna, crayon, kertas HVS.</li>
+        <li><strong>Gunting dan tempel:</strong> gunting anak, lem stik, kertas HVS.</li>
       </ul>
     </section>
-    <div class="status">Koleksi pada ruang ini akan ditambahkan secara bertahap. Setiap karya nantinya memiliki pratinjau dan informasi akses yang jelas. Karya edukasi SRP ditujukan agar dapat dimanfaatkan secara gratis.</div>
 
+    <div class="status">Koleksi ditambahkan bertahap dan ditujukan agar dapat dimanfaatkan secara gratis. Pratinjau gambar kecil tampil di halaman ini, berkas ukuran penuh diambil lewat tombol unduh pada tiap gambar.</div>
   </main>
+
+<script>
+(function(){var el=document.querySelector('.animasi-kalimat');if(!el)return;
+var kata=el.textContent.trim().split(/\s+/);
+el.innerHTML=kata.map(function(k,i){return '<span class="kata" style="--i:'+i+'">'+k+'</span>';}).join(' ');})();
+</script>
+<script>
+const SERI=[
+ {nama:"Rak KM - Karya Mewarnai Hewan",jenis:"mewarnai",label:"Mewarnai & Menebak",isi:"Pasangan sketsa dan gambar berwarna hewan untuk ditebak dan diwarnai.",alat:"Pensil warna, kertas",pajangan:[]},
+ {nama:"Rak Seri Warna",jenis:"mengenal",label:"Belajar Mengenal",isi:"Gambar untuk mengenal dan membedakan warna.",alat:"Pensil warna, crayon",pajangan:[]},
+ {nama:"Rak Hewan dan Makanannya",jenis:"mengenal",label:"Belajar Mengenal",isi:"Mencocokkan hewan dengan makanan yang sesuai.",alat:"Pensil warna, kertas",pajangan:[]},
+ {nama:"Rak Warnai Gunting Tempel",jenis:"gunting",label:"Gunting & Tempel",isi:"Mewarnai gambar, menggunting mengikuti garis putus-putus, lalu menempelkannya pada bayangan yang sesuai.",alat:"Gunting, lem stik, kertas",pajangan:[]},
+ {nama:"Rak Profesi & Cita-Cita",jenis:"mewarnai",label:"Mewarnai & Menebak",isi:"Gambar profesi tanpa teks untuk ditebak, termasuk petani modern dengan traktor dan drone semprot.",alat:"Pensil warna, kertas",pajangan:[]},
+ {nama:"Rak Kendaraan",jenis:"mewarnai",label:"Mewarnai & Menebak",isi:"Sketsa berbagai kendaraan untuk ditebak namanya dan diwarnai.",alat:"Pensil warna, kertas",pajangan:[]},
+ {nama:"Rak Buah dan Sayur",jenis:"mewarnai",label:"Mewarnai & Menebak",isi:"Sketsa buah dan sayur untuk ditebak namanya dan diwarnai.",alat:"Pensil warna, crayon, kertas",pajangan:[]},
+ {nama:"Rak Benda Sehari-hari",jenis:"mewarnai",label:"Mewarnai & Menebak",isi:"Sketsa benda sehari-hari seperti penghapus, pensil, peta, rak buku, sapu, tas, dan tempat pensil.",alat:"Pensil warna, kertas",pajangan:[]},
+ {nama:"Rak Alam Sketsa",jenis:"mewarnai",label:"Mewarnai & Menebak",isi:"Sketsa bentang alam, dari air terjun hingga waduk, untuk ditebak dan diwarnai. Judul berongga dapat ikut diwarnai.",alat:"Pensil warna, crayon, kertas",pajangan:[]},
+ {nama:"Rak Alam Berwarna",jenis:"mengenal",label:"Belajar Mengenal",isi:"Gambar alam berwarna sebagai pasangan Rak Alam Sketsa dan rujukan pewarnaan.",alat:"Kertas HVS",pajangan:[]},
+ {nama:"Rak Event",jenis:"event",label:"Event",isi:"Gambar bertema Kemerdekaan RI, Hari Pahlawan, Hari Ibu, dan Ramadan.",alat:"Pensil warna, kertas",pajangan:[]}
+];
+const wadah=document.getElementById('daftar-seri');
+const galeri=document.getElementById('galeri-rak');
+function bukaRak(s, kartu){
+ document.querySelectorAll('.card').forEach(k=>k.setAttribute('aria-expanded','false'));
+ kartu.setAttribute('aria-expanded','true');
+ galeri.hidden=false;
+ galeri.innerHTML='<h3>'+s.nama+'</h3><p>'+s.pajangan.length+' Pajangan</p>';
+ galeri.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function tampil(saring){
+ wadah.innerHTML='';
+ SERI.filter(s=>saring==='semua'||s.jenis===saring).forEach(s=>{
+  const kartu=document.createElement('button');
+  kartu.type='button';kartu.className='card';kartu.setAttribute('aria-expanded','false');
+  kartu.innerHTML='<span class="tag">'+s.label+'</span><h3>'+s.nama+'</h3><p>'+s.isi+'</p>'+
+   '<div class="meta"><span><strong>'+s.pajangan.length+' Pajangan</strong></span><span>'+s.alat+'</span></div>';
+  kartu.addEventListener('click',()=>bukaRak(s,kartu));
+  wadah.appendChild(kartu);
+ });
+}
+document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed','false'));
+ b.setAttribute('aria-pressed','true');galeri.hidden=true;tampil(b.dataset.filter);
+}));
+tampil('semua');
+</script>
+  <div class="wrap glosarium">Glosarium SRP: Dinding adalah kelompok tema · Rak adalah seri · Pajangan adalah gambar atau video</div>
   <footer>
-    <div class="wrap">
-      <p></p>
-      <p>SURABAYA RUMAH PAHLAWAN @adzendin [Karya Edukasi Bergambar / Version 1.0.5]</p>
+    <div class="wrap footer-grid">
+      <div class="footer-kiri">
+        <p><a href="https://www.whatsapp.com/channel/0029Vb93MmmI7BeBgyVbtM0p">Ikuti Saluran WhatsApp SRP</a></p>
+        <p>Kontak: <a href="mailto:admin@surabayarp.my.id">admin@surabayarp.my.id</a></p>
+      </div>
+      <div class="footer-tengah">
+        <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
+        <p>@adzendin · Version 1.1.2</p>
+      </div>
+      <div></div>
     </div>
   </footer>
 </body>
