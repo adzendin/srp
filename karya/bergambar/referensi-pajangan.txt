@@ -125,3 +125,4 @@ RHP-80 | Boy_looking_through_binoculars_d9b5665f | pajangan/hari-pahlawan/RHP-80
 RHP-81 | Boy_pushing_wheelbarrow_84b27a41 | pajangan/hari-pahlawan/RHP-81.jpg
 RHP-82 | Boy_riding_toy_tank_7059eef2 | pajangan/hari-pahlawan/RHP-82.jpg
 RHP-83 | Boy_sheltering_friend_from_rain_2dccb4fd | pajangan/hari-pahlawan/RHP-83.jpg
+RHP-84 | Boy_singing_for_teachers_f108e750 | pajangan/hari-pahlawan/RHP-84.jpg
