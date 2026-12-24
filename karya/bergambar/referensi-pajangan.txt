@@ -106,3 +106,4 @@ RHP-61 | Anak_TK_membawa_pesan_perjuangan_7394c0b1 | pajangan/hari-pahlawan/RHP-
 RHP-62 | Anak_TK_memegang_bendera_c5d51689 | pajangan/hari-pahlawan/RHP-62.jpg
 RHP-63 | Anak_TK_memegang_bendera_merah_96be39d7 | pajangan/hari-pahlawan/RHP-63.jpg
 RHP-64 | Anak_TK_memeluk_guru_17a6defc | pajangan/hari-pahlawan/RHP-64.jpg
+RHP-65 | Anak_TK_menyapu_halaman_sekolah_04b894c7 | pajangan/hari-pahlawan/RHP-65.jpg
