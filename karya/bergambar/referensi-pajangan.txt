@@ -110,3 +110,4 @@ RHP-65 | Anak_TK_menyapu_halaman_sekolah_04b894c7 | pajangan/hari-pahlawan/RHP-6
 RHP-66 | Boy_bringing_cake_to_teacher_a8cb1925 | pajangan/hari-pahlawan/RHP-66.jpg
 RHP-67 | Boy_carrying_radio_sticker_art_f3838177 | pajangan/hari-pahlawan/RHP-67.jpg
 RHP-68 | Boy_carrying_shopping_bag_e2fb87eb | pajangan/hari-pahlawan/RHP-68.jpg
+RHP-69 | Boy_feeding_stray_cat_78ecce90 | pajangan/hari-pahlawan/RHP-69.jpg
