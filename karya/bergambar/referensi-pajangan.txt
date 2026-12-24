@@ -127,3 +127,4 @@ RHP-82 | Boy_riding_toy_tank_7059eef2 | pajangan/hari-pahlawan/RHP-82.jpg
 RHP-83 | Boy_sheltering_friend_from_rain_2dccb4fd | pajangan/hari-pahlawan/RHP-83.jpg
 RHP-84 | Boy_singing_for_teachers_f108e750 | pajangan/hari-pahlawan/RHP-84.jpg
 RHP-85 | Boy_singing_into_microphone_5ac9aadb | pajangan/hari-pahlawan/RHP-85.jpg
+RHP-86 | Boy_singing_into_microphone_29e6f0e4 | pajangan/hari-pahlawan/RHP-86.jpg
