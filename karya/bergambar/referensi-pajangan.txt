@@ -103,3 +103,4 @@ RHP-58 | Anak_TK_membawa_buket_bunga_48d83563 | pajangan/hari-pahlawan/RHP-58.jp
 RHP-59 | Anak_TK_membawa_bunga_batik_3eb30abb | pajangan/hari-pahlawan/RHP-59.jpg
 RHP-60 | Anak_TK_membawa_kotak_P3K_e9d191be | pajangan/hari-pahlawan/RHP-60.jpg
 RHP-61 | Anak_TK_membawa_pesan_perjuangan_7394c0b1 | pajangan/hari-pahlawan/RHP-61.jpg
+RHP-62 | Anak_TK_memegang_bendera_c5d51689 | pajangan/hari-pahlawan/RHP-62.jpg
