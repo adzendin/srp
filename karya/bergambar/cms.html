@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CMS Pajangan SRP</title>
+<style>
+:root{--navy:#172A43;--gold:#C49A50;--ivory:#F5F0E6;--red:#963F38;--line:#ddd3bd}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--ivory);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:18px 20px;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:1.4rem}header p{margin:4px 0 0;opacity:.85}
+main{max-width:980px;margin:auto;padding:20px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+label{font-weight:800;display:block;margin-bottom:6px}
+select,input[type=number]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.baris{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+@media(max-width:650px){.baris{grid-template-columns:1fr}}
+#area-masuk{border:2px dashed var(--gold);border-radius:14px;padding:34px 16px;text-align:center;background:#fffdf6;cursor:pointer}
+#area-masuk.seret{background:#f7ead0}
+button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}
+.tombol-utama{background:var(--navy);color:#fff}
+.tombol-emas{background:var(--gold);color:var(--navy)}
+button:disabled{opacity:.45;cursor:not-allowed}
+#antrean{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.kartu{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+.kartu img{width:100%;height:auto;display:block;border-radius:8px;background:#fff}
+.kartu .baru{font-weight:800;margin-top:8px}
+.kartu .asli{font-size:.82rem;color:#667;word-break:break-all}
+.kartu .ukuran{font-size:.82rem;color:#667}
+.kartu button{background:var(--red);color:#fff;padding:6px 14px;margin-top:8px}
+textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:monospace;font-size:.85rem}
+.aksi{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+#status{font-weight:700}
+</style>
+</head>
+<body>
+<header>
+<h1>CMS Pajangan SRP</h1>
+<p>Ruang kerja satu pintu. Tahap 1: antrean borongan, rename, kompres, referensi.</p>
+</header>
+<main>
+<section class="panel">
+<div class="baris">
+<div>
+<label for="rak">Rak</label>
+<select id="rak"></select>
+</div>
+<div>
+<label for="nomor">Nomor mulai</label>
+<input type="number" id="nomor" min="1" value="1">
+</div>
+</div>
+</section>
+
+<section class="panel">
+<div id="area-masuk" tabindex="0">
+<strong>Seret gambar ke sini</strong><br>atau klik untuk memilih berkas borongan
+<input type="file" id="berkas" accept="image/*" multiple hidden>
+</div>
+<p id="status">Belum ada antrean.</p>
+<div id="antrean"></div>
+</section>
+
+<section class="panel">
+<label for="referensi">Baris referensi untuk referensi-pajangan.txt</label>
+<textarea id="referensi" readonly placeholder="Baris referensi terbentuk otomatis setelah gambar masuk antrean."></textarea>
+<div class="aksi">
+<button type="button" class="tombol-emas" id="unduh-zip" disabled>Unduh Zip Antrean</button>
+<button type="button" class="tombol-utama" id="salin-referensi" disabled>Salin Referensi</button>
+<button type="button" id="publish" disabled title="Menyusul tahap 2 dan 3">Publish (menyusul)</button>
+</div>
+</section>
+</main>
+
+<script>
+const RAK=[
+ {kode:'RKMH',nama:'KM - Karya Mewarnai Hewan',folder:'km-karya-mewarnai-hewan'},
+ {kode:'RPC',nama:'Profesi & Cita-Cita',folder:'profesi-cita-cita'},
+ {kode:'RKD',nama:'Kendaraan',folder:'kendaraan'},
+ {kode:'RBS',nama:'Buah dan Sayur',folder:'buah-dan-sayur'},
+ {kode:'RBH',nama:'Benda Sehari-hari',folder:'benda-sehari-hari'},
+ {kode:'RAS',nama:'Alam Sketsa',folder:'alam-sketsa'},
+ {kode:'RWGT',nama:'Warnai Gunting Tempel',folder:'warnai-gunting-tempel'},
+ {kode:'RSW',nama:'Seri Warna',folder:'seri-warna'},
+ {kode:'RHM',nama:'Hewan dan Makanannya',folder:'hewan-dan-makanannya'},
+ {kode:'RAB',nama:'Alam Berwarna',folder:'alam-berwarna'},
+ {kode:'RKRI',nama:'Kemerdekaan RI',folder:'kemerdekaan-ri'},
+ {kode:'RHP',nama:'Hari Pahlawan',folder:'hari-pahlawan'},
+ {kode:'RHG',nama:'Hari Guru',folder:'hari-guru'},
+ {kode:'RHI',nama:'Hari Ibu',folder:'hari-ibu'},
+ {kode:'RRM',nama:'Ramadan',folder:'ramadan'}
+];
+const pilihRak=document.getElementById('rak');
+RAK.forEach((r,i)=>{
+ const o=document.createElement('option');o.value=i;
+ o.textContent=r.nama+' ('+r.kode+')';pilihRak.appendChild(o);
+});
+let antrean=[];
+const area=document.getElementById('area-masuk');
+const masukan=document.getElementById('berkas');
+area.addEventListener('click',()=>masukan.click());
+area.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')masukan.click();});
+['dragenter','dragover'].forEach(ev=>area.addEventListener(ev,e=>{e.preventDefault();area.classList.add('seret');}));
+['dragleave','drop'].forEach(ev=>area.addEventListener(ev,e=>{e.preventDefault();area.classList.remove('seret');}));
+area.addEventListener('drop',e=>tambahBerkas(e.dataTransfer.files));
+masukan.addEventListener('change',()=>{tambahBerkas(masukan.files);masukan.value='';});
+pilihRak.addEventListener('change',gambarUlang);
+document.getElementById('nomor').addEventListener('input',gambarUlang);
+
+function ubahUkuran(img,maks,kualitas){
+ const skala=Math.min(1,maks/Math.max(img.naturalWidth,img.naturalHeight));
+ const kanvas=document.createElement('canvas');
+ kanvas.width=Math.round(img.naturalWidth*skala);
+ kanvas.height=Math.round(img.naturalHeight*skala);
+ const ctx=kanvas.getContext('2d');
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,kanvas.width,kanvas.height);
+ ctx.drawImage(img,0,0,kanvas.width,kanvas.height);
+ return new Promise(selesai=>kanvas.toBlob(selesai,'image/jpeg',kualitas));
+}
+async function tambahBerkas(daftar){
+ const berkas=[...daftar].filter(f=>f.type.startsWith('image/'));
+ for(const f of berkas){
+  const url=URL.createObjectURL(f);
+  const img=new Image();
+  await new Promise((selesai,gagal)=>{img.onload=selesai;img.onerror=gagal;img.src=url;});
+  const penuh=await ubahUkuran(img,1200,.85);
+  const kecil=await ubahUkuran(img,480,.8);
+  antrean.push({asli:f.name,url:url,penuh:penuh,kecil:kecil});
+ }
+ gambarUlang();
+}
+function namaBaru(i){
+ const rak=RAK[Number(pilihRak.value)];
+ const mulai=Math.max(1,Number(document.getElementById('nomor').value)||1);
+ return rak.kode+'-'+String(mulai+i).padStart(2,'0');
+}
+function kb(b){return Math.round(b.size/1024)+' KB';}
+function gambarUlang(){
+ const wadah=document.getElementById('antrean');
+ const rak=RAK[Number(pilihRak.value)];
+ wadah.innerHTML='';
+ antrean.forEach((item,i)=>{
+  const kartu=document.createElement('div');kartu.className='kartu';
+  kartu.innerHTML='<img src="'+item.url+'" alt="">'+
+   '<div class="baru">'+namaBaru(i)+'.jpg</div>'+
+   '<div class="asli">'+item.asli+'</div>'+
+   '<div class="ukuran">Penuh '+kb(item.penuh)+' · Kecil '+kb(item.kecil)+'</div>';
+  const buang=document.createElement('button');buang.type='button';buang.textContent='Buang';
+  buang.addEventListener('click',()=>{antrean.splice(i,1);gambarUlang();});
+  kartu.appendChild(buang);wadah.appendChild(kartu);
+ });
+ document.getElementById('referensi').value=antrean.map((item,i)=>
+  namaBaru(i)+' | '+item.asli.replace(/\.[^.]+$/,'')+' | pajangan/'+rak.folder+'/'+namaBaru(i)+'.jpg'
+ ).join('\n');
+ document.getElementById('status').textContent=antrean.length?
+  antrean.length+' Pajangan dalam antrean Rak '+rak.nama+'.':
+  'Belum ada antrean.';
+ document.getElementById('unduh-zip').disabled=!antrean.length;
+ document.getElementById('salin-referensi').disabled=!antrean.length;
+}
+document.getElementById('salin-referensi').addEventListener('click',async()=>{
+ await navigator.clipboard.writeText(document.getElementById('referensi').value);
+ document.getElementById('status').textContent='Referensi tersalin.';
+});
+// ZIP sederhana tanpa kompresi, cukup untuk cadangan antrean
+const tabelCrc=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(bytes){let c=0xFFFFFFFF;for(const b of bytes)c=tabelCrc[(c^b)&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+async function buatZip(isi){
+ const enc=new TextEncoder();const bagian=[];const pusat=[];let offset=0;
+ for(const f of isi){
+  const nama=enc.encode(f.nama);const data=new Uint8Array(await f.blob.arrayBuffer());
+  const crc=crc32(data);
+  const kepala=new DataView(new ArrayBuffer(30));
+  kepala.setUint32(0,0x04034b50,true);kepala.setUint16(4,20,true);
+  kepala.setUint32(14,crc,true);kepala.setUint32(18,data.length,true);kepala.setUint32(22,data.length,true);
+  kepala.setUint16(26,nama.length,true);
+  bagian.push(new Uint8Array(kepala.buffer),nama,data);
+  const tengah=new DataView(new ArrayBuffer(46));
+  tengah.setUint32(0,0x02014b50,true);tengah.setUint16(4,20,true);tengah.setUint16(6,20,true);
+  tengah.setUint32(16,crc,true);tengah.setUint32(20,data.length,true);tengah.setUint32(24,data.length,true);
+  tengah.setUint16(28,nama.length,true);tengah.setUint32(42,offset,true);
+  pusat.push(new Uint8Array(tengah.buffer),nama);
+  offset+=30+nama.length+data.length;
+ }
+ const ukuranPusat=pusat.reduce((a,b)=>a+b.length,0);
+ const akhir=new DataView(new ArrayBuffer(22));
+ akhir.setUint32(0,0x06054b50,true);
+ akhir.setUint16(8,isi.length,true);akhir.setUint16(10,isi.length,true);
+ akhir.setUint32(12,ukuranPusat,true);akhir.setUint32(16,offset,true);
+ return new Blob([...bagian,...pusat,new Uint8Array(akhir.buffer)],{type:'application/zip'});
+}
+document.getElementById('unduh-zip').addEventListener('click',async()=>{
+ const rak=RAK[Number(pilihRak.value)];const isi=[];
+ antrean.forEach((item,i)=>{
+  isi.push({nama:rak.folder+'/'+namaBaru(i)+'.jpg',blob:item.penuh});
+  isi.push({nama:rak.folder+'/'+namaBaru(i)+'-kecil.jpg',blob:item.kecil});
+ });
+ isi.push({nama:rak.folder+'/referensi.txt',blob:new Blob([document.getElementById('referensi').value],{type:'text/plain'})});
+ const zip=await buatZip(isi);
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(zip);a.download=rak.folder+'.zip';a.click();
+});
+gambarUlang();
+</script>
+</body>
+</html>
+<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.0.0 -->
