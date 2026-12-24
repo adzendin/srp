@@ -96,3 +96,4 @@ RHP-51 | Anak_perempuan_menyapu_daun_kering_e1d06c0b | pajangan/hari-pahlawan/RH
 RHP-52 | Anak_TK_berhijab_antre_tertib_dfe01e51 | pajangan/hari-pahlawan/RHP-52.jpg
 RHP-53 | Anak_TK_bernyanyi_dengan_mikrofon_d011937a | pajangan/hari-pahlawan/RHP-53.jpg
 RHP-54 | Anak_TK_memanjat_tiang_bendera_9b5b18f9 | pajangan/hari-pahlawan/RHP-54.jpg
+RHP-55 | Anak_TK_membaca_buku_pahlawan_69fd9390 | pajangan/hari-pahlawan/RHP-55.jpg
