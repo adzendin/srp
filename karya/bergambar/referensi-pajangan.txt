@@ -1,5 +1,4 @@
 Rak Alam Sketsa (RAS)
-
 RAS-01 | 03_alam_BINTANG_c3ee204e | pajangan/alam-sketsa/RAS-01.jpg
 RAS-02 | 04_alam_BULAN_b26012dc | pajangan/alam-sketsa/RAS-02.jpg
 RAS-03 | 05_alam_DANAU_f64f986d | pajangan/alam-sketsa/RAS-03.jpg
