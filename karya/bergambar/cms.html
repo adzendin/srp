@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>CMS Pajangan SRP v1.2.1</title>
+<title>CMS Pajangan SRP v1.2.2</title>
 <style>
 :root{--navy:#172A43;--gold:#C49A50;--ivory:#F5F0E6;--red:#963F38;--line:#ddd3bd}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--ivory);color:var(--navy)}
@@ -49,7 +49,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 <header>
 <div><h1>CMS Pajangan SRP</h1>
 <p>Ruang kerja satu pintu. Antrean borongan, rename, kompres, referensi, publish berkunci.</p></div>
-<div id="lencana-versi">v1.2.1</div>
+<div id="lencana-versi">v1.2.2</div>
 </header>
 <main>
 <section class="panel">
@@ -85,7 +85,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 </div>
 </section>
 </main>
-<div id="bilah-status"><div id="putaran"></div><p id="status">Belum ada antrean.</p><span id="versi-bilah">CMS v1.2.1</span></div>
+<div id="bilah-status"><div id="putaran"></div><p id="status">Belum ada antrean.</p><span id="versi-bilah">CMS v1.2.2</span></div>
 
 <script>
 const RAK=[
@@ -231,8 +231,7 @@ document.getElementById('publish').addEventListener('click',async()=>{
  const tombol=document.getElementById('publish');
  if(!kunci){status.textContent='Isi kata sandi CMS dulu.';return;}
  const rak=RAK[Number(pilihRak.value)];
- const barisReferensi=document.getElementById('referensi').value.split('
-');
+ const barisReferensi=document.getElementById('referensi').value.split('\n');
  tombol.disabled=true;putaran.classList.add('jalan');
  let beres=0;const gagal=[];
  for(let i=0;i<antrean.length;i++){
@@ -265,4 +264,4 @@ gambarUlang();
 </script>
 </body>
 </html>
-<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.2.1 -->
+<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.2.2 -->
