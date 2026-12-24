@@ -1,4 +1,8 @@
-Rak Alam Sketsa (RAS)
+# Referensi Pajangan SRP
+# Format: KODE | nama referensi dari tool | jalur berkas
+# Berkas ini hanya untuk kata kunci pencarian. Tampilan etalase tetap dari daftar-pajangan.js.
+# Tambah Pajangan baru: tambah satu baris dengan format yang sama.
+
 RAS-01 | 03_alam_BINTANG_c3ee204e | pajangan/alam-sketsa/RAS-01.jpg
 RAS-02 | 04_alam_BULAN_b26012dc | pajangan/alam-sketsa/RAS-02.jpg
 RAS-03 | 05_alam_DANAU_f64f986d | pajangan/alam-sketsa/RAS-03.jpg
@@ -31,12 +35,10 @@ RAS-29 | air-terjun | pajangan/alam-sketsa/RAS-29.jpg
 RAS-30 | awan | pajangan/alam-sketsa/RAS-30.jpg
 RAS-31 | batu | pajangan/alam-sketsa/RAS-31.jpg
 RAS-32 | Lembar_kerja_mewarnai_alam_embun_9c166942 | pajangan/alam-sketsa/RAS-32.jpg
-RAS-33 | Membuat_lembar_kerja_mewarnai_al…_597b2858 | pajangan/alam-sketsa/RAS-33.jpg
 RAS-34 | Membuat_lembar_kerja_mewarnai_bukit_9aec80e6 | pajangan/alam-sketsa/RAS-34.jpg
 RAS-35 | Membuat_lembar_kerja_tema_hujan_e1789e8f | pajangan/alam-sketsa/RAS-35.jpg
 RAS-36 | Mewarnai_alam_lembah_anak_TK_a9cf5e35 | pajangan/alam-sketsa/RAS-36.jpg
 RAS-37 | Mewarnai_gambar_pemandangan_kawah_35d85a50 | pajangan/alam-sketsa/RAS-37.jpg
 RAS-38 | Mewarnai_pemandangan_alam_kabut_cd6b0963 | pajangan/alam-sketsa/RAS-38.jpg
-RAS-39 | Mewarnai_pemandangan_bendungan_h…_9fde79b3 | pajangan/alam-sketsa/RAS-39.jpg
-RAS-40 | Mewarnai_pemandangan_goa_hitam_p…_369aa0f5 | pajangan/alam-sketsa/RAS-40.jpg
-
+RAS-39 | Mewarnai_pemandangan_bendungan_h | pajangan/alam-sketsa/RAS-39.jpg
+RAS-40 | Mewarnai_pemandangan_goa_hitam_p | pajangan/alam-sketsa/RAS-40.jpg
