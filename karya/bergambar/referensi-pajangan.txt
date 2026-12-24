@@ -45,3 +45,4 @@ RAS-40 | Mewarnai_pemandangan_goa_hitam_p | pajangan/alam-sketsa/RAS-40.jpg
 RHP-01 | Anak_laki_laki_memegang_bendera_4aafe7fd | pajangan/hari-pahlawan/RHP-01.jpg
 RHP-01 | Anak_laki_laki_memegang_bendera_4aafe7fd | pajangan/hari-pahlawan/RHP-01.jpg
 RHP-01 | Anak_laki_laki_memegang_bendera_4aafe7fd | pajangan/hari-pahlawan/RHP-01.jpg
+RHP-01 | Anak_laki_laki_memegang_bendera_4aafe7fd | pajangan/hari-pahlawan/RHP-01.jpg
