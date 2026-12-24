@@ -132,6 +132,21 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 .alat{margin-top:30px}
 .alat ul{margin:10px 0 0;padding-left:20px;color:#4b5565}
 @media(min-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#pratinjau-melayang{padding:70px 14px 14px;justify-content:flex-start}
+#pratinjau-melayang img{max-height:52vh}
+.pm-baris{width:min(94vw,560px);display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
+.pm-nama{margin:0;text-align:left}
+.pm-baris .tombol-unduh{margin:0;padding:10px 24px;flex:none}
+.pm-alat{width:min(94vw,560px);margin-top:10px}
+.pm-alat-judul{color:#f4dcae;font-weight:800;font-size:.9rem;margin:0 0 8px;text-align:left}
+.pm-kartu-afs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pm-kartu-afs.satu{grid-template-columns:1fr}
+.kartu-afs{display:block;background:#fff;border:2px solid var(--gold);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);text-align:left;line-height:1.35}
+.kartu-afs strong{display:block;color:var(--navy);font-size:.92rem}
+.kartu-afs span{display:block;color:#4b5565;font-size:.82rem;margin-top:2px}
+.kartu-afs em{display:block;color:var(--red);font-style:normal;font-weight:750;font-size:.75rem;margin-top:6px}
+@media(max-height:700px){#pratinjau-melayang img{max-height:44vh}}
 </style>
 <style id="srp-universal-header-style">
 :root{--srp-navy:#172A43;--srp-red:#963F38;--srp-gold:#C49A50;--srp-ivory:#F5F0E6}
@@ -200,8 +215,8 @@ document.addEventListener('DOMContentLoaded',function(){const main=document.quer
 <button type="button" class="pm-tutup" id="pm-tutup" aria-label="Tutup">×</button>
 <button type="button" class="pm-nav pm-sebelum" id="pm-sebelum" aria-label="Sebelumnya">‹</button>
 <img id="pm-gambar" alt="Pratinjau Pajangan">
-<div class="pm-nama" id="pm-nama"></div>
-<div class="pm-aksi"><a class="tombol-unduh" id="pm-unduh" href="#" download>Unduh</a><button type="button" class="pm-tutup-bawah" id="pm-tutup-bawah">Tutup</button></div>
+<div class="pm-baris"><div class="pm-nama" id="pm-nama"></div><a class="tombol-unduh" id="pm-unduh" href="#" download>Unduh</a></div>
+<div class="pm-alat"><p class="pm-alat-judul" id="pm-alat-judul">Alat yang diperlukan</p><div class="pm-kartu-afs" id="pm-kartu-afs"></div></div>
 <button type="button" class="pm-nav pm-sesudah" id="pm-sesudah" aria-label="Sesudahnya">›</button>
 </div>
 <script>
@@ -241,12 +256,38 @@ const DINDING=[
 ];
 DINDING.forEach(d=>d.rak.forEach(s=>{
  s.id=s.nama.replace(/^Rak /,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
- s.pajangan=(window.DAFTAR_PAJANGAN&&window.DAFTAR_PAJANGAN[s.id])||[];
+ s.pajangan=(window.DAFTAR_PAJANGAN&&window.DAFTAR_PAJANGAN[s.id])||[];s.pajangan.forEach(p=>{p.rakId=s.id;p.rakNama=s.nama;p.alat=s.alat;});
 }));
 const wadah=document.getElementById('daftar-dinding');
 const galeri=document.getElementById('galeri-rak');
 
 const namaBersih=s=>s.nama.replace(/^Rak /,'');
+const PRODUK={
+ pensil:{nama:'Pensil Warna Montana 12 Warna',ket:'Warna cerah, goresan halus.',tautan:'https://s.shopee.co.id/7Ag1vyz0DW'},
+ crayon:{nama:'Crayon Aimilo 12/24 Warna',ket:'Anti patah, anti kotor, tidak beracun.',tautan:'https://s.shopee.co.id/1CtIRjdae'},
+ gunting:{nama:'Gunting Kertas Anak',ket:'Ujung bulat, aman buat anak.',tautan:'https://s.shopee.co.id/9KkWTUwSfo'},
+ lem:{nama:'Lem Stik Montana 10g',ket:'Tinggal oles, isi 24 pcs.',tautan:'https://s.shopee.co.id/1qeVaRYlxQ'},
+ kertas:{nama:'Kertas HVS A4 70g',ket:'Buat mencetak Pajangan.',tautan:'https://s.shopee.co.id/70MdcfEw46'},
+ tinta:{nama:'Tinta Epson',ket:'Warna CMYK pilih di etalase toko.',tautan:'https://s.shopee.co.id/8fUxLCjbHF'}
+};
+function produkRak(p){
+ if(p.rakId==='alam-berwarna'||p.rakId==='lain-lain')return['kertas','tinta'];
+ if((p.alat||'').includes('Gunting'))return['gunting','lem'];
+ if((p.alat||'').includes('Crayon'))return['pensil','crayon'];
+ return['pensil'];
+}
+function idPengunjung(){
+ let id=localStorage.getItem('srp-pengunjung');
+ if(!id){id=(crypto.randomUUID?crypto.randomUUID():'p'+Date.now()+Math.random().toString(16).slice(2));localStorage.setItem('srp-pengunjung',id);}
+ return id;
+}
+function catat(jenis,p,produk){
+ try{fetch('https://unduh.surabayarp.my.id/catatan',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
+  body:JSON.stringify({jenis:jenis,pengunjung:idPengunjung(),kode:p?p.nama:'',rak:p?p.rakId:'',produk:produk||''})}).catch(()=>{});}catch(e){}
+}
+(function(){const hari=new Date().toISOString().slice(0,10);
+ if(localStorage.getItem('srp-kunjung')!==hari){localStorage.setItem('srp-kunjung',hari);catat('kunjung',null,'');}})();
+
 let pmDaftar=[],pmIndeks=0;
 const pm=document.getElementById('pratinjau-melayang');
 function pmTampil(){
@@ -254,15 +295,26 @@ function pmTampil(){
  document.getElementById('pm-gambar').src=p.kecil;
  document.getElementById('pm-gambar').alt='Pratinjau '+p.nama;
  document.getElementById('pm-nama').textContent=p.nama;
- document.getElementById('pm-unduh').href=p.penuh;
+ document.getElementById('pm-unduh').href=p.penuh.replace('https://srp-pintu-unduh.adzentech.workers.dev/','https://unduh.surabayarp.my.id/');
+ document.getElementById('pm-alat-judul').textContent='Alat yang diperlukan';
+ const wadah=document.getElementById('pm-kartu-afs');
+ const daftar=produkRak(p);
+ wadah.className='pm-kartu-afs'+(daftar.length===1?' satu':'');
+ wadah.innerHTML=daftar.map(k=>{const pr=PRODUK[k];
+  return '<a class="kartu-afs" href="'+pr.tautan+'" target="_blank" rel="noopener sponsored" data-produk="'+k+'"><strong>'+pr.nama+'</strong><span>'+pr.ket+'</span><em>Tekan untuk lihat di Shopee \u2197</em></a>';}).join('');
+ wadah.querySelectorAll('.kartu-afs').forEach(a=>a.addEventListener('click',()=>catat('afs',p,a.dataset.produk)));
 }
+document.getElementById('pm-unduh').addEventListener('click',()=>{
+ const p=pmDaftar[pmIndeks];if(!p)return;catat('unduh',p,'');
+ const nama=produkRak(p).map(k=>PRODUK[k].nama);
+ document.getElementById('pm-alat-judul').textContent='Sudah terunduh. Buat mengerjakannya perlu: '+nama.join(' dan ')+'.';
+});
 function bukaPratinjau(daftar,indeks){
  pmDaftar=daftar;pmIndeks=indeks;pm.hidden=false;
  document.body.style.overflow='hidden';pmTampil();
 }
 function tutupPratinjau(){pm.hidden=true;document.body.style.overflow='';}
 document.getElementById('pm-tutup').addEventListener('click',tutupPratinjau);
-document.getElementById('pm-tutup-bawah').addEventListener('click',tutupPratinjau);
 pm.addEventListener('click',e=>{if(e.target===pm)tutupPratinjau();});
 document.getElementById('pm-sebelum').addEventListener('click',()=>{pmIndeks=(pmIndeks-1+pmDaftar.length)%pmDaftar.length;pmTampil();});
 document.getElementById('pm-sesudah').addEventListener('click',()=>{pmIndeks=(pmIndeks+1)%pmDaftar.length;pmTampil();});
@@ -392,7 +444,7 @@ tombolSemua.addEventListener('click',()=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 1.1.11</p>
+        <p>@adzendin · Version 1.2.0</p>
       </div>
       <div></div>
     </div>
