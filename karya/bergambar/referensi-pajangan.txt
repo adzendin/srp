@@ -83,3 +83,4 @@ RHP-38 | Anak_laki-laki_menyusun_balok_tugu_96a88698 | pajangan/hari-pahlawan/RH
 RHP-39 | Anak_membawa_tas_belanjaan_ibu_cc7ee720 | pajangan/hari-pahlawan/RHP-39.jpg
 RHP-40 | Anak_mengaj_membaca_buku_5a1f9dae | pajangan/hari-pahlawan/RHP-40.jpg
 RHP-41 | Anak_mengembalikan_dompet_9cfc0a39 | pajangan/hari-pahlawan/RHP-41.jpg
+RHP-42 | Anak_merawat_tanaman_bunga_f8584f24 | pajangan/hari-pahlawan/RHP-42.jpg
