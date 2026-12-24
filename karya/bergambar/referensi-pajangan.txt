@@ -1,1 +1,43 @@
+Rak Alam Sketsa (RAS)
+
+RAS-01 | 03_alam_BINTANG_c3ee204e | pajangan/alam-sketsa/RAS-01.jpg
+RAS-02 | 04_alam_BULAN_b26012dc | pajangan/alam-sketsa/RAS-02.jpg
+RAS-03 | 05_alam_DANAU_f64f986d | pajangan/alam-sketsa/RAS-03.jpg
+RAS-04 | 06_alam_GUNUNG_2db412bd | pajangan/alam-sketsa/RAS-04.jpg
+RAS-05 | 07_alam_HUTAN_9aadc5c4 | pajangan/alam-sketsa/RAS-05.jpg
+RAS-06 | 08_alam_KEBUN_2c4cd12f | pajangan/alam-sketsa/RAS-06.jpg
+RAS-07 | 09_alam_LADANG_53690ea9 | pajangan/alam-sketsa/RAS-07.jpg
+RAS-08 | 10_alam_LAUT_eed40abd | pajangan/alam-sketsa/RAS-08.jpg
+RAS-09 | 11_alam_MATAHARI_e16baabd | pajangan/alam-sketsa/RAS-09.jpg
+RAS-10 | 12_alam_PANTAI_00f660f0 | pajangan/alam-sketsa/RAS-10.jpg
+RAS-11 | 13_alam_PELANGI_bc69c95d | pajangan/alam-sketsa/RAS-11.jpg
+RAS-12 | 14_alam_POHON_d7b1a7e1 | pajangan/alam-sketsa/RAS-12.jpg
+RAS-13 | 15_alam_SAWAH_f8f38b34 | pajangan/alam-sketsa/RAS-13.jpg
+RAS-14 | 16_alam_SUNGAI_8b290314 | pajangan/alam-sketsa/RAS-14.jpg
+RAS-15 | 17_alam_TAMAN_81141f53 | pajangan/alam-sketsa/RAS-15.jpg
+RAS-16 | 18_alam_TELAGA_abcb248a | pajangan/alam-sketsa/RAS-16.jpg
+RAS-17 | 19_alam_TERBIT_1451c2d0 | pajangan/alam-sketsa/RAS-17.jpg
+RAS-18 | 20_alam_TERBENAM_969eebf5 | pajangan/alam-sketsa/RAS-18.jpg
+RAS-19 | 31_alam_OMBAK_9d6fa236 | pajangan/alam-sketsa/RAS-19.jpg
+RAS-20 | 32_alam_PASIR_ebb57fbd | pajangan/alam-sketsa/RAS-20.jpg
+RAS-21 | 33_alam_PULAU_1151b987 | pajangan/alam-sketsa/RAS-21.jpg
+RAS-22 | 34_alam_RAWA_1c91701e | pajangan/alam-sketsa/RAS-22.jpg
+RAS-23 | 35_alam_SALJU_39df115d | pajangan/alam-sketsa/RAS-23.jpg
+RAS-24 | 36_alam_SAMUDRA_0fd115e6 | pajangan/alam-sketsa/RAS-24.jpg
+RAS-25 | 37_alam_TANAH_05194262 | pajangan/alam-sketsa/RAS-25.jpg
+RAS-26 | 38_alam_TEBING_174e7980 | pajangan/alam-sketsa/RAS-26.jpg
+RAS-27 | 39_alam_UDARA_00c36a23 | pajangan/alam-sketsa/RAS-27.jpg
+RAS-28 | 40_alam_WADUK_72c3ca1b | pajangan/alam-sketsa/RAS-28.jpg
+RAS-29 | air-terjun | pajangan/alam-sketsa/RAS-29.jpg
+RAS-30 | awan | pajangan/alam-sketsa/RAS-30.jpg
+RAS-31 | batu | pajangan/alam-sketsa/RAS-31.jpg
+RAS-32 | Lembar_kerja_mewarnai_alam_embun_9c166942 | pajangan/alam-sketsa/RAS-32.jpg
+RAS-33 | Membuat_lembar_kerja_mewarnai_al…_597b2858 | pajangan/alam-sketsa/RAS-33.jpg
+RAS-34 | Membuat_lembar_kerja_mewarnai_bukit_9aec80e6 | pajangan/alam-sketsa/RAS-34.jpg
+RAS-35 | Membuat_lembar_kerja_tema_hujan_e1789e8f | pajangan/alam-sketsa/RAS-35.jpg
+RAS-36 | Mewarnai_alam_lembah_anak_TK_a9cf5e35 | pajangan/alam-sketsa/RAS-36.jpg
+RAS-37 | Mewarnai_gambar_pemandangan_kawah_35d85a50 | pajangan/alam-sketsa/RAS-37.jpg
+RAS-38 | Mewarnai_pemandangan_alam_kabut_cd6b0963 | pajangan/alam-sketsa/RAS-38.jpg
+RAS-39 | Mewarnai_pemandangan_bendungan_h…_9fde79b3 | pajangan/alam-sketsa/RAS-39.jpg
+RAS-40 | Mewarnai_pemandangan_goa_hitam_p…_369aa0f5 | pajangan/alam-sketsa/RAS-40.jpg
 
