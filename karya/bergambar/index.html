@@ -170,7 +170,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 @media(max-width:760px){.srp-header-inner{padding:10px 14px;flex-wrap:wrap}.srp-brand-mark{width:40px;height:40px}.srp-brand-copy{font-size:11px}.srp-brand-copy small{font-size:9px}.srp-menu-toggle{display:inline-flex}.srp-nav{display:none;width:100%;padding:8px 0 3px;align-items:stretch;flex-direction:column;gap:3px}.srp-nav.is-open{display:flex}.srp-nav a{border-radius:10px;padding:11px 13px;background:rgba(23,42,67,.045)}.srp-nav a.srp-nav-contact{background:var(--srp-red)}.srp-breadcrumb-wrap{padding:0 14px 9px}}
 @media(prefers-reduced-motion:reduce){.srp-nav a{transition:none}}
 </style><style>
-/* SRP 1.2.2: header HP satu baris, cari menempel, tombol ke atas */
+/* SRP 1.2.3: header HP satu baris, cari menempel, tombol ke atas */
 @media(max-width:760px){
  .srp-header-inner{flex-wrap:nowrap;padding:8px 14px}
  .srp-brand-mark{width:36px;height:36px}
@@ -185,6 +185,14 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 @media(max-width:760px){.alat-cari{top:54px}}
 #tombol-ke-atas{position:fixed;right:16px;bottom:18px;z-index:9998;width:52px;height:52px;border:0;border-radius:50%;background:var(--navy);color:#fff;font-size:1.35rem;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);display:none}
 #tombol-ke-atas.tampil{display:block}
+</style>
+<style>
+/* SRP 1.2.3: panah pratinjau menempel pada gambar, bukan tengah layar */
+.pm-panggung{position:relative;display:inline-block;max-width:94vw;line-height:0}
+.pm-panggung img{display:block}
+.pm-panggung .pm-nav{top:50%;z-index:2;width:44px;height:44px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.pm-panggung .pm-sebelum{left:8px}
+.pm-panggung .pm-sesudah{right:8px}
 </style>
 </head>
 <body><a class="srp-skip" href="#srp-main-content">Lewati navigasi</a>
@@ -227,15 +235,15 @@ document.addEventListener('DOMContentLoaded',function(){const main=document.quer
 
     <div class="status">Setiap Pajangan dapat dimanfaatkan gratis, 0 rupiah, dengan pratinjau untuk dilihat dan berkas ukuran penuh untuk diunduh.</div>
   </main>
-<button type="button" id="tombol-ke-atas" aria-label="Kembali ke atas">\u2191</button>
+<button type="button" id="tombol-ke-atas" aria-label="Kembali ke atas">&#8593;</button>
 
 <div id="pratinjau-melayang" hidden role="dialog" aria-label="Pratinjau Pajangan">
 <button type="button" class="pm-tutup" id="pm-tutup" aria-label="Tutup">×</button>
-<button type="button" class="pm-nav pm-sebelum" id="pm-sebelum" aria-label="Sebelumnya">‹</button>
+<div class="pm-panggung"><button type="button" class="pm-nav pm-sebelum" id="pm-sebelum" aria-label="Sebelumnya">&#8249;</button>
 <img id="pm-gambar" alt="Pratinjau Pajangan">
+<button type="button" class="pm-nav pm-sesudah" id="pm-sesudah" aria-label="Sesudahnya">&#8250;</button></div>
 <div class="pm-baris"><div class="pm-nama" id="pm-nama"></div><a class="tombol-unduh" id="pm-unduh" href="#" download>Unduh</a></div>
 <div class="pm-alat"><p class="pm-alat-judul" id="pm-alat-judul">Alat yang diperlukan</p><div class="pm-kartu-afs" id="pm-kartu-afs"></div></div>
-<button type="button" class="pm-nav pm-sesudah" id="pm-sesudah" aria-label="Sesudahnya">›</button>
 </div>
 <script>
 (function(){var el=document.querySelector('.animasi-kalimat');if(!el)return;
@@ -462,7 +470,7 @@ tombolSemua.addEventListener('click',()=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 1.2.2</p>
+        <p>@adzendin · Version 1.2.3</p>
       </div>
       <div></div>
     </div>
