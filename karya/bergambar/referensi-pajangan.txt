@@ -63,3 +63,4 @@ RHP-18 | Girl_reading_book_to_friend_5985a9e3 | pajangan/hari-pahlawan/RHP-18.jp
 RHP-19 | Girl_resolving_friends_dispute_7cacc7db | pajangan/hari-pahlawan/RHP-19.jpg
 RHP-20 | Girl_riding_toy_tank_56d3ea3b | pajangan/hari-pahlawan/RHP-20.jpg
 RHP-21 | Girl_running_with_message_abe8a7c5 | pajangan/hari-pahlawan/RHP-21.jpg
+RHP-22 | Girl_saluting_in_scout_uniform_d3157179 | pajangan/hari-pahlawan/RHP-22.jpg
