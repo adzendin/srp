@@ -77,6 +77,22 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 .filter-dinding button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;font-weight:750;cursor:pointer}
 .filter-dinding button[aria-pressed=true]{background:var(--navy);color:#fff}
 .hasil-cari{margin-top:18px}
+
+.penanda img{height:18px;width:auto;vertical-align:-4px;margin-right:6px}
+.dinding h2 img{height:30px;width:auto;vertical-align:-7px;margin-right:8px}
+.pajangan{position:relative;overflow:hidden}
+.pajangan::before{content:"";position:absolute;right:-14px;bottom:-10px;width:86px;height:86px;background:url('aset/icon-pajangan-tongkat-srp.png') center/contain no-repeat;opacity:.10;pointer-events:none}
+.kelengkapan{margin-top:8px;color:var(--navy);font-weight:700}
+.glosarium-ikon{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;padding:20px 16px 6px;color:var(--muted);font-size:.9rem;text-align:center}
+.glosarium-ikon div{max-width:240px}.glosarium-ikon img{height:54px;width:auto;display:block;margin:0 auto 6px}
+.glosarium-ikon strong{color:var(--navy)}
+#pratinjau-melayang{position:fixed;inset:0;background:rgba(10,18,32,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+#pratinjau-melayang[hidden]{display:none}
+#pratinjau-melayang img{max-width:min(94vw,760px);max-height:68vh;object-fit:contain;background:#fff;border-radius:14px}
+.pm-nama{color:#fff;font-weight:800;font-size:1.15rem;margin:14px 0 4px}
+.pm-tutup{position:absolute;top:14px;right:16px;border:0;background:#fff;color:var(--navy);width:44px;height:44px;border-radius:50%;font-size:1.3rem;font-weight:800;cursor:pointer}
+.pm-nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.92);color:var(--navy);width:46px;height:46px;border-radius:50%;font-size:1.4rem;font-weight:800;cursor:pointer}
+.pm-sebelum{left:12px}.pm-sesudah{right:12px}
 .filter{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 6px}
 .filter button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 15px;font:inherit;font-size:.9rem;font-weight:750;cursor:pointer}
 .filter button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -154,6 +170,14 @@ document.addEventListener('DOMContentLoaded',function(){const main=document.quer
     <div class="status">Setiap Pajangan dapat dimanfaatkan gratis, 0 rupiah, dengan pratinjau untuk dilihat dan berkas ukuran penuh untuk diunduh.</div>
   </main>
 
+<div id="pratinjau-melayang" hidden role="dialog" aria-label="Pratinjau Pajangan">
+<button type="button" class="pm-tutup" id="pm-tutup" aria-label="Tutup">×</button>
+<button type="button" class="pm-nav pm-sebelum" id="pm-sebelum" aria-label="Sebelumnya">‹</button>
+<img id="pm-gambar" alt="Pratinjau Pajangan">
+<div class="pm-nama" id="pm-nama"></div>
+<a class="tombol-unduh" id="pm-unduh" href="#" download>Unduh</a>
+<button type="button" class="pm-nav pm-sesudah" id="pm-sesudah" aria-label="Sesudahnya">›</button>
+</div>
 <script>
 (function(){var el=document.querySelector('.animasi-kalimat');if(!el)return;
 var kata=el.textContent.trim().split(/\s+/);
@@ -163,27 +187,27 @@ el.innerHTML=kata.map(function(k,i){return '<span class="kata" style="--i:'+i+'"
 function mulai(){
 const DINDING=[
  {nama:"Dinding Mewarnai & Menebak",rak:[
-  {nama:"Rak KM - Karya Mewarnai Hewan",isi:"Pasangan sketsa dan gambar berwarna hewan untuk ditebak dan diwarnai.",alat:"Pensil warna, kertas",pajangan:[]},
-  {nama:"Rak Profesi & Cita-Cita",isi:"Gambar profesi tanpa teks untuk ditebak dan diwarnai, termasuk petani modern dengan traktor dan drone semprot.",alat:"Pensil warna, kertas",pajangan:[]},
-  {nama:"Rak Kendaraan",isi:"Sketsa berbagai kendaraan untuk ditebak namanya dan diwarnai.",alat:"Pensil warna, kertas",pajangan:[]},
-  {nama:"Rak Buah dan Sayur",isi:"Sketsa buah dan sayur untuk ditebak namanya dan diwarnai.",alat:"Pensil warna, crayon, kertas",pajangan:[]},
-  {nama:"Rak Benda Sehari-hari",isi:"Sketsa benda sehari-hari seperti penghapus, pensil, peta, rak buku, sapu, tas, dan tempat pensil, untuk ditebak dan diwarnai.",alat:"Pensil warna, kertas",pajangan:[]},
-  {nama:"Rak Alam Sketsa",isi:"Sketsa bentang alam, dari air terjun hingga waduk, untuk ditebak dan diwarnai. Judul berongga dapat ikut diwarnai.",alat:"Pensil warna, crayon, kertas",pajangan:[]}
+  {nama:"Rak KM - Karya Mewarnai Hewan",isi:"Pasangan sketsa dan gambar berwarna berbagai hewan. Tebak nama hewannya, lalu warnai sketsanya mengikuti rujukan warna atau warna pilihan sendiri. Bermanfaat untuk mengenal hewan, warna, dan melatih ketelitian mengikuti garis gambar.",alat:"Pensil Warna, Kertas",pajangan:[]},
+  {nama:"Rak Profesi & Cita-Cita",isi:"Gambar berbagai profesi tanpa teks untuk ditebak dan diwarnai, termasuk petani modern dengan traktor dan drone semprot. Warnai mengikuti warna pakaian dan perlengkapan tiap profesi sambil mengenal pekerjaan dan cita-cita.",alat:"Pensil Warna, Kertas",pajangan:[]},
+  {nama:"Rak Kendaraan",isi:"Sketsa berbagai kendaraan darat, air, dan udara. Tebak nama kendaraannya, lalu warnai badan, roda, dan bagian khasnya. Bermanfaat untuk mengenal alat transportasi dan kegunaannya.",alat:"Pensil Warna, Kertas",pajangan:[]},
+  {nama:"Rak Buah dan Sayur",isi:"Sketsa buah dan sayur untuk ditebak namanya dan diwarnai sesuai warna aslinya. Bermanfaat untuk mengenal bahan makanan, warna alami, dan membedakan buah dari sayur.",alat:"Pensil Warna, Crayon, Kertas",pajangan:[]},
+  {nama:"Rak Benda Sehari-hari",isi:"Sketsa benda yang dipakai setiap hari, seperti penghapus, pensil, peta, rak buku, sapu, tas, dan tempat pensil. Tebak nama bendanya, lalu warnai. Bermanfaat untuk mengenal nama dan fungsi benda di sekitar.",alat:"Pensil Warna, Kertas",pajangan:[]},
+  {nama:"Rak Alam Sketsa",isi:"Sketsa bentang alam, dari air terjun hingga waduk. Tebak nama bentang alamnya, lalu warnai langit, air, tanah, dan tumbuhannya. Judul berongga dapat ikut diwarnai. Bermanfaat untuk mengenal lingkungan alam dan paduan warnanya.",alat:"Pensil Warna, Crayon, Kertas",pajangan:[]}
  ]},
  {nama:"Dinding Gunting & Tempel",rak:[
-  {nama:"Rak Warnai Gunting Tempel",isi:"Mewarnai gambar, menggunting mengikuti garis putus-putus, lalu menempelkannya pada bayangan yang sesuai.",alat:"Gunting, lem stik, kertas",pajangan:[]}
+  {nama:"Rak Warnai Gunting Tempel",isi:"Gambar untuk diwarnai, digunting mengikuti garis putus-putus, lalu ditempelkan pada bayangan yang sesuai. Bermanfaat untuk melatih ketelitian, koordinasi mata dan tangan, serta mencocokkan bentuk.",alat:"Pensil Warna, Gunting, Lem Stik, Kertas",pajangan:[]}
  ]},
  {nama:"Dinding Belajar Mengenal",rak:[
-  {nama:"Rak Seri Warna",isi:"Gambar untuk mengenal dan membedakan warna.",alat:"Pensil warna, crayon",pajangan:[]},
-  {nama:"Rak Hewan dan Makanannya",isi:"Mencocokkan hewan dengan makanan yang sesuai.",alat:"Pensil warna, kertas",pajangan:[]},
-  {nama:"Rak Alam Berwarna",isi:"Gambar alam berwarna sebagai pasangan Rak Alam Sketsa dan rujukan pewarnaan.",alat:"Kertas HVS",pajangan:[]}
+  {nama:"Rak Seri Warna",isi:"Gambar untuk mengenal, membedakan, dan menyebutkan warna. Warnai bagian gambar mengikuti petunjuk warna pada tiap lembar. Bermanfaat untuk membedakan warna dasar dan warna campuran.",alat:"Pensil Warna, Crayon, Kertas",pajangan:[]},
+  {nama:"Rak Hewan dan Makanannya",isi:"Gambar hewan beserta pilihan makanannya. Cocokkan tiap hewan dengan makanan yang sesuai, lalu warnai gambarnya. Bermanfaat untuk mengenal kebiasaan makan dan kehidupan hewan.",alat:"Pensil Warna, Kertas",pajangan:[]},
+  {nama:"Rak Alam Berwarna",isi:"Gambar alam yang sudah berwarna, pasangan Rak Alam Sketsa. Dipakai sebagai rujukan pewarnaan dan bahan mengenal bentang alam. Cetak berwarna, atau tampilkan langsung di layar.",alat:"Kertas",pajangan:[]}
  ]},
  {nama:"Dinding Event",rak:[
-  {nama:"Rak Kemerdekaan RI",isi:"Gambar bertema Kemerdekaan RI untuk digunting dan ditempel.",alat:"Gunting, lem stik, kertas",pajangan:[]},
-  {nama:"Rak Hari Pahlawan",isi:"Gambar bertema Hari Pahlawan untuk digunting dan ditempel.",alat:"Gunting, lem stik, kertas",pajangan:[]},
-  {nama:"Rak Hari Guru",isi:"Gambar bertema Hari Guru untuk digunting dan ditempel.",alat:"Gunting, lem stik, kertas",pajangan:[]},
-  {nama:"Rak Hari Ibu",isi:"Gambar bertema Hari Ibu untuk digunting dan ditempel.",alat:"Gunting, lem stik, kertas",pajangan:[]},
-  {nama:"Rak Ramadan",isi:"Gambar bertema Ramadan untuk digunting dan ditempel.",alat:"Gunting, lem stik, kertas",pajangan:[]}
+  {nama:"Rak Kemerdekaan RI",isi:"Gambar bertema Kemerdekaan RI untuk diwarnai, digunting, dan ditempel. Bermanfaat untuk mengenal lambang, warna merah putih, dan suasana peringatan kemerdekaan.",alat:"Pensil Warna, Gunting, Lem Stik, Kertas",pajangan:[]},
+  {nama:"Rak Hari Pahlawan",isi:"Gambar bertema Hari Pahlawan untuk diwarnai, digunting, dan ditempel. Bermanfaat untuk mengenal semangat kepahlawanan dan peristiwa perjuangan.",alat:"Pensil Warna, Gunting, Lem Stik, Kertas",pajangan:[]},
+  {nama:"Rak Hari Guru",isi:"Gambar bertema Hari Guru untuk diwarnai, digunting, dan ditempel. Bermanfaat untuk mengenal peran pengajar dan mengungkapkan terima kasih lewat karya.",alat:"Pensil Warna, Gunting, Lem Stik, Kertas",pajangan:[]},
+  {nama:"Rak Hari Ibu",isi:"Gambar bertema Hari Ibu untuk diwarnai, digunting, dan ditempel. Bermanfaat untuk mengungkapkan sayang dan terima kasih lewat karya buatan sendiri.",alat:"Pensil Warna, Gunting, Lem Stik, Kertas",pajangan:[]},
+  {nama:"Rak Ramadan",isi:"Gambar bertema Ramadan untuk diwarnai, digunting, dan ditempel. Bermanfaat untuk mengenal kegiatan dan suasana bulan Ramadan.",alat:"Pensil Warna, Gunting, Lem Stik, Kertas",pajangan:[]}
  ]}
 ];
 DINDING.forEach(d=>d.rak.forEach(s=>{
@@ -192,6 +216,40 @@ DINDING.forEach(d=>d.rak.forEach(s=>{
 }));
 const wadah=document.getElementById('daftar-dinding');
 const galeri=document.getElementById('galeri-rak');
+
+const namaBersih=s=>s.nama.replace(/^Rak /,'');
+let pmDaftar=[],pmIndeks=0;
+const pm=document.getElementById('pratinjau-melayang');
+function pmTampil(){
+ const p=pmDaftar[pmIndeks];if(!p)return;
+ document.getElementById('pm-gambar').src=p.kecil;
+ document.getElementById('pm-gambar').alt='Pratinjau '+p.nama;
+ document.getElementById('pm-nama').textContent=p.nama;
+ document.getElementById('pm-unduh').href=p.penuh;
+}
+function bukaPratinjau(daftar,indeks){
+ pmDaftar=daftar;pmIndeks=indeks;pm.hidden=false;
+ document.body.style.overflow='hidden';pmTampil();
+}
+function tutupPratinjau(){pm.hidden=true;document.body.style.overflow='';}
+document.getElementById('pm-tutup').addEventListener('click',tutupPratinjau);
+pm.addEventListener('click',e=>{if(e.target===pm)tutupPratinjau();});
+document.getElementById('pm-sebelum').addEventListener('click',()=>{pmIndeks=(pmIndeks-1+pmDaftar.length)%pmDaftar.length;pmTampil();});
+document.getElementById('pm-sesudah').addEventListener('click',()=>{pmIndeks=(pmIndeks+1)%pmDaftar.length;pmTampil();});
+document.addEventListener('keydown',e=>{
+ if(pm.hidden)return;
+ if(e.key==='Escape')tutupPratinjau();
+ if(e.key==='ArrowLeft')document.getElementById('pm-sebelum').click();
+ if(e.key==='ArrowRight')document.getElementById('pm-sesudah').click();
+});
+let pmSentuhX=null;
+pm.addEventListener('touchstart',e=>{pmSentuhX=e.touches[0].clientX;},{passive:true});
+pm.addEventListener('touchend',e=>{
+ if(pmSentuhX===null)return;
+ const geser=e.changedTouches[0].clientX-pmSentuhX;
+ if(Math.abs(geser)>50)document.getElementById(geser<0?'pm-sesudah':'pm-sebelum').click();
+ pmSentuhX=null;
+},{passive:true});
 function bukaRak(s,kartu){
  const sudah=kartu.getAttribute('aria-expanded')==='true';
  document.querySelectorAll('.card').forEach(k=>k.setAttribute('aria-expanded','false'));
@@ -199,30 +257,24 @@ function bukaRak(s,kartu){
  if(sudah){galeri.hidden=true;return;}
  kartu.setAttribute('aria-expanded','true');
  galeri.hidden=false;
- let isi='<h3>Pajangan di '+s.nama+'</h3><p>'+s.pajangan.length+' Pajangan</p>';
+ let isi='<span class="penanda"><img src="aset/icon-rak-srp.png" alt="">RAK</span><h3>'+namaBersih(s)+'</h3><p>'+s.isi+'</p><p class="kelengkapan">Kelengkapan: '+s.alat+'</p><p>'+s.pajangan.length+' Pajangan</p>';
  if(s.pajangan.length){
   isi+='<div class="daftar-pajangan">'+s.pajangan.map((p,i)=>
-   '<button type="button" class="pajangan" data-i="'+i+'"><span class="penanda">PAJANGAN</span><img src="'+p.kecil+'" alt="Pratinjau '+p.nama+'" loading="lazy"><span>'+p.nama+'</span></button>').join('')+'</div><div class="pratinjau" hidden></div>';
+   '<button type="button" class="pajangan" data-i="'+i+'"><span class="penanda"><img src="aset/icon-pajangan-tongkat-srp.png" alt="">PAJANGAN</span><img src="'+p.kecil+'" alt="Pratinjau '+p.nama+'" loading="lazy"><span>'+p.nama+'</span></button>').join('')+'</div>';
  }
  galeri.innerHTML=isi;
  kartu.after(galeri);
- galeri.querySelectorAll('.pajangan').forEach(b=>b.addEventListener('click',()=>{
-  const p=s.pajangan[Number(b.dataset.i)];
-  const pr=galeri.querySelector('.pratinjau');pr.hidden=false;
-  pr.innerHTML='<img src="'+p.kecil+'" alt="Pratinjau '+p.nama+'"><br><strong>'+p.nama+'</strong><br>'+
-   '<a class="tombol-unduh" href="'+p.penuh+'" download>Unduh</a>';
-  pr.scrollIntoView({behavior:'smooth',block:'nearest'});
- }));
+ galeri.querySelectorAll('.pajangan').forEach(b=>b.addEventListener('click',()=>bukaPratinjau(s.pajangan,Number(b.dataset.i))));
 }
 DINDING.forEach(d=>{
  const bagian=document.createElement('section');bagian.className='dinding';
- bagian.innerHTML='<h2>'+d.nama+'</h2>';
+ bagian.innerHTML='<h2><img src="aset/icon-dinding-srp.png" alt="">'+d.nama+'</h2>';
  const grid=document.createElement('div');grid.className='grid';
  d.rak.forEach(s=>{
   const kartu=document.createElement('button');
   kartu.type='button';kartu.className='card';kartu.setAttribute('aria-expanded','false');
-  kartu.innerHTML='<span class="penanda">RAK</span><h3>'+s.nama+'</h3><p>'+s.isi+'</p>'+
-   '<div class="meta"><span><strong>'+s.pajangan.length+' Pajangan</strong></span><span>'+s.alat+'</span></div>';
+  kartu.innerHTML='<span class="penanda"><img src="aset/icon-rak-srp.png" alt="">RAK</span><h3>'+namaBersih(s)+'</h3><p>'+s.isi+'</p><p class="kelengkapan">Kelengkapan: '+s.alat+'</p>'+
+   '<div class="meta"><span><strong>'+s.pajangan.length+' Pajangan</strong></span></div>';
   kartu.addEventListener('click',()=>bukaRak(s,kartu));
   grid.appendChild(kartu);
  });
@@ -232,20 +284,14 @@ DINDING.forEach(d=>{
 const semuaPajangan=[];
 DINDING.forEach(d=>d.rak.forEach(s=>s.pajangan.forEach(p=>semuaPajangan.push({p:p,rak:s,dinding:d.nama}))));
 function kartuPajangan(item){
- return '<button type="button" class="pajangan" data-nama="'+item.p.nama+'"><span class="penanda">PAJANGAN</span>'+
+ return '<button type="button" class="pajangan" data-nama="'+item.p.nama+'"><span class="penanda"><img src="aset/icon-pajangan-tongkat-srp.png" alt="">PAJANGAN</span>'+
   '<img src="'+item.p.kecil+'" alt="Pratinjau '+item.p.nama+'" loading="lazy"><span>'+item.p.nama+' ⬇</span>'+
   '<small>'+item.rak.nama+'</small></button>';
 }
 function pasangKlikPajangan(wadahEl){
- wadahEl.querySelectorAll('.pajangan').forEach(b=>b.addEventListener('click',()=>{
-  const item=semuaPajangan.find(x=>x.p.nama===b.dataset.nama);
-  let pr=wadahEl.querySelector('.pratinjau');
-  if(!pr){pr=document.createElement('div');pr.className='pratinjau';wadahEl.appendChild(pr);}
-  pr.hidden=false;
-  pr.innerHTML='<img src="'+item.p.kecil+'" alt="Pratinjau '+item.p.nama+'"><br><strong>'+item.p.nama+'</strong><br><small>'+item.rak.nama+'</small><br>'+
-   '<a class="tombol-unduh" href="'+item.p.penuh+'" download>Unduh</a>';
-  pr.scrollIntoView({behavior:'smooth',block:'nearest'});
- }));
+ const tombol=[...wadahEl.querySelectorAll('.pajangan')];
+ const daftar=tombol.map(b=>semuaPajangan.find(x=>x.p.nama===b.dataset.nama).p);
+ tombol.forEach((b,i)=>b.addEventListener('click',()=>bukaPratinjau(daftar,i)));
 }
 const kotakCari=document.getElementById('cari-pajangan');
 const hasilCari=document.getElementById('hasil-cari');
@@ -299,7 +345,7 @@ tombolSemua.addEventListener('click',()=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 1.1.6</p>
+        <p>@adzendin · Version 1.1.7</p>
       </div>
       <div></div>
     </div>
