@@ -90,3 +90,4 @@ RHP-45 | Anak_perempuan_membawa_radio_per…_663597de | pajangan/hari-pahlawan/R
 RHP-46 | Anak_perempuan_memberi_kartu_guru_b08bb348 | pajangan/hari-pahlawan/RHP-46.jpg
 RHP-47 | Anak_perempuan_membuat_layangan_…_2512ffe7 | pajangan/hari-pahlawan/RHP-47.jpg
 RHP-48 | Anak_perempuan_menanam_pohon_79439f29 | pajangan/hari-pahlawan/RHP-48.jpg
+RHP-49 | Anak_perempuan_menanam_pohon_963132fe | pajangan/hari-pahlawan/RHP-49.jpg
