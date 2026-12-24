@@ -16,11 +16,11 @@
 <meta property="og:title" content="Karya Edukasi Bergambar | SRP">
 <meta property="og:description" content="Karya Edukasi Bergambar SRP: lembar mewarnai, menebak, menggunting, dan menempel. Lihat pratinjaunya, unduh gratis, dari Surabaya Rumah Pahlawan untuk Indonesia.">
 <meta property="og:url" content="https://surabayarp.my.id/karya/bergambar/">
-<meta property="og:image" content="https://surabayarp.my.id/karya/bergambar/aset/icon-pajangan-tongkat-srp.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://surabayarp.my.id/karya/bergambar/aset/og-bergambar-srp.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Karya Edukasi Bergambar | SRP">
 <meta name="twitter:description" content="Karya Edukasi Bergambar SRP: lembar mewarnai, menebak, menggunting, dan menempel. Lihat pratinjaunya, unduh gratis, dari Surabaya Rumah Pahlawan untuk Indonesia.">
-<meta name="twitter:image" content="https://surabayarp.my.id/karya/bergambar/aset/icon-pajangan-tongkat-srp.png">
+<meta name="twitter:image" content="https://surabayarp.my.id/karya/bergambar/aset/og-bergambar-srp.png">
 <meta name="theme-color" content="#17263b">
   <style>
     :root{--navy:#17263b;--red:#9d4038;--gold:#c69a4b;--paper:#f7f3ea;--ink:#263244;--muted:#667085;--line:#e7dfd1}
@@ -315,12 +315,24 @@ function pasangKlikPajangan(wadahEl){
  const daftar=tombol.map(b=>semuaPajangan.find(x=>x.p.nama===b.dataset.nama).p);
  tombol.forEach((b,i)=>b.addEventListener('click',()=>bukaPratinjau(daftar,i)));
 }
+
+const petaReferensi={};
+fetch('referensi-pajangan.txt?t='+Date.now()).then(r=>r.ok?r.text():'').then(teks=>{
+ teks.split(/\r?\n/).forEach(baris=>{
+  const kolom=baris.split('|').map(s=>s.trim());
+  if(kolom.length<2||!kolom[0])return;
+  const kata=kolom[1].toLowerCase().replace(/[_-]+/g,' ')
+   .split(/\s+/).filter(k=>k&&!/^[0-9]+$/.test(k)&&!/^[0-9a-f]{8}$/.test(k))
+   .join(' ');
+  if(kata)petaReferensi[kolom[0].toUpperCase()]=kata;
+ });
+}).catch(()=>{});
 const kotakCari=document.getElementById('cari-pajangan');
 const hasilCari=document.getElementById('hasil-cari');
 kotakCari.addEventListener('input',()=>{
  const q=kotakCari.value.trim().toLowerCase();
  if(!q){hasilCari.hidden=true;return;}
- const hasil=semuaPajangan.filter(x=>x.p.nama.toLowerCase().includes(q)||x.rak.nama.toLowerCase().includes(q));
+ const hasil=semuaPajangan.filter(x=>x.p.nama.toLowerCase().includes(q)||x.rak.nama.toLowerCase().includes(q)||x.dinding.toLowerCase().includes(q)||(petaReferensi[x.p.nama.toUpperCase()]||'').includes(q));
  hasilCari.hidden=false;
  hasilCari.innerHTML='<h3>Hasil pencarian</h3><p>'+hasil.length+' Pajangan</p>'+
   (hasil.length?'<div class="daftar-pajangan">'+hasil.map(kartuPajangan).join('')+'</div>':'');
@@ -358,7 +370,11 @@ tombolSemua.addEventListener('click',()=>{
 }
 (function(){var s=document.createElement("script");s.src="daftar-pajangan.js?t="+Date.now();s.onload=mulai;s.onerror=mulai;document.head.appendChild(s);})();
 </script>
-  <div class="wrap glosarium">Glosarium SRP: Dinding adalah kelompok Rak · Rak adalah seri · Pajangan adalah gambar atau video</div>
+  <div class="wrap glosarium-ikon">
+<div><img src="aset/icon-dinding-srp.png" alt="Ikon Dinding"><span><strong>Dinding</strong><br>Kelompok besar susunan Pajangan</span></div>
+<div><img src="aset/icon-rak-srp.png" alt="Ikon Rak"><span><strong>Rak</strong><br>Seri di dalam Dinding</span></div>
+<div><img src="aset/icon-pajangan-tongkat-srp.png" alt="Ikon Pajangan"><span><strong>Pajangan</strong><br>Gambar atau video yang dipajang, pratinjaunya dilihat, berkas penuhnya diunduh</span></div>
+</div>
   <footer>
     <div class="wrap footer-grid">
       <div class="footer-kiri">
@@ -367,7 +383,7 @@ tombolSemua.addEventListener('click',()=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 1.1.8</p>
+        <p>@adzendin · Version 1.1.9</p>
       </div>
       <div></div>
     </div>
