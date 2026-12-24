@@ -114,6 +114,11 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 .glosarium-ikon{flex-direction:column;align-items:center;gap:14px;text-align:left}
 .glosarium-ikon div{display:flex;align-items:center;gap:14px;width:min(520px,92vw);max-width:none}
 .glosarium-ikon img{height:54px;width:54px;object-fit:contain;display:block;margin:0;flex:0 0 54px}
+
+.glosarium-judul{padding-top:26px}
+.glosarium-judul h2{margin:0;color:var(--navy);text-align:left}
+.glosarium-ikon{align-items:flex-start;justify-content:flex-start}
+.glosarium-ikon div{width:auto}
 .filter{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 6px}
 .filter button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 15px;font:inherit;font-size:.9rem;font-weight:750;cursor:pointer}
 .filter button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -220,15 +225,15 @@ const DINDING=[
  ]},
  {nama:"Dinding Belajar Mengenal",rak:[
   {nama:"Rak Seri Warna",isi:"Gambar untuk mengenal, membedakan, dan menyebutkan warna. Warnai bagian gambar mengikuti petunjuk warna pada tiap lembar. Bermanfaat untuk membedakan warna dasar dan warna campuran.",alat:"Pensil Warna, Crayon, Kertas",pajangan:[]},
-  {nama:"Rak Hewan dan Makanannya",isi:"Gambar hewan beserta pilihan makanannya. Cocokkan tiap hewan dengan makanan yang sesuai, lalu warnai gambarnya. Bermanfaat untuk mengenal kebiasaan makan dan kehidupan hewan.",alat:"Pensil Warna, Kertas",pajangan:[]},
+  {nama:"Rak Hewan dan Makanannya",isi:"Gambar hewan beserta pilihan makanannya. Tarik garis dari tiap hewan ke makanan yang sesuai, lalu warnai gambarnya. Bermanfaat untuk mengenal kebiasaan makan dan kehidupan hewan.",alat:"Pensil Warna, Kertas",pajangan:[]},
   {nama:"Rak Alam Berwarna",isi:"Gambar alam yang sudah berwarna, pasangan Rak Alam Sketsa. Dipakai sebagai rujukan pewarnaan dan bahan mengenal bentang alam. Cetak berwarna, atau tampilkan langsung di layar.",alat:"Kertas",pajangan:[]}
  ]},
  {nama:"Dinding Event",rak:[
-  {nama:"Rak Kemerdekaan RI",isi:"Gambar bertema Kemerdekaan RI untuk diwarnai, digunting, dan ditempel. Bermanfaat untuk mengenal lambang, warna merah putih, dan suasana peringatan kemerdekaan.",alat:"Pensil Warna, Gunting, Lem Stik, Kertas",pajangan:[]},
-  {nama:"Rak Hari Pahlawan",isi:"Gambar bertema Hari Pahlawan untuk diwarnai, digunting, dan ditempel. Bermanfaat untuk mengenal semangat kepahlawanan dan peristiwa perjuangan.",alat:"Pensil Warna, Gunting, Lem Stik, Kertas",pajangan:[]},
-  {nama:"Rak Hari Guru",isi:"Gambar bertema Hari Guru untuk diwarnai, digunting, dan ditempel. Bermanfaat untuk mengenal peran pengajar dan mengungkapkan terima kasih lewat karya.",alat:"Pensil Warna, Gunting, Lem Stik, Kertas",pajangan:[]},
-  {nama:"Rak Hari Ibu",isi:"Gambar bertema Hari Ibu untuk diwarnai, digunting, dan ditempel. Bermanfaat untuk mengungkapkan sayang dan terima kasih lewat karya buatan sendiri.",alat:"Pensil Warna, Gunting, Lem Stik, Kertas",pajangan:[]},
-  {nama:"Rak Ramadan",isi:"Gambar bertema Ramadan untuk diwarnai, digunting, dan ditempel. Bermanfaat untuk mengenal kegiatan dan suasana bulan Ramadan.",alat:"Pensil Warna, Gunting, Lem Stik, Kertas",pajangan:[]}
+  {nama:"Rak Kemerdekaan RI",isi:"Gambar bertema Kemerdekaan RI untuk digunting dan ditempel. Bermanfaat untuk mengenal lambang, warna merah putih, dan suasana peringatan kemerdekaan.",alat:"Gunting, Lem Stik, Kertas",pajangan:[]},
+  {nama:"Rak Hari Pahlawan",isi:"Gambar bertema Hari Pahlawan untuk digunting dan ditempel. Bermanfaat untuk mengenal semangat kepahlawanan dan peristiwa perjuangan.",alat:"Gunting, Lem Stik, Kertas",pajangan:[]},
+  {nama:"Rak Hari Guru",isi:"Gambar bertema Hari Guru untuk digunting dan ditempel. Bermanfaat untuk mengenal peran pengajar dan mengungkapkan terima kasih lewat karya.",alat:"Gunting, Lem Stik, Kertas",pajangan:[]},
+  {nama:"Rak Hari Ibu",isi:"Gambar bertema Hari Ibu untuk digunting dan ditempel. Bermanfaat untuk mengungkapkan sayang dan terima kasih lewat karya buatan sendiri.",alat:"Gunting, Lem Stik, Kertas",pajangan:[]},
+  {nama:"Rak Ramadan",isi:"Gambar bertema Ramadan untuk digunting dan ditempel. Bermanfaat untuk mengenal kegiatan dan suasana bulan Ramadan.",alat:"Gunting, Lem Stik, Kertas",pajangan:[]}
  ]}
 ];
 DINDING.forEach(d=>d.rak.forEach(s=>{
@@ -370,10 +375,11 @@ tombolSemua.addEventListener('click',()=>{
 }
 (function(){var s=document.createElement("script");s.src="daftar-pajangan.js?t="+Date.now();s.onload=mulai;s.onerror=mulai;document.head.appendChild(s);})();
 </script>
+  <div class="wrap glosarium-judul"><h2>Istilah dalam SRP</h2></div>
   <div class="wrap glosarium-ikon">
-<div><img src="aset/icon-dinding-srp.png" alt="Ikon Dinding"><span><strong>Dinding</strong><br>Kelompok besar susunan Pajangan</span></div>
-<div><img src="aset/icon-rak-srp.png" alt="Ikon Rak"><span><strong>Rak</strong><br>Seri di dalam Dinding</span></div>
-<div><img src="aset/icon-pajangan-tongkat-srp.png" alt="Ikon Pajangan"><span><strong>Pajangan</strong><br>Gambar atau video yang dipajang, pratinjaunya dilihat, berkas penuhnya diunduh</span></div>
+<div><img src="aset/icon-dinding-srp.png" alt=""><span><strong>Dinding</strong><br>Kelompok besar susunan Pajangan</span></div>
+<div><img src="aset/icon-rak-srp.png" alt=""><span><strong>Rak</strong><br>Seri di dalam Dinding</span></div>
+<div><img src="aset/icon-pajangan-tongkat-srp.png" alt=""><span><strong>Pajangan</strong><br>Gambar atau video yang dipajang.</span></div>
 </div>
   <footer>
     <div class="wrap footer-grid">
@@ -383,7 +389,7 @@ tombolSemua.addEventListener('click',()=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 1.1.9</p>
+        <p>@adzendin · Version 1.1.10</p>
       </div>
       <div></div>
     </div>
