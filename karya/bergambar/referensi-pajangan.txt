@@ -68,3 +68,4 @@ RHP-23 | Girl_sharing_bread_with_friend_06d0c354 | pajangan/hari-pahlawan/RHP-23
 RHP-24 | Girl_sharing_crayons_with_friend_2ea325d0 | pajangan/hari-pahlawan/RHP-24.jpg
 RHP-25 | Girl_sharing_food_bekal_6f9622fb | pajangan/hari-pahlawan/RHP-25.jpg
 RHP-26 | Girl_sweeping_leaves_77c6aca6 | pajangan/hari-pahlawan/RHP-26.jpg
+RHP-27 | Girl_writing_letter_to_heroes_00a0dbdb | pajangan/hari-pahlawan/RHP-27.jpg
