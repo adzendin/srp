@@ -113,3 +113,4 @@ RHP-68 | Boy_carrying_shopping_bag_e2fb87eb | pajangan/hari-pahlawan/RHP-68.jpg
 RHP-69 | Boy_feeding_stray_cat_78ecce90 | pajangan/hari-pahlawan/RHP-69.jpg
 RHP-70 | Boy_feeding_stray_cat_cdf520b8 | pajangan/hari-pahlawan/RHP-70.jpg
 RHP-71 | Boy_giving_flowers_to_teacher_a1a92296 | pajangan/hari-pahlawan/RHP-71.jpg
+RHP-72 | Boy_guarding_baby_in_stroller_43eb71ce | pajangan/hari-pahlawan/RHP-72.jpg
