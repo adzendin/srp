@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>CMS Pajangan SRP v1.3.0</title>
+<title>CMS Pajangan SRP v1.4.0</title>
 <style>
 :root{--navy:#172A43;--gold:#C49A50;--ivory:#F5F0E6;--red:#963F38;--line:#ddd3bd}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--ivory);color:var(--navy)}
@@ -69,7 +69,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 <header>
 <div><h1>CMS Pajangan SRP</h1>
 <p>Ruang kerja satu pintu. Antrean borongan, rename, kompres, referensi, publish berkunci.</p></div>
-<div id="lencana-versi">v1.3.0</div>
+<div id="lencana-versi">v1.4.0</div>
 </header>
 <main>
 <section class="panel" id="gerbang">
@@ -83,7 +83,8 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 <section class="panel" id="dashboard">
 <label>Dashboard Sinkron Repo</label>
 <div id="grid-rak"></div>
-<div class="aksi"><button type="button" class="tombol-emas" id="segarkan">Segarkan Laporan</button></div>
+<div class="aksi"><button type="button" class="tombol-emas" id="segarkan">Segarkan Laporan</button>
+<button type="button" class="tombol-utama" id="sinkron-daftar">Sinkronkan Daftar</button></div>
 </section>
 <div id="ruang-kerja" class="pasif">
 <section class="panel">
@@ -128,7 +129,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 <button type="button" id="konfirmasi-batal">Batal</button>
 <button type="button" class="tombol-utama" id="konfirmasi-ya">Ya, Publish ke Rak Ini</button>
 </div></div></div>
-<div id="bilah-status"><div id="putaran"></div><p id="status">Belum ada antrean.</p><span id="versi-bilah">CMS v1.3.0</span></div>
+<div id="bilah-status"><div id="putaran"></div><p id="status">Belum ada antrean.</p><span id="versi-bilah">CMS v1.4.0</span></div>
 
 <script>
 const RAK=[
@@ -146,7 +147,8 @@ const RAK=[
  {kode:'RHP',nama:'Hari Pahlawan',folder:'hari-pahlawan'},
  {kode:'RHG',nama:'Hari Guru',folder:'hari-guru'},
  {kode:'RHI',nama:'Hari Ibu',folder:'hari-ibu'},
- {kode:'RRM',nama:'Ramadan',folder:'ramadan'}
+ {kode:'RRM',nama:'Ramadan',folder:'ramadan'},
+ {kode:'RLL',nama:'Lain-Lain',folder:'lain-lain'}
 ];
 const pilihRak=document.getElementById('rak');
 RAK.forEach((r,i)=>{
@@ -344,7 +346,13 @@ async function jalankanPublish(){
  putaran.classList.remove('jalan');tombol.disabled=false;
  status.textContent='Publish selesai: '+beres+' beres'+
   (gagal.length?', '+gagal.length+' gagal: '+gagal.join(' · '):', semua beres.');
- if(beres)muatLaporan();
+ if(beres){
+  try{
+   const hasilSinkron=await sinkronDaftar();
+   status.textContent+=' Daftar tersinkron, '+hasilSinkron.total+' Pajangan tampil.';
+  }catch(e){status.textContent+=' Sinkron daftar gagal: '+e.message;}
+  muatLaporan();
+ }
 }
 document.getElementById('publish').addEventListener('click',()=>{
  const rak=RAK[Number(pilihRak.value)];
@@ -409,6 +417,23 @@ async function muatLaporan(){
  if(!r.ok)throw new Error(hasil.pesan||('HTTP '+r.status));
  laporanRak=hasil.rak;gambarDashboard();
 }
+
+async function sinkronDaftar(){
+ const r=await fetch('https://srp-pintu-unduh.adzentech.workers.dev/sinkron-daftar',{
+  method:'POST',headers:{'X-CMS-Kunci':kunciCMS}});
+ const hasil=await r.json();
+ if(!r.ok)throw new Error(hasil.pesan||('HTTP '+r.status));
+ return hasil;
+}
+document.getElementById('sinkron-daftar').addEventListener('click',async()=>{
+ const status=document.getElementById('status');
+ status.textContent='Menyinkronkan daftar Pajangan dari repo...';
+ try{
+  const hasil=await sinkronDaftar();
+  await muatLaporan();
+  status.textContent='Daftar tersinkron: '+hasil.total+' Pajangan tampil di etalase.';
+ }catch(e){status.textContent='Sinkron daftar gagal: '+e.message;}
+});
 document.getElementById('segarkan').addEventListener('click',async()=>{
  try{await muatLaporan();document.getElementById('status').textContent='Laporan disegarkan.';}
  catch(e){document.getElementById('status').textContent='Gagal memuat laporan: '+e.message;}
@@ -445,4 +470,4 @@ gambarUlang();
 </script>
 </body>
 </html>
-<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.3.0 -->
+<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.4.0 -->
