@@ -122,3 +122,4 @@ RHP-77 | Boy_holding_flower_bouquet_df842286 | pajangan/hari-pahlawan/RHP-77.jpg
 RHP-78 | Boy_holding_torch_f9a2d0fb | pajangan/hari-pahlawan/RHP-78.jpg
 RHP-79 | Boy_in_scout_uniform_saluting_8924ec4a | pajangan/hari-pahlawan/RHP-79.jpg
 RHP-80 | Boy_looking_through_binoculars_d9b5665f | pajangan/hari-pahlawan/RHP-80.jpg
+RHP-81 | Boy_pushing_wheelbarrow_84b27a41 | pajangan/hari-pahlawan/RHP-81.jpg
