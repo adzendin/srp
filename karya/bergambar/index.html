@@ -1,473 +1,398 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>CMS Pajangan SRP v1.4.0</title>
-<style>
-:root{--navy:#172A43;--gold:#C49A50;--ivory:#F5F0E6;--red:#963F38;--line:#ddd3bd}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--ivory);color:var(--navy)}
-header{background:var(--navy);color:#fff;padding:18px 20px;border-bottom:4px solid var(--gold)}
-header h1{margin:0;font-size:1.4rem}header p{margin:4px 0 0;opacity:.85}
-main{max-width:980px;margin:auto;padding:20px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
-label{font-weight:800;display:block;margin-bottom:6px}
-select,input[type=number]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
-.baris{display:grid;grid-template-columns:2fr 1fr;gap:14px}
-@media(max-width:650px){.baris{grid-template-columns:1fr}}
-#area-masuk{border:2px dashed var(--gold);border-radius:14px;padding:34px 16px;text-align:center;background:#fffdf6;cursor:pointer}
-#area-masuk.seret{background:#f7ead0}
-button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}
-.tombol-utama{background:var(--navy);color:#fff}
-.tombol-emas{background:var(--gold);color:var(--navy)}
-button:disabled{opacity:.45;cursor:not-allowed}
-#antrean{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-.kartu{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
-.kartu img{width:100%;height:auto;display:block;border-radius:8px;background:#fff}
-.kartu .baru{font-weight:800;margin-top:8px}
-.kartu .asli{font-size:.82rem;color:#667;word-break:break-all}
-.kartu .ukuran{font-size:.82rem;color:#667}
-.kartu button{background:var(--red);color:#fff;padding:6px 14px;margin-top:8px}
-textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:monospace;font-size:.85rem}
-.aksi{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
-#status{font-weight:700}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
+  <link rel="manifest" href="/manifest.json">
+<title>Karya Edukasi Bergambar | SRP</title>
+  <meta name="description" content="Karya Edukasi Bergambar SRP: lembar mewarnai, menebak, menggunting, dan menempel. Lihat pratinjaunya, unduh gratis, dari Surabaya Rumah Pahlawan untuk Indonesia.">
+  <link rel="canonical" href="https://surabayarp.my.id/karya/bergambar/">
+  <meta property="og:type" content="website">
+<meta property="og:site_name" content="Surabaya Rumah Pahlawan">
+<meta property="og:title" content="Karya Edukasi Bergambar | SRP">
+<meta property="og:description" content="Karya Edukasi Bergambar SRP: lembar mewarnai, menebak, menggunting, dan menempel. Lihat pratinjaunya, unduh gratis, dari Surabaya Rumah Pahlawan untuk Indonesia.">
+<meta property="og:url" content="https://surabayarp.my.id/karya/bergambar/">
+<meta property="og:image" content="https://surabayarp.my.id/karya/bergambar/aset/og-bergambar-srp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Karya Edukasi Bergambar | SRP">
+<meta name="twitter:description" content="Karya Edukasi Bergambar SRP: lembar mewarnai, menebak, menggunting, dan menempel. Lihat pratinjaunya, unduh gratis, dari Surabaya Rumah Pahlawan untuk Indonesia.">
+<meta name="twitter:image" content="https://surabayarp.my.id/karya/bergambar/aset/og-bergambar-srp.png">
+<meta name="theme-color" content="#17263b">
+  <style>
+    :root{--navy:#17263b;--red:#9d4038;--gold:#c69a4b;--paper:#f7f3ea;--ink:#263244;--muted:#667085;--line:#e7dfd1}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+    a{color:inherit}
+    .wrap{width:min(100% - 36px,900px);margin:auto}
+    header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
+    .nav{min-height:66px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+    .brand{font-weight:800;letter-spacing:.04em;text-decoration:none}
+    .nav a:last-child{color:#f4dcae;text-decoration:none;font-size:.92rem}
+    main{padding:46px 0 68px}
+    .eyebrow{color:var(--red);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    h1{max-width:760px;margin:0 0 16px;color:var(--navy);font-size:clamp(2.1rem,7vw,3.7rem);line-height:1.1;letter-spacing:-.04em}
+    .lead{max-width:720px;color:#4b5565;font-size:1.08rem}
+    .panel{margin-top:30px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:16px}
+    h2{margin:0 0 12px;color:var(--navy);font-size:1.35rem}
+    .topics{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+    .topics li{padding:12px 14px;background:#f5f1e8;border-radius:9px}
+    .topics strong{color:var(--navy)}
+    .status{margin-top:24px;padding:18px 20px;border-left:4px solid var(--gold);background:#efe8da;border-radius:0 12px 12px 0;color:#4d5664}
+    .back{display:inline-block;margin-top:28px;color:var(--red);font-weight:750;text-decoration:none}
+    footer{padding:24px 0;background:#111d2e;color:#d9dfeb;text-align:center;font-size:.86rem}
+    footer a{color:#f4dcae;text-decoration:none}
+    @media(min-width:650px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:30px}main{padding:62px 0 78px}}
+  
 
-body{padding-bottom:92px}
-#bilah-status{position:fixed;left:0;right:0;bottom:0;z-index:999;background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 -4px 18px rgba(0,0,0,.25);font-weight:700}
-#putaran{width:22px;height:22px;flex:0 0 22px;border:3px solid rgba(255,255,255,.35);border-top-color:var(--gold);border-radius:50%;display:none;animation:putar .8s linear infinite}
-#putaran.jalan{display:block}
-@keyframes putar{to{transform:rotate(360deg)}}
-#status{margin:0}
+.animasi-kalimat .kata{display:inline-block;opacity:0;transform:translateY(10px);animation:kata-masuk .55s ease forwards;animation-delay:calc(var(--i)*45ms)}
+@keyframes kata-masuk{to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.animasi-kalimat .kata{opacity:1;transform:none;animation:none}}
 
-header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
-#lencana-versi{background:var(--gold);color:var(--navy);font-weight:900;padding:6px 14px;border-radius:999px;white-space:nowrap;font-size:.95rem}
-#versi-bilah{margin-left:auto;opacity:.75;font-size:.85rem;white-space:nowrap}
+.dinding{margin-top:34px}
+.dinding h2{margin:0}
+.dinding p{margin:4px 0 0;color:var(--muted)}
+.card{cursor:pointer;text-align:left;font:inherit;width:100%}
+.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card[aria-expanded=true]{border-color:var(--gold)}
+.galeri{margin-top:18px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.galeri h3{margin:0 0 6px;color:var(--navy)}
+.galeri p{margin:0;color:var(--muted)}
+.glosarium{padding:16px 0 4px;color:var(--muted);font-size:.86rem;text-align:center}
+footer .footer-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:16px;text-align:left}
+footer .footer-kiri{justify-self:start}
+footer .footer-tengah{justify-self:center;text-align:center}
+footer .footer-grid p{margin:0;line-height:1.55}
+footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
+@media(max-width:650px){footer .footer-grid{grid-template-columns:1fr}footer .footer-kiri,footer .footer-tengah{justify-self:center;text-align:center}}
 
-#gerbang{max-width:520px;margin:24px auto}
-#gerbang .baris-gerbang{display:flex;gap:10px;flex-wrap:wrap}
-#kunci{flex:1;min-width:200px;padding:12px;border:1px solid var(--line);border-radius:999px;font:inherit}
-#ruang-kerja.pasif{opacity:.3;pointer-events:none;filter:grayscale(.6)}
-#dashboard{display:none}
-#dashboard.tampil{display:block}
-#grid-rak{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.kartu-rak{border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:#fffdf6;text-align:left;width:100%}
-.kartu-rak:hover{border-color:var(--gold)}
-.kartu-rak .nama-rak{font-weight:900}
-.kartu-rak .isi-rak{font-size:.86rem;color:#556;margin-top:4px;line-height:1.5}
-.kartu-rak .masalah{color:var(--red);font-weight:800}
-.kartu-rak .aman{color:#2e7d32;font-weight:800}
-#lapis-konfirmasi{position:fixed;inset:0;background:rgba(23,42,67,.65);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
-#lapis-konfirmasi.tampil{display:flex}
-#kotak-konfirmasi{background:#fff;border-radius:16px;padding:26px;max-width:480px;width:100%;text-align:center}
-#kotak-konfirmasi .rak-besar{font-size:1.7rem;font-weight:900;margin:10px 0}
-#kotak-konfirmasi .aksi{justify-content:center}
-.tombol-merah{background:var(--red);color:#fff}
+.galeri{grid-column:1/-1;margin-top:4px}
+.daftar-pajangan{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.pajangan{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px;cursor:pointer;font:inherit;text-align:center}
+.pajangan img{width:100%;height:auto;display:block;border-radius:8px}
+.pajangan span{display:block;margin-top:8px;font-weight:750;color:var(--navy)}
+.pratinjau{margin-top:16px;text-align:center}
+.pratinjau img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.tombol-unduh{display:inline-block;margin-top:14px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;padding:12px 22px;border-radius:999px}
+
+.penanda{display:inline-block;align-self:flex-start;background:var(--navy);color:#fff;border-radius:999px;padding:2px 10px;font-size:.7rem;font-weight:800;letter-spacing:.1em}
+.pajangan .penanda{background:var(--gold);color:var(--navy)}
+.alat-cari{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 4px}
+.alat-cari input{flex:1 1 220px;border:1px solid var(--line);border-radius:999px;padding:11px 16px;font:inherit;background:#fff}
+.tombol-galeri{border:0;background:var(--red);color:#fff;border-radius:999px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer}
+.filter-dinding{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.filter-dinding button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;font-weight:750;cursor:pointer}
+.filter-dinding button[aria-pressed=true]{background:var(--navy);color:#fff}
+.hasil-cari{margin-top:18px}
+
+.penanda img{height:18px;width:auto;vertical-align:-4px;margin-right:6px}
+.dinding h2 img{height:30px;width:auto;vertical-align:-7px;margin-right:8px}
+.pajangan{position:relative;overflow:hidden}
+.pajangan::before{content:"";position:absolute;right:-14px;bottom:-10px;width:86px;height:86px;background:url('aset/icon-pajangan-tongkat-srp.png') center/contain no-repeat;opacity:.10;pointer-events:none}
+.kelengkapan{margin-top:8px;color:var(--navy);font-weight:700}
+.glosarium-ikon{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;padding:20px 16px 6px;color:var(--muted);font-size:.9rem;text-align:center}
+.glosarium-ikon div{max-width:240px}.glosarium-ikon img{height:54px;width:auto;display:block;margin:0 auto 6px}
+.glosarium-ikon strong{color:var(--navy)}
+#pratinjau-melayang{position:fixed;inset:0;background:rgba(10,18,32,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+#pratinjau-melayang[hidden]{display:none}
+#pratinjau-melayang img{max-width:min(94vw,760px);max-height:68vh;object-fit:contain;background:#fff;border-radius:14px}
+.pm-nama{color:#fff;font-weight:800;font-size:1.15rem;margin:14px 0 4px}
+.pm-tutup{position:absolute;top:14px;right:16px;border:0;background:#fff;color:var(--navy);width:44px;height:44px;border-radius:50%;font-size:1.3rem;font-weight:800;cursor:pointer}
+.pm-nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.92);color:var(--navy);width:46px;height:46px;border-radius:50%;font-size:1.4rem;font-weight:800;cursor:pointer}
+.pm-sebelum{left:12px}.pm-sesudah{right:12px}
+
+.pajangan .penanda{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.pajangan .penanda img{width:auto;height:18px;display:inline-block;margin:0;border-radius:0}
+#pratinjau-melayang{z-index:10000;padding:76px 18px 24px;box-sizing:border-box}
+#pratinjau-melayang img{max-height:60vh}
+.pm-tutup{top:16px;right:16px;width:52px;height:52px;font-size:1.6rem;z-index:2;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.pm-aksi{display:flex;gap:12px;align-items:center;margin-top:6px;flex-wrap:wrap;justify-content:center}
+.pm-tutup-bawah{border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:10px 22px;font:inherit;font-weight:800;cursor:pointer}
+.glosarium-ikon{flex-direction:column;align-items:center;gap:14px;text-align:left}
+.glosarium-ikon div{display:flex;align-items:center;gap:14px;width:min(520px,92vw);max-width:none}
+.glosarium-ikon img{height:54px;width:54px;object-fit:contain;display:block;margin:0;flex:0 0 54px}
+
+.glosarium-judul{padding-top:26px}
+.glosarium-judul h2{margin:0;color:var(--navy);text-align:left}
+.glosarium-ikon{align-items:flex-start;justify-content:flex-start}
+.glosarium-ikon div{width:auto}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 6px}
+.filter button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 15px;font:inherit;font-size:.9rem;font-weight:750;cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card .tag{align-self:flex-start;background:#f5f1e8;color:var(--red);border-radius:999px;padding:3px 10px;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.card h3{margin:0;color:var(--navy);font-size:1.18rem;line-height:1.3}
+.card p{margin:0;color:#4b5565;font-size:.96rem}
+.card .meta{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:.86rem;color:var(--muted)}
+.card .meta strong{color:var(--navy)}
+.alat{margin-top:30px}
+.alat ul{margin:10px 0 0;padding-left:20px;color:#4b5565}
+@media(min-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-</head>
-<body>
-<header>
-<div><h1>CMS Pajangan SRP</h1>
-<p>Ruang kerja satu pintu. Antrean borongan, rename, kompres, referensi, publish berkunci.</p></div>
-<div id="lencana-versi">v1.4.0</div>
-</header>
-<main>
-<section class="panel" id="gerbang">
-<label for="kunci">Password CMS</label>
-<div class="baris-gerbang">
-<input type="password" id="kunci" placeholder="Password CMS" autocomplete="current-password">
-<button type="button" class="tombol-utama" id="buka-cms">Buka CMS</button>
-</div>
-<p id="pesan-gerbang">CMS terkunci. Masukkan password untuk membuka dashboard dan ruang kerja.</p>
-</section>
-<section class="panel" id="dashboard">
-<label>Dashboard Sinkron Repo</label>
-<div id="grid-rak"></div>
-<div class="aksi"><button type="button" class="tombol-emas" id="segarkan">Segarkan Laporan</button>
-<button type="button" class="tombol-utama" id="sinkron-daftar">Sinkronkan Daftar</button></div>
-</section>
-<div id="ruang-kerja" class="pasif">
-<section class="panel">
-<div class="baris">
-<div>
-<label for="rak">Rak</label>
-<select id="rak"></select>
-</div>
-<div>
-<label for="nomor">Nomor mulai</label>
-<input type="number" id="nomor" min="1" value="1">
-</div>
-</div>
-</section>
+<style id="srp-universal-header-style">
+:root{--srp-navy:#172A43;--srp-red:#963F38;--srp-gold:#C49A50;--srp-ivory:#F5F0E6}
+.srp-site-header{position:sticky;top:0;z-index:9999;background:rgba(245,240,230,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(23,42,67,.12);box-shadow:0 5px 22px rgba(23,42,67,.07);color:var(--srp-navy);font:inherit}
+.srp-header-inner{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.srp-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--srp-navy);min-width:0}
+.srp-brand-mark{width:48px;height:48px;display:block;object-fit:contain;flex:none;border-radius:10px;background:transparent;border:0}.srp-brand-copy small{letter-spacing:.045em}
+.srp-brand-copy{font-family:Georgia,"Times New Roman",serif;display:block;font-size:13px;line-height:1.2;font-weight:850;letter-spacing:.045em}
+.srp-brand-copy small{display:block;margin-top:4px;font-size:10px;font-weight:600;letter-spacing:.08em;color:#776c5d}
+.srp-nav{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap}
+.srp-nav a{display:inline-flex;align-items:center;min-height:38px;padding:8px 11px;border-radius:999px;text-decoration:none;color:var(--srp-navy);font-size:13px;font-weight:700;transition:background .18s,color .18s}
+.srp-nav a:hover,.srp-nav a[aria-current=page]{background:var(--srp-navy);color:var(--srp-ivory)}
+.srp-nav a.srp-nav-contact{background:var(--srp-red);color:white}
+.srp-menu-toggle{display:none;align-items:center;gap:8px;border:1px solid rgba(23,42,67,.2);border-radius:999px;padding:9px 13px;background:white;color:var(--srp-navy);font-weight:750;font-size:13px;cursor:pointer}
+.srp-breadcrumb-wrap{max-width:1180px;margin:auto;padding:0 20px 10px}
+.srp-breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:#786e61}
+.srp-breadcrumb a{color:#43556b;text-decoration:none;font-weight:700}
+.srp-breadcrumb a:hover{text-decoration:underline}
+.srp-breadcrumb .srp-current{color:var(--srp-red);font-weight:800}
+.srp-skip{position:absolute;left:-9999px;top:auto}.srp-skip:focus{left:12px;top:12px;z-index:10001;background:white;padding:10px;border-radius:8px}
+@media(max-width:760px){.srp-header-inner{padding:10px 14px;flex-wrap:wrap}.srp-brand-mark{width:40px;height:40px}.srp-brand-copy{font-size:11px}.srp-brand-copy small{font-size:9px}.srp-menu-toggle{display:inline-flex}.srp-nav{display:none;width:100%;padding:8px 0 3px;align-items:stretch;flex-direction:column;gap:3px}.srp-nav.is-open{display:flex}.srp-nav a{border-radius:10px;padding:11px 13px;background:rgba(23,42,67,.045)}.srp-nav a.srp-nav-contact{background:var(--srp-red)}.srp-breadcrumb-wrap{padding:0 14px 9px}}
+@media(prefers-reduced-motion:reduce){.srp-nav a{transition:none}}
+</style></head>
+<body><a class="srp-skip" href="#srp-main-content">Lewati navigasi</a>
+<header class="srp-site-header" id="srp-site-header"><div class="srp-header-inner">
+<a class="srp-brand" href="/" aria-label="Surabaya Rumah Pahlawan — Beranda utama"><img class="srp-brand-mark" src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span class="srp-brand-copy">SURABAYA RUMAH PAHLAWAN<small>DARI SURABAYA, BERKARYA UNTUK INDONESIA</small></span></a>
+<button class="srp-menu-toggle" type="button" aria-expanded="false" aria-controls="srp-main-nav"><span aria-hidden="true">☰</span> Menu</button>
+<nav class="srp-nav" id="srp-main-nav" aria-label="Navigasi utama"><a href="/karya/">Karya</a><a href="/ujian/">Ujian Mandiri</a><a href="/aplikasi-bantu/">Aplikasi Bantu</a><a href="/tentang-srp.html">Tentang SRP</a><a href="/asaran.html">Kotak Saran</a><a class="srp-nav-contact" href="mailto:admin@surabayarp.my.id">Kontak</a></nav>
+</div><div class="srp-breadcrumb-wrap"><nav class="srp-breadcrumb" id="srp-breadcrumb" aria-label="Lokasi halaman"></nav></div></header>
+<script id="srp-universal-header-script">(function(){const btn=document.querySelector('.srp-menu-toggle'),nav=document.getElementById('srp-main-nav');if(btn&&nav){btn.addEventListener('click',function(){const open=nav.classList.toggle('is-open');btn.setAttribute('aria-expanded',String(open));btn.innerHTML=(open?'✕':'☰')+' Menu';});}
+const routes=[{p:'/',n:'Beranda',parent:null},{p:'/karya/',n:'Karya SRP',parent:'/'},{p:'/karya/novella/',n:'Novella',parent:'/karya/'},{p:'/karya/bergambar/',n:'Karya Bergambar',parent:'/karya/'},{p:'/ujian/',n:'Ujian Mandiri',parent:'/'},{p:'/aplikasi-bantu/',n:'Aplikasi Bantu',parent:'/'},{p:'/aplikasi-bantu/raka/',n:'RAKA',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/raiki/',n:'RAIKI',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/rt-terpadu/',n:'RT Terpadu',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/bendahara-rt-terpadu/',n:'Bendahara RT',parent:'/aplikasi-bantu/'},{p:'/utility/kangmas-sabdo/',n:'Kangmas Sabdo',parent:'/'}];
+let path=location.pathname.replace('index.html','');if(!path.endsWith('/'))path+='/';const current=routes.find(x=>x.p===path),crumb=document.getElementById('srp-breadcrumb');if(current&&crumb&&path!=='/'){const chain=[];let item=current;while(item){chain.unshift(item);item=routes.find(x=>x.p===item.parent);}crumb.innerHTML=chain.map((x,i)=>i===chain.length-1?'<span class="srp-current" aria-current="page">'+x.n+'</span>':'<a href="'+x.p+'">'+x.n+'</a><span aria-hidden="true">/</span>').join('');}else if(crumb){crumb.style.display='none';}
+document.addEventListener('DOMContentLoaded',function(){const main=document.querySelector('#root main, body main, main');if(main&&!main.id)main.id='srp-main-content';});})();</script>
+  
+  <main class="wrap">
+    <p class="eyebrow">Ruang Edukasi Visual SRP</p>
+    <h1>Karya Edukasi Bergambar</h1>
+    <p class="lead animasi-kalimat">Karya Bergambar SRP adalah koleksi karya visual dalam berbagai seri, dari gambar edukatif hingga gagasan desain ruang. Galeri beserta berkas unduhannya dibuka secara bertahap.</p>
 
-<section class="panel">
-<div id="area-masuk" tabindex="0">
-<strong>Seret gambar ke sini</strong><br>atau klik untuk memilih berkas borongan
-<input type="file" id="berkas" accept="image/*" multiple hidden>
-</div>
+    <div class="alat-cari">
+      <input type="search" id="cari-pajangan" placeholder="Cari Pajangan" aria-label="Cari Pajangan">
+      <button type="button" class="tombol-galeri" id="tombol-semua">Lihat Semua Pajangan</button>
+    </div>
+    <div class="filter-dinding" id="filter-dinding" role="group" aria-label="Saring menurut Dinding"></div>
+    <section class="galeri hasil-cari" id="hasil-cari" hidden></section>
+    <section class="galeri" id="galeri-semua" hidden></section>
+    <div id="tampilan-rak">
+    <div id="daftar-dinding"></div>
 
-<div id="antrean"></div>
-</section>
+    <section class="galeri" id="galeri-rak" hidden aria-live="polite"></section>
+    </div>
 
-<section class="panel">
-<label for="referensi">Baris referensi untuk referensi-pajangan.txt</label>
-<textarea id="referensi" readonly placeholder="Baris referensi terbentuk otomatis setelah gambar masuk antrean."></textarea>
-<div class="aksi">
-<button type="button" class="tombol-emas" id="unduh-zip" disabled>Unduh Zip Antrean</button>
-<button type="button" class="tombol-utama" id="salin-referensi" disabled>Salin Referensi</button>
-<button type="button" class="tombol-merah" id="hapus-semua" disabled>Hapus Semua</button>
-<button type="button" class="tombol-utama" id="publish" disabled>Publish</button>
-</div>
-</section>
-</div>
-</main>
-<div id="lapis-konfirmasi"><div id="kotak-konfirmasi">
-<div>Publish ke Rak ini?</div>
-<div class="rak-besar" id="konfirmasi-rak"></div>
-<p id="konfirmasi-isi"></p>
-<div class="aksi">
-<button type="button" id="konfirmasi-batal">Batal</button>
-<button type="button" class="tombol-utama" id="konfirmasi-ya">Ya, Publish ke Rak Ini</button>
-</div></div></div>
-<div id="bilah-status"><div id="putaran"></div><p id="status">Belum ada antrean.</p><span id="versi-bilah">CMS v1.4.0</span></div>
+    <section class="panel alat">
+      <h2>Alat yang dipakai</h2>
+      <p>Setiap Rak mencantumkan alat yang diperlukan untuk meMUDAhkan persiapan sebelum dimulai.</p>
+      <ul>
+        <li><strong>Mewarnai:</strong> pensil warna, crayon, kertas HVS.</li>
+        <li><strong>Gunting dan tempel:</strong> gunting anak, lem stik, kertas HVS.</li>
+      </ul>
+    </section>
 
+    <div class="status">Setiap Pajangan dapat dimanfaatkan gratis, 0 rupiah, dengan pratinjau untuk dilihat dan berkas ukuran penuh untuk diunduh.</div>
+  </main>
+
+<div id="pratinjau-melayang" hidden role="dialog" aria-label="Pratinjau Pajangan">
+<button type="button" class="pm-tutup" id="pm-tutup" aria-label="Tutup">×</button>
+<button type="button" class="pm-nav pm-sebelum" id="pm-sebelum" aria-label="Sebelumnya">‹</button>
+<img id="pm-gambar" alt="Pratinjau Pajangan">
+<div class="pm-nama" id="pm-nama"></div>
+<div class="pm-aksi"><a class="tombol-unduh" id="pm-unduh" href="#" download>Unduh</a><button type="button" class="pm-tutup-bawah" id="pm-tutup-bawah">Tutup</button></div>
+<button type="button" class="pm-nav pm-sesudah" id="pm-sesudah" aria-label="Sesudahnya">›</button>
+</div>
 <script>
-const RAK=[
- {kode:'RKMH',nama:'KM - Karya Mewarnai Hewan',folder:'km-karya-mewarnai-hewan'},
- {kode:'RPC',nama:'Profesi & Cita-Cita',folder:'profesi-cita-cita'},
- {kode:'RKD',nama:'Kendaraan',folder:'kendaraan'},
- {kode:'RBS',nama:'Buah dan Sayur',folder:'buah-dan-sayur'},
- {kode:'RBH',nama:'Benda Sehari-hari',folder:'benda-sehari-hari'},
- {kode:'RAS',nama:'Alam Sketsa',folder:'alam-sketsa'},
- {kode:'RWGT',nama:'Warnai Gunting Tempel',folder:'warnai-gunting-tempel'},
- {kode:'RSW',nama:'Seri Warna',folder:'seri-warna'},
- {kode:'RHM',nama:'Hewan dan Makanannya',folder:'hewan-dan-makanannya'},
- {kode:'RAB',nama:'Alam Berwarna',folder:'alam-berwarna'},
- {kode:'RKRI',nama:'Kemerdekaan RI',folder:'kemerdekaan-ri'},
- {kode:'RHP',nama:'Hari Pahlawan',folder:'hari-pahlawan'},
- {kode:'RHG',nama:'Hari Guru',folder:'hari-guru'},
- {kode:'RHI',nama:'Hari Ibu',folder:'hari-ibu'},
- {kode:'RRM',nama:'Ramadan',folder:'ramadan'},
- {kode:'RLL',nama:'Lain-Lain',folder:'lain-lain'}
+(function(){var el=document.querySelector('.animasi-kalimat');if(!el)return;
+var kata=el.textContent.trim().split(/\s+/);
+el.innerHTML=kata.map(function(k,i){return '<span class="kata" style="--i:'+i+'">'+k+'</span>';}).join(' ');})();
+</script>
+<script>
+function mulai(){
+const DINDING=[
+ {nama:"Dinding Mewarnai & Menebak",rak:[
+  {nama:"Rak KM - Karya Mewarnai Hewan",isi:"Pasangan sketsa dan gambar berwarna berbagai hewan. Tebak nama hewannya, lalu warnai sketsanya mengikuti rujukan warna atau warna pilihan sendiri. Bermanfaat untuk mengenal hewan, warna, dan melatih ketelitian mengikuti garis gambar.",alat:"Pensil Warna, Kertas",pajangan:[]},
+  {nama:"Rak Profesi & Cita-Cita",isi:"Gambar berbagai profesi tanpa teks untuk ditebak dan diwarnai, termasuk petani modern dengan traktor dan drone semprot. Warnai mengikuti warna pakaian dan perlengkapan tiap profesi sambil mengenal pekerjaan dan cita-cita.",alat:"Pensil Warna, Kertas",pajangan:[]},
+  {nama:"Rak Kendaraan",isi:"Sketsa berbagai kendaraan darat, air, dan udara. Tebak nama kendaraannya, lalu warnai badan, roda, dan bagian khasnya. Bermanfaat untuk mengenal alat transportasi dan kegunaannya.",alat:"Pensil Warna, Kertas",pajangan:[]},
+  {nama:"Rak Buah dan Sayur",isi:"Sketsa buah dan sayur untuk ditebak namanya dan diwarnai sesuai warna aslinya. Bermanfaat untuk mengenal bahan makanan, warna alami, dan membedakan buah dari sayur.",alat:"Pensil Warna, Crayon, Kertas",pajangan:[]},
+  {nama:"Rak Benda Sehari-hari",isi:"Sketsa benda yang dipakai setiap hari, seperti penghapus, pensil, peta, rak buku, sapu, tas, dan tempat pensil. Tebak nama bendanya, lalu warnai. Bermanfaat untuk mengenal nama dan fungsi benda di sekitar.",alat:"Pensil Warna, Kertas",pajangan:[]},
+  {nama:"Rak Alam Sketsa",isi:"Sketsa bentang alam, dari air terjun hingga waduk. Tebak nama bentang alamnya, lalu warnai langit, air, tanah, dan tumbuhannya. Judul berongga dapat ikut diwarnai. Bermanfaat untuk mengenal lingkungan alam dan paduan warnanya.",alat:"Pensil Warna, Crayon, Kertas",pajangan:[]}
+ ]},
+ {nama:"Dinding Gunting & Tempel",rak:[
+  {nama:"Rak Warnai Gunting Tempel",isi:"Gambar untuk diwarnai, digunting mengikuti garis putus-putus, lalu ditempelkan pada bayangan yang sesuai. Bermanfaat untuk melatih ketelitian, koordinasi mata dan tangan, serta mencocokkan bentuk.",alat:"Pensil Warna, Gunting, Lem Stik, Kertas",pajangan:[]}
+ ]},
+ {nama:"Dinding Belajar Mengenal",rak:[
+  {nama:"Rak Seri Warna",isi:"Gambar untuk mengenal, membedakan, dan menyebutkan warna. Warnai bagian gambar mengikuti petunjuk warna pada tiap lembar. Bermanfaat untuk membedakan warna dasar dan warna campuran.",alat:"Pensil Warna, Crayon, Kertas",pajangan:[]},
+  {nama:"Rak Hewan dan Makanannya",isi:"Gambar hewan beserta pilihan makanannya. Tarik garis dari tiap hewan ke makanan yang sesuai, lalu warnai gambarnya. Bermanfaat untuk mengenal kebiasaan makan dan kehidupan hewan.",alat:"Pensil Warna, Kertas",pajangan:[]},
+  {nama:"Rak Alam Berwarna",isi:"Gambar alam yang sudah berwarna, pasangan Rak Alam Sketsa. Dipakai sebagai rujukan pewarnaan dan bahan mengenal bentang alam. Cetak berwarna, atau tampilkan langsung di layar.",alat:"Kertas",pajangan:[]}
+ ]},
+ {nama:"Dinding Event",rak:[
+  {nama:"Rak Kemerdekaan RI",isi:"Gambar bertema Kemerdekaan RI untuk digunting dan ditempel. Bermanfaat untuk mengenal lambang, warna merah putih, dan suasana peringatan kemerdekaan.",alat:"Gunting, Lem Stik, Kertas",pajangan:[]},
+  {nama:"Rak Hari Pahlawan",isi:"Gambar bertema Hari Pahlawan untuk digunting dan ditempel. Bermanfaat untuk mengenal semangat kepahlawanan dan peristiwa perjuangan.",alat:"Gunting, Lem Stik, Kertas",pajangan:[]},
+  {nama:"Rak Hari Guru",isi:"Gambar bertema Hari Guru untuk digunting dan ditempel. Bermanfaat untuk mengenal peran pengajar dan mengungkapkan terima kasih lewat karya.",alat:"Gunting, Lem Stik, Kertas",pajangan:[]},
+  {nama:"Rak Hari Ibu",isi:"Gambar bertema Hari Ibu untuk digunting dan ditempel. Bermanfaat untuk mengungkapkan sayang dan terima kasih lewat karya buatan sendiri.",alat:"Gunting, Lem Stik, Kertas",pajangan:[]},
+  {nama:"Rak Ramadan",isi:"Gambar bertema Ramadan untuk digunting dan ditempel. Bermanfaat untuk mengenal kegiatan dan suasana bulan Ramadan.",alat:"Gunting, Lem Stik, Kertas",pajangan:[]}
+ ]}
 ];
-const pilihRak=document.getElementById('rak');
-RAK.forEach((r,i)=>{
- const o=document.createElement('option');o.value=i;
- o.textContent=r.nama+' ('+r.kode+')';pilihRak.appendChild(o);
-});
-let antrean=[];
-let kunciCMS='';
-let laporanRak=null;
-const area=document.getElementById('area-masuk');
-const masukan=document.getElementById('berkas');
-area.addEventListener('click',()=>masukan.click());
-area.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')masukan.click();});
-['dragenter','dragover'].forEach(ev=>area.addEventListener(ev,e=>{e.preventDefault();area.classList.add('seret');}));
-['dragleave','drop'].forEach(ev=>area.addEventListener(ev,e=>{e.preventDefault();area.classList.remove('seret');}));
-area.addEventListener('drop',e=>tambahBerkas(e.dataTransfer.files));
-masukan.addEventListener('change',()=>{tambahBerkas(masukan.files);masukan.value='';});
-pilihRak.addEventListener('change',gambarUlang);
-document.getElementById('nomor').addEventListener('input',gambarUlang);
+DINDING.forEach(d=>d.rak.forEach(s=>{
+ s.id=s.nama.replace(/^Rak /,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ s.pajangan=(window.DAFTAR_PAJANGAN&&window.DAFTAR_PAJANGAN[s.id])||[];
+}));
+const wadah=document.getElementById('daftar-dinding');
+const galeri=document.getElementById('galeri-rak');
 
-function ubahUkuran(img,maks,kualitas){
- const skala=Math.min(1,maks/Math.max(img.naturalWidth,img.naturalHeight));
- const kanvas=document.createElement('canvas');
- kanvas.width=Math.round(img.naturalWidth*skala);
- kanvas.height=Math.round(img.naturalHeight*skala);
- const ctx=kanvas.getContext('2d');
- ctx.fillStyle='#fff';ctx.fillRect(0,0,kanvas.width,kanvas.height);
- ctx.drawImage(img,0,0,kanvas.width,kanvas.height);
- return new Promise(selesai=>kanvas.toBlob(selesai,'image/jpeg',kualitas));
+const namaBersih=s=>s.nama.replace(/^Rak /,'');
+let pmDaftar=[],pmIndeks=0;
+const pm=document.getElementById('pratinjau-melayang');
+function pmTampil(){
+ const p=pmDaftar[pmIndeks];if(!p)return;
+ document.getElementById('pm-gambar').src=p.kecil;
+ document.getElementById('pm-gambar').alt='Pratinjau '+p.nama;
+ document.getElementById('pm-nama').textContent=p.nama;
+ document.getElementById('pm-unduh').href=p.penuh;
 }
-async function tambahBerkas(daftar){
- const berkas=[...daftar].filter(f=>f.type.startsWith('image/'));
- for(const f of berkas){
-  const url=URL.createObjectURL(f);
-  const img=new Image();
-  await new Promise((selesai,gagal)=>{img.onload=selesai;img.onerror=gagal;img.src=url;});
-  const penuh=(f.type==='image/jpeg')?f:await ubahUkuran(img,100000,.95);
-  const kecil=await ubahUkuran(img,480,.82);
-  antrean.push({asli:f.name,url:url,penuh:penuh,kecil:kecil});
+function bukaPratinjau(daftar,indeks){
+ pmDaftar=daftar;pmIndeks=indeks;pm.hidden=false;
+ document.body.style.overflow='hidden';pmTampil();
+}
+function tutupPratinjau(){pm.hidden=true;document.body.style.overflow='';}
+document.getElementById('pm-tutup').addEventListener('click',tutupPratinjau);
+document.getElementById('pm-tutup-bawah').addEventListener('click',tutupPratinjau);
+pm.addEventListener('click',e=>{if(e.target===pm)tutupPratinjau();});
+document.getElementById('pm-sebelum').addEventListener('click',()=>{pmIndeks=(pmIndeks-1+pmDaftar.length)%pmDaftar.length;pmTampil();});
+document.getElementById('pm-sesudah').addEventListener('click',()=>{pmIndeks=(pmIndeks+1)%pmDaftar.length;pmTampil();});
+document.addEventListener('keydown',e=>{
+ if(pm.hidden)return;
+ if(e.key==='Escape')tutupPratinjau();
+ if(e.key==='ArrowLeft')document.getElementById('pm-sebelum').click();
+ if(e.key==='ArrowRight')document.getElementById('pm-sesudah').click();
+});
+let pmSentuhX=null;
+pm.addEventListener('touchstart',e=>{pmSentuhX=e.touches[0].clientX;},{passive:true});
+pm.addEventListener('touchend',e=>{
+ if(pmSentuhX===null)return;
+ const geser=e.changedTouches[0].clientX-pmSentuhX;
+ if(Math.abs(geser)>50)document.getElementById(geser<0?'pm-sesudah':'pm-sebelum').click();
+ pmSentuhX=null;
+},{passive:true});
+function bukaRak(s,kartu){
+ const sudah=kartu.getAttribute('aria-expanded')==='true';
+ document.querySelectorAll('.card').forEach(k=>k.setAttribute('aria-expanded','false'));
+ galeri.remove();
+ if(sudah){galeri.hidden=true;return;}
+ kartu.setAttribute('aria-expanded','true');
+ galeri.hidden=false;
+ let isi='<span class="penanda"><img src="aset/icon-rak-srp.png" alt="">RAK</span><h3>'+namaBersih(s)+'</h3><p>'+s.isi+'</p><p class="kelengkapan">Kelengkapan: '+s.alat+'</p><p>'+s.pajangan.length+' Pajangan</p>';
+ if(s.pajangan.length){
+  isi+='<div class="daftar-pajangan">'+s.pajangan.map((p,i)=>
+   '<button type="button" class="pajangan" data-i="'+i+'"><span class="penanda"><img src="aset/icon-pajangan-tongkat-srp.png" alt="">PAJANGAN</span><img src="'+p.kecil+'" alt="Pratinjau '+p.nama+'" loading="lazy"><span>'+p.nama+'</span></button>').join('')+'</div>';
  }
- gambarUlang();
+ galeri.innerHTML=isi;
+ kartu.after(galeri);
+ galeri.querySelectorAll('.pajangan').forEach(b=>b.addEventListener('click',()=>bukaPratinjau(s.pajangan,Number(b.dataset.i))));
 }
-
-function tanamMetadata(buf,judul,rakNama){
- function utf16(s){const b=new Uint8Array((s.length+1)*2);for(let i=0;i<s.length;i++){b[i*2]=s.charCodeAt(i)&255;b[i*2+1]=(s.charCodeAt(i)>>8)&255;}return b;}
- const entri=[
-  [0x9C9B,utf16(judul)],
-  [0x9C9C,utf16('dari Surabaya Rumah Pahlawan untuk Indonesia, surabayarp.my.id')],
-  [0x9C9D,utf16('SURABAYA RUMAH PAHLAWAN @adzendin')],
-  [0x9C9E,utf16('Karya Edukasi Bergambar; '+rakNama+'; Pajangan SRP')],
-  [0x9C9F,utf16(rakNama)]];
- const jumlah=entri.length;
- const awalData=8+2+jumlah*12+4;
- let ukuranData=0;entri.forEach(e=>{ukuranData+=e[1].length+(e[1].length%2);});
- const tiff=new Uint8Array(awalData+ukuranData);
- const dv=new DataView(tiff.buffer);
- tiff[0]=0x49;tiff[1]=0x49;dv.setUint16(2,42,true);dv.setUint32(4,8,true);
- dv.setUint16(8,jumlah,true);
- let geser=awalData;
- entri.forEach((e,i)=>{
-  const p=10+i*12;
-  dv.setUint16(p,e[0],true);dv.setUint16(p+2,1,true);dv.setUint32(p+4,e[1].length,true);
-  dv.setUint32(p+8,geser,true);
-  tiff.set(e[1],geser);geser+=e[1].length+(e[1].length%2);
- });
- dv.setUint32(10+jumlah*12,0,true);
- const kepala=new TextEncoder().encode('Exif\0\0');
- const panjang=2+kepala.length+tiff.length;
- const seg=new Uint8Array(2+panjang);
- seg[0]=0xFF;seg[1]=0xE1;seg[2]=(panjang>>8)&255;seg[3]=panjang&255;
- seg.set(kepala,4);seg.set(tiff,4+kepala.length);
- const asli=new Uint8Array(buf);
- const hasil=new Uint8Array(asli.length+seg.length);
- hasil.set(asli.subarray(0,2),0);hasil.set(seg,2);hasil.set(asli.subarray(2),2+seg.length);
- return hasil.buffer;
-}
-async function blobSiap(blob,i){
- const rak=RAK[Number(pilihRak.value)];
- const buf=tanamMetadata(await blob.arrayBuffer(),namaBaru(i),rak.nama);
- return new Blob([buf],{type:'image/jpeg'});
-}
-function namaBaru(i){
- const rak=RAK[Number(pilihRak.value)];
- const mulai=Math.max(1,Number(document.getElementById('nomor').value)||1);
- return rak.kode+'-'+String(mulai+i).padStart(2,'0');
-}
-function kb(b){return Math.round(b.size/1024)+' KB';}
-function gambarUlang(){
- const wadah=document.getElementById('antrean');
- const rak=RAK[Number(pilihRak.value)];
- wadah.innerHTML='';
- antrean.forEach((item,i)=>{
-  const kartu=document.createElement('div');kartu.className='kartu';
-  kartu.innerHTML='<img src="'+item.url+'" alt="">'+
-   '<div class="baru">'+namaBaru(i)+'.jpg</div>'+
-   '<div class="asli">'+item.asli+'</div>'+
-   '<div class="ukuran">Penuh '+kb(item.penuh)+' · Kecil '+kb(item.kecil)+'</div>';
-  const buang=document.createElement('button');buang.type='button';buang.textContent='Buang';
-  buang.addEventListener('click',()=>{antrean.splice(i,1);gambarUlang();});
-  kartu.appendChild(buang);wadah.appendChild(kartu);
- });
- document.getElementById('referensi').value=antrean.map((item,i)=>
-  namaBaru(i)+' | '+item.asli.replace(/\.[^.]+$/,'')+' | pajangan/'+rak.folder+'/'+namaBaru(i)+'.jpg'
- ).join('\n');
- document.getElementById('status').textContent=antrean.length?
-  antrean.length+' Pajangan dalam antrean Rak '+rak.nama+'.':
-  'Belum ada antrean.';
- document.getElementById('unduh-zip').disabled=!antrean.length;
- document.getElementById('salin-referensi').disabled=!antrean.length;
- document.getElementById('publish').disabled=!antrean.length;
- document.getElementById('hapus-semua').disabled=!antrean.length;
-}
-document.getElementById('salin-referensi').addEventListener('click',async()=>{
- await navigator.clipboard.writeText(document.getElementById('referensi').value);
- document.getElementById('status').textContent='Referensi tersalin.';
-});
-// ZIP sederhana tanpa kompresi, cukup untuk cadangan antrean
-const tabelCrc=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
-function crc32(bytes){let c=0xFFFFFFFF;for(const b of bytes)c=tabelCrc[(c^b)&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
-async function buatZip(isi){
- const enc=new TextEncoder();const bagian=[];const pusat=[];let offset=0;
- for(const f of isi){
-  const nama=enc.encode(f.nama);const data=new Uint8Array(await f.blob.arrayBuffer());
-  const crc=crc32(data);
-  const kepala=new DataView(new ArrayBuffer(30));
-  kepala.setUint32(0,0x04034b50,true);kepala.setUint16(4,20,true);
-  kepala.setUint32(14,crc,true);kepala.setUint32(18,data.length,true);kepala.setUint32(22,data.length,true);
-  kepala.setUint16(26,nama.length,true);
-  bagian.push(new Uint8Array(kepala.buffer),nama,data);
-  const tengah=new DataView(new ArrayBuffer(46));
-  tengah.setUint32(0,0x02014b50,true);tengah.setUint16(4,20,true);tengah.setUint16(6,20,true);
-  tengah.setUint32(16,crc,true);tengah.setUint32(20,data.length,true);tengah.setUint32(24,data.length,true);
-  tengah.setUint16(28,nama.length,true);tengah.setUint32(42,offset,true);
-  pusat.push(new Uint8Array(tengah.buffer),nama);
-  offset+=30+nama.length+data.length;
- }
- const ukuranPusat=pusat.reduce((a,b)=>a+b.length,0);
- const akhir=new DataView(new ArrayBuffer(22));
- akhir.setUint32(0,0x06054b50,true);
- akhir.setUint16(8,isi.length,true);akhir.setUint16(10,isi.length,true);
- akhir.setUint32(12,ukuranPusat,true);akhir.setUint32(16,offset,true);
- return new Blob([...bagian,...pusat,new Uint8Array(akhir.buffer)],{type:'application/zip'});
-}
-document.getElementById('unduh-zip').addEventListener('click',async()=>{
- const rak=RAK[Number(pilihRak.value)];const isi=[];
- for(let i=0;i<antrean.length;i++){
-  isi.push({nama:rak.folder+'/'+namaBaru(i)+'.jpg',blob:await blobSiap(antrean[i].penuh,i)});
-  isi.push({nama:rak.folder+'/'+namaBaru(i)+'-kecil.jpg',blob:await blobSiap(antrean[i].kecil,i)});
- }
- isi.push({nama:rak.folder+'/referensi.txt',blob:new Blob([document.getElementById('referensi').value],{type:'text/plain'})});
- const zip=await buatZip(isi);
- const a=document.createElement('a');
- a.href=URL.createObjectURL(zip);a.download=rak.folder+'.zip';a.click();
-});
-
-function blobKeBase64(blob){
- return new Promise(selesai=>{
-  const pembaca=new FileReader();
-  pembaca.onload=()=>selesai(String(pembaca.result).split(',')[1]);
-  pembaca.readAsDataURL(blob);
- });
-}
-async function jalankanPublish(){
- const kunci=kunciCMS;
- const status=document.getElementById('status');
- const putaran=document.getElementById('putaran');
- const tombol=document.getElementById('publish');
- if(!kunci){status.textContent='CMS masih terkunci.';return;}
- const rak=RAK[Number(pilihRak.value)];
- const barisReferensi=document.getElementById('referensi').value.split('\n');
- tombol.disabled=true;putaran.classList.add('jalan');
- let beres=0;const gagal=[];
- for(let i=0;i<antrean.length;i++){
-  status.textContent='Publish '+(i+1)+' dari '+antrean.length+': '+namaBaru(i)+'...';
-  try{
-   const r=await fetch('https://srp-pintu-unduh.adzentech.workers.dev/publish',{
-    method:'POST',
-    headers:{'Content-Type':'application/json','X-CMS-Kunci':kunci},
-    body:JSON.stringify({kodeRak:rak.kode,
-     berkas:[{nama:namaBaru(i),
-      penuhBase64:await blobKeBase64(await blobSiap(antrean[i].penuh,i)),
-      kecilBase64:await blobKeBase64(await blobSiap(antrean[i].kecil,i))}],
-     referensi:barisReferensi[i]||''})
-   });
-   const hasil=await r.json();
-   if(!r.ok)throw new Error(hasil.pesan||('HTTP '+r.status));
-   const laporanBerkas=hasil.laporan.find(x=>x.nama===namaBaru(i));
-   if(laporanBerkas&&laporanBerkas.ok)beres++;
-   else gagal.push(namaBaru(i)+' '+(laporanBerkas?laporanBerkas.pesan||'':''));
-  }catch(e){
-   gagal.push(namaBaru(i)+' '+e.message);
-   if(String(e.message).includes('Kata sandi'))break;
-  }
- }
- putaran.classList.remove('jalan');tombol.disabled=false;
- status.textContent='Publish selesai: '+beres+' beres'+
-  (gagal.length?', '+gagal.length+' gagal: '+gagal.join(' · '):', semua beres.');
- if(beres){
-  try{
-   const hasilSinkron=await sinkronDaftar();
-   status.textContent+=' Daftar tersinkron, '+hasilSinkron.total+' Pajangan tampil.';
-  }catch(e){status.textContent+=' Sinkron daftar gagal: '+e.message;}
-  muatLaporan();
- }
-}
-document.getElementById('publish').addEventListener('click',()=>{
- const rak=RAK[Number(pilihRak.value)];
- document.getElementById('konfirmasi-rak').textContent=rak.nama+' ('+rak.kode+')';
- document.getElementById('konfirmasi-isi').textContent=
-  antrean.length+' gambar, '+namaBaru(0)+' sampai '+namaBaru(antrean.length-1)+'.';
- document.getElementById('lapis-konfirmasi').classList.add('tampil');
-});
-document.getElementById('konfirmasi-batal').addEventListener('click',()=>{
- document.getElementById('lapis-konfirmasi').classList.remove('tampil');
-});
-document.getElementById('konfirmasi-ya').addEventListener('click',()=>{
- document.getElementById('lapis-konfirmasi').classList.remove('tampil');
- jalankanPublish();
-});
-document.getElementById('hapus-semua').addEventListener('click',()=>{
- antrean.forEach(item=>URL.revokeObjectURL(item.url));
- antrean=[];gambarUlang();
- document.getElementById('status').textContent='Antrean dikosongkan.';
-});
-
-function masalahRak(d){
- const masalah=[];
- const maks=d.penuh.length?Math.max(...d.penuh):0;
- for(let n=1;n<=maks;n++)if(!d.penuh.includes(n))masalah.push('lubang '+n);
- d.kecil.forEach(n=>{if(!d.penuh.includes(n))masalah.push('kecil tanpa penuh '+n);});
- d.penuh.forEach(n=>{
-  if(!d.kecil.includes(n))masalah.push('penuh tanpa kecil '+n);
-  if(!d.referensi.includes(n))masalah.push('tanpa referensi '+n);
-  if(!d.tampil.includes(n))masalah.push('belum tampil '+n);
- });
- [...new Set(d.referensi)].forEach(n=>{if(!d.penuh.includes(n))masalah.push('referensi yatim '+n);});
- if(d.referensi.length!==new Set(d.referensi).size)masalah.push('referensi dobel');
- return masalah;
-}
-function gambarDashboard(){
- const grid=document.getElementById('grid-rak');grid.innerHTML='';
- RAK.forEach((rak,i)=>{
-  const d=laporanRak[rak.kode]||{penuh:[],kecil:[],referensi:[],tampil:[]};
-  const maks=d.penuh.length?Math.max(...d.penuh):0;
-  const masalah=masalahRak(d);
-  const kartu=document.createElement('button');kartu.type='button';kartu.className='kartu-rak';
-  kartu.innerHTML='<div class="nama-rak">'+rak.nama+' ('+rak.kode+')</div>'+
-   '<div class="isi-rak">'+d.penuh.length+' Pajangan · terakhir '+
-   (maks?rak.kode+'-'+String(maks).padStart(2,'0'):'belum ada')+
-   ' · berikutnya '+rak.kode+'-'+String(maks+1).padStart(2,'0')+'<br>'+
-   (masalah.length?'<span class="masalah">'+masalah.length+' masalah: '+masalah.slice(0,4).join(', ')+'</span>'
-    :'<span class="aman">sinkron</span>')+'</div>';
-  kartu.addEventListener('click',()=>{
-   pilihRak.value=i;
-   document.getElementById('nomor').value=maks+1;
-   gambarUlang();
-   document.getElementById('status').textContent='Rak '+rak.nama+', nomor mulai '+(maks+1)+'.';
-  });
+DINDING.forEach(d=>{
+ const bagian=document.createElement('section');bagian.className='dinding';
+ bagian.innerHTML='<h2><img src="aset/icon-dinding-srp.png" alt="">'+d.nama+'</h2>';
+ const grid=document.createElement('div');grid.className='grid';
+ d.rak.forEach(s=>{
+  const kartu=document.createElement('button');
+  kartu.type='button';kartu.className='card';kartu.setAttribute('aria-expanded','false');
+  kartu.innerHTML='<span class="penanda"><img src="aset/icon-rak-srp.png" alt="">RAK</span><h3>'+namaBersih(s)+'</h3><p>'+s.isi+'</p><p class="kelengkapan">Kelengkapan: '+s.alat+'</p>'+
+   '<div class="meta"><span><strong>'+s.pajangan.length+' Pajangan</strong></span></div>';
+  kartu.addEventListener('click',()=>bukaRak(s,kartu));
   grid.appendChild(kartu);
  });
+ bagian.appendChild(grid);wadah.appendChild(bagian);
+});
+// Pencarian, filter Dinding, galeri semua Pajangan
+const semuaPajangan=[];
+DINDING.forEach(d=>d.rak.forEach(s=>s.pajangan.forEach(p=>semuaPajangan.push({p:p,rak:s,dinding:d.nama}))));
+function kartuPajangan(item){
+ return '<button type="button" class="pajangan" data-nama="'+item.p.nama+'"><span class="penanda"><img src="aset/icon-pajangan-tongkat-srp.png" alt="">PAJANGAN</span>'+
+  '<img src="'+item.p.kecil+'" alt="Pratinjau '+item.p.nama+'" loading="lazy"><span>'+item.p.nama+' ⬇</span>'+
+  '<small>'+item.rak.nama+'</small></button>';
 }
-async function muatLaporan(){
- const r=await fetch('https://srp-pintu-unduh.adzentech.workers.dev/laporan',{
-  method:'POST',headers:{'X-CMS-Kunci':kunciCMS}});
- const hasil=await r.json();
- if(!r.ok)throw new Error(hasil.pesan||('HTTP '+r.status));
- laporanRak=hasil.rak;gambarDashboard();
+function pasangKlikPajangan(wadahEl){
+ const tombol=[...wadahEl.querySelectorAll('.pajangan')];
+ const daftar=tombol.map(b=>semuaPajangan.find(x=>x.p.nama===b.dataset.nama).p);
+ tombol.forEach((b,i)=>b.addEventListener('click',()=>bukaPratinjau(daftar,i)));
 }
 
-async function sinkronDaftar(){
- const r=await fetch('https://srp-pintu-unduh.adzentech.workers.dev/sinkron-daftar',{
-  method:'POST',headers:{'X-CMS-Kunci':kunciCMS}});
- const hasil=await r.json();
- if(!r.ok)throw new Error(hasil.pesan||('HTTP '+r.status));
- return hasil;
-}
-document.getElementById('sinkron-daftar').addEventListener('click',async()=>{
- const status=document.getElementById('status');
- status.textContent='Menyinkronkan daftar Pajangan dari repo...';
- try{
-  const hasil=await sinkronDaftar();
-  await muatLaporan();
-  status.textContent='Daftar tersinkron: '+hasil.total+' Pajangan tampil di etalase.';
- }catch(e){status.textContent='Sinkron daftar gagal: '+e.message;}
+const petaReferensi={};
+fetch('referensi-pajangan.txt?t='+Date.now()).then(r=>r.ok?r.text():'').then(teks=>{
+ teks.split(/\r?\n/).forEach(baris=>{
+  const kolom=baris.split('|').map(s=>s.trim());
+  if(kolom.length<2||!kolom[0])return;
+  const kata=kolom[1].toLowerCase().replace(/[_-]+/g,' ')
+   .split(/\s+/).filter(k=>k&&!/^[0-9]+$/.test(k)&&!/^[0-9a-f]{8}$/.test(k))
+   .join(' ');
+  if(kata)petaReferensi[kolom[0].toUpperCase()]=kata;
+ });
+}).catch(()=>{});
+const kotakCari=document.getElementById('cari-pajangan');
+const hasilCari=document.getElementById('hasil-cari');
+kotakCari.addEventListener('input',()=>{
+ const q=kotakCari.value.trim().toLowerCase();
+ if(!q){hasilCari.hidden=true;return;}
+ const hasil=semuaPajangan.filter(x=>x.p.nama.toLowerCase().includes(q)||x.rak.nama.toLowerCase().includes(q)||x.dinding.toLowerCase().includes(q)||(petaReferensi[x.p.nama.toUpperCase()]||'').includes(q));
+ hasilCari.hidden=false;
+ hasilCari.innerHTML='<h3>Hasil pencarian</h3><p>'+hasil.length+' Pajangan</p>'+
+  (hasil.length?'<div class="daftar-pajangan">'+hasil.map(kartuPajangan).join('')+'</div>':'');
+ pasangKlikPajangan(hasilCari);
 });
-document.getElementById('segarkan').addEventListener('click',async()=>{
- try{await muatLaporan();document.getElementById('status').textContent='Laporan disegarkan.';}
- catch(e){document.getElementById('status').textContent='Gagal memuat laporan: '+e.message;}
+const filterEl=document.getElementById('filter-dinding');
+['Semua'].concat(DINDING.map(d=>d.nama.replace(/^Dinding /,''))).forEach((nama,i)=>{
+ const b=document.createElement('button');b.type='button';b.textContent=nama;
+ b.setAttribute('aria-pressed',i===0?'true':'false');
+ b.addEventListener('click',()=>{
+  filterEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  document.querySelectorAll('#daftar-dinding .dinding').forEach((sec,j)=>{
+   sec.style.display=(i===0||j===i-1)?'':'none';
+  });
+ });
+ filterEl.appendChild(b);
 });
-pilihRak.addEventListener('change',()=>{
- if(laporanRak){
-  const rak=RAK[Number(pilihRak.value)];
-  const d=laporanRak[rak.kode];
-  if(d)document.getElementById('nomor').value=(d.penuh.length?Math.max(...d.penuh):0)+1;
+const tombolSemua=document.getElementById('tombol-semua');
+const galeriSemua=document.getElementById('galeri-semua');
+const tampilanRak=document.getElementById('tampilan-rak');
+tombolSemua.addEventListener('click',()=>{
+ const buka=galeriSemua.hidden;
+ galeriSemua.hidden=!buka;
+ tampilanRak.style.display=buka?'none':'';
+ tombolSemua.textContent=buka?'Kembali ke Rak':'Lihat Semua Pajangan';
+ if(buka){
+  galeriSemua.innerHTML='<h3>Semua Pajangan</h3><p>'+semuaPajangan.length+' Pajangan</p>'+
+   '<div class="daftar-pajangan">'+semuaPajangan.map(kartuPajangan).join('')+'</div>';
+  pasangKlikPajangan(galeriSemua);
+  galeriSemua.scrollIntoView({behavior:'smooth',block:'start'});
  }
 });
-async function bukaCMS(){
- const pesan=document.getElementById('pesan-gerbang');
- kunciCMS=document.getElementById('kunci').value;
- if(!kunciCMS){pesan.textContent='Isi password dulu.';return;}
- pesan.textContent='Memeriksa password dan mengambil laporan repo...';
- try{
-  await muatLaporan();
-  document.getElementById('gerbang').style.display='none';
-  document.getElementById('dashboard').classList.add('tampil');
-  document.getElementById('ruang-kerja').classList.remove('pasif');
-  const rak=RAK[Number(pilihRak.value)];
-  const d=laporanRak[rak.kode];
-  if(d)document.getElementById('nomor').value=(d.penuh.length?Math.max(...d.penuh):0)+1;
-  gambarUlang();
-  document.getElementById('status').textContent='CMS terbuka. Dashboard sinkron tampil.';
- }catch(e){
-  kunciCMS='';pesan.textContent=e.message;
- }
+
 }
-document.getElementById('buka-cms').addEventListener('click',bukaCMS);
-document.getElementById('kunci').addEventListener('keydown',e=>{if(e.key==='Enter')bukaCMS();});
-gambarUlang();
+(function(){var s=document.createElement("script");s.src="daftar-pajangan.js?t="+Date.now();s.onload=mulai;s.onerror=mulai;document.head.appendChild(s);})();
 </script>
+  <div class="wrap glosarium-judul"><h2>Istilah dalam SRP</h2></div>
+  <div class="wrap glosarium-ikon">
+<div><img src="aset/icon-dinding-srp.png" alt=""><span><strong>Dinding</strong><br>Kelompok besar susunan Pajangan</span></div>
+<div><img src="aset/icon-rak-srp.png" alt=""><span><strong>Rak</strong><br>Seri di dalam Dinding</span></div>
+<div><img src="aset/icon-pajangan-tongkat-srp.png" alt=""><span><strong>Pajangan</strong><br>Gambar atau video yang dipajang.</span></div>
+</div>
+  <footer>
+    <div class="wrap footer-grid">
+      <div class="footer-kiri">
+        <p><a href="https://www.whatsapp.com/channel/0029Vb93MmmI7BeBgyVbtM0p">Ikuti Saluran WhatsApp SRP</a></p>
+        <p>Kontak: <a href="mailto:admin@surabayarp.my.id">admin@surabayarp.my.id</a></p>
+      </div>
+      <div class="footer-tengah">
+        <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
+        <p>@adzendin · Version 1.1.10</p>
+      </div>
+      <div></div>
+    </div>
+  </footer>
 </body>
 </html>
-<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.4.0 -->
