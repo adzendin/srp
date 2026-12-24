@@ -66,3 +66,4 @@ RHP-21 | Girl_running_with_message_abe8a7c5 | pajangan/hari-pahlawan/RHP-21.jpg
 RHP-22 | Girl_saluting_in_scout_uniform_d3157179 | pajangan/hari-pahlawan/RHP-22.jpg
 RHP-23 | Girl_sharing_bread_with_friend_06d0c354 | pajangan/hari-pahlawan/RHP-23.jpg
 RHP-24 | Girl_sharing_crayons_with_friend_2ea325d0 | pajangan/hari-pahlawan/RHP-24.jpg
+RHP-25 | Girl_sharing_food_bekal_6f9622fb | pajangan/hari-pahlawan/RHP-25.jpg
