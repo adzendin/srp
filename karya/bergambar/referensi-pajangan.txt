@@ -87,3 +87,4 @@ RHP-42 | Anak_merawat_tanaman_bunga_f8584f24 | pajangan/hari-pahlawan/RHP-42.jpg
 RHP-43 | Anak_perempuan_berbagi_bekal_roti_b35604b8 | pajangan/hari-pahlawan/RHP-43.jpg
 RHP-44 | Anak_perempuan_hormat_bendera_c7cf0cf3 | pajangan/hari-pahlawan/RHP-44.jpg
 RHP-45 | Anak_perempuan_membawa_radio_per…_663597de | pajangan/hari-pahlawan/RHP-45.jpg
+RHP-46 | Anak_perempuan_memberi_kartu_guru_b08bb348 | pajangan/hari-pahlawan/RHP-46.jpg
