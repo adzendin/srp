@@ -46,3 +46,4 @@ RKMH-02 | Anak_laki-laki_melukis_pahlawan_a2acb317 | pajangan/km-karya-mewarnai-
 RHP-02 | Anak_laki-laki_melukis_pahlawan_a2acb317 | pajangan/hari-pahlawan/RHP-02.jpg
 RHP-03 | Child_kissing_teacher_hand_4a4aabc9 | pajangan/hari-pahlawan/RHP-03.jpg
 RHP-04 | Girl_climbing_flag_pole_1bd6c9cd | pajangan/hari-pahlawan/RHP-04.jpg
+RHP-05 | Girl_dancing_for_teachers_532ed119 | pajangan/hari-pahlawan/RHP-05.jpg
