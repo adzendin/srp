@@ -92,3 +92,4 @@ RHP-47 | Anak_perempuan_membuat_layangan_…_2512ffe7 | pajangan/hari-pahlawan/R
 RHP-48 | Anak_perempuan_menanam_pohon_79439f29 | pajangan/hari-pahlawan/RHP-48.jpg
 RHP-49 | Anak_perempuan_menanam_pohon_963132fe | pajangan/hari-pahlawan/RHP-49.jpg
 RHP-50 | Anak_perempuan_menuntun_nenek_39ae7660 | pajangan/hari-pahlawan/RHP-50.jpg
+RHP-51 | Anak_perempuan_menyapu_daun_kering_e1d06c0b | pajangan/hari-pahlawan/RHP-51.jpg
