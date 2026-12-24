@@ -234,6 +234,9 @@ const DINDING=[
   {nama:"Rak Hari Guru",isi:"Gambar bertema Hari Guru untuk digunting dan ditempel. Bermanfaat untuk mengenal peran pengajar dan mengungkapkan terima kasih lewat karya.",alat:"Gunting, Lem Stik, Kertas",pajangan:[]},
   {nama:"Rak Hari Ibu",isi:"Gambar bertema Hari Ibu untuk digunting dan ditempel. Bermanfaat untuk mengungkapkan sayang dan terima kasih lewat karya buatan sendiri.",alat:"Gunting, Lem Stik, Kertas",pajangan:[]},
   {nama:"Rak Ramadan",isi:"Gambar bertema Ramadan untuk digunting dan ditempel. Bermanfaat untuk mengenal kegiatan dan suasana bulan Ramadan.",alat:"Gunting, Lem Stik, Kertas",pajangan:[]}
+ ]},
+ {nama:"Dinding Lain-Lain",rak:[
+  {nama:"Rak Lain-Lain",isi:"Kumpulan karya campuran yang belum tertata ke dalam Rak utama. Isinya beragam dan belum berkelompok menurut tema.",alat:"",pajangan:[]}
  ]}
 ];
 DINDING.forEach(d=>d.rak.forEach(s=>{
@@ -284,7 +287,7 @@ function bukaRak(s,kartu){
  if(sudah){galeri.hidden=true;return;}
  kartu.setAttribute('aria-expanded','true');
  galeri.hidden=false;
- let isi='<span class="penanda"><img src="aset/icon-rak-srp.png" alt="">RAK</span><h3>'+namaBersih(s)+'</h3><p>'+s.isi+'</p><p class="kelengkapan">Kelengkapan: '+s.alat+'</p><p>'+s.pajangan.length+' Pajangan</p>';
+ let isi='<span class="penanda"><img src="aset/icon-rak-srp.png" alt="">RAK</span><h3>'+namaBersih(s)+'</h3><p>'+s.isi+'</p>'+(s.alat?'<p class="kelengkapan">Kelengkapan: '+s.alat+'</p>':'')+'<p>'+s.pajangan.length+' Pajangan</p>';
  if(s.pajangan.length){
   isi+='<div class="daftar-pajangan">'+s.pajangan.map((p,i)=>
    '<button type="button" class="pajangan" data-i="'+i+'"><span class="penanda"><img src="aset/icon-pajangan-tongkat-srp.png" alt="">PAJANGAN</span><img src="'+p.kecil+'" alt="Pratinjau '+p.nama+'" loading="lazy"><span>'+p.nama+'</span></button>').join('')+'</div>';
@@ -300,7 +303,7 @@ DINDING.forEach(d=>{
  d.rak.forEach(s=>{
   const kartu=document.createElement('button');
   kartu.type='button';kartu.className='card';kartu.setAttribute('aria-expanded','false');
-  kartu.innerHTML='<span class="penanda"><img src="aset/icon-rak-srp.png" alt="">RAK</span><h3>'+namaBersih(s)+'</h3><p>'+s.isi+'</p><p class="kelengkapan">Kelengkapan: '+s.alat+'</p>'+
+  kartu.innerHTML='<span class="penanda"><img src="aset/icon-rak-srp.png" alt="">RAK</span><h3>'+namaBersih(s)+'</h3><p>'+s.isi+'</p>'+(s.alat?'<p class="kelengkapan">Kelengkapan: '+s.alat+'</p>':'')+''+
    '<div class="meta"><span><strong>'+s.pajangan.length+' Pajangan</strong></span></div>';
   kartu.addEventListener('click',()=>bukaRak(s,kartu));
   grid.appendChild(kartu);
@@ -389,7 +392,7 @@ tombolSemua.addEventListener('click',()=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 1.1.10</p>
+        <p>@adzendin · Version 1.1.11</p>
       </div>
       <div></div>
     </div>
