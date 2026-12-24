@@ -169,7 +169,24 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 .srp-skip{position:absolute;left:-9999px;top:auto}.srp-skip:focus{left:12px;top:12px;z-index:10001;background:white;padding:10px;border-radius:8px}
 @media(max-width:760px){.srp-header-inner{padding:10px 14px;flex-wrap:wrap}.srp-brand-mark{width:40px;height:40px}.srp-brand-copy{font-size:11px}.srp-brand-copy small{font-size:9px}.srp-menu-toggle{display:inline-flex}.srp-nav{display:none;width:100%;padding:8px 0 3px;align-items:stretch;flex-direction:column;gap:3px}.srp-nav.is-open{display:flex}.srp-nav a{border-radius:10px;padding:11px 13px;background:rgba(23,42,67,.045)}.srp-nav a.srp-nav-contact{background:var(--srp-red)}.srp-breadcrumb-wrap{padding:0 14px 9px}}
 @media(prefers-reduced-motion:reduce){.srp-nav a{transition:none}}
-</style></head>
+</style><style>
+/* SRP 1.2.2: header HP satu baris, cari menempel, tombol ke atas */
+@media(max-width:760px){
+ .srp-header-inner{flex-wrap:nowrap;padding:8px 14px}
+ .srp-brand-mark{width:36px;height:36px}
+ .srp-brand-copy{font-size:10px}
+ .srp-brand-copy small{font-size:8px;margin-top:2px}
+ .srp-menu-toggle{flex:none;padding:8px 11px}
+ .srp-breadcrumb-wrap{display:none}
+ .srp-nav{position:absolute;top:100%;left:0;right:0;background:rgba(245,240,230,.98);padding:8px 14px 12px;box-shadow:0 12px 22px rgba(23,42,67,.12)}
+ .srp-site-header{position:sticky}
+}
+.alat-cari{position:sticky;top:76px;z-index:900;background:var(--paper);padding:10px 0}
+@media(max-width:760px){.alat-cari{top:54px}}
+#tombol-ke-atas{position:fixed;right:16px;bottom:18px;z-index:9998;width:52px;height:52px;border:0;border-radius:50%;background:var(--navy);color:#fff;font-size:1.35rem;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);display:none}
+#tombol-ke-atas.tampil{display:block}
+</style>
+</head>
 <body><a class="srp-skip" href="#srp-main-content">Lewati navigasi</a>
 <header class="srp-site-header" id="srp-site-header"><div class="srp-header-inner">
 <a class="srp-brand" href="/" aria-label="Surabaya Rumah Pahlawan — Beranda utama"><img class="srp-brand-mark" src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span class="srp-brand-copy">SURABAYA RUMAH PAHLAWAN<small>DARI SURABAYA, BERKARYA UNTUK INDONESIA</small></span></a>
@@ -184,7 +201,7 @@ document.addEventListener('DOMContentLoaded',function(){const main=document.quer
   <main class="wrap">
     <p class="eyebrow">Ruang Edukasi Visual SRP</p>
     <h1>Karya Edukasi Bergambar</h1>
-    <p class="lead animasi-kalimat">Karya Bergambar SRP adalah koleksi karya visual dalam berbagai seri, dari gambar edukatif hingga gagasan desain ruang. Galeri beserta berkas unduhannya dibuka secara bertahap.</p>
+    <p class="lead animasi-kalimat">Karya Bergambar SRP adalah koleksi Pajangan, karya visual dalam berbagai seri, dari gambar edukatif hingga gagasan desain ruang. Tiap Pajangan dapat dilihat pratinjaunya dan diunduh berkasnya secara gratis.</p>
 
     <div class="alat-cari">
       <input type="search" id="cari-pajangan" placeholder="Cari Pajangan" aria-label="Cari Pajangan">
@@ -210,6 +227,7 @@ document.addEventListener('DOMContentLoaded',function(){const main=document.quer
 
     <div class="status">Setiap Pajangan dapat dimanfaatkan gratis, 0 rupiah, dengan pratinjau untuk dilihat dan berkas ukuran penuh untuk diunduh.</div>
   </main>
+<button type="button" id="tombol-ke-atas" aria-label="Kembali ke atas">\u2191</button>
 
 <div id="pratinjau-melayang" hidden role="dialog" aria-label="Pratinjau Pajangan">
 <button type="button" class="pm-tutup" id="pm-tutup" aria-label="Tutup">×</button>
@@ -285,7 +303,7 @@ function catat(jenis,p,produk){
  try{fetch('https://unduh.surabayarp.my.id/catatan',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
   body:JSON.stringify({jenis:jenis,pengunjung:idPengunjung(),kode:p?p.nama:'',rak:p?p.rakId:'',produk:produk||''})}).catch(()=>{});}catch(e){}
 }
-(function(){const hari=new Date().toISOString().slice(0,10);
+(function(){const hari=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(new Date());
  if(localStorage.getItem('srp-kunjung')!==hari){localStorage.setItem('srp-kunjung',hari);catat('kunjung',null,'');}})();
 
 let pmDaftar=[],pmIndeks=0;
@@ -444,10 +462,18 @@ tombolSemua.addEventListener('click',()=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 1.2.0</p>
+        <p>@adzendin · Version 1.2.2</p>
       </div>
       <div></div>
     </div>
   </footer>
+<script>
+(function(){var b=document.getElementById('tombol-ke-atas');if(!b)return;
+ function periksa(){b.classList.toggle('tampil',window.scrollY>600);}
+ window.addEventListener('scroll',periksa,{passive:true});periksa();
+ b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});
+  var c=document.getElementById('cari-pajangan');if(c)setTimeout(function(){c.focus({preventScroll:true});},450);});
+})();
+</script>
 </body>
 </html>
