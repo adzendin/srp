@@ -37,7 +37,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 <body>
 <header>
 <h1>CMS Pajangan SRP</h1>
-<p>Ruang kerja satu pintu. Tahap 1: antrean borongan, rename, kompres, referensi.</p>
+<p>Ruang kerja satu pintu. Antrean borongan, rename, kompres, referensi, publish berkunci.</p>
 </header>
 <main>
 <section class="panel">
@@ -68,7 +68,8 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 <div class="aksi">
 <button type="button" class="tombol-emas" id="unduh-zip" disabled>Unduh Zip Antrean</button>
 <button type="button" class="tombol-utama" id="salin-referensi" disabled>Salin Referensi</button>
-<button type="button" id="publish" disabled title="Menyusul tahap 2 dan 3">Publish (menyusul)</button>
+<input type="password" id="kunci" placeholder="Kata sandi CMS" autocomplete="current-password" style="padding:12px;border:1px solid var(--line);border-radius:999px;font:inherit">
+<button type="button" class="tombol-utama" id="publish" disabled>Publish</button>
 </div>
 </section>
 </main>
@@ -158,6 +159,7 @@ function gambarUlang(){
   'Belum ada antrean.';
  document.getElementById('unduh-zip').disabled=!antrean.length;
  document.getElementById('salin-referensi').disabled=!antrean.length;
+ document.getElementById('publish').disabled=!antrean.length;
 }
 document.getElementById('salin-referensi').addEventListener('click',async()=>{
  await navigator.clipboard.writeText(document.getElementById('referensi').value);
@@ -201,8 +203,43 @@ document.getElementById('unduh-zip').addEventListener('click',async()=>{
  const a=document.createElement('a');
  a.href=URL.createObjectURL(zip);a.download=rak.folder+'.zip';a.click();
 });
+
+function blobKeBase64(blob){
+ return new Promise(selesai=>{
+  const pembaca=new FileReader();
+  pembaca.onload=()=>selesai(String(pembaca.result).split(',')[1]);
+  pembaca.readAsDataURL(blob);
+ });
+}
+document.getElementById('publish').addEventListener('click',async()=>{
+ const kunci=document.getElementById('kunci').value;
+ const status=document.getElementById('status');
+ if(!kunci){status.textContent='Isi kata sandi CMS dulu.';return;}
+ const rak=RAK[Number(pilihRak.value)];
+ status.textContent='Mengirim publish ke Worker...';
+ const berkas=[];
+ for(let i=0;i<antrean.length;i++){
+  berkas.push({nama:namaBaru(i),
+   penuhBase64:await blobKeBase64(antrean[i].penuh),
+   kecilBase64:await blobKeBase64(antrean[i].kecil)});
+ }
+ try{
+  const r=await fetch('https://srp-pintu-unduh.adzentech.workers.dev/publish',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','X-CMS-Kunci':kunci},
+   body:JSON.stringify({kodeRak:rak.kode,berkas:berkas,
+    referensi:document.getElementById('referensi').value})
+  });
+  const hasil=await r.json();
+  if(!r.ok){status.textContent='Publish gagal: '+(hasil.pesan||r.status);return;}
+  status.textContent='Publish selesai: '+hasil.laporan.map(x=>
+   x.nama+(x.ok?' beres':' GAGAL '+(x.pesan||''))).join(' · ');
+ }catch(e){
+  status.textContent='Publish gagal terhubung ke Worker: '+e.message;
+ }
+});
 gambarUlang();
 </script>
 </body>
 </html>
-<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.0.0 -->
+<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.1.0 -->
