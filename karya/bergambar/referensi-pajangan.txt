@@ -54,3 +54,4 @@ RHP-09 | Girl_helping_younger_sibling_shoes_824759e6 | pajangan/hari-pahlawan/RH
 RHP-10 | Girl_holding_empty_photo_frame_ca058f88 | pajangan/hari-pahlawan/RHP-10.jpg
 RHP-11 | Girl_holding_torch_ceca34a7 | pajangan/hari-pahlawan/RHP-11.jpg
 RHP-12 | Girl_holding_toy_bamboo_spear_facc99b6 | pajangan/hari-pahlawan/RHP-12.jpg
+RHP-13 | Girl_in_costume_using_binoculars_eb290719 | pajangan/hari-pahlawan/RHP-13.jpg
