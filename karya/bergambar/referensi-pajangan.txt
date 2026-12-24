@@ -43,3 +43,4 @@ RAS-38 | Mewarnai_pemandangan_alam_kabut_cd6b0963 | pajangan/alam-sketsa/RAS-38.
 RAS-39 | Mewarnai_pemandangan_bendungan_h | pajangan/alam-sketsa/RAS-39.jpg
 RAS-40 | Mewarnai_pemandangan_goa_hitam_p | pajangan/alam-sketsa/RAS-40.jpg
 RHP-01 | Anak_laki_laki_memegang_bendera_4aafe7fd | pajangan/hari-pahlawan/RHP-01.jpg
+RHP-01 | Anak_laki_laki_memegang_bendera_4aafe7fd | pajangan/hari-pahlawan/RHP-01.jpg
