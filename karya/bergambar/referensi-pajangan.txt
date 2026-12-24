@@ -129,3 +129,4 @@ RHP-84 | Boy_singing_for_teachers_f108e750 | pajangan/hari-pahlawan/RHP-84.jpg
 RHP-85 | Boy_singing_into_microphone_5ac9aadb | pajangan/hari-pahlawan/RHP-85.jpg
 RHP-86 | Boy_singing_into_microphone_29e6f0e4 | pajangan/hari-pahlawan/RHP-86.jpg
 RHP-87 | Boy_throwing_away_trash_7b221114 | pajangan/hari-pahlawan/RHP-87.jpg
+RHP-88 | Boy_throwing_bottle_into_trash_948b4d0f | pajangan/hari-pahlawan/RHP-88.jpg
