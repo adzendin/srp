@@ -78,3 +78,4 @@ RHP-33 | Anak_laki-laki_memberi_makan_kucing_1299ef46 | pajangan/hari-pahlawan/R
 RHP-34 | Anak_laki-laki_membuat_bendera_M…_0ffa962b | pajangan/hari-pahlawan/RHP-34.jpg
 RHP-35 | Anak_laki-laki_mencium_tangan_guru_17a2ef3f | pajangan/hari-pahlawan/RHP-35.jpg
 RHP-36 | Anak_laki-laki_menolong_teman_8c43ec78 | pajangan/hari-pahlawan/RHP-36.jpg
+RHP-37 | Anak_laki-laki_menolong_teman_f8e1cebb | pajangan/hari-pahlawan/RHP-37.jpg
