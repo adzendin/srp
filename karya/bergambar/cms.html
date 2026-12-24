@@ -32,6 +32,13 @@ button:disabled{opacity:.45;cursor:not-allowed}
 textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:monospace;font-size:.85rem}
 .aksi{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 #status{font-weight:700}
+
+body{padding-bottom:92px}
+#bilah-status{position:fixed;left:0;right:0;bottom:0;z-index:999;background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 -4px 18px rgba(0,0,0,.25);font-weight:700}
+#putaran{width:22px;height:22px;flex:0 0 22px;border:3px solid rgba(255,255,255,.35);border-top-color:var(--gold);border-radius:50%;display:none;animation:putar .8s linear infinite}
+#putaran.jalan{display:block}
+@keyframes putar{to{transform:rotate(360deg)}}
+#status{margin:0}
 </style>
 </head>
 <body>
@@ -58,7 +65,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 <strong>Seret gambar ke sini</strong><br>atau klik untuk memilih berkas borongan
 <input type="file" id="berkas" accept="image/*" multiple hidden>
 </div>
-<p id="status">Belum ada antrean.</p>
+
 <div id="antrean"></div>
 </section>
 
@@ -73,6 +80,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 </div>
 </section>
 </main>
+<div id="bilah-status"><div id="putaran"></div><p id="status">Belum ada antrean.</p></div>
 
 <script>
 const RAK=[
@@ -214,32 +222,42 @@ function blobKeBase64(blob){
 document.getElementById('publish').addEventListener('click',async()=>{
  const kunci=document.getElementById('kunci').value;
  const status=document.getElementById('status');
+ const putaran=document.getElementById('putaran');
+ const tombol=document.getElementById('publish');
  if(!kunci){status.textContent='Isi kata sandi CMS dulu.';return;}
  const rak=RAK[Number(pilihRak.value)];
- status.textContent='Mengirim publish ke Worker...';
- const berkas=[];
+ const barisReferensi=document.getElementById('referensi').value.split('
+');
+ tombol.disabled=true;putaran.classList.add('jalan');
+ let beres=0;const gagal=[];
  for(let i=0;i<antrean.length;i++){
-  berkas.push({nama:namaBaru(i),
-   penuhBase64:await blobKeBase64(antrean[i].penuh),
-   kecilBase64:await blobKeBase64(antrean[i].kecil)});
+  status.textContent='Publish '+(i+1)+' dari '+antrean.length+': '+namaBaru(i)+'...';
+  try{
+   const r=await fetch('https://srp-pintu-unduh.adzentech.workers.dev/publish',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','X-CMS-Kunci':kunci},
+    body:JSON.stringify({kodeRak:rak.kode,
+     berkas:[{nama:namaBaru(i),
+      penuhBase64:await blobKeBase64(antrean[i].penuh),
+      kecilBase64:await blobKeBase64(antrean[i].kecil)}],
+     referensi:barisReferensi[i]||''})
+   });
+   const hasil=await r.json();
+   if(!r.ok)throw new Error(hasil.pesan||('HTTP '+r.status));
+   const laporanBerkas=hasil.laporan.find(x=>x.nama===namaBaru(i));
+   if(laporanBerkas&&laporanBerkas.ok)beres++;
+   else gagal.push(namaBaru(i)+' '+(laporanBerkas?laporanBerkas.pesan||'':''));
+  }catch(e){
+   gagal.push(namaBaru(i)+' '+e.message);
+   if(String(e.message).includes('Kata sandi'))break;
+  }
  }
- try{
-  const r=await fetch('https://srp-pintu-unduh.adzentech.workers.dev/publish',{
-   method:'POST',
-   headers:{'Content-Type':'application/json','X-CMS-Kunci':kunci},
-   body:JSON.stringify({kodeRak:rak.kode,berkas:berkas,
-    referensi:document.getElementById('referensi').value})
-  });
-  const hasil=await r.json();
-  if(!r.ok){status.textContent='Publish gagal: '+(hasil.pesan||r.status);return;}
-  status.textContent='Publish selesai: '+hasil.laporan.map(x=>
-   x.nama+(x.ok?' beres':' GAGAL '+(x.pesan||''))).join(' · ');
- }catch(e){
-  status.textContent='Publish gagal terhubung ke Worker: '+e.message;
- }
+ putaran.classList.remove('jalan');tombol.disabled=false;
+ status.textContent='Publish selesai: '+beres+' beres'+
+  (gagal.length?', '+gagal.length+' gagal: '+gagal.join(' · '):', semua beres.');
 });
 gambarUlang();
 </script>
 </body>
 </html>
-<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.1.0 -->
+<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.2.0 -->
