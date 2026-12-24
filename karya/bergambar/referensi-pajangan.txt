@@ -59,3 +59,4 @@ RHP-14 | Girl_offering_chair_to_grandmother_6e15f15d | pajangan/hari-pahlawan/RH
 RHP-15 | Girl_planting_small_tree_cf544aee | pajangan/hari-pahlawan/RHP-15.jpg
 RHP-16 | Girl_pushing_cart_5f334ff1 | pajangan/hari-pahlawan/RHP-16.jpg
 RHP-17 | Girl_reading_book_55de293d | pajangan/hari-pahlawan/RHP-17.jpg
+RHP-18 | Girl_reading_book_to_friend_5985a9e3 | pajangan/hari-pahlawan/RHP-18.jpg
