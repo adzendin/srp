@@ -97,3 +97,4 @@ RHP-52 | Anak_TK_berhijab_antre_tertib_dfe01e51 | pajangan/hari-pahlawan/RHP-52.
 RHP-53 | Anak_TK_bernyanyi_dengan_mikrofon_d011937a | pajangan/hari-pahlawan/RHP-53.jpg
 RHP-54 | Anak_TK_memanjat_tiang_bendera_9b5b18f9 | pajangan/hari-pahlawan/RHP-54.jpg
 RHP-55 | Anak_TK_membaca_buku_pahlawan_69fd9390 | pajangan/hari-pahlawan/RHP-55.jpg
+RHP-56 | Anak_TK_membawa_bambu_runcing_80c3d6f0 | pajangan/hari-pahlawan/RHP-56.jpg
