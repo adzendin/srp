@@ -99,3 +99,4 @@ RHP-54 | Anak_TK_memanjat_tiang_bendera_9b5b18f9 | pajangan/hari-pahlawan/RHP-54
 RHP-55 | Anak_TK_membaca_buku_pahlawan_69fd9390 | pajangan/hari-pahlawan/RHP-55.jpg
 RHP-56 | Anak_TK_membawa_bambu_runcing_80c3d6f0 | pajangan/hari-pahlawan/RHP-56.jpg
 RHP-57 | Anak_TK_membawa_bendera_Merah_7cf3bb1d | pajangan/hari-pahlawan/RHP-57.jpg
+RHP-58 | Anak_TK_membawa_buket_bunga_48d83563 | pajangan/hari-pahlawan/RHP-58.jpg
