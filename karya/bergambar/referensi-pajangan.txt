@@ -79,3 +79,4 @@ RHP-34 | Anak_laki-laki_membuat_bendera_M…_0ffa962b | pajangan/hari-pahlawan/R
 RHP-35 | Anak_laki-laki_mencium_tangan_guru_17a2ef3f | pajangan/hari-pahlawan/RHP-35.jpg
 RHP-36 | Anak_laki-laki_menolong_teman_8c43ec78 | pajangan/hari-pahlawan/RHP-36.jpg
 RHP-37 | Anak_laki-laki_menolong_teman_f8e1cebb | pajangan/hari-pahlawan/RHP-37.jpg
+RHP-38 | Anak_laki-laki_menyusun_balok_tugu_96a88698 | pajangan/hari-pahlawan/RHP-38.jpg
