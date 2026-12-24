@@ -117,3 +117,4 @@ RHP-72 | Boy_guarding_baby_in_stroller_43eb71ce | pajangan/hari-pahlawan/RHP-72.
 RHP-73 | Boy_helping_fallen_friend_f7c600d4 | pajangan/hari-pahlawan/RHP-73.jpg
 RHP-74 | Boy_helping_teacher_carry_books_0f89cdc1 | pajangan/hari-pahlawan/RHP-74.jpg
 RHP-75 | Boy_helps_carry_groceries_420b9c90 | pajangan/hari-pahlawan/RHP-75.jpg
+RHP-76 | Boy_holding_first_aid_kit_35b24421 | pajangan/hari-pahlawan/RHP-76.jpg
