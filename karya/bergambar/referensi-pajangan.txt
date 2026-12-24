@@ -72,3 +72,4 @@ RHP-27 | Girl_writing_letter_to_heroes_00a0dbdb | pajangan/hari-pahlawan/RHP-27.
 RHP-28 | Anak_laki_laki_memegang_bendera_4aafe7fd | pajangan/hari-pahlawan/RHP-28.jpg
 RHP-29 | Anak_laki-laki_melukis_pahlawan_a2acb317 | pajangan/hari-pahlawan/RHP-29.jpg
 RHP-30 | Anak_laki-laki_mematikan_keran_air_5cafc2e9 | pajangan/hari-pahlawan/RHP-30.jpg
+RHP-31 | Anak_laki-laki_membawa_bunga_batik_b47db0cb | pajangan/hari-pahlawan/RHP-31.jpg
