@@ -9,9 +9,19 @@
   <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
   <link rel="manifest" href="/manifest.json">
 <title>Karya Edukasi Bergambar | SRP</title>
-  <meta name="description" content="Karya edukasi bergambar SRP: mewarnai dan menebak hewan, buah sayur, benda, kendaraan, alam, profesi, serta warnai gunting tempel untuk anak.">
+  <meta name="description" content="Karya Edukasi Bergambar SRP: lembar mewarnai, menebak, menggunting, dan menempel. Lihat pratinjaunya, unduh gratis, dari Surabaya Rumah Pahlawan untuk Indonesia.">
   <link rel="canonical" href="https://surabayarp.my.id/karya/bergambar/">
-  <meta name="theme-color" content="#17263b">
+  <meta property="og:type" content="website">
+<meta property="og:site_name" content="Surabaya Rumah Pahlawan">
+<meta property="og:title" content="Karya Edukasi Bergambar | SRP">
+<meta property="og:description" content="Karya Edukasi Bergambar SRP: lembar mewarnai, menebak, menggunting, dan menempel. Lihat pratinjaunya, unduh gratis, dari Surabaya Rumah Pahlawan untuk Indonesia.">
+<meta property="og:url" content="https://surabayarp.my.id/karya/bergambar/">
+<meta property="og:image" content="https://surabayarp.my.id/karya/bergambar/aset/icon-pajangan-tongkat-srp.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Karya Edukasi Bergambar | SRP">
+<meta name="twitter:description" content="Karya Edukasi Bergambar SRP: lembar mewarnai, menebak, menggunting, dan menempel. Lihat pratinjaunya, unduh gratis, dari Surabaya Rumah Pahlawan untuk Indonesia.">
+<meta name="twitter:image" content="https://surabayarp.my.id/karya/bergambar/aset/icon-pajangan-tongkat-srp.png">
+<meta name="theme-color" content="#17263b">
   <style>
     :root{--navy:#17263b;--red:#9d4038;--gold:#c69a4b;--paper:#f7f3ea;--ink:#263244;--muted:#667085;--line:#e7dfd1}
     *{box-sizing:border-box}
@@ -93,6 +103,17 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 .pm-tutup{position:absolute;top:14px;right:16px;border:0;background:#fff;color:var(--navy);width:44px;height:44px;border-radius:50%;font-size:1.3rem;font-weight:800;cursor:pointer}
 .pm-nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.92);color:var(--navy);width:46px;height:46px;border-radius:50%;font-size:1.4rem;font-weight:800;cursor:pointer}
 .pm-sebelum{left:12px}.pm-sesudah{right:12px}
+
+.pajangan .penanda{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.pajangan .penanda img{width:auto;height:18px;display:inline-block;margin:0;border-radius:0}
+#pratinjau-melayang{z-index:10000;padding:76px 18px 24px;box-sizing:border-box}
+#pratinjau-melayang img{max-height:60vh}
+.pm-tutup{top:16px;right:16px;width:52px;height:52px;font-size:1.6rem;z-index:2;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.pm-aksi{display:flex;gap:12px;align-items:center;margin-top:6px;flex-wrap:wrap;justify-content:center}
+.pm-tutup-bawah{border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:10px 22px;font:inherit;font-weight:800;cursor:pointer}
+.glosarium-ikon{flex-direction:column;align-items:center;gap:14px;text-align:left}
+.glosarium-ikon div{display:flex;align-items:center;gap:14px;width:min(520px,92vw);max-width:none}
+.glosarium-ikon img{height:54px;width:54px;object-fit:contain;display:block;margin:0;flex:0 0 54px}
 .filter{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 6px}
 .filter button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 15px;font:inherit;font-size:.9rem;font-weight:750;cursor:pointer}
 .filter button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -175,7 +196,7 @@ document.addEventListener('DOMContentLoaded',function(){const main=document.quer
 <button type="button" class="pm-nav pm-sebelum" id="pm-sebelum" aria-label="Sebelumnya">‹</button>
 <img id="pm-gambar" alt="Pratinjau Pajangan">
 <div class="pm-nama" id="pm-nama"></div>
-<a class="tombol-unduh" id="pm-unduh" href="#" download>Unduh</a>
+<div class="pm-aksi"><a class="tombol-unduh" id="pm-unduh" href="#" download>Unduh</a><button type="button" class="pm-tutup-bawah" id="pm-tutup-bawah">Tutup</button></div>
 <button type="button" class="pm-nav pm-sesudah" id="pm-sesudah" aria-label="Sesudahnya">›</button>
 </div>
 <script>
@@ -233,6 +254,7 @@ function bukaPratinjau(daftar,indeks){
 }
 function tutupPratinjau(){pm.hidden=true;document.body.style.overflow='';}
 document.getElementById('pm-tutup').addEventListener('click',tutupPratinjau);
+document.getElementById('pm-tutup-bawah').addEventListener('click',tutupPratinjau);
 pm.addEventListener('click',e=>{if(e.target===pm)tutupPratinjau();});
 document.getElementById('pm-sebelum').addEventListener('click',()=>{pmIndeks=(pmIndeks-1+pmDaftar.length)%pmDaftar.length;pmTampil();});
 document.getElementById('pm-sesudah').addEventListener('click',()=>{pmIndeks=(pmIndeks+1)%pmDaftar.length;pmTampil();});
@@ -345,7 +367,7 @@ tombolSemua.addEventListener('click',()=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 1.1.7</p>
+        <p>@adzendin · Version 1.1.8</p>
       </div>
       <div></div>
     </div>
