@@ -120,3 +120,4 @@ RHP-75 | Boy_helps_carry_groceries_420b9c90 | pajangan/hari-pahlawan/RHP-75.jpg
 RHP-76 | Boy_holding_first_aid_kit_35b24421 | pajangan/hari-pahlawan/RHP-76.jpg
 RHP-77 | Boy_holding_flower_bouquet_df842286 | pajangan/hari-pahlawan/RHP-77.jpg
 RHP-78 | Boy_holding_torch_f9a2d0fb | pajangan/hari-pahlawan/RHP-78.jpg
+RHP-79 | Boy_in_scout_uniform_saluting_8924ec4a | pajangan/hari-pahlawan/RHP-79.jpg
