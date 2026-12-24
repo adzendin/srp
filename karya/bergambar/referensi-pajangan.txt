@@ -53,3 +53,4 @@ RHP-08 | Girl_helping_grandmother_cross_s…_aedff9df | pajangan/hari-pahlawan/R
 RHP-09 | Girl_helping_younger_sibling_shoes_824759e6 | pajangan/hari-pahlawan/RHP-09.jpg
 RHP-10 | Girl_holding_empty_photo_frame_ca058f88 | pajangan/hari-pahlawan/RHP-10.jpg
 RHP-11 | Girl_holding_torch_ceca34a7 | pajangan/hari-pahlawan/RHP-11.jpg
+RHP-12 | Girl_holding_toy_bamboo_spear_facc99b6 | pajangan/hari-pahlawan/RHP-12.jpg
