@@ -75,3 +75,4 @@ RHP-30 | Anak_laki-laki_mematikan_keran_air_5cafc2e9 | pajangan/hari-pahlawan/RH
 RHP-31 | Anak_laki-laki_membawa_bunga_batik_b47db0cb | pajangan/hari-pahlawan/RHP-31.jpg
 RHP-32 | Anak_laki-laki_memberi_kartu_guru_22e9f458 | pajangan/hari-pahlawan/RHP-32.jpg
 RHP-33 | Anak_laki-laki_memberi_makan_kucing_1299ef46 | pajangan/hari-pahlawan/RHP-33.jpg
+RHP-34 | Anak_laki-laki_membuat_bendera_M…_0ffa962b | pajangan/hari-pahlawan/RHP-34.jpg
