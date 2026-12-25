@@ -189,3 +189,4 @@ RWGT-54 | Lebah | pajangan/warnai-gunting-tempel/RWGT-54.jpg
 RWGT-55 | Lumba Lumba | pajangan/warnai-gunting-tempel/RWGT-55.jpg
 RWGT-56 | Mangga | pajangan/warnai-gunting-tempel/RWGT-56.jpg
 RWGT-57 | Merak | pajangan/warnai-gunting-tempel/RWGT-57.jpg
+RWGT-58 | Mercusuar | pajangan/warnai-gunting-tempel/RWGT-58.jpg
