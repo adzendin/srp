@@ -251,3 +251,4 @@ RPC-22 | Ilmuwan Pria | pajangan/profesi-cita-cita/RPC-22.jpg
 RPC-23 | Ilmuwan Wanita | pajangan/profesi-cita-cita/RPC-23.jpg
 RPC-24 | Kasir Pria | pajangan/profesi-cita-cita/RPC-24.jpg
 RPC-25 | Kasir Wanita | pajangan/profesi-cita-cita/RPC-25.jpg
+RPC-26 | Kepala Sekolah Wanita | pajangan/profesi-cita-cita/RPC-26.jpg
