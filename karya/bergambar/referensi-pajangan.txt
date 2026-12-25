@@ -196,3 +196,4 @@ RWGT-61 | Nanas | pajangan/warnai-gunting-tempel/RWGT-61.jpg
 RWGT-62 | Ombak | pajangan/warnai-gunting-tempel/RWGT-62.jpg
 RWGT-63 | Panda | pajangan/warnai-gunting-tempel/RWGT-63.jpg
 RWGT-64 | Paus | pajangan/warnai-gunting-tempel/RWGT-64.jpg
+RWGT-65 | Payung | pajangan/warnai-gunting-tempel/RWGT-65.jpg
