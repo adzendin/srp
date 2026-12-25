@@ -720,6 +720,17 @@ window.DAFTAR_PAJANGAN = {
       kecil: "pajangan/warnai-gunting-tempel/RWGT-94-kecil.jpg",
       penuh: "https://unduh.surabayarp.my.id/RWGT-94.jpg" }
   ],
+  "alam-berwarna": [
+    { nama: "RAB-01",
+      kecil: "pajangan/alam-berwarna/RAB-01-kecil.jpg",
+      penuh: "https://unduh.surabayarp.my.id/RAB-01.jpg" },
+    { nama: "RAB-02",
+      kecil: "pajangan/alam-berwarna/RAB-02-kecil.jpg",
+      penuh: "https://unduh.surabayarp.my.id/RAB-02.jpg" },
+    { nama: "RAB-03",
+      kecil: "pajangan/alam-berwarna/RAB-03-kecil.jpg",
+      penuh: "https://unduh.surabayarp.my.id/RAB-03.jpg" }
+  ],
   "hari-pahlawan": [
     { nama: "RHP-01",
       kecil: "pajangan/hari-pahlawan/RHP-01-kecil.jpg",
