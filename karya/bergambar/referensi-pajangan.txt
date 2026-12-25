@@ -174,3 +174,4 @@ RWGT-39 | Kanguru | pajangan/warnai-gunting-tempel/RWGT-39.jpg
 RWGT-40 | Kapal Selam | pajangan/warnai-gunting-tempel/RWGT-40.jpg
 RWGT-41 | Kelelawar | pajangan/warnai-gunting-tempel/RWGT-41.jpg
 RWGT-42 | Kepiting | pajangan/warnai-gunting-tempel/RWGT-42.jpg
+RWGT-43 | Kereta | pajangan/warnai-gunting-tempel/RWGT-43.jpg
