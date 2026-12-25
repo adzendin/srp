@@ -150,3 +150,4 @@ RWGT-15 | Bulan | pajangan/warnai-gunting-tempel/RWGT-15.jpg
 RWGT-16 | Bunga | pajangan/warnai-gunting-tempel/RWGT-16.jpg
 RWGT-17 | Burung Hantu | pajangan/warnai-gunting-tempel/RWGT-17.jpg
 RWGT-18 | Burung | pajangan/warnai-gunting-tempel/RWGT-18.jpg
+RWGT-19 | Bus | pajangan/warnai-gunting-tempel/RWGT-19.jpg
