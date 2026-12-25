@@ -256,12 +256,3 @@ RPC-27 | Kepala Sekolah | pajangan/profesi-cita-cita/RPC-27.jpg
 RPC-28 | Koki Pria | pajangan/profesi-cita-cita/RPC-28.jpg
 RPC-29 | Koki Wanita | pajangan/profesi-cita-cita/RPC-29.jpg
 RPC-30 | Kondektur Wanita | pajangan/profesi-cita-cita/RPC-30.jpg
-RPC-31 | Masinis Wanita | pajangan/profesi-cita-cita/RPC-31.jpg
-RPC-32 | Masinis | pajangan/profesi-cita-cita/RPC-32.jpg
-RPC-33 | Montir Pria | pajangan/profesi-cita-cita/RPC-33.jpg
-RPC-34 | Montir Wanita | pajangan/profesi-cita-cita/RPC-34.jpg
-RPC-35 | Nahkoda Pria | pajangan/profesi-cita-cita/RPC-35.jpg
-RPC-36 | Nahkoda Wanita | pajangan/profesi-cita-cita/RPC-36.jpg
-RPC-37 | Nelayan Pria | pajangan/profesi-cita-cita/RPC-37.jpg
-RPC-38 | Nelayan Wanita | pajangan/profesi-cita-cita/RPC-38.jpg
-RPC-39 | Pekerja Konstruksi Pria | pajangan/profesi-cita-cita/RPC-39.jpg
