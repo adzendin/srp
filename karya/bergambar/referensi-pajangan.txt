@@ -202,3 +202,4 @@ RWGT-67 | Penguin | pajangan/warnai-gunting-tempel/RWGT-67.jpg
 RWGT-68 | Pepaya | pajangan/warnai-gunting-tempel/RWGT-68.jpg
 RWGT-69 | Perahu | pajangan/warnai-gunting-tempel/RWGT-69.jpg
 RWGT-70 | Pesawat | pajangan/warnai-gunting-tempel/RWGT-70.jpg
+RWGT-71 | Pisang | pajangan/warnai-gunting-tempel/RWGT-71.jpg
