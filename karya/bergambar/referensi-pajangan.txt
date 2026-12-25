@@ -238,3 +238,4 @@ RPC-09 | Dokter Gigi Pria | pajangan/profesi-cita-cita/RPC-09.jpg
 RPC-10 | Dokter Gigi | pajangan/profesi-cita-cita/RPC-10.jpg
 RPC-11 | Dokter Hewan Pria | pajangan/profesi-cita-cita/RPC-11.jpg
 RPC-12 | Dokter Hewan Wanita | pajangan/profesi-cita-cita/RPC-12.jpg
+RPC-13 | Dokter Pria | pajangan/profesi-cita-cita/RPC-13.jpg
