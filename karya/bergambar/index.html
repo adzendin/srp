@@ -170,7 +170,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 @media(max-width:760px){.srp-header-inner{padding:10px 14px;flex-wrap:wrap}.srp-brand-mark{width:40px;height:40px}.srp-brand-copy{font-size:11px}.srp-brand-copy small{font-size:9px}.srp-menu-toggle{display:inline-flex}.srp-nav{display:none;width:100%;padding:8px 0 3px;align-items:stretch;flex-direction:column;gap:3px}.srp-nav.is-open{display:flex}.srp-nav a{border-radius:10px;padding:11px 13px;background:rgba(23,42,67,.045)}.srp-nav a.srp-nav-contact{background:var(--srp-red)}.srp-breadcrumb-wrap{padding:0 14px 9px}}
 @media(prefers-reduced-motion:reduce){.srp-nav a{transition:none}}
 </style><style>
-/* SRP 1.2.3: header HP satu baris, cari menempel, tombol ke atas */
+/* SRP 1.2.4: header HP satu baris, cari menempel, tombol ke atas */
 @media(max-width:760px){
  .srp-header-inner{flex-wrap:nowrap;padding:8px 14px}
  .srp-brand-mark{width:36px;height:36px}
@@ -187,7 +187,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 #tombol-ke-atas.tampil{display:block}
 </style>
 <style>
-/* SRP 1.2.3: panah pratinjau menempel pada gambar, bukan tengah layar */
+/* SRP 1.2.4: panah pratinjau menempel pada gambar, bukan tengah layar */
 .pm-panggung{position:relative;display:inline-block;max-width:94vw;line-height:0}
 .pm-panggung img{display:block}
 .pm-panggung .pm-nav{top:50%;z-index:2;width:44px;height:44px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -288,6 +288,8 @@ const wadah=document.getElementById('daftar-dinding');
 const galeri=document.getElementById('galeri-rak');
 
 const namaBersih=s=>s.nama.replace(/^Rak /,'');
+const petaNamaDepan={};
+const labelPajangan=p=>(petaNamaDepan[p.nama.toUpperCase()]?petaNamaDepan[p.nama.toUpperCase()]+' · ':'')+p.nama;
 const PRODUK={
  pensil:{nama:'Pensil Warna Montana 12 Warna',ket:'Warna cerah, goresan halus.',tautan:'https://s.shopee.co.id/7Ag1vyz0DW'},
  crayon:{nama:'Crayon Aimilo 12/24 Warna',ket:'Anti patah, anti kotor, tidak beracun.',tautan:'https://s.shopee.co.id/1CtIRjdae'},
@@ -319,8 +321,8 @@ const pm=document.getElementById('pratinjau-melayang');
 function pmTampil(){
  const p=pmDaftar[pmIndeks];if(!p)return;
  document.getElementById('pm-gambar').src=p.kecil;
- document.getElementById('pm-gambar').alt='Pratinjau '+p.nama;
- document.getElementById('pm-nama').textContent=p.nama;
+ document.getElementById('pm-gambar').alt='Pratinjau '+labelPajangan(p);
+ document.getElementById('pm-nama').textContent=labelPajangan(p);
  document.getElementById('pm-unduh').href=p.penuh.replace('https://srp-pintu-unduh.adzentech.workers.dev/','https://unduh.surabayarp.my.id/');
  document.getElementById('pm-alat-judul').textContent='Alat yang diperlukan';
  const wadah=document.getElementById('pm-kartu-afs');
@@ -368,7 +370,7 @@ function bukaRak(s,kartu){
  let isi='<span class="penanda"><img src="aset/icon-rak-srp.png" alt="">RAK</span><h3>'+namaBersih(s)+'</h3><p>'+s.isi+'</p>'+(s.alat?'<p class="kelengkapan">Kelengkapan: '+s.alat+'</p>':'')+'<p>'+s.pajangan.length+' Pajangan</p>';
  if(s.pajangan.length){
   isi+='<div class="daftar-pajangan">'+s.pajangan.map((p,i)=>
-   '<button type="button" class="pajangan" data-i="'+i+'"><span class="penanda"><img src="aset/icon-pajangan-tongkat-srp.png" alt="">PAJANGAN</span><img src="'+p.kecil+'" alt="Pratinjau '+p.nama+'" loading="lazy"><span>'+p.nama+'</span></button>').join('')+'</div>';
+   '<button type="button" class="pajangan" data-i="'+i+'" data-kode="'+p.nama+'"><span class="penanda"><img src="aset/icon-pajangan-tongkat-srp.png" alt="">PAJANGAN</span><img src="'+p.kecil+'" alt="Pratinjau '+labelPajangan(p)+'" loading="lazy"><span class="label-pajangan">'+labelPajangan(p)+'</span></button>').join('')+'</div>';
  }
  galeri.innerHTML=isi;
  kartu.after(galeri);
@@ -392,8 +394,8 @@ DINDING.forEach(d=>{
 const semuaPajangan=[];
 DINDING.forEach(d=>d.rak.forEach(s=>s.pajangan.forEach(p=>semuaPajangan.push({p:p,rak:s,dinding:d.nama}))));
 function kartuPajangan(item){
- return '<button type="button" class="pajangan" data-nama="'+item.p.nama+'"><span class="penanda"><img src="aset/icon-pajangan-tongkat-srp.png" alt="">PAJANGAN</span>'+
-  '<img src="'+item.p.kecil+'" alt="Pratinjau '+item.p.nama+'" loading="lazy"><span>'+item.p.nama+' ⬇</span>'+
+ return '<button type="button" class="pajangan" data-nama="'+item.p.nama+'" data-kode="'+item.p.nama+'"><span class="penanda"><img src="aset/icon-pajangan-tongkat-srp.png" alt="">PAJANGAN</span>'+
+  '<img src="'+item.p.kecil+'" alt="Pratinjau '+labelPajangan(item.p)+'" loading="lazy"><span class="label-pajangan">'+labelPajangan(item.p)+' ⬇</span>'+
   '<small>'+item.rak.nama+'</small></button>';
 }
 function pasangKlikPajangan(wadahEl){
@@ -411,6 +413,14 @@ fetch('referensi-pajangan.txt?t='+Date.now()).then(r=>r.ok?r.text():'').then(tek
    .split(/\s+/).filter(k=>k&&!/^[0-9]+$/.test(k)&&!/^[0-9a-f]{8}$/.test(k))
    .join(' ');
   if(kata)petaReferensi[kolom[0].toUpperCase()]=kata;
+  let nd=kolom[1].split(/[-_ ]+/).filter(k=>k&&!/^[0-9]+$/.test(k)&&!/^[0-9a-f]{8}$/i.test(k));
+  while(nd.length>1&&['alam','warnai','gunting','tempel'].includes(nd[0].toLowerCase()))nd.shift();
+  if(nd.length)petaNamaDepan[kolom[0].toUpperCase()]=nd.map(k=>k.charAt(0).toUpperCase()+k.slice(1).toLowerCase()).join(' ');
+ });
+ document.querySelectorAll('.pajangan[data-kode]').forEach(b=>{
+  const nd=petaNamaDepan[b.dataset.kode.toUpperCase()];if(!nd)return;
+  const lab=b.querySelector('.label-pajangan');if(lab)lab.textContent=nd+' · '+b.dataset.kode+(lab.textContent.includes('⬇')?' ⬇':'');
+  const img=b.querySelector('img:not([src^="aset/"])');if(img)img.alt='Pratinjau '+nd+' · '+b.dataset.kode;
  });
 }).catch(()=>{});
 const kotakCari=document.getElementById('cari-pajangan');
@@ -470,7 +480,7 @@ tombolSemua.addEventListener('click',()=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 1.2.3</p>
+        <p>@adzendin · Version 1.2.4</p>
       </div>
       <div></div>
     </div>
