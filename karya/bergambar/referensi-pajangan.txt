@@ -274,3 +274,4 @@ RPC-45 | Pemusik | pajangan/profesi-cita-cita/RPC-45.jpg
 RPC-46 | Penari Tradisional | pajangan/profesi-cita-cita/RPC-46.jpg
 RPC-47 | Penari | pajangan/profesi-cita-cita/RPC-47.jpg
 RPC-48 | Pengacara | pajangan/profesi-cita-cita/RPC-48.jpg
+RPC-49 | Penjaga Satwa Wanita | pajangan/profesi-cita-cita/RPC-49.jpg
