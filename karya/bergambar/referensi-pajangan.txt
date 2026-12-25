@@ -271,3 +271,4 @@ RPC-42 | Pemadam Kebakaran Pria | pajangan/profesi-cita-cita/RPC-42.jpg
 RPC-43 | Pemadam Kebakaran Wanita | pajangan/profesi-cita-cita/RPC-43.jpg
 RPC-44 | Pemain Biola | pajangan/profesi-cita-cita/RPC-44.jpg
 RPC-45 | Pemusik | pajangan/profesi-cita-cita/RPC-45.jpg
+RPC-46 | Penari Tradisional | pajangan/profesi-cita-cita/RPC-46.jpg
