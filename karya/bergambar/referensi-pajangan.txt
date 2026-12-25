@@ -171,3 +171,4 @@ RWGT-36 | Jamur | pajangan/warnai-gunting-tempel/RWGT-36.jpg
 RWGT-37 | Jembatan | pajangan/warnai-gunting-tempel/RWGT-37.jpg
 RWGT-38 | Jerapah | pajangan/warnai-gunting-tempel/RWGT-38.jpg
 RWGT-39 | Kanguru | pajangan/warnai-gunting-tempel/RWGT-39.jpg
+RWGT-40 | Kapal Selam | pajangan/warnai-gunting-tempel/RWGT-40.jpg
