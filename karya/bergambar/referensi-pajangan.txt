@@ -138,3 +138,4 @@ RWGT-03 | Anggur | pajangan/warnai-gunting-tempel/RWGT-03.jpg
 RWGT-04 | Apel | pajangan/warnai-gunting-tempel/RWGT-04.jpg
 RWGT-05 | Api Unggun | pajangan/warnai-gunting-tempel/RWGT-05.jpg
 RWGT-06 | Awan | pajangan/warnai-gunting-tempel/RWGT-06.jpg
+RWGT-07 | Ayam | pajangan/warnai-gunting-tempel/RWGT-07.jpg
