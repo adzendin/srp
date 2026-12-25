@@ -146,3 +146,4 @@ RWGT-11 | Bebek | pajangan/warnai-gunting-tempel/RWGT-11.jpg
 RWGT-12 | Becak | pajangan/warnai-gunting-tempel/RWGT-12.jpg
 RWGT-13 | Bintang | pajangan/warnai-gunting-tempel/RWGT-13.jpg
 RWGT-14 | Buaya | pajangan/warnai-gunting-tempel/RWGT-14.jpg
+RWGT-15 | Bulan | pajangan/warnai-gunting-tempel/RWGT-15.jpg
