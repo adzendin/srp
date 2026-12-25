@@ -269,3 +269,4 @@ RPC-40 | Pelukis Pria | pajangan/profesi-cita-cita/RPC-40.jpg
 RPC-41 | Pelukis Wanita | pajangan/profesi-cita-cita/RPC-41.jpg
 RPC-42 | Pemadam Kebakaran Pria | pajangan/profesi-cita-cita/RPC-42.jpg
 RPC-43 | Pemadam Kebakaran Wanita | pajangan/profesi-cita-cita/RPC-43.jpg
+RPC-44 | Pemain Biola | pajangan/profesi-cita-cita/RPC-44.jpg
