@@ -165,3 +165,4 @@ RWGT-30 | Harimau | pajangan/warnai-gunting-tempel/RWGT-30.jpg
 RWGT-31 | Helikopter | pajangan/warnai-gunting-tempel/RWGT-31.jpg
 RWGT-32 | Hiu | pajangan/warnai-gunting-tempel/RWGT-32.jpg
 RWGT-33 | Ikan | pajangan/warnai-gunting-tempel/RWGT-33.jpg
+RWGT-34 | Jagung | pajangan/warnai-gunting-tempel/RWGT-34.jpg
