@@ -132,3 +132,4 @@ RHP-87 | Boy_throwing_away_trash_7b221114 | pajangan/hari-pahlawan/RHP-87.jpg
 RHP-88 | Boy_throwing_bottle_into_trash_948b4d0f | pajangan/hari-pahlawan/RHP-88.jpg
 RHP-89 | Boy_throwing_plastic_bottle_into…_1185edfd | pajangan/hari-pahlawan/RHP-89.jpg
 RHP-90 | Boy_wearing_scout_uniform_ae1749a5 | pajangan/hari-pahlawan/RHP-90.jpg
+RWGT-01 | Jeruk | pajangan/warnai-gunting-tempel/RWGT-01.jpg
