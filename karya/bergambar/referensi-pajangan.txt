@@ -179,3 +179,4 @@ RWGT-44 | Koala | pajangan/warnai-gunting-tempel/RWGT-44.jpg
 RWGT-45 | Kodok | pajangan/warnai-gunting-tempel/RWGT-45.jpg
 RWGT-46 | Kucing | pajangan/warnai-gunting-tempel/RWGT-46.jpg
 RWGT-47 | Kuda Nil | pajangan/warnai-gunting-tempel/RWGT-47.jpg
+RWGT-48 | Kuda | pajangan/warnai-gunting-tempel/RWGT-48.jpg
