@@ -170,7 +170,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 @media(max-width:760px){.srp-header-inner{padding:10px 14px;flex-wrap:wrap}.srp-brand-mark{width:40px;height:40px}.srp-brand-copy{font-size:11px}.srp-brand-copy small{font-size:9px}.srp-menu-toggle{display:inline-flex}.srp-nav{display:none;width:100%;padding:8px 0 3px;align-items:stretch;flex-direction:column;gap:3px}.srp-nav.is-open{display:flex}.srp-nav a{border-radius:10px;padding:11px 13px;background:rgba(23,42,67,.045)}.srp-nav a.srp-nav-contact{background:var(--srp-red)}.srp-breadcrumb-wrap{padding:0 14px 9px}}
 @media(prefers-reduced-motion:reduce){.srp-nav a{transition:none}}
 </style><style>
-/* SRP 1.2.7: header HP satu baris, cari menempel, tombol ke atas */
+/* SRP 1.2.8: header HP satu baris, cari menempel, tombol ke atas */
 @media(max-width:760px){
  .srp-header-inner{flex-wrap:nowrap;padding:8px 14px}
  .srp-brand-mark{width:36px;height:36px}
@@ -187,7 +187,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 #tombol-ke-atas.tampil{display:block}
 </style>
 <style>
-/* SRP 1.2.7: panah pratinjau menempel pada gambar, bukan tengah layar */
+/* SRP 1.2.8: panah pratinjau menempel pada gambar, bukan tengah layar */
 .pm-panggung{position:relative;display:inline-block;max-width:94vw;line-height:0}
 .pm-panggung img{display:block}
 .pm-panggung .pm-nav{top:50%;z-index:2;width:44px;height:44px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -195,7 +195,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 .pm-panggung .pm-sesudah{right:8px}
 </style>
 <style>
-/* 1.2.7 pratinjau besar: gambar bintang utama */
+/* 1.2.8 pratinjau besar: gambar bintang utama */
 #pratinjau-melayang{overflow-y:auto}
 #pratinjau-melayang .pm-panggung img{max-height:62vh;max-width:94vw}
 @media(min-width:900px){
@@ -208,6 +208,10 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
  .pm-alat{grid-area:alat;width:340px;align-self:start;margin-top:14px}
  .pm-kartu-afs{grid-template-columns:1fr}
 }
+</style>
+<style>
+/* 1.2.8 tombol unduh merah di bawah kartu */
+#pm-unduh{display:block;margin-top:12px;background:var(--red);color:#fff;text-align:center;font-weight:800;padding:13px 22px;border-radius:999px;text-decoration:none}
 </style>
 </head>
 <body><a class="srp-skip" href="#srp-main-content">Lewati navigasi</a>
@@ -257,8 +261,8 @@ document.addEventListener('DOMContentLoaded',function(){const main=document.quer
 <div class="pm-panggung"><button type="button" class="pm-nav pm-sebelum" id="pm-sebelum" aria-label="Sebelumnya">&#8249;</button>
 <img id="pm-gambar" alt="Pratinjau Pajangan">
 <button type="button" class="pm-nav pm-sesudah" id="pm-sesudah" aria-label="Sesudahnya">&#8250;</button></div>
-<div class="pm-baris"><div class="pm-nama" id="pm-nama"></div><a class="tombol-unduh" id="pm-unduh" href="#" download>Unduh</a></div>
-<div class="pm-alat"><p class="pm-alat-judul" id="pm-alat-judul">Segera Cek! Rekomendasi SRP: Murah, Bintang Tinggi, Laris</p><div class="pm-kartu-afs" id="pm-kartu-afs"></div></div>
+<div class="pm-baris"><div class="pm-nama" id="pm-nama"></div></div>
+<div class="pm-alat"><p class="pm-alat-judul" id="pm-alat-judul">Segera Cek! Rekomendasi SRP: Murah, Bintang Tinggi, Laris</p><div class="pm-kartu-afs" id="pm-kartu-afs"></div><a class="tombol-unduh" id="pm-unduh" href="#" download>Unduh Gambar</a></div>
 </div>
 <script>
 (function(){var el=document.querySelector('.animasi-kalimat');if(!el)return;
@@ -339,9 +343,10 @@ function pmTampil(){
  document.getElementById('pm-gambar').alt='Pratinjau '+labelPajangan(p);
  document.getElementById('pm-nama').textContent=labelPajangan(p);
  document.getElementById('pm-unduh').href=p.penuh.replace('https://srp-pintu-unduh.adzentech.workers.dev/','https://unduh.surabayarp.my.id/');
- document.getElementById('pm-alat-judul').textContent='Segera Cek! Rekomendasi SRP: Murah, Bintang Tinggi, Laris';
  const wadah=document.getElementById('pm-kartu-afs');
  const daftar=produkRak(p);
+ const aktivitas=daftar[0]==='kertas'?'Mencetak':daftar[0]==='gunting'?'Menggunting':'Mewarnai';
+ document.getElementById('pm-alat-judul').textContent='Butuh Perlengkapan '+aktivitas+' yang Murah dan Laris?';
  wadah.className='pm-kartu-afs'+(daftar.length===1?' satu':'');
  wadah.innerHTML=daftar.map(k=>{const pr=PRODUK[k];
   return '<a class="kartu-afs" href="'+pr.tautan+'" target="_blank" rel="noopener sponsored" data-produk="'+k+'"><strong>'+pr.nama+'</strong><span>'+pr.ket+'</span><em>Tekan untuk lihat di Shopee \u2197</em></a>';}).join('');
@@ -495,7 +500,7 @@ tombolSemua.addEventListener('click',()=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 1.2.7</p>
+        <p>@adzendin · Version 1.2.8</p>
       </div>
       <div></div>
     </div>
