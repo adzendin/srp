@@ -2,134 +2,136 @@
 # Format: KODE | nama referensi dari tool | jalur berkas
 # Berkas ini hanya untuk kata kunci pencarian. Tampilan etalase tetap dari daftar-pajangan.js.
 # Tambah Pajangan baru: tambah satu baris dengan format yang sama.
-RAS-01 | 03_alam_BINTANG_c3ee204e | pajangan/alam-sketsa/RAS-01.jpg
-RAS-02 | 04_alam_BULAN_b26012dc | pajangan/alam-sketsa/RAS-02.jpg
-RAS-03 | 05_alam_DANAU_f64f986d | pajangan/alam-sketsa/RAS-03.jpg
-RAS-04 | 06_alam_GUNUNG_2db412bd | pajangan/alam-sketsa/RAS-04.jpg
-RAS-05 | 07_alam_HUTAN_9aadc5c4 | pajangan/alam-sketsa/RAS-05.jpg
-RAS-06 | 08_alam_KEBUN_2c4cd12f | pajangan/alam-sketsa/RAS-06.jpg
-RAS-07 | 09_alam_LADANG_53690ea9 | pajangan/alam-sketsa/RAS-07.jpg
-RAS-08 | 10_alam_LAUT_eed40abd | pajangan/alam-sketsa/RAS-08.jpg
-RAS-09 | 11_alam_MATAHARI_e16baabd | pajangan/alam-sketsa/RAS-09.jpg
-RAS-10 | 12_alam_PANTAI_00f660f0 | pajangan/alam-sketsa/RAS-10.jpg
-RAS-11 | 13_alam_PELANGI_bc69c95d | pajangan/alam-sketsa/RAS-11.jpg
-RAS-12 | 14_alam_POHON_d7b1a7e1 | pajangan/alam-sketsa/RAS-12.jpg
-RAS-13 | 15_alam_SAWAH_f8f38b34 | pajangan/alam-sketsa/RAS-13.jpg
-RAS-14 | 16_alam_SUNGAI_8b290314 | pajangan/alam-sketsa/RAS-14.jpg
-RAS-15 | 17_alam_TAMAN_81141f53 | pajangan/alam-sketsa/RAS-15.jpg
-RAS-16 | 18_alam_TELAGA_abcb248a | pajangan/alam-sketsa/RAS-16.jpg
-RAS-17 | 19_alam_TERBIT_1451c2d0 | pajangan/alam-sketsa/RAS-17.jpg
-RAS-18 | 20_alam_TERBENAM_969eebf5 | pajangan/alam-sketsa/RAS-18.jpg
-RAS-19 | 31_alam_OMBAK_9d6fa236 | pajangan/alam-sketsa/RAS-19.jpg
-RAS-20 | 32_alam_PASIR_ebb57fbd | pajangan/alam-sketsa/RAS-20.jpg
-RAS-21 | 33_alam_PULAU_1151b987 | pajangan/alam-sketsa/RAS-21.jpg
-RAS-22 | 34_alam_RAWA_1c91701e | pajangan/alam-sketsa/RAS-22.jpg
-RAS-23 | 35_alam_SALJU_39df115d | pajangan/alam-sketsa/RAS-23.jpg
-RAS-24 | 36_alam_SAMUDRA_0fd115e6 | pajangan/alam-sketsa/RAS-24.jpg
-RAS-25 | 37_alam_TANAH_05194262 | pajangan/alam-sketsa/RAS-25.jpg
-RAS-26 | 38_alam_TEBING_174e7980 | pajangan/alam-sketsa/RAS-26.jpg
-RAS-27 | 39_alam_UDARA_00c36a23 | pajangan/alam-sketsa/RAS-27.jpg
-RAS-28 | 40_alam_WADUK_72c3ca1b | pajangan/alam-sketsa/RAS-28.jpg
-RAS-29 | air-terjun | pajangan/alam-sketsa/RAS-29.jpg
-RAS-30 | awan | pajangan/alam-sketsa/RAS-30.jpg
-RAS-31 | batu | pajangan/alam-sketsa/RAS-31.jpg
-RAS-32 | Lembar_kerja_mewarnai_alam_embun_9c166942 | pajangan/alam-sketsa/RAS-32.jpg
-RAS-34 | Membuat_lembar_kerja_mewarnai_bukit_9aec80e6 | pajangan/alam-sketsa/RAS-34.jpg
-RAS-35 | Membuat_lembar_kerja_tema_hujan_e1789e8f | pajangan/alam-sketsa/RAS-35.jpg
-RAS-36 | Mewarnai_alam_lembah_anak_TK_a9cf5e35 | pajangan/alam-sketsa/RAS-36.jpg
-RAS-37 | Mewarnai_gambar_pemandangan_kawah_35d85a50 | pajangan/alam-sketsa/RAS-37.jpg
-RAS-38 | Mewarnai_pemandangan_alam_kabut_cd6b0963 | pajangan/alam-sketsa/RAS-38.jpg
-RAS-39 | Mewarnai_pemandangan_bendungan_h | pajangan/alam-sketsa/RAS-39.jpg
-RAS-40 | Mewarnai_pemandangan_goa_hitam_p | pajangan/alam-sketsa/RAS-40.jpg
-RHP-02 | Anak_laki-laki_melukis_pahlawan_a2acb317 | pajangan/hari-pahlawan/RHP-02.jpg
-RHP-03 | Child_kissing_teacher_hand_4a4aabc9 | pajangan/hari-pahlawan/RHP-03.jpg
-RHP-04 | Girl_climbing_flag_pole_1bd6c9cd | pajangan/hari-pahlawan/RHP-04.jpg
-RHP-05 | Girl_dancing_for_teachers_532ed119 | pajangan/hari-pahlawan/RHP-05.jpg
-RHP-06 | Girl_feeding_small_bird_48649840 | pajangan/hari-pahlawan/RHP-06.jpg
-RHP-07 | Girl_giving_flowers_to_teacher_79820388 | pajangan/hari-pahlawan/RHP-07.jpg
-RHP-08 | Girl_helping_grandmother_cross_s…_aedff9df | pajangan/hari-pahlawan/RHP-08.jpg
-RHP-09 | Girl_helping_younger_sibling_shoes_824759e6 | pajangan/hari-pahlawan/RHP-09.jpg
-RHP-10 | Girl_holding_empty_photo_frame_ca058f88 | pajangan/hari-pahlawan/RHP-10.jpg
-RHP-11 | Girl_holding_torch_ceca34a7 | pajangan/hari-pahlawan/RHP-11.jpg
-RHP-12 | Girl_holding_toy_bamboo_spear_facc99b6 | pajangan/hari-pahlawan/RHP-12.jpg
-RHP-13 | Girl_in_costume_using_binoculars_eb290719 | pajangan/hari-pahlawan/RHP-13.jpg
-RHP-14 | Girl_offering_chair_to_grandmother_6e15f15d | pajangan/hari-pahlawan/RHP-14.jpg
-RHP-15 | Girl_planting_small_tree_cf544aee | pajangan/hari-pahlawan/RHP-15.jpg
-RHP-16 | Girl_pushing_cart_5f334ff1 | pajangan/hari-pahlawan/RHP-16.jpg
-RHP-17 | Girl_reading_book_55de293d | pajangan/hari-pahlawan/RHP-17.jpg
-RHP-18 | Girl_reading_book_to_friend_5985a9e3 | pajangan/hari-pahlawan/RHP-18.jpg
-RHP-19 | Girl_resolving_friends_dispute_7cacc7db | pajangan/hari-pahlawan/RHP-19.jpg
-RHP-20 | Girl_riding_toy_tank_56d3ea3b | pajangan/hari-pahlawan/RHP-20.jpg
-RHP-21 | Girl_running_with_message_abe8a7c5 | pajangan/hari-pahlawan/RHP-21.jpg
-RHP-22 | Girl_saluting_in_scout_uniform_d3157179 | pajangan/hari-pahlawan/RHP-22.jpg
-RHP-23 | Girl_sharing_bread_with_friend_06d0c354 | pajangan/hari-pahlawan/RHP-23.jpg
-RHP-24 | Girl_sharing_crayons_with_friend_2ea325d0 | pajangan/hari-pahlawan/RHP-24.jpg
-RHP-25 | Girl_sharing_food_bekal_6f9622fb | pajangan/hari-pahlawan/RHP-25.jpg
-RHP-26 | Girl_sweeping_leaves_77c6aca6 | pajangan/hari-pahlawan/RHP-26.jpg
-RHP-27 | Girl_writing_letter_to_heroes_00a0dbdb | pajangan/hari-pahlawan/RHP-27.jpg
-RHP-28 | Anak_laki_laki_memegang_bendera_4aafe7fd | pajangan/hari-pahlawan/RHP-28.jpg
-RHP-29 | Anak_laki-laki_melukis_pahlawan_a2acb317 | pajangan/hari-pahlawan/RHP-29.jpg
-RHP-30 | Anak_laki-laki_mematikan_keran_air_5cafc2e9 | pajangan/hari-pahlawan/RHP-30.jpg
-RHP-31 | Anak_laki-laki_membawa_bunga_batik_b47db0cb | pajangan/hari-pahlawan/RHP-31.jpg
-RHP-32 | Anak_laki-laki_memberi_kartu_guru_22e9f458 | pajangan/hari-pahlawan/RHP-32.jpg
-RHP-33 | Anak_laki-laki_memberi_makan_kucing_1299ef46 | pajangan/hari-pahlawan/RHP-33.jpg
-RHP-34 | Anak_laki-laki_membuat_bendera_M…_0ffa962b | pajangan/hari-pahlawan/RHP-34.jpg
-RHP-35 | Anak_laki-laki_mencium_tangan_guru_17a2ef3f | pajangan/hari-pahlawan/RHP-35.jpg
-RHP-36 | Anak_laki-laki_menolong_teman_8c43ec78 | pajangan/hari-pahlawan/RHP-36.jpg
-RHP-37 | Anak_laki-laki_menolong_teman_f8e1cebb | pajangan/hari-pahlawan/RHP-37.jpg
-RHP-38 | Anak_laki-laki_menyusun_balok_tugu_96a88698 | pajangan/hari-pahlawan/RHP-38.jpg
-RHP-39 | Anak_membawa_tas_belanjaan_ibu_cc7ee720 | pajangan/hari-pahlawan/RHP-39.jpg
-RHP-40 | Anak_mengaj_membaca_buku_5a1f9dae | pajangan/hari-pahlawan/RHP-40.jpg
-RHP-41 | Anak_mengembalikan_dompet_9cfc0a39 | pajangan/hari-pahlawan/RHP-41.jpg
-RHP-42 | Anak_merawat_tanaman_bunga_f8584f24 | pajangan/hari-pahlawan/RHP-42.jpg
-RHP-43 | Anak_perempuan_berbagi_bekal_roti_b35604b8 | pajangan/hari-pahlawan/RHP-43.jpg
-RHP-44 | Anak_perempuan_hormat_bendera_c7cf0cf3 | pajangan/hari-pahlawan/RHP-44.jpg
-RHP-45 | Anak_perempuan_membawa_radio_per…_663597de | pajangan/hari-pahlawan/RHP-45.jpg
-RHP-46 | Anak_perempuan_memberi_kartu_guru_b08bb348 | pajangan/hari-pahlawan/RHP-46.jpg
-RHP-47 | Anak_perempuan_membuat_layangan_…_2512ffe7 | pajangan/hari-pahlawan/RHP-47.jpg
-RHP-48 | Anak_perempuan_menanam_pohon_79439f29 | pajangan/hari-pahlawan/RHP-48.jpg
-RHP-49 | Anak_perempuan_menanam_pohon_963132fe | pajangan/hari-pahlawan/RHP-49.jpg
-RHP-50 | Anak_perempuan_menuntun_nenek_39ae7660 | pajangan/hari-pahlawan/RHP-50.jpg
-RHP-51 | Anak_perempuan_menyapu_daun_kering_e1d06c0b | pajangan/hari-pahlawan/RHP-51.jpg
-RHP-52 | Anak_TK_berhijab_antre_tertib_dfe01e51 | pajangan/hari-pahlawan/RHP-52.jpg
-RHP-53 | Anak_TK_bernyanyi_dengan_mikrofon_d011937a | pajangan/hari-pahlawan/RHP-53.jpg
-RHP-54 | Anak_TK_memanjat_tiang_bendera_9b5b18f9 | pajangan/hari-pahlawan/RHP-54.jpg
-RHP-55 | Anak_TK_membaca_buku_pahlawan_69fd9390 | pajangan/hari-pahlawan/RHP-55.jpg
-RHP-56 | Anak_TK_membawa_bambu_runcing_80c3d6f0 | pajangan/hari-pahlawan/RHP-56.jpg
-RHP-57 | Anak_TK_membawa_bendera_Merah_7cf3bb1d | pajangan/hari-pahlawan/RHP-57.jpg
-RHP-58 | Anak_TK_membawa_buket_bunga_48d83563 | pajangan/hari-pahlawan/RHP-58.jpg
-RHP-59 | Anak_TK_membawa_bunga_batik_3eb30abb | pajangan/hari-pahlawan/RHP-59.jpg
-RHP-60 | Anak_TK_membawa_kotak_P3K_e9d191be | pajangan/hari-pahlawan/RHP-60.jpg
-RHP-61 | Anak_TK_membawa_pesan_perjuangan_7394c0b1 | pajangan/hari-pahlawan/RHP-61.jpg
-RHP-62 | Anak_TK_memegang_bendera_c5d51689 | pajangan/hari-pahlawan/RHP-62.jpg
-RHP-63 | Anak_TK_memegang_bendera_merah_96be39d7 | pajangan/hari-pahlawan/RHP-63.jpg
-RHP-64 | Anak_TK_memeluk_guru_17a6defc | pajangan/hari-pahlawan/RHP-64.jpg
-RHP-65 | Anak_TK_menyapu_halaman_sekolah_04b894c7 | pajangan/hari-pahlawan/RHP-65.jpg
-RHP-66 | Boy_bringing_cake_to_teacher_a8cb1925 | pajangan/hari-pahlawan/RHP-66.jpg
-RHP-67 | Boy_carrying_radio_sticker_art_f3838177 | pajangan/hari-pahlawan/RHP-67.jpg
-RHP-68 | Boy_carrying_shopping_bag_e2fb87eb | pajangan/hari-pahlawan/RHP-68.jpg
-RHP-69 | Boy_feeding_stray_cat_78ecce90 | pajangan/hari-pahlawan/RHP-69.jpg
-RHP-70 | Boy_feeding_stray_cat_cdf520b8 | pajangan/hari-pahlawan/RHP-70.jpg
-RHP-71 | Boy_giving_flowers_to_teacher_a1a92296 | pajangan/hari-pahlawan/RHP-71.jpg
-RHP-72 | Boy_guarding_baby_in_stroller_43eb71ce | pajangan/hari-pahlawan/RHP-72.jpg
-RHP-73 | Boy_helping_fallen_friend_f7c600d4 | pajangan/hari-pahlawan/RHP-73.jpg
-RHP-74 | Boy_helping_teacher_carry_books_0f89cdc1 | pajangan/hari-pahlawan/RHP-74.jpg
-RHP-75 | Boy_helps_carry_groceries_420b9c90 | pajangan/hari-pahlawan/RHP-75.jpg
-RHP-76 | Boy_holding_first_aid_kit_35b24421 | pajangan/hari-pahlawan/RHP-76.jpg
-RHP-77 | Boy_holding_flower_bouquet_df842286 | pajangan/hari-pahlawan/RHP-77.jpg
-RHP-78 | Boy_holding_torch_f9a2d0fb | pajangan/hari-pahlawan/RHP-78.jpg
-RHP-79 | Boy_in_scout_uniform_saluting_8924ec4a | pajangan/hari-pahlawan/RHP-79.jpg
-RHP-80 | Boy_looking_through_binoculars_d9b5665f | pajangan/hari-pahlawan/RHP-80.jpg
-RHP-81 | Boy_pushing_wheelbarrow_84b27a41 | pajangan/hari-pahlawan/RHP-81.jpg
-RHP-82 | Boy_riding_toy_tank_7059eef2 | pajangan/hari-pahlawan/RHP-82.jpg
-RHP-83 | Boy_sheltering_friend_from_rain_2dccb4fd | pajangan/hari-pahlawan/RHP-83.jpg
-RHP-84 | Boy_singing_for_teachers_f108e750 | pajangan/hari-pahlawan/RHP-84.jpg
-RHP-85 | Boy_singing_into_microphone_5ac9aadb | pajangan/hari-pahlawan/RHP-85.jpg
-RHP-86 | Boy_singing_into_microphone_29e6f0e4 | pajangan/hari-pahlawan/RHP-86.jpg
-RHP-87 | Boy_throwing_away_trash_7b221114 | pajangan/hari-pahlawan/RHP-87.jpg
-RHP-88 | Boy_throwing_bottle_into_trash_948b4d0f | pajangan/hari-pahlawan/RHP-88.jpg
-RHP-89 | Boy_throwing_plastic_bottle_into…_1185edfd | pajangan/hari-pahlawan/RHP-89.jpg
-RHP-90 | Boy_wearing_scout_uniform_ae1749a5 | pajangan/hari-pahlawan/RHP-90.jpg
+RAS-01 | Bintang | pajangan/alam-sketsa/RAS-01.jpg
+RAS-02 | Bulan | pajangan/alam-sketsa/RAS-02.jpg
+RAS-03 | Danau | pajangan/alam-sketsa/RAS-03.jpg
+RAS-04 | Gunung | pajangan/alam-sketsa/RAS-04.jpg
+RAS-05 | Hutan | pajangan/alam-sketsa/RAS-05.jpg
+RAS-06 | Kebun | pajangan/alam-sketsa/RAS-06.jpg
+RAS-07 | Ladang | pajangan/alam-sketsa/RAS-07.jpg
+RAS-08 | Laut | pajangan/alam-sketsa/RAS-08.jpg
+RAS-09 | Matahari | pajangan/alam-sketsa/RAS-09.jpg
+RAS-10 | Pantai | pajangan/alam-sketsa/RAS-10.jpg
+RAS-11 | Pelangi | pajangan/alam-sketsa/RAS-11.jpg
+RAS-12 | Pohon | pajangan/alam-sketsa/RAS-12.jpg
+RAS-13 | Sawah | pajangan/alam-sketsa/RAS-13.jpg
+RAS-14 | Sungai | pajangan/alam-sketsa/RAS-14.jpg
+RAS-15 | Taman | pajangan/alam-sketsa/RAS-15.jpg
+RAS-16 | Telaga | pajangan/alam-sketsa/RAS-16.jpg
+RAS-17 | Matahari Terbit | pajangan/alam-sketsa/RAS-17.jpg
+RAS-18 | Matahari Terbenam | pajangan/alam-sketsa/RAS-18.jpg
+RAS-19 | Ombak | pajangan/alam-sketsa/RAS-19.jpg
+RAS-20 | Pasir | pajangan/alam-sketsa/RAS-20.jpg
+RAS-21 | Pulau | pajangan/alam-sketsa/RAS-21.jpg
+RAS-22 | Rawa | pajangan/alam-sketsa/RAS-22.jpg
+RAS-23 | Salju | pajangan/alam-sketsa/RAS-23.jpg
+RAS-24 | Samudra | pajangan/alam-sketsa/RAS-24.jpg
+RAS-25 | Tanah | pajangan/alam-sketsa/RAS-25.jpg
+RAS-26 | Tebing | pajangan/alam-sketsa/RAS-26.jpg
+RAS-27 | Udara | pajangan/alam-sketsa/RAS-27.jpg
+RAS-28 | Waduk | pajangan/alam-sketsa/RAS-28.jpg
+RAS-29 | Air Terjun | pajangan/alam-sketsa/RAS-29.jpg
+RAS-30 | Awan | pajangan/alam-sketsa/RAS-30.jpg
+RAS-31 | Batu | pajangan/alam-sketsa/RAS-31.jpg
+RAS-32 | Embun | pajangan/alam-sketsa/RAS-32.jpg
+RAS-33 | Karang | pajangan/alam-sketsa/RAS-33.jpg
+RAS-34 | Bukit | pajangan/alam-sketsa/RAS-34.jpg
+RAS-35 | Hujan | pajangan/alam-sketsa/RAS-35.jpg
+RAS-36 | Lembah | pajangan/alam-sketsa/RAS-36.jpg
+RAS-37 | Kawah | pajangan/alam-sketsa/RAS-37.jpg
+RAS-38 | Kabut | pajangan/alam-sketsa/RAS-38.jpg
+RAS-39 | Bendungan | pajangan/alam-sketsa/RAS-39.jpg
+RAS-40 | Gua Hitam | pajangan/alam-sketsa/RAS-40.jpg
+RHP-01 | Anak Laki-Laki Memegang Mainan Bambu Runcing | pajangan/hari-pahlawan/RHP-01.jpg
+RHP-02 | Anak Laki-Laki Melukis Pahlawan | pajangan/hari-pahlawan/RHP-02.jpg
+RHP-03 | Anak Mencium Tangan Guru | pajangan/hari-pahlawan/RHP-03.jpg
+RHP-04 | Anak Perempuan Memanjat Tiang Bendera | pajangan/hari-pahlawan/RHP-04.jpg
+RHP-05 | Anak Perempuan Menari untuk Guru | pajangan/hari-pahlawan/RHP-05.jpg
+RHP-06 | Anak Perempuan Memberi Makan Burung Kecil | pajangan/hari-pahlawan/RHP-06.jpg
+RHP-07 | Anak Perempuan Memberi Bunga kepada Guru | pajangan/hari-pahlawan/RHP-07.jpg
+RHP-08 | Anak Perempuan Membantu Nenek Menyeberang Jalan | pajangan/hari-pahlawan/RHP-08.jpg
+RHP-09 | Anak Perempuan Membantu Adik Memakai Sepatu | pajangan/hari-pahlawan/RHP-09.jpg
+RHP-10 | Anak Perempuan Memegang Bingkai Foto Kosong | pajangan/hari-pahlawan/RHP-10.jpg
+RHP-11 | Anak Perempuan Memegang Obor | pajangan/hari-pahlawan/RHP-11.jpg
+RHP-12 | Anak Perempuan Memegang Mainan Bambu Runcing | pajangan/hari-pahlawan/RHP-12.jpg
+RHP-13 | Anak Perempuan Berkostum Memakai Teropong | pajangan/hari-pahlawan/RHP-13.jpg
+RHP-14 | Anak Perempuan Menawarkan Kursi kepada Nenek | pajangan/hari-pahlawan/RHP-14.jpg
+RHP-15 | Anak Perempuan Menanam Pohon Kecil | pajangan/hari-pahlawan/RHP-15.jpg
+RHP-16 | Anak Perempuan Mendorong Gerobak | pajangan/hari-pahlawan/RHP-16.jpg
+RHP-17 | Anak Perempuan Membaca Buku | pajangan/hari-pahlawan/RHP-17.jpg
+RHP-18 | Anak Perempuan Membacakan Buku untuk Teman | pajangan/hari-pahlawan/RHP-18.jpg
+RHP-19 | Anak Perempuan Mendamaikan Teman Bertengkar | pajangan/hari-pahlawan/RHP-19.jpg
+RHP-20 | Anak Perempuan Naik Mainan Tank | pajangan/hari-pahlawan/RHP-20.jpg
+RHP-21 | Anak Perempuan Berlari Membawa Pesan | pajangan/hari-pahlawan/RHP-21.jpg
+RHP-22 | Anak Perempuan Hormat Berseragam Pramuka | pajangan/hari-pahlawan/RHP-22.jpg
+RHP-23 | Anak Perempuan Berbagi Roti dengan Teman | pajangan/hari-pahlawan/RHP-23.jpg
+RHP-24 | Anak Perempuan Berbagi Krayon dengan Teman | pajangan/hari-pahlawan/RHP-24.jpg
+RHP-25 | Anak Perempuan Berbagi Bekal Makanan | pajangan/hari-pahlawan/RHP-25.jpg
+RHP-26 | Anak Perempuan Menyapu Daun | pajangan/hari-pahlawan/RHP-26.jpg
+RHP-27 | Anak Perempuan Menulis Surat untuk Pahlawan | pajangan/hari-pahlawan/RHP-27.jpg
+RHP-28 | Anak Laki-Laki Memegang Bendera | pajangan/hari-pahlawan/RHP-28.jpg
+RHP-29 | Anak Laki-Laki Melukis Pahlawan | pajangan/hari-pahlawan/RHP-29.jpg
+RHP-30 | Anak Laki-Laki Mematikan Keran Air | pajangan/hari-pahlawan/RHP-30.jpg
+RHP-31 | Anak Laki-Laki Membawa Bunga Batik | pajangan/hari-pahlawan/RHP-31.jpg
+RHP-32 | Anak Laki-Laki Memberi Kartu kepada Guru | pajangan/hari-pahlawan/RHP-32.jpg
+RHP-33 | Anak Laki-Laki Memberi Makan Kucing | pajangan/hari-pahlawan/RHP-33.jpg
+RHP-34 | Anak Laki-Laki Membuat Bendera Merah Putih | pajangan/hari-pahlawan/RHP-34.jpg
+RHP-35 | Anak Laki-Laki Mencium Tangan Guru | pajangan/hari-pahlawan/RHP-35.jpg
+RHP-36 | Anak Laki-Laki Menolong Teman | pajangan/hari-pahlawan/RHP-36.jpg
+RHP-37 | Anak Laki-Laki Menolong Teman | pajangan/hari-pahlawan/RHP-37.jpg
+RHP-38 | Anak Laki-Laki Menyusun Balok Tugu | pajangan/hari-pahlawan/RHP-38.jpg
+RHP-39 | Anak Membawa Tas Belanjaan Ibu | pajangan/hari-pahlawan/RHP-39.jpg
+RHP-40 | Anak Mengaji Membaca Buku | pajangan/hari-pahlawan/RHP-40.jpg
+RHP-41 | Anak Mengembalikan Dompet | pajangan/hari-pahlawan/RHP-41.jpg
+RHP-42 | Anak Merawat Tanaman Bunga | pajangan/hari-pahlawan/RHP-42.jpg
+RHP-43 | Anak Perempuan Berbagi Bekal Roti | pajangan/hari-pahlawan/RHP-43.jpg
+RHP-44 | Anak Perempuan Hormat Bendera | pajangan/hari-pahlawan/RHP-44.jpg
+RHP-45 | Anak Perempuan Membawa Radio Perjuangan | pajangan/hari-pahlawan/RHP-45.jpg
+RHP-46 | Anak Perempuan Memberi Kartu kepada Guru | pajangan/hari-pahlawan/RHP-46.jpg
+RHP-47 | Anak Perempuan Membuat Layang-Layang | pajangan/hari-pahlawan/RHP-47.jpg
+RHP-48 | Anak Perempuan Menanam Pohon | pajangan/hari-pahlawan/RHP-48.jpg
+RHP-49 | Anak Perempuan Menanam Pohon | pajangan/hari-pahlawan/RHP-49.jpg
+RHP-50 | Anak Perempuan Menuntun Nenek | pajangan/hari-pahlawan/RHP-50.jpg
+RHP-51 | Anak Perempuan Menyapu Daun Kering | pajangan/hari-pahlawan/RHP-51.jpg
+RHP-52 | Anak TK Berhijab Antre Tertib | pajangan/hari-pahlawan/RHP-52.jpg
+RHP-53 | Anak TK Bernyanyi dengan Mikrofon | pajangan/hari-pahlawan/RHP-53.jpg
+RHP-54 | Anak TK Memanjat Tiang Bendera | pajangan/hari-pahlawan/RHP-54.jpg
+RHP-55 | Anak TK Membaca Buku Pahlawan | pajangan/hari-pahlawan/RHP-55.jpg
+RHP-56 | Anak TK Membawa Bambu Runcing | pajangan/hari-pahlawan/RHP-56.jpg
+RHP-57 | Anak TK Membawa Bendera Merah Putih | pajangan/hari-pahlawan/RHP-57.jpg
+RHP-58 | Anak TK Membawa Buket Bunga | pajangan/hari-pahlawan/RHP-58.jpg
+RHP-59 | Anak TK Membawa Bunga Batik | pajangan/hari-pahlawan/RHP-59.jpg
+RHP-60 | Anak TK Membawa Kotak P3K | pajangan/hari-pahlawan/RHP-60.jpg
+RHP-61 | Anak TK Membawa Pesan Perjuangan | pajangan/hari-pahlawan/RHP-61.jpg
+RHP-62 | Anak TK Memegang Bendera | pajangan/hari-pahlawan/RHP-62.jpg
+RHP-63 | Anak TK Memegang Bendera Merah Putih | pajangan/hari-pahlawan/RHP-63.jpg
+RHP-64 | Anak TK Memeluk Guru | pajangan/hari-pahlawan/RHP-64.jpg
+RHP-65 | Anak TK Menyapu Halaman Sekolah | pajangan/hari-pahlawan/RHP-65.jpg
+RHP-66 | Anak Laki-Laki Membawa Kue untuk Guru | pajangan/hari-pahlawan/RHP-66.jpg
+RHP-67 | Anak Laki-Laki Membawa Radio | pajangan/hari-pahlawan/RHP-67.jpg
+RHP-68 | Anak Laki-Laki Membawa Tas Belanjaan | pajangan/hari-pahlawan/RHP-68.jpg
+RHP-69 | Anak Laki-Laki Memberi Makan Kucing Liar | pajangan/hari-pahlawan/RHP-69.jpg
+RHP-70 | Anak Laki-Laki Memberi Makan Kucing Liar | pajangan/hari-pahlawan/RHP-70.jpg
+RHP-71 | Anak Laki-Laki Memberi Bunga kepada Guru | pajangan/hari-pahlawan/RHP-71.jpg
+RHP-72 | Anak Laki-Laki Menjaga Bayi di Kereta Dorong | pajangan/hari-pahlawan/RHP-72.jpg
+RHP-73 | Anak Laki-Laki Menolong Teman Jatuh | pajangan/hari-pahlawan/RHP-73.jpg
+RHP-74 | Anak Laki-Laki Membantu Guru Membawa Buku | pajangan/hari-pahlawan/RHP-74.jpg
+RHP-75 | Anak Laki-Laki Membantu Membawa Belanjaan | pajangan/hari-pahlawan/RHP-75.jpg
+RHP-76 | Anak Laki-Laki Memegang Kotak P3K | pajangan/hari-pahlawan/RHP-76.jpg
+RHP-77 | Anak Laki-Laki Memegang Buket Bunga | pajangan/hari-pahlawan/RHP-77.jpg
+RHP-78 | Anak Laki-Laki Memegang Obor | pajangan/hari-pahlawan/RHP-78.jpg
+RHP-79 | Anak Laki-Laki Hormat Berseragam Pramuka | pajangan/hari-pahlawan/RHP-79.jpg
+RHP-80 | Anak Laki-Laki Melihat dengan Teropong | pajangan/hari-pahlawan/RHP-80.jpg
+RHP-81 | Anak Laki-Laki Mendorong Gerobak Dorong | pajangan/hari-pahlawan/RHP-81.jpg
+RHP-82 | Anak Laki-Laki Naik Mainan Tank | pajangan/hari-pahlawan/RHP-82.jpg
+RHP-83 | Anak Laki-Laki Melindungi Teman dari Hujan | pajangan/hari-pahlawan/RHP-83.jpg
+RHP-84 | Anak Laki-Laki Bernyanyi untuk Guru | pajangan/hari-pahlawan/RHP-84.jpg
+RHP-85 | Anak Laki-Laki Bernyanyi dengan Mikrofon | pajangan/hari-pahlawan/RHP-85.jpg
+RHP-86 | Anak Laki-Laki Bernyanyi dengan Mikrofon | pajangan/hari-pahlawan/RHP-86.jpg
+RHP-87 | Anak Laki-Laki Membuang Sampah | pajangan/hari-pahlawan/RHP-87.jpg
+RHP-88 | Anak Laki-Laki Membuang Botol ke Tempat Sampah | pajangan/hari-pahlawan/RHP-88.jpg
+RHP-89 | Anak Laki-Laki Membuang Botol Plastik ke Tempat Sampah | pajangan/hari-pahlawan/RHP-89.jpg
+RHP-90 | Anak Laki-Laki Berseragam Pramuka | pajangan/hari-pahlawan/RHP-90.jpg
 RWGT-01 | Jeruk | pajangan/warnai-gunting-tempel/RWGT-01.jpg
 RWGT-02 | Alpukat | pajangan/warnai-gunting-tempel/RWGT-02.jpg
 RWGT-03 | Anggur | pajangan/warnai-gunting-tempel/RWGT-03.jpg
