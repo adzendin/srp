@@ -335,3 +335,34 @@ RAB-06 | Bukit | pajangan/alam-berwarna/RAB-06.jpg
 RAB-07 | Bulan | pajangan/alam-berwarna/RAB-07.jpg
 RAB-08 | Danau | pajangan/alam-berwarna/RAB-08.jpg
 RAB-09 | Embun | pajangan/alam-berwarna/RAB-09.jpg
+RAB-10 | Goa | pajangan/alam-berwarna/RAB-10.jpg
+RAB-11 | Gunung | pajangan/alam-berwarna/RAB-11.jpg
+RAB-12 | Hujan | pajangan/alam-berwarna/RAB-12.jpg
+RAB-13 | Hutan | pajangan/alam-berwarna/RAB-13.jpg
+RAB-14 | Kabut | pajangan/alam-berwarna/RAB-14.jpg
+RAB-15 | Karang | pajangan/alam-berwarna/RAB-15.jpg
+RAB-16 | Kawah | pajangan/alam-berwarna/RAB-16.jpg
+RAB-17 | Kebun | pajangan/alam-berwarna/RAB-17.jpg
+RAB-18 | Ladang | pajangan/alam-berwarna/RAB-18.jpg
+RAB-19 | Laut | pajangan/alam-berwarna/RAB-19.jpg
+RAB-20 | Lembah | pajangan/alam-berwarna/RAB-20.jpg
+RAB-21 | Matahari Terbenam | pajangan/alam-berwarna/RAB-21.jpg
+RAB-22 | Matahari Terbit | pajangan/alam-berwarna/RAB-22.jpg
+RAB-23 | Matahari | pajangan/alam-berwarna/RAB-23.jpg
+RAB-24 | Ombak | pajangan/alam-berwarna/RAB-24.jpg
+RAB-25 | Pantai | pajangan/alam-berwarna/RAB-25.jpg
+RAB-26 | Pasir | pajangan/alam-berwarna/RAB-26.jpg
+RAB-27 | Pelangi | pajangan/alam-berwarna/RAB-27.jpg
+RAB-28 | Pohon | pajangan/alam-berwarna/RAB-28.jpg
+RAB-29 | Pulau | pajangan/alam-berwarna/RAB-29.jpg
+RAB-30 | Rawa | pajangan/alam-berwarna/RAB-30.jpg
+RAB-31 | Salju | pajangan/alam-berwarna/RAB-31.jpg
+RAB-32 | Samudra | pajangan/alam-berwarna/RAB-32.jpg
+RAB-33 | Sawah | pajangan/alam-berwarna/RAB-33.jpg
+RAB-34 | Sungai | pajangan/alam-berwarna/RAB-34.jpg
+RAB-35 | Taman | pajangan/alam-berwarna/RAB-35.jpg
+RAB-36 | Tanah | pajangan/alam-berwarna/RAB-36.jpg
+RAB-37 | Tebing | pajangan/alam-berwarna/RAB-37.jpg
+RAB-38 | Telaga | pajangan/alam-berwarna/RAB-38.jpg
+RAB-39 | Udara | pajangan/alam-berwarna/RAB-39.jpg
+RAB-40 | Waduk | pajangan/alam-berwarna/RAB-40.jpg
