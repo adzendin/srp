@@ -298,3 +298,4 @@ RPC-69 | Petugas Kebersihan Pria | pajangan/profesi-cita-cita/RPC-69.jpg
 RPC-70 | Petugas Kebersihan Wanita | pajangan/profesi-cita-cita/RPC-70.jpg
 RPC-71 | Pilot Pria | pajangan/profesi-cita-cita/RPC-71.jpg
 RPC-72 | Pilot Wanita | pajangan/profesi-cita-cita/RPC-72.jpg
+RPC-73 | Polisi Pria | pajangan/profesi-cita-cita/RPC-73.jpg
