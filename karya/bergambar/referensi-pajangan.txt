@@ -262,3 +262,4 @@ RPC-33 | Montir Pria | pajangan/profesi-cita-cita/RPC-33.jpg
 RPC-34 | Montir Wanita | pajangan/profesi-cita-cita/RPC-34.jpg
 RPC-35 | Nahkoda Pria | pajangan/profesi-cita-cita/RPC-35.jpg
 RPC-36 | Nahkoda Wanita | pajangan/profesi-cita-cita/RPC-36.jpg
+RPC-37 | Nelayan Pria | pajangan/profesi-cita-cita/RPC-37.jpg
