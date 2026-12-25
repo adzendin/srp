@@ -291,3 +291,4 @@ RPC-62 | Perawat Wanita | pajangan/profesi-cita-cita/RPC-62.jpg
 RPC-63 | Petani Modern | pajangan/profesi-cita-cita/RPC-63.jpg
 RPC-64 | Petani Pria | pajangan/profesi-cita-cita/RPC-64.jpg
 RPC-65 | Petani Wanita Dengan Traktor | pajangan/profesi-cita-cita/RPC-65.jpg
+RPC-66 | Petani Wanita Mencangkul | pajangan/profesi-cita-cita/RPC-66.jpg
