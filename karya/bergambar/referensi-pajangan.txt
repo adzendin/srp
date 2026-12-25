@@ -318,3 +318,4 @@ RPC-89 | Tukang Kayu Pria | pajangan/profesi-cita-cita/RPC-89.jpg
 RPC-90 | Tukang Kayu Wanita | pajangan/profesi-cita-cita/RPC-90.jpg
 RPC-91 | Tukang Kebun Pria | pajangan/profesi-cita-cita/RPC-91.jpg
 RPC-92 | Tukang Kebun Wanita | pajangan/profesi-cita-cita/RPC-92.jpg
+RPC-93 | Tukang Las Wanita | pajangan/profesi-cita-cita/RPC-93.jpg
