@@ -170,7 +170,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 @media(max-width:760px){.srp-header-inner{padding:10px 14px;flex-wrap:wrap}.srp-brand-mark{width:40px;height:40px}.srp-brand-copy{font-size:11px}.srp-brand-copy small{font-size:9px}.srp-menu-toggle{display:inline-flex}.srp-nav{display:none;width:100%;padding:8px 0 3px;align-items:stretch;flex-direction:column;gap:3px}.srp-nav.is-open{display:flex}.srp-nav a{border-radius:10px;padding:11px 13px;background:rgba(23,42,67,.045)}.srp-nav a.srp-nav-contact{background:var(--srp-red)}.srp-breadcrumb-wrap{padding:0 14px 9px}}
 @media(prefers-reduced-motion:reduce){.srp-nav a{transition:none}}
 </style><style>
-/* SRP 1.2.6: header HP satu baris, cari menempel, tombol ke atas */
+/* SRP 1.2.7: header HP satu baris, cari menempel, tombol ke atas */
 @media(max-width:760px){
  .srp-header-inner{flex-wrap:nowrap;padding:8px 14px}
  .srp-brand-mark{width:36px;height:36px}
@@ -187,12 +187,27 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 #tombol-ke-atas.tampil{display:block}
 </style>
 <style>
-/* SRP 1.2.6: panah pratinjau menempel pada gambar, bukan tengah layar */
+/* SRP 1.2.7: panah pratinjau menempel pada gambar, bukan tengah layar */
 .pm-panggung{position:relative;display:inline-block;max-width:94vw;line-height:0}
 .pm-panggung img{display:block}
 .pm-panggung .pm-nav{top:50%;z-index:2;width:44px;height:44px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .pm-panggung .pm-sebelum{left:8px}
 .pm-panggung .pm-sesudah{right:8px}
+</style>
+<style>
+/* 1.2.7 pratinjau besar: gambar bintang utama */
+#pratinjau-melayang{overflow-y:auto}
+#pratinjau-melayang .pm-panggung img{max-height:62vh;max-width:94vw}
+@media(min-width:900px){
+ #pratinjau-melayang{display:grid;grid-template-columns:auto 340px;grid-template-areas:"gambar baris" "gambar alat";column-gap:22px;align-content:center;justify-content:center;padding:70px 22px 22px}
+ #pratinjau-melayang[hidden]{display:none}
+ .pm-panggung{grid-area:gambar;align-self:center}
+ #pratinjau-melayang .pm-panggung img{max-height:82vh;max-width:min(62vw,760px)}
+ .pm-baris{grid-area:baris;width:340px;align-self:end;flex-direction:column;align-items:flex-start;margin-top:0}
+ .pm-baris .tombol-unduh{width:100%;text-align:center;box-sizing:border-box}
+ .pm-alat{grid-area:alat;width:340px;align-self:start;margin-top:14px}
+ .pm-kartu-afs{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body><a class="srp-skip" href="#srp-main-content">Lewati navigasi</a>
@@ -480,7 +495,7 @@ tombolSemua.addEventListener('click',()=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 1.2.6</p>
+        <p>@adzendin · Version 1.2.7</p>
       </div>
       <div></div>
     </div>
