@@ -329,3 +329,9 @@ RPC-102 | Wasit Wanita | pajangan/profesi-cita-cita/RPC-102.jpg
 RAB-01 | Air Terjun | pajangan/alam-berwarna/RAB-01.jpg
 RAB-02 | Awan | pajangan/alam-berwarna/RAB-02.jpg
 RAB-03 | Batu | pajangan/alam-berwarna/RAB-03.jpg
+RAB-04 | Bendungan | pajangan/alam-berwarna/RAB-04.jpg
+RAB-05 | Bintang | pajangan/alam-berwarna/RAB-05.jpg
+RAB-06 | Bukit | pajangan/alam-berwarna/RAB-06.jpg
+RAB-07 | Bulan | pajangan/alam-berwarna/RAB-07.jpg
+RAB-08 | Danau | pajangan/alam-berwarna/RAB-08.jpg
+RAB-09 | Embun | pajangan/alam-berwarna/RAB-09.jpg
