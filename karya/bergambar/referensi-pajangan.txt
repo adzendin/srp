@@ -205,3 +205,4 @@ RWGT-70 | Pesawat | pajangan/warnai-gunting-tempel/RWGT-70.jpg
 RWGT-71 | Pisang | pajangan/warnai-gunting-tempel/RWGT-71.jpg
 RWGT-72 | Roket | pajangan/warnai-gunting-tempel/RWGT-72.jpg
 RWGT-73 | Rumah | pajangan/warnai-gunting-tempel/RWGT-73.jpg
+RWGT-74 | Sapi | pajangan/warnai-gunting-tempel/RWGT-74.jpg
