@@ -227,3 +227,4 @@ RWGT-92 | Unta | pajangan/warnai-gunting-tempel/RWGT-92.jpg
 RWGT-93 | Wortel | pajangan/warnai-gunting-tempel/RWGT-93.jpg
 RWGT-94 | Zebra | pajangan/warnai-gunting-tempel/RWGT-94.jpg
 RPC-01 | Apoteker Pria | pajangan/profesi-cita-cita/RPC-01.jpg
+RPC-02 | Apoteker Wanita | pajangan/profesi-cita-cita/RPC-02.jpg
