@@ -219,3 +219,4 @@ RWGT-84 | Terompet | pajangan/warnai-gunting-tempel/RWGT-84.jpg
 RWGT-85 | Terong | pajangan/warnai-gunting-tempel/RWGT-85.jpg
 RWGT-86 | Tomat | pajangan/warnai-gunting-tempel/RWGT-86.jpg
 RWGT-87 | Topi | pajangan/warnai-gunting-tempel/RWGT-87.jpg
+RWGT-88 | Traktor | pajangan/warnai-gunting-tempel/RWGT-88.jpg
