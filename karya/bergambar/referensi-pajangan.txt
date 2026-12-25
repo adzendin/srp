@@ -282,3 +282,4 @@ RPC-53 | Penjual Bakso Pria | pajangan/profesi-cita-cita/RPC-53.jpg
 RPC-54 | Penjual Makanan Wanita | pajangan/profesi-cita-cita/RPC-54.jpg
 RPC-55 | Penjual Sate Pria | pajangan/profesi-cita-cita/RPC-55.jpg
 RPC-56 | Penjual Sate Wanita | pajangan/profesi-cita-cita/RPC-56.jpg
+RPC-57 | Penulis Pria | pajangan/profesi-cita-cita/RPC-57.jpg
