@@ -302,3 +302,4 @@ RPC-73 | Polisi Pria | pajangan/profesi-cita-cita/RPC-73.jpg
 RPC-74 | Polisi Wanita | pajangan/profesi-cita-cita/RPC-74.jpg
 RPC-75 | Programmer Pria | pajangan/profesi-cita-cita/RPC-75.jpg
 RPC-76 | Programmer Wanita | pajangan/profesi-cita-cita/RPC-76.jpg
+RPC-77 | Pustakawan Pria | pajangan/profesi-cita-cita/RPC-77.jpg
