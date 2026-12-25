@@ -155,3 +155,4 @@ RWGT-20 | Capung | pajangan/warnai-gunting-tempel/RWGT-20.jpg
 RWGT-21 | Daun | pajangan/warnai-gunting-tempel/RWGT-21.jpg
 RWGT-22 | Delman | pajangan/warnai-gunting-tempel/RWGT-22.jpg
 RWGT-23 | Drum | pajangan/warnai-gunting-tempel/RWGT-23.jpg
+RWGT-24 | Eskavator | pajangan/warnai-gunting-tempel/RWGT-24.jpg
