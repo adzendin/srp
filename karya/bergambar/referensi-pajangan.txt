@@ -257,3 +257,4 @@ RPC-28 | Koki Pria | pajangan/profesi-cita-cita/RPC-28.jpg
 RPC-29 | Koki Wanita | pajangan/profesi-cita-cita/RPC-29.jpg
 RPC-30 | Kondektur Wanita | pajangan/profesi-cita-cita/RPC-30.jpg
 RPC-31 | Masinis | pajangan/profesi-cita-cita/RPC-31.jpg
+RPC-32 | Montir Pria | pajangan/profesi-cita-cita/RPC-32.jpg
