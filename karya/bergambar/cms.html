@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>CMS Pajangan SRP v1.5.0</title>
+<title>CMS Pajangan SRP v1.6.0</title>
 <style>
 :root{--navy:#172A43;--gold:#C49A50;--ivory:#F5F0E6;--red:#963F38;--line:#ddd3bd}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--ivory);color:var(--navy)}
@@ -69,7 +69,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 <header>
 <div><h1>CMS Pajangan SRP</h1>
 <p>Ruang kerja satu pintu. Antrean borongan, rename, kompres, referensi, publish berkunci.</p></div>
-<div id="lencana-versi">v1.5.0</div>
+<div id="lencana-versi">v1.6.0</div>
 </header>
 <main>
 <section class="panel" id="gerbang">
@@ -86,7 +86,13 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 <div class="aksi"><button type="button" class="tombol-emas" id="segarkan">Segarkan Laporan</button>
 <button type="button" class="tombol-utama" id="sinkron-daftar">Sinkronkan Daftar</button></div>
 </section>
-<div id="proyeksi" style="margin-top:18px"><label>Proyeksi Karya Bergambar (30 hari)</label>
+<div id="proyeksi" style="margin-top:18px"><label>Proyeksi Karya Bergambar</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0">
+<span>Dari</span><input type="date" id="proy-dari"><span>sampai</span><input type="date" id="proy-sampai">
+<button type="button" id="proy-lihat">Lihat</button>
+<button type="button" class="proy-cepat" data-hari="7">7 hari</button>
+<button type="button" class="proy-cepat" data-hari="30">30 hari</button>
+<button type="button" class="proy-cepat" data-hari="90">90 hari</button></div>
 <div id="isi-proyeksi">Memuat...</div></div>
 <div id="ruang-kerja" class="pasif">
 <section class="panel">
@@ -131,7 +137,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 <button type="button" id="konfirmasi-batal">Batal</button>
 <button type="button" class="tombol-utama" id="konfirmasi-ya">Ya, Publish ke Rak Ini</button>
 </div></div></div>
-<div id="bilah-status"><div id="putaran"></div><p id="status">Belum ada antrean.</p><span id="versi-bilah">CMS v1.5.0</span></div>
+<div id="bilah-status"><div id="putaran"></div><p id="status">Belum ada antrean.</p><span id="versi-bilah">CMS v1.6.0</span></div>
 
 <script>
 const RAK=[
@@ -413,19 +419,34 @@ function gambarDashboard(){
  });
 }
 
+function hariWib(offset){
+ const kini=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(new Date());
+ return new Date(Date.parse(kini)+(offset||0)*864e5).toISOString().slice(0,10);
+}
+function aturRentangProyeksi(hari){
+ document.getElementById('proy-sampai').value=hariWib(0);
+ document.getElementById('proy-dari').value=hariWib(-(hari-1));
+}
 async function muatProyeksi(){
  const wadah=document.getElementById('isi-proyeksi');
+ const dariEl=document.getElementById('proy-dari'),sampaiEl=document.getElementById('proy-sampai');
+ if(!dariEl.value||!sampaiEl.value) aturRentangProyeksi(30);
  try{
   const r=await fetch('https://unduh.surabayarp.my.id/proyeksi',{method:'POST',
-   headers:{'Content-Type':'application/json','X-CMS-Kunci':document.getElementById('kunci').value},body:'{}'});
+   headers:{'Content-Type':'application/json','X-CMS-Kunci':document.getElementById('kunci').value},
+   body:JSON.stringify({dari:dariEl.value,sampai:sampaiEl.value})});
   const h=await r.json(); if(!h.ok) throw new Error(h.pesan||'gagal');
-  const tot=h.harian.reduce((a,x)=>({p:a.p+x.pengunjung,u:a.u+x.unduh,a:a.a+x.afs}),{p:0,u:0,a:0});
-  wadah.innerHTML='<p><strong>'+tot.p+'</strong> pengunjung unik &middot; <strong>'+tot.u+'</strong> unduh &middot; <strong>'+tot.a+'</strong> klik AFS</p>'
-   +'<p>Per Rak: '+(h.perRak.map(x=>x.rak+' ('+x.unduh+' unduh, '+x.afs+' AFS)').join(' &middot; ')||'belum ada')+'</p>'
-   +'<p>Per produk: '+(h.perProduk.map(x=>x.produk+' '+x.klik).join(' &middot; ')||'belum ada')+'</p>'
-   +'<p>'+h.harian.map(x=>x.hari+': '+x.pengunjung+' pengunjung, '+x.unduh+' unduh, '+x.afs+' AFS').join('<br>')+'</p>';
+  dariEl.value=h.dari; sampaiEl.value=h.sampai;
+  wadah.innerHTML='<p><strong>'+h.total.pengunjung+'</strong> pengunjung unik &middot; <strong>'+h.total.unduh+'</strong> unduh &middot; <strong>'+h.total.afs+'</strong> klik AFS</p>'
+   +'<p>Per Rak:<br>'+(h.perRak.map(x=>x.rak+' ('+x.unduh+' unduh, '+x.afs+' AFS)').join('<br>')||'belum ada')+'</p>'
+   +'<p>Per produk: '+(h.perProduk.map(x=>x.produk+' '+x.klik).join(' &middot; ')||'belum ada')+'</p>';
  }catch(e){wadah.textContent='Proyeksi belum tampil: '+e.message;}
 }
+document.getElementById('proy-lihat').addEventListener('click',muatProyeksi);
+document.querySelectorAll('.proy-cepat').forEach(b=>b.addEventListener('click',()=>{
+ aturRentangProyeksi(Number(b.dataset.hari));muatProyeksi();
+}));
+
 async function muatLaporan(){
  const r=await fetch('https://unduh.surabayarp.my.id/laporan',{
   method:'POST',headers:{'X-CMS-Kunci':kunciCMS}});
@@ -486,4 +507,4 @@ gambarUlang();
 </script>
 </body>
 </html>
-<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.5.0 -->
+<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.6.0 -->
