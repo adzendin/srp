@@ -240,3 +240,4 @@ RPC-11 | Dokter Hewan Pria | pajangan/profesi-cita-cita/RPC-11.jpg
 RPC-12 | Dokter Hewan Wanita | pajangan/profesi-cita-cita/RPC-12.jpg
 RPC-13 | Dokter Pria | pajangan/profesi-cita-cita/RPC-13.jpg
 RPC-14 | Dokter Wanita | pajangan/profesi-cita-cita/RPC-14.jpg
+RPC-15 | Fotografer Pria | pajangan/profesi-cita-cita/RPC-15.jpg
