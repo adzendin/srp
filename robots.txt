@@ -2,4 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://surabayarp.my.id/sitemap.xml
-Sitemap: https://surabayarp.my.id/ujian/sitemap.xml
+Sitemap: https://surabayarp.my.id/karya/sitemap-karya.xml
+Sitemap: https://surabayarp.my.id/ujian/sitemap-ujian.xml
