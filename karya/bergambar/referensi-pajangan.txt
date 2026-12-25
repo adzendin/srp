@@ -181,3 +181,4 @@ RWGT-46 | Kucing | pajangan/warnai-gunting-tempel/RWGT-46.jpg
 RWGT-47 | Kuda Nil | pajangan/warnai-gunting-tempel/RWGT-47.jpg
 RWGT-48 | Kuda | pajangan/warnai-gunting-tempel/RWGT-48.jpg
 RWGT-49 | Kupu Kupu | pajangan/warnai-gunting-tempel/RWGT-49.jpg
+RWGT-50 | Kura Kura | pajangan/warnai-gunting-tempel/RWGT-50.jpg
