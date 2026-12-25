@@ -224,3 +224,4 @@ RWGT-89 | Tupai | pajangan/warnai-gunting-tempel/RWGT-89.jpg
 RWGT-90 | Udang | pajangan/warnai-gunting-tempel/RWGT-90.jpg
 RWGT-91 | Ulat | pajangan/warnai-gunting-tempel/RWGT-91.jpg
 RWGT-92 | Unta | pajangan/warnai-gunting-tempel/RWGT-92.jpg
+RWGT-93 | Wortel | pajangan/warnai-gunting-tempel/RWGT-93.jpg
