@@ -208,3 +208,4 @@ RWGT-73 | Rumah | pajangan/warnai-gunting-tempel/RWGT-73.jpg
 RWGT-74 | Sapi | pajangan/warnai-gunting-tempel/RWGT-74.jpg
 RWGT-75 | Semangka | pajangan/warnai-gunting-tempel/RWGT-75.jpg
 RWGT-76 | Semut | pajangan/warnai-gunting-tempel/RWGT-76.jpg
+RWGT-77 | Sepatu | pajangan/warnai-gunting-tempel/RWGT-77.jpg
