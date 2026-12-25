@@ -368,3 +368,23 @@ RAB-37 | Tebing | pajangan/alam-berwarna/RAB-37.jpg
 RAB-38 | Telaga | pajangan/alam-berwarna/RAB-38.jpg
 RAB-39 | Udara | pajangan/alam-berwarna/RAB-39.jpg
 RAB-40 | Waduk | pajangan/alam-berwarna/RAB-40.jpg
+RBH-01 | Botol Lem | pajangan/benda-sehari-hari/RBH-01.jpg
+RBH-02 | Buku | pajangan/benda-sehari-hari/RBH-02.jpg
+RBH-03 | Gunting | pajangan/benda-sehari-hari/RBH-03.jpg
+RBH-04 | Jam Dinding | pajangan/benda-sehari-hari/RBH-04.jpg
+RBH-05 | Kapur Tulis | pajangan/benda-sehari-hari/RBH-05.jpg
+RBH-06 | Krayon | pajangan/benda-sehari-hari/RBH-06.jpg
+RBH-07 | Kursi | pajangan/benda-sehari-hari/RBH-07.jpg
+RBH-08 | Meja | pajangan/benda-sehari-hari/RBH-08.jpg
+RBH-09 | Papan Tulis | pajangan/benda-sehari-hari/RBH-09.jpg
+RBH-10 | Penggaris | pajangan/benda-sehari-hari/RBH-10.jpg
+RBH-11 | Penghapus | pajangan/benda-sehari-hari/RBH-11.jpg
+RBH-12 | Pensil Warna | pajangan/benda-sehari-hari/RBH-12.jpg
+RBH-13 | Pensil | pajangan/benda-sehari-hari/RBH-13.jpg
+RBH-14 | Peta Indonesia | pajangan/benda-sehari-hari/RBH-14.jpg
+RBH-15 | Rak Buku | pajangan/benda-sehari-hari/RBH-15.jpg
+RBH-16 | Sapu | pajangan/benda-sehari-hari/RBH-16.jpg
+RBH-17 | Tas | pajangan/benda-sehari-hari/RBH-17.jpg
+RBH-18 | Tempat Pensil | pajangan/benda-sehari-hari/RBH-18.jpg
+RBH-19 | Tempat Sampah | pajangan/benda-sehari-hari/RBH-19.jpg
+RBH-20 | Topi Berlogo | pajangan/benda-sehari-hari/RBH-20.jpg
