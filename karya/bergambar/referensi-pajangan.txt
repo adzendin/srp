@@ -273,3 +273,4 @@ RPC-44 | Pemain Biola | pajangan/profesi-cita-cita/RPC-44.jpg
 RPC-45 | Pemusik | pajangan/profesi-cita-cita/RPC-45.jpg
 RPC-46 | Penari Tradisional | pajangan/profesi-cita-cita/RPC-46.jpg
 RPC-47 | Penari | pajangan/profesi-cita-cita/RPC-47.jpg
+RPC-48 | Pengacara | pajangan/profesi-cita-cita/RPC-48.jpg
