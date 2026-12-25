@@ -293,3 +293,4 @@ RPC-64 | Petani Pria | pajangan/profesi-cita-cita/RPC-64.jpg
 RPC-65 | Petani Wanita Dengan Traktor | pajangan/profesi-cita-cita/RPC-65.jpg
 RPC-66 | Petani Wanita Mencangkul | pajangan/profesi-cita-cita/RPC-66.jpg
 RPC-67 | Peternak Pria | pajangan/profesi-cita-cita/RPC-67.jpg
+RPC-68 | Peternak | pajangan/profesi-cita-cita/RPC-68.jpg
