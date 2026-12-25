@@ -163,3 +163,4 @@ RWGT-28 | Gunung | pajangan/warnai-gunting-tempel/RWGT-28.jpg
 RWGT-29 | Gurita | pajangan/warnai-gunting-tempel/RWGT-29.jpg
 RWGT-30 | Harimau | pajangan/warnai-gunting-tempel/RWGT-30.jpg
 RWGT-31 | Helikopter | pajangan/warnai-gunting-tempel/RWGT-31.jpg
+RWGT-32 | Hiu | pajangan/warnai-gunting-tempel/RWGT-32.jpg
