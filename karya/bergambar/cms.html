@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>CMS Pajangan SRP v1.7.0</title>
+<title>CMS Pajangan SRP v1.7.1</title>
 <style>
 :root{--navy:#172A43;--gold:#C49A50;--ivory:#F5F0E6;--red:#963F38;--line:#ddd3bd}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--ivory);color:var(--navy)}
@@ -69,7 +69,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 <header>
 <div><h1>CMS Pajangan SRP</h1>
 <p>Ruang kerja satu pintu. Antrean borongan, rename, kompres, referensi, publish berkunci.</p></div>
-<div id="lencana-versi">v1.7.0</div>
+<div id="lencana-versi">v1.7.1</div>
 </header>
 <main>
 <section class="panel" id="gerbang">
@@ -137,7 +137,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 <button type="button" id="konfirmasi-batal">Batal</button>
 <button type="button" class="tombol-utama" id="konfirmasi-ya">Ya, Publish ke Rak Ini</button>
 </div></div></div>
-<div id="bilah-status"><div id="putaran"></div><p id="status">Belum ada antrean.</p><span id="versi-bilah">CMS v1.7.0</span></div>
+<div id="bilah-status"><div id="putaran"></div><p id="status">Belum ada antrean.</p><span id="versi-bilah">CMS v1.7.1</span></div>
 
 <script>
 const RAK=[
@@ -241,7 +241,7 @@ async function blobSiap(blob,i){
 function namaDepan(asli){
  const rak=RAK[Number(pilihRak.value)];
  let s=asli.replace(/\.[^.]+$/,'');
- const akhiran=['warnai-gunting-tempel','warnai_gunting_tempel',rak.folder,rak.folder.replace(/-/g,'_'),'km'];
+ const akhiran=['warnai-gunting-tempel','warnai_gunting_tempel','mewarnai-profesi','mewarnai_profesi',rak.folder,rak.folder.replace(/-/g,'_'),'mewarnai','profesi','km'];
  akhiran.forEach(a=>{const r=new RegExp('[-_ ]'+a.replace(/[-]/g,'[-_]')+'$','i');s=s.replace(r,'');});
  let kata=s.split(/[-_ ]+/).filter(k=>k&&!/^[0-9]+$/.test(k)&&!/^[0-9a-f]{8}$/i.test(k));
  const buang=['alam','warnai','gunting','tempel'];
@@ -518,4 +518,4 @@ gambarUlang();
 </script>
 </body>
 </html>
-<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.7.0 -->
+<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.7.1 -->
