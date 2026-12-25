@@ -148,3 +148,4 @@ RWGT-13 | Bintang | pajangan/warnai-gunting-tempel/RWGT-13.jpg
 RWGT-14 | Buaya | pajangan/warnai-gunting-tempel/RWGT-14.jpg
 RWGT-15 | Bulan | pajangan/warnai-gunting-tempel/RWGT-15.jpg
 RWGT-16 | Bunga | pajangan/warnai-gunting-tempel/RWGT-16.jpg
+RWGT-17 | Burung Hantu | pajangan/warnai-gunting-tempel/RWGT-17.jpg
