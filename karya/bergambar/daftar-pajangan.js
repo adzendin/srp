@@ -123,7 +123,10 @@ window.DAFTAR_PAJANGAN = {
       penuh: "https://unduh.surabayarp.my.id/RPC-38.jpg" },
     { nama: "RPC-39",
       kecil: "pajangan/profesi-cita-cita/RPC-39-kecil.jpg",
-      penuh: "https://unduh.surabayarp.my.id/RPC-39.jpg" }
+      penuh: "https://unduh.surabayarp.my.id/RPC-39.jpg" },
+    { nama: "RPC-40",
+      kecil: "pajangan/profesi-cita-cita/RPC-40-kecil.jpg",
+      penuh: "https://unduh.surabayarp.my.id/RPC-40.jpg" }
   ],
   "alam-sketsa": [
     { nama: "RAS-01",
