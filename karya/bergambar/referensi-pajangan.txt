@@ -221,3 +221,4 @@ RWGT-86 | Tomat | pajangan/warnai-gunting-tempel/RWGT-86.jpg
 RWGT-87 | Topi | pajangan/warnai-gunting-tempel/RWGT-87.jpg
 RWGT-88 | Traktor | pajangan/warnai-gunting-tempel/RWGT-88.jpg
 RWGT-89 | Tupai | pajangan/warnai-gunting-tempel/RWGT-89.jpg
+RWGT-90 | Udang | pajangan/warnai-gunting-tempel/RWGT-90.jpg
