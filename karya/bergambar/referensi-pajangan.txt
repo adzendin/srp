@@ -235,3 +235,4 @@ RPC-06 | Astronot Wanita | pajangan/profesi-cita-cita/RPC-06.jpg
 RPC-07 | Atlet Pria Lari | pajangan/profesi-cita-cita/RPC-07.jpg
 RPC-08 | Atlet Wanita Lari | pajangan/profesi-cita-cita/RPC-08.jpg
 RPC-09 | Dokter Gigi Pria | pajangan/profesi-cita-cita/RPC-09.jpg
+RPC-10 | Dokter Gigi | pajangan/profesi-cita-cita/RPC-10.jpg
