@@ -185,3 +185,4 @@ RWGT-50 | Kura Kura | pajangan/warnai-gunting-tempel/RWGT-50.jpg
 RWGT-51 | Laba Laba | pajangan/warnai-gunting-tempel/RWGT-51.jpg
 RWGT-52 | Labu | pajangan/warnai-gunting-tempel/RWGT-52.jpg
 RWGT-53 | Landak | pajangan/warnai-gunting-tempel/RWGT-53.jpg
+RWGT-54 | Lebah | pajangan/warnai-gunting-tempel/RWGT-54.jpg
