@@ -233,3 +233,4 @@ RPC-04 | Arsitek Wanita | pajangan/profesi-cita-cita/RPC-04.jpg
 RPC-05 | Astronot Pria | pajangan/profesi-cita-cita/RPC-05.jpg
 RPC-06 | Astronot Wanita | pajangan/profesi-cita-cita/RPC-06.jpg
 RPC-07 | Atlet Pria Lari | pajangan/profesi-cita-cita/RPC-07.jpg
+RPC-08 | Atlet Wanita Lari | pajangan/profesi-cita-cita/RPC-08.jpg
