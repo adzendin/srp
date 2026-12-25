@@ -311,3 +311,4 @@ RPC-82 | Teknisi Listrik Wanita | pajangan/profesi-cita-cita/RPC-82.jpg
 RPC-83 | Tentara Pria | pajangan/profesi-cita-cita/RPC-83.jpg
 RPC-84 | Tentara Wanita | pajangan/profesi-cita-cita/RPC-84.jpg
 RPC-85 | Tukang Bangunan Wanita | pajangan/profesi-cita-cita/RPC-85.jpg
+RPC-86 | Tukang Banunan | pajangan/profesi-cita-cita/RPC-86.jpg
