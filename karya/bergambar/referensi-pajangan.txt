@@ -152,3 +152,4 @@ RWGT-17 | Burung Hantu | pajangan/warnai-gunting-tempel/RWGT-17.jpg
 RWGT-18 | Burung | pajangan/warnai-gunting-tempel/RWGT-18.jpg
 RWGT-19 | Bus | pajangan/warnai-gunting-tempel/RWGT-19.jpg
 RWGT-20 | Capung | pajangan/warnai-gunting-tempel/RWGT-20.jpg
+RWGT-21 | Daun | pajangan/warnai-gunting-tempel/RWGT-21.jpg
