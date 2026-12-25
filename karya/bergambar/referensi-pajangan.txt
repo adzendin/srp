@@ -200,3 +200,4 @@ RWGT-65 | Payung | pajangan/warnai-gunting-tempel/RWGT-65.jpg
 RWGT-66 | Pelangi | pajangan/warnai-gunting-tempel/RWGT-66.jpg
 RWGT-67 | Penguin | pajangan/warnai-gunting-tempel/RWGT-67.jpg
 RWGT-68 | Pepaya | pajangan/warnai-gunting-tempel/RWGT-68.jpg
+RWGT-69 | Perahu | pajangan/warnai-gunting-tempel/RWGT-69.jpg
