@@ -213,3 +213,4 @@ RWGT-78 | Sepeda | pajangan/warnai-gunting-tempel/RWGT-78.jpg
 RWGT-79 | Singa | pajangan/warnai-gunting-tempel/RWGT-79.jpg
 RWGT-80 | Siput | pajangan/warnai-gunting-tempel/RWGT-80.jpg
 RWGT-81 | Stroberi | pajangan/warnai-gunting-tempel/RWGT-81.jpg
+RWGT-82 | Tas Sekolah | pajangan/warnai-gunting-tempel/RWGT-82.jpg
