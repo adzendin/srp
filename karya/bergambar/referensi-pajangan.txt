@@ -248,3 +248,4 @@ RPC-19 | Hakim Di Meja Sidang | pajangan/profesi-cita-cita/RPC-19.jpg
 RPC-20 | Hakim Pria | pajangan/profesi-cita-cita/RPC-20.jpg
 RPC-21 | Hakim Wanita | pajangan/profesi-cita-cita/RPC-21.jpg
 RPC-22 | Ilmuwan Pria | pajangan/profesi-cita-cita/RPC-22.jpg
+RPC-23 | Ilmuwan Wanita | pajangan/profesi-cita-cita/RPC-23.jpg
