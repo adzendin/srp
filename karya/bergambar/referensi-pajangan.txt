@@ -140,3 +140,4 @@ RWGT-05 | Api Unggun | pajangan/warnai-gunting-tempel/RWGT-05.jpg
 RWGT-06 | Awan | pajangan/warnai-gunting-tempel/RWGT-06.jpg
 RWGT-07 | Ayam | pajangan/warnai-gunting-tempel/RWGT-07.jpg
 RWGT-08 | Babi | pajangan/warnai-gunting-tempel/RWGT-08.jpg
+RWGT-09 | Badak | pajangan/warnai-gunting-tempel/RWGT-09.jpg
