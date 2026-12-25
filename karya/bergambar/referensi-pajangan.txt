@@ -267,3 +267,4 @@ RPC-38 | Pelatih Olahraga Pria | pajangan/profesi-cita-cita/RPC-38.jpg
 RPC-39 | Pelatih Olahraga Wanita | pajangan/profesi-cita-cita/RPC-39.jpg
 RPC-40 | Pelukis Pria | pajangan/profesi-cita-cita/RPC-40.jpg
 RPC-41 | Pelukis Wanita | pajangan/profesi-cita-cita/RPC-41.jpg
+RPC-42 | Pemadam Kebakaran Pria | pajangan/profesi-cita-cita/RPC-42.jpg
