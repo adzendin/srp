@@ -157,3 +157,4 @@ RWGT-22 | Delman | pajangan/warnai-gunting-tempel/RWGT-22.jpg
 RWGT-23 | Drum | pajangan/warnai-gunting-tempel/RWGT-23.jpg
 RWGT-24 | Eskavator | pajangan/warnai-gunting-tempel/RWGT-24.jpg
 RWGT-25 | Flamingo | pajangan/warnai-gunting-tempel/RWGT-25.jpg
+RWGT-26 | Gajah | pajangan/warnai-gunting-tempel/RWGT-26.jpg
