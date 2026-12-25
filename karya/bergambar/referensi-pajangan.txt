@@ -259,3 +259,4 @@ RPC-30 | Kondektur Wanita | pajangan/profesi-cita-cita/RPC-30.jpg
 RPC-31 | Masinis Wanita | pajangan/profesi-cita-cita/RPC-31.jpg
 RPC-32 | Masinis | pajangan/profesi-cita-cita/RPC-32.jpg
 RPC-33 | Montir Pria | pajangan/profesi-cita-cita/RPC-33.jpg
+RPC-34 | Montir Wanita | pajangan/profesi-cita-cita/RPC-34.jpg
