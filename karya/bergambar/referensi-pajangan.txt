@@ -187,3 +187,4 @@ RWGT-52 | Labu | pajangan/warnai-gunting-tempel/RWGT-52.jpg
 RWGT-53 | Landak | pajangan/warnai-gunting-tempel/RWGT-53.jpg
 RWGT-54 | Lebah | pajangan/warnai-gunting-tempel/RWGT-54.jpg
 RWGT-55 | Lumba Lumba | pajangan/warnai-gunting-tempel/RWGT-55.jpg
+RWGT-56 | Mangga | pajangan/warnai-gunting-tempel/RWGT-56.jpg
