@@ -243,3 +243,4 @@ RPC-14 | Dokter Wanita | pajangan/profesi-cita-cita/RPC-14.jpg
 RPC-15 | Fotografer Pria | pajangan/profesi-cita-cita/RPC-15.jpg
 RPC-16 | Fotografer Wanita | pajangan/profesi-cita-cita/RPC-16.jpg
 RPC-17 | Guru Pria | pajangan/profesi-cita-cita/RPC-17.jpg
+RPC-18 | Guru Wanita | pajangan/profesi-cita-cita/RPC-18.jpg
