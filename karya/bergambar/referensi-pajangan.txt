@@ -153,3 +153,4 @@ RWGT-18 | Burung | pajangan/warnai-gunting-tempel/RWGT-18.jpg
 RWGT-19 | Bus | pajangan/warnai-gunting-tempel/RWGT-19.jpg
 RWGT-20 | Capung | pajangan/warnai-gunting-tempel/RWGT-20.jpg
 RWGT-21 | Daun | pajangan/warnai-gunting-tempel/RWGT-21.jpg
+RWGT-22 | Delman | pajangan/warnai-gunting-tempel/RWGT-22.jpg
