@@ -314,3 +314,4 @@ RPC-85 | Tukang Bangunan Wanita | pajangan/profesi-cita-cita/RPC-85.jpg
 RPC-86 | Tukang Banunan | pajangan/profesi-cita-cita/RPC-86.jpg
 RPC-87 | Tukang Cukur Pria | pajangan/profesi-cita-cita/RPC-87.jpg
 RPC-88 | Tukang Cukur Wanita | pajangan/profesi-cita-cita/RPC-88.jpg
+RPC-89 | Tukang Kayu Pria | pajangan/profesi-cita-cita/RPC-89.jpg
