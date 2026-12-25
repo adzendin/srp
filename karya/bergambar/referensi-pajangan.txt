@@ -168,3 +168,4 @@ RWGT-33 | Ikan | pajangan/warnai-gunting-tempel/RWGT-33.jpg
 RWGT-34 | Jagung | pajangan/warnai-gunting-tempel/RWGT-34.jpg
 RWGT-35 | Jam Dinding | pajangan/warnai-gunting-tempel/RWGT-35.jpg
 RWGT-36 | Jamur | pajangan/warnai-gunting-tempel/RWGT-36.jpg
+RWGT-37 | Jembatan | pajangan/warnai-gunting-tempel/RWGT-37.jpg
