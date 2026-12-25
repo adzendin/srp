@@ -159,3 +159,4 @@ RWGT-24 | Eskavator | pajangan/warnai-gunting-tempel/RWGT-24.jpg
 RWGT-25 | Flamingo | pajangan/warnai-gunting-tempel/RWGT-25.jpg
 RWGT-26 | Gajah | pajangan/warnai-gunting-tempel/RWGT-26.jpg
 RWGT-27 | Gitar | pajangan/warnai-gunting-tempel/RWGT-27.jpg
+RWGT-28 | Gunung | pajangan/warnai-gunting-tempel/RWGT-28.jpg
