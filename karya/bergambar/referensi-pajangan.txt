@@ -278,3 +278,4 @@ RPC-49 | Penjaga Satwa Wanita | pajangan/profesi-cita-cita/RPC-49.jpg
 RPC-50 | Penjaga Satwa | pajangan/profesi-cita-cita/RPC-50.jpg
 RPC-51 | Penjahit Pria | pajangan/profesi-cita-cita/RPC-51.jpg
 RPC-52 | Penjahit Wanita | pajangan/profesi-cita-cita/RPC-52.jpg
+RPC-53 | Penjual Bakso Pria | pajangan/profesi-cita-cita/RPC-53.jpg
