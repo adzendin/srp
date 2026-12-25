@@ -143,3 +143,4 @@ RWGT-08 | Babi | pajangan/warnai-gunting-tempel/RWGT-08.jpg
 RWGT-09 | Badak | pajangan/warnai-gunting-tempel/RWGT-09.jpg
 RWGT-10 | Balon Udara | pajangan/warnai-gunting-tempel/RWGT-10.jpg
 RWGT-11 | Bebek | pajangan/warnai-gunting-tempel/RWGT-11.jpg
+RWGT-12 | Becak | pajangan/warnai-gunting-tempel/RWGT-12.jpg
