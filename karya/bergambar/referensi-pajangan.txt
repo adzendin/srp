@@ -296,3 +296,4 @@ RPC-67 | Peternak Pria | pajangan/profesi-cita-cita/RPC-67.jpg
 RPC-68 | Peternak | pajangan/profesi-cita-cita/RPC-68.jpg
 RPC-69 | Petugas Kebersihan Pria | pajangan/profesi-cita-cita/RPC-69.jpg
 RPC-70 | Petugas Kebersihan Wanita | pajangan/profesi-cita-cita/RPC-70.jpg
+RPC-71 | Pilot Pria | pajangan/profesi-cita-cita/RPC-71.jpg
