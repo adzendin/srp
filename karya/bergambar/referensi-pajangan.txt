@@ -191,3 +191,4 @@ RWGT-56 | Mangga | pajangan/warnai-gunting-tempel/RWGT-56.jpg
 RWGT-57 | Merak | pajangan/warnai-gunting-tempel/RWGT-57.jpg
 RWGT-58 | Mercusuar | pajangan/warnai-gunting-tempel/RWGT-58.jpg
 RWGT-59 | Mobil | pajangan/warnai-gunting-tempel/RWGT-59.jpg
+RWGT-60 | Monyet | pajangan/warnai-gunting-tempel/RWGT-60.jpg
