@@ -135,3 +135,4 @@ RHP-90 | Boy_wearing_scout_uniform_ae1749a5 | pajangan/hari-pahlawan/RHP-90.jpg
 RWGT-01 | Jeruk | pajangan/warnai-gunting-tempel/RWGT-01.jpg
 RWGT-02 | Alpukat | pajangan/warnai-gunting-tempel/RWGT-02.jpg
 RWGT-03 | Anggur | pajangan/warnai-gunting-tempel/RWGT-03.jpg
+RWGT-04 | Apel | pajangan/warnai-gunting-tempel/RWGT-04.jpg
