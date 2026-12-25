@@ -289,3 +289,4 @@ RPC-60 | Penyelam Wanita | pajangan/profesi-cita-cita/RPC-60.jpg
 RPC-61 | Perawat Pria | pajangan/profesi-cita-cita/RPC-61.jpg
 RPC-62 | Perawat Wanita | pajangan/profesi-cita-cita/RPC-62.jpg
 RPC-63 | Petani Modern | pajangan/profesi-cita-cita/RPC-63.jpg
+RPC-64 | Petani Pria | pajangan/profesi-cita-cita/RPC-64.jpg
