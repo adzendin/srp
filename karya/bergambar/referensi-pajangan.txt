@@ -307,3 +307,4 @@ RPC-78 | Pustakawan Wanita | pajangan/profesi-cita-cita/RPC-78.jpg
 RPC-79 | Sopir Wanita | pajangan/profesi-cita-cita/RPC-79.jpg
 RPC-80 | Sopir | pajangan/profesi-cita-cita/RPC-80.jpg
 RPC-81 | Teknisi Listrik Pria | pajangan/profesi-cita-cita/RPC-81.jpg
+RPC-82 | Teknisi Listrik Wanita | pajangan/profesi-cita-cita/RPC-82.jpg
