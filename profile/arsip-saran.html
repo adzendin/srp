@@ -4,52 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arsip Saran SRP | Surabaya Rumah Pahlawan</title>
+<meta name="description" content="Arsip saran pengunjung Surabaya Rumah Pahlawan yang disetujui untuk tampil.">
+<link rel="canonical" href="https://surabayarp.my.id/profil/arsip-saran.html">
+<link rel="icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest.json">
 <style>
-  body{margin:0;font-family:ui-sans-serif,system-ui,sans-serif;background:#FAF6F0;color:#3B2A1A}
-  header{background:#8B5E3C;color:#fff;padding:20px 16px}
-  header h1{margin:0;font-size:22px}
-  header p{margin:6px 0 0;opacity:.9;font-size:14px}
-  main{max-width:900px;margin:0 auto;padding:20px 16px 40px}
-  .back{display:inline-block;margin-bottom:16px;color:#8B5E3C;font-weight:700;text-decoration:none}
-  .card{background:#fff;border:1px solid #E5DCCB;border-radius:16px;padding:16px;margin-bottom:12px}
-  .card b{color:#8B5E3C;font-size:12px}
-  .card div{font-size:15px;line-height:1.6;margin-top:4px}
-  .muted{color:#6B4A2C;font-size:14px}
-  footer{text-align:center;font-size:12px;color:#6B4A2C;padding:20px}
+body{margin:0;font-family:ui-sans-serif,system-ui,sans-serif;background:#FAF6F0;color:#3B2A1A}
+header{background:#8B5E3C;color:#fff;padding:20px 16px}
+header h1{margin:0;font-size:22px}
+header p{margin:6px 0 0;opacity:.9;font-size:14px}
+main{max-width:900px;margin:0 auto;padding:20px 16px 40px}
+.back{display:inline-block;margin-bottom:16px;color:#8B5E3C;font-weight:700;text-decoration:none}
+.card{background:#fff;border:1px solid #E5DCCB;border-radius:16px;padding:16px;margin-bottom:12px}
+.card b{color:#8B5E3C;font-size:12px}
+.card div{font-size:15px;line-height:1.6;margin-top:4px}
+.muted{color:#8a7460}
+footer{text-align:center;padding:24px 16px;color:#6b5540;font-size:14px;line-height:1.8}
+footer a{color:#8B5E3C;font-weight:700;text-decoration:none}
 </style>
-    <meta name="description" content="Arsip saran Surabaya Rumah Pahlawan yang telah disetujui untuk ditampilkan kepada pengunjung.">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://surabayarp.my.id/asaran.html">
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-    <link rel="apple-touch-icon" href="/icon-192.png">
-    <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#1A1A1A">
-    </head>
+</head>
 <body>
-<header>
-  <h1>Arsip Saran SRP</h1>
-  <p>Saran yang sudah disetujui untuk tampil. Kirim saran lewat Kotak Saran di Beranda.</p>
-</header>
+<header><h1>Arsip Saran SRP</h1><p>Saran pengunjung yang disetujui untuk tampil</p></header>
 <main>
-  <a class="back" href="index.html">&larr; Kembali ke Beranda</a>
-  <div id="arsip-list"><div class="muted">Memuat Arsip Saran...</div></div>
+<a class="back" href="../index.html">&larr; Beranda</a>
+<div id="arsip-list"><div class="muted">Memuat arsip saran...</div></div>
 </main>
-<footer>mudah didapat, untuk meMUDAhkan bersama &bull; v2026.11.19.11</footer>
+<footer>
+mudah didapat, untuk meMUDAhkan bersama<br>
+<a href="./tentang-srp.html">Tentang SRP</a> &bull; <a href="./kebijakan-privasi.html">Kebijakan Privasi dan Ketentuan Layanan</a><br>
+SURABAYA RUMAH PAHLAWAN @adzendin [Arsip Saran / Versi 1.0.1]
+</footer>
 <script>
 (function(){
-  var APPS="https://script.google.com/macros/s/AKfycbx5ebPEOqFmIMPmTR08Nv-vgSEyM_QjFqkWRls2Kt2GYjemN5anqrg_cPFvY27z1EaI/exec";
+  var APPS="https://script.google.com/macros/s/AKfycbw1CAz5nRjhlzHm9j7ujhBs0JzAU0GwhFjZIVMtQJj-rKVrI41iDH03kvCeOL3Ys1Ex/exec";
   var box=document.getElementById("arsip-list");
   fetch(APPS+"?action=list").then(function(r){return r.json();}).then(function(j){
     var items=j.items||j.data||[];
-    if(!items.length){ box.innerHTML="<div class='muted'>Belum ada saran yang boleh tampil.</div>"; return; }
+    if(!items.length){box.innerHTML="<div class='muted'>Belum ada saran yang boleh tampil.</div>";return;}
     box.innerHTML="";
     items.forEach(function(it){
-      var d=document.createElement("div"); d.className="card";
-      var b=document.createElement("b"); b.textContent=(it.topik||"Saran")+" - "+(it.tanggal||"");
-      var p=document.createElement("div"); p.textContent=it.isi||"";
-      d.appendChild(b); d.appendChild(p); box.appendChild(d);
+      var d=document.createElement("div");d.className="card";
+      var b=document.createElement("b");b.textContent=(it.topik||"Saran")+" - "+(it.tanggal||"");
+      var p=document.createElement("div");p.textContent=it.isi||"";
+      d.appendChild(b);d.appendChild(p);box.appendChild(d);
     });
-  }).catch(function(){ box.innerHTML="<div class='muted'>Arsip belum bisa dimuat. Coba muat ulang ya.</div>"; });
+  }).catch(function(){box.innerHTML="<div class='muted'>Arsip belum bisa dimuat. Coba muat ulang ya.</div>";});
 })();
 </script>
 </body>
