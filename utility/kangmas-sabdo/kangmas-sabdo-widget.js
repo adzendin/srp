@@ -1,8 +1,8 @@
-/* Kangmas Sabdo Widget - v1.0.9 - Auto Link Path, Knowledge JSON Sync, Corner Badge Blink, Header Smile Avatar & Mobile UX */
+/* Kangmas Sabdo Widget - v1.1.0 - SURABAYA RUMAH PAHLAWAN @adzendin Kangmas Sabdo Widget v1.1.0 - Auto Link Path, Knowledge JSON Sync, Corner Badge Blink, Header Smile Avatar & Mobile UX */
 (function(){
   if (document.getElementById("kangmas-sabdo-widget")) return;
 
-  var KNOWLEDGE_URL = "/utility/kangmas-sabdo/srp-knowledge.json?v=v1.0.4";
+  var KNOWLEDGE_URL = "/utility/kangmas-sabdo/srp-knowledge.json?v=v1.0.5";
   var WORKER_URL = "https://kangmas-sabdo-proxy.adzendin.workers.dev/";
   var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw1CAz5nRjhlzHm9j7ujhBs0JzAU0GwhFjZIVMtQJj-rKVrI41iDH03kvCeOL3Ys1Ex/exec";
 
@@ -78,9 +78,7 @@
       <div id="ks-msgs"></div>
       <div id="ks-chips">
         <button type="button" data-q="Apa itu SRP?">Apa itu SRP?</button>
-        <button type="button" data-q="Apa itu Ujian Mandiri Terpadu?">Ujian Mandiri</button>
-        <button type="button" data-q="Panduan RT Terpadu">RT Terpadu</button>
-        <button type="button" id="ks-chip-saran">Kotak Saran & Ide</button>
+        <button type="button" id="ks-chip-saran">Kotak Saran</button>
       </div>
       <div id="ks-saran">
         <input id="ks-topik" maxlength="60" placeholder="Topik (opsional)">
@@ -154,7 +152,7 @@
     },
     {
       keywords: ["kotak saran", "saran", "masukan", "arsip saran", "asaran"],
-      answer: "Kotak Saran & Ide SRP menampung masukan dari para pejuang dan warga secara anonim tanpa perlu nama atau email. Arsip saran transparan dapat dilihat di /profil/arsip-saran.html."
+      answer: "Kotak Saran SRP menampung masukan dari para pejuang dan warga secara anonim tanpa perlu nama atau email. Arsip saran transparan dapat dilihat di /profil/arsip-saran.html."
     },
     {
       keywords: ["slogan", "motto", "tujuan", "visi"],
@@ -182,6 +180,14 @@
   function getLocalAnswer(text) {
     var lower = String(text || "").toLowerCase().trim();
     if (!lower) return null;
+    // Pandu = minta diantar keliling rumah, bukan minta buku petunjuk aplikasi
+    if (/\b(pandu aku|pandu saya|antar keliling|keliling srp|mulai dari mana|jelajahi srp|tur srp|lihat-lihat dulu)\b/.test(lower)) {
+      return "Siap, saya antar keliling Rumah SRP. Ruang Karya isinya KIMO dan Karya Bergambar buat dibaca dan diwarnai. Ruang Ujian buat latihan soal mandiri dari Kelas 5 SD sampai Kuliah dan CPNS. Ruang Aplikasi Bantu isinya aplikasi urusan harian, beres dalam genggaman. Ruang Profil buat mengenal SRP dan membaca Kebijakan Privasi. Mau mulai dari ruang yang mana?";
+    }
+    // Panduan tanpa nama aplikasi: tanya balik, jangan menebak RT
+    if (/\bpanduan\b/.test(lower) && !/\b(rt|bendahara|raka|raiki)\b/.test(lower)) {
+      return "Panduan aplikasi yang mana? Sebut namanya, misalnya panduan RT Terpadu, panduan Bendahara, atau panduan RAKA, nanti saya hantarkan.";
+    }
     // Konteks sesi: 'cara download-nya', 'panduan-nya', 'apk-nya' -> pakai topik terakhir
     if (/\b(download-nya|unduh-nya|panduan-nya|apk-nya|link-nya|cara-nya)\b/.test(lower) && lastTopic) {
       lower = lastTopic + " " + lower;
@@ -277,20 +283,7 @@
 
   function cleanContinue(extra, fullText) {
     var s = String(extra || "").trim();
-    // Buang titik-titik di depan: "...ahkah" -> "ahkah"
     s = s.replace(/^(\.{2,}|\u2026)+\s*/, "");
-    // Buang potongan kata ganda: "ahkah" itu ekor kata "Sudahkah" yang sudah ada di jawaban lama
-    var firstWord = (s.split(/\s+/)[0] || "").replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "");
-    if (firstWord && firstWord.length >= 3 && firstWord.length <= 8) {
-      var words = String(fullText || "").split(/\s+/);
-      for (var i = 0; i < words.length; i++) {
-        var oldWord = words[i].replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "");
-        if (oldWord.length > firstWord.length && oldWord.toLowerCase().slice(-firstWord.length) === firstWord.toLowerCase()) {
-          s = s.slice(s.indexOf(" ") + 1).trim();
-          break;
-        }
-      }
-    }
     return s;
   }
 
@@ -300,13 +293,13 @@
     btn.disabled = true;
     btn.textContent = "Melanjutkan...";
     var full = String(fullText || "");
-    var lastPart = full.slice(-300);
+    var lastPart = full.slice(-1000);
     var lastWord = (full.trim().split(/\s+/).pop() || "").replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "");
     fetch(WORKER_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=UTF-8" },
       body: JSON.stringify({
-        message: "Sambung persis huruf terakhir yang kepotong, tanpa ulang, tanpa titik-titik, tanpa kalimat baru. Huruf terakhir: \"" + lastWord + "\". Lanjutkan kata itu sampai selesai, lalu lanjutkan kalimatnya. Konteks: " + lastPart,
+        message: "Lanjutkan jawaban yang kepotong berikut secara alami dan menyambung smooth. Jangan mengulang bagian yang sudah tertulis, jangan pakai titik-titik di awal. Boleh lanjut kalimat baru kalau memang perlu. Kata terakhir yang tertulis: \"" + lastWord + "\". Konteks jawaban sebelumnya: " + lastPart,
         history: chatHistory
       })
     })
