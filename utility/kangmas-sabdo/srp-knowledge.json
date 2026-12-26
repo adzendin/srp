@@ -1,6 +1,18 @@
 {
-  "version": "v1.0.4",
+  "version": "v1.0.5",
   "faqs": [
+    {
+      "keywords": [
+        "pandu aku",
+        "pandu saya",
+        "antar keliling",
+        "keliling srp",
+        "mulai dari mana",
+        "jelajahi srp",
+        "tur srp"
+      ],
+      "answer": "Siap, saya antar keliling Rumah SRP. Ruang Karya isinya KIMO dan Karya Bergambar buat dibaca dan diwarnai. Ruang Ujian buat latihan soal mandiri dari Kelas 5 SD sampai Kuliah dan CPNS. Ruang Aplikasi Bantu isinya aplikasi urusan harian, beres dalam genggaman. Ruang Profil buat mengenal SRP dan membaca Kebijakan Privasi. Mau mulai dari ruang yang mana?"
+    },
     {
       "keywords": [
         "visi",
@@ -176,7 +188,7 @@
         "cara download apk",
         "panduan apk"
       ],
-      "answer": "Panduan ada di Beranda, bagian Aplikasi Bantu, tombol Lihat Panduan. Panduan RT Terpadu: /aplikasi-bantu/rt-terpadu/panduan.html. Panduan Bendahara: /aplikasi-bantu/bendahara-rt-terpadu/panduan.html."
+      "answer": "Panduan aplikasi yang mana? Sebut namanya, misalnya panduan RT Terpadu, panduan Bendahara, atau panduan RAKA, nanti saya hantarkan."
     },
     {
       "keywords": [
@@ -191,7 +203,7 @@
         "kontak srp",
         "hubungi kangmas"
       ],
-      "answer": "Kontak SRP lewat Kotak Saran & Ide. Jika mau kirim saran dan ide, hubungi Kangmas Sabdo di pojok kanan bawah. SRP tidak minta nama, HP, atau email."
+      "answer": "Kontak SRP lewat Kotak Saran. Jika mau kirim saran dan ide, hubungi Kangmas Sabdo di pojok kanan bawah. SRP tidak minta nama, HP, atau email."
     },
     {
       "keywords": [
