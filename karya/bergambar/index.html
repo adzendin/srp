@@ -170,7 +170,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 @media(max-width:760px){.srp-header-inner{padding:10px 14px;flex-wrap:wrap}.srp-brand-mark{width:40px;height:40px}.srp-brand-copy{font-size:11px}.srp-brand-copy small{font-size:9px}.srp-menu-toggle{display:inline-flex}.srp-nav{display:none;width:100%;padding:8px 0 3px;align-items:stretch;flex-direction:column;gap:3px}.srp-nav.is-open{display:flex}.srp-nav a{border-radius:10px;padding:11px 13px;background:rgba(23,42,67,.045)}.srp-nav a.srp-nav-contact{background:var(--srp-red)}.srp-breadcrumb-wrap{padding:0 14px 9px}}
 @media(prefers-reduced-motion:reduce){.srp-nav a{transition:none}}
 </style><style>
-/* SRP 1.2.9: header HP satu baris, cari menempel, tombol ke atas */
+/* SRP 2.0.0-contoh: header HP satu baris, cari menempel, tombol ke atas */
 @media(max-width:760px){
  .srp-header-inner{flex-wrap:nowrap;padding:8px 14px}
  .srp-brand-mark{width:36px;height:36px}
@@ -187,7 +187,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 #tombol-ke-atas.tampil{display:block}
 </style>
 <style>
-/* SRP 1.2.9: panah pratinjau menempel pada gambar, bukan tengah layar */
+/* SRP 2.0.0-contoh: panah pratinjau menempel pada gambar, bukan tengah layar */
 .pm-panggung{position:relative;display:inline-block;max-width:94vw;line-height:0}
 .pm-panggung img{display:block}
 .pm-panggung .pm-nav{top:50%;z-index:2;width:44px;height:44px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -195,7 +195,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 .pm-panggung .pm-sesudah{right:8px}
 </style>
 <style>
-/* 1.2.9 pratinjau besar: gambar bintang utama */
+/* 2.0.0-contoh pratinjau besar: gambar bintang utama */
 #pratinjau-melayang{overflow-y:auto}
 #pratinjau-melayang .pm-panggung img{max-height:62vh;max-width:94vw}
 @media(min-width:900px){
@@ -210,8 +210,27 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 }
 </style>
 <style>
-/* 1.2.9 tombol unduh merah di bawah kartu */
+/* 2.0.0-contoh tombol unduh merah di bawah kartu */
 #pm-unduh{display:block;margin-top:12px;background:var(--red);color:#fff;text-align:center;font-weight:800;padding:13px 22px;border-radius:999px;text-decoration:none}
+</style>
+<style>
+/* CONTOH ROMBAK 2.0.0 etalase visual */
+.alat-cari{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+#cari-pajangan{flex:1;min-width:220px;font:inherit;font-size:1.08rem;padding:16px 20px;border:2px solid var(--gold);border-radius:999px;background:#fff}
+.filter-dinding{position:sticky;top:64px;z-index:30;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:var(--ivory);scrollbar-width:none}
+.filter-dinding::-webkit-scrollbar{display:none}
+.filter-dinding button{flex:none}
+.dinding h2{margin:26px 0 4px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{padding:0;overflow:hidden;text-align:left;gap:0}
+.sampul-rak{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-bottom:3px solid var(--gold);aspect-ratio:4/3}
+.sampul-rak img{width:100%;height:100%;object-fit:contain;background:#fff}
+.sampul-rak.kosong{display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:800;background:#f5f1e8}
+.isi-kartu{display:flex;flex-direction:column;gap:5px;padding:13px 15px 15px}
+.isi-kartu h3{margin:0}
+.card .meta{margin:0;padding:0;border:0}
+.card[aria-expanded=true]{outline:3px solid var(--gold)}
 </style>
 </head>
 <body><a class="srp-skip" href="#srp-main-content">Lewati navigasi</a>
@@ -405,8 +424,9 @@ DINDING.forEach(d=>{
  d.rak.forEach(s=>{
   const kartu=document.createElement('button');
   kartu.type='button';kartu.className='card';kartu.setAttribute('aria-expanded','false');
-  kartu.innerHTML='<span class="penanda"><img src="aset/icon-rak-srp.png" alt="">RAK</span><h3>'+namaBersih(s)+'</h3><p>'+s.isi+'</p>'+(s.alat?'<p class="kelengkapan">Kelengkapan: '+s.alat+'</p>':'')+''+
-   '<div class="meta"><span><strong>'+s.pajangan.length+' Pajangan</strong></span></div>';
+  const sampul=s.pajangan.slice(0,3).map(p=>'<img src="'+p.kecil+'" alt="" loading="lazy">').join('');
+  kartu.innerHTML='<span class="sampul-rak'+(s.pajangan.length?'':' kosong')+'">'+(sampul||'Segera Hadir')+'</span><span class="isi-kartu"><h3>'+namaBersih(s)+'</h3>'+
+   '<span class="meta"><strong>'+s.pajangan.length+' Pajangan</strong>'+(s.alat?' · '+s.alat:'')+'</span></span>';
   kartu.addEventListener('click',()=>bukaRak(s,kartu));
   grid.appendChild(kartu);
  });
@@ -502,7 +522,7 @@ tombolSemua.addEventListener('click',()=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 1.2.9</p>
+        <p>@adzendin · Version 2.0.0-contoh</p>
       </div>
       <div></div>
     </div>
@@ -514,6 +534,11 @@ tombolSemua.addEventListener('click',()=>{
  b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});
   var c=document.getElementById('cari-pajangan');if(c)setTimeout(function(){c.focus({preventScroll:true});},450);});
 })();
+</script>
+<script>
+(function(){var c=document.getElementById('cari-pajangan');if(!c)return;
+var contoh=['Coba ketik: kucing','Coba ketik: pahlawan','Coba ketik: bendera','Coba ketik: dokter','Coba ketik: jeruk'];var i=0;
+setInterval(function(){if(document.activeElement!==c&&!c.value){c.placeholder=contoh[i%contoh.length];i++;}},2600);})();
 </script>
 </body>
 </html>
