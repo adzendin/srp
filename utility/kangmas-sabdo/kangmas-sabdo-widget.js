@@ -1,10 +1,10 @@
-/* Kangmas Sabdo Widget - v1.0.8 - Auto Link Path, Knowledge JSON Sync, Corner Badge Blink, Header Smile Avatar & Mobile UX */
+/* Kangmas Sabdo Widget - v1.0.9 - Auto Link Path, Knowledge JSON Sync, Corner Badge Blink, Header Smile Avatar & Mobile UX */
 (function(){
   if (document.getElementById("kangmas-sabdo-widget")) return;
 
-  var KNOWLEDGE_URL = "/utility/kangmas-sabdo/srp-knowledge.json?v=v1.0.3";
+  var KNOWLEDGE_URL = "/utility/kangmas-sabdo/srp-knowledge.json?v=v1.0.4";
   var WORKER_URL = "https://kangmas-sabdo-proxy.adzendin.workers.dev/";
-  var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx5ebPEOqFmIMPmTR08Nv-vgSEyM_QjFqkWRls2Kt2GYjemN5anqrg_cPFvY27z1EaI/exec";
+  var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw1CAz5nRjhlzHm9j7ujhBs0JzAU0GwhFjZIVMtQJj-rKVrI41iDH03kvCeOL3Ys1Ex/exec";
 
   var st = document.createElement("style");
   st.textContent = `
@@ -83,10 +83,11 @@
         <button type="button" id="ks-chip-saran">Kotak Saran & Ide</button>
       </div>
       <div id="ks-saran">
-        <input id="ks-topik" maxlength="100" placeholder="Topik (opsional)">
-        <textarea id="ks-isi" rows="3" maxlength="1000" placeholder="Tulis saran Kangmas / Mbak..."></textarea>
+        <input id="ks-topik" maxlength="60" placeholder="Topik (opsional)">
+        <textarea id="ks-isi" rows="3" maxlength="2000" placeholder="Tulis saran Kangmas / Mbak..."></textarea>
+        <input id="ks-website" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
         <button id="ks-kirim-saran" type="button">Kirim Saran</button>
-        <small style="font-size:11px;color:#6F6153">Saran masuk ke Arsip Saran SRP. Tanpa nama / HP / email.</small>
+        <small style="font-size:11px;color:#6F6153">Saran tampil di Arsip sesudah ditinjau. Tanpa nama / HP / email.</small>
       </div>
       <form id="ks-form">
         <input id="ks-input" maxlength="300" placeholder="Tulis pesan ke Kangmas...">
@@ -153,7 +154,7 @@
     },
     {
       keywords: ["kotak saran", "saran", "masukan", "arsip saran", "asaran"],
-      answer: "Kotak Saran & Ide SRP menampung masukan dari para pejuang dan warga secara anonim tanpa perlu nama atau email. Arsip saran transparan dapat dilihat di /asaran.html."
+      answer: "Kotak Saran & Ide SRP menampung masukan dari para pejuang dan warga secara anonim tanpa perlu nama atau email. Arsip saran transparan dapat dilihat di /profil/arsip-saran.html."
     },
     {
       keywords: ["slogan", "motto", "tujuan", "visi"],
@@ -360,7 +361,7 @@
           // Bengkel (href) tetap jalur mentah, biar bisa diklik.
           var label = "Pergi";
           if (cleanPath.toLowerCase().endsWith(".apk")) label = "Klik Download";
-          else if (cleanPath === "/asaran.html") label = "Pergi ke Arsip Saran SRP";
+          else if (cleanPath === "/profil/arsip-saran.html") label = "Pergi ke Arsip Saran SRP";
           else if (cleanPath.indexOf("/panduan/") === 0) label = "Pergi ke Panduan";
           else if (cleanPath.indexOf("ujian") !== -1) label = "Pergi ke Ujian";
           link.textContent = label;
@@ -473,6 +474,7 @@
   document.getElementById("ks-chip-saran").addEventListener("click", function() {
     saranBox.classList.toggle("open");
     if (saranBox.classList.contains("open")) {
+      saranBox.setAttribute("data-mulai", String(Date.now()));
       saranBox.scrollTop = 0;
       document.getElementById("ks-topik").focus();
     }
@@ -489,29 +491,34 @@
       add("Saran-nya minimal 10 huruf ya, biar jelas maksudnya.", "bot");
       return;
     }
-    if (/https?:\/\/|www\./i.test(isi) || /https?:\/\/|www\./i.test(topik)) {
-      add("Saran tidak boleh berisi link ya, biar Arsip tetap bersih.", "bot");
+    var jmlTautan = ((isi + " " + topik).match(/https?:\/\/|www\./gi) || []).length;
+    if (jmlTautan > 1) {
+      add("Saran boleh berisi paling banyak 1 link ya, biar Arsip tetap bersih.", "bot");
       return;
     }
     var btnSaran = document.getElementById("ks-kirim-saran");
     btnSaran.disabled = true;
     btnSaran.textContent = "Mengirim Saran...";
 
-    var url = APPS_SCRIPT_URL + "?action=add&topik=" + encodeURIComponent(topik) + "&isi=" + encodeURIComponent(isi);
-    fetch(url, { method: "GET", mode: "no-cors", redirect: "follow" })
+    var badan = new URLSearchParams();
+    badan.append("topik", topik);
+    badan.append("isi", isi);
+    badan.append("website", document.getElementById("ks-website").value);
+    badan.append("mulai", saranBox.getAttribute("data-mulai") || "");
+    fetch(APPS_SCRIPT_URL, { method: "POST", mode: "no-cors", redirect: "follow", body: badan })
       .then(function() {
         closeSaranBox();
         document.getElementById("ks-isi").value = "";
         document.getElementById("ks-topik").value = "";
         btnSaran.disabled = false;
         btnSaran.textContent = "Kirim Saran";
-        add("Matur nuwun, saran Kangmas / Mbak sudah masuk ke Arsip Saran SRP.", "bot");
+        add("Matur nuwun, saran Kangmas / Mbak sudah masuk. Saran tampil di Arsip sesudah ditinjau ya.", "bot");
       })
       .catch(function() {
         closeSaranBox();
         btnSaran.disabled = false;
         btnSaran.textContent = "Kirim Saran";
-        add("Maaf, saran belum bisa masuk ke Arsip Saran SRP. Silakan coba lagi sebentar lagi ya.", "bot");
+        add("Maaf, saran belum bisa terkirim. Silakan coba lagi sebentar lagi ya.", "bot");
       });
   });
 })();
