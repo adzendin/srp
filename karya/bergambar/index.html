@@ -170,7 +170,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 @media(max-width:760px){.srp-header-inner{padding:10px 14px;flex-wrap:wrap}.srp-brand-mark{width:40px;height:40px}.srp-brand-copy{font-size:11px}.srp-brand-copy small{font-size:9px}.srp-menu-toggle{display:inline-flex}.srp-nav{display:none;width:100%;padding:8px 0 3px;align-items:stretch;flex-direction:column;gap:3px}.srp-nav.is-open{display:flex}.srp-nav a{border-radius:10px;padding:11px 13px;background:rgba(23,42,67,.045)}.srp-nav a.srp-nav-contact{background:var(--srp-red)}.srp-breadcrumb-wrap{padding:0 14px 9px}}
 @media(prefers-reduced-motion:reduce){.srp-nav a{transition:none}}
 </style><style>
-/* SRP 2.0.0-contoh: header HP satu baris, cari menempel, tombol ke atas */
+/* SRP 2.0.1: header HP satu baris, cari menempel, tombol ke atas */
 @media(max-width:760px){
  .srp-header-inner{flex-wrap:nowrap;padding:8px 14px}
  .srp-brand-mark{width:36px;height:36px}
@@ -187,7 +187,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 #tombol-ke-atas.tampil{display:block}
 </style>
 <style>
-/* SRP 2.0.0-contoh: panah pratinjau menempel pada gambar, bukan tengah layar */
+/* SRP 2.0.1: panah pratinjau menempel pada gambar, bukan tengah layar */
 .pm-panggung{position:relative;display:inline-block;max-width:94vw;line-height:0}
 .pm-panggung img{display:block}
 .pm-panggung .pm-nav{top:50%;z-index:2;width:44px;height:44px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -195,7 +195,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 .pm-panggung .pm-sesudah{right:8px}
 </style>
 <style>
-/* 2.0.0-contoh pratinjau besar: gambar bintang utama */
+/* 2.0.1 pratinjau besar: gambar bintang utama */
 #pratinjau-melayang{overflow-y:auto}
 #pratinjau-melayang .pm-panggung img{max-height:62vh;max-width:94vw}
 @media(min-width:900px){
@@ -210,7 +210,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 }
 </style>
 <style>
-/* 2.0.0-contoh tombol unduh merah di bawah kartu */
+/* 2.0.1 tombol unduh merah di bawah kartu */
 #pm-unduh{display:block;margin-top:12px;background:var(--red);color:#fff;text-align:center;font-weight:800;padding:13px 22px;border-radius:999px;text-decoration:none}
 </style>
 <style>
@@ -231,6 +231,15 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 .isi-kartu h3{margin:0}
 .card .meta{margin:0;padding:0;border:0}
 .card[aria-expanded=true]{outline:3px solid var(--gold)}
+</style>
+<style>
+/* 2.0.1 kartu pencarian tidak ketutup header */
+.alat-cari{top:95px;z-index:900}
+.filter-dinding{top:172px;z-index:890}
+@media(max-width:760px){
+ .alat-cari{top:54px}
+ .filter-dinding{top:132px}
+}
 </style>
 </head>
 <body><a class="srp-skip" href="#srp-main-content">Lewati navigasi</a>
@@ -325,7 +334,7 @@ DINDING.forEach(d=>d.rak.forEach(s=>{
 const wadah=document.getElementById('daftar-dinding');
 const galeri=document.getElementById('galeri-rak');
 
-const namaBersih=s=>s.nama.replace(/^Rak /,'');
+const namaBersih=s=>s.nama.replace(/^Rak /,'').replace(/^KM - Karya Mewarnai Hewan$/,'Mewarnai Hewan');
 const petaNamaDepan={};
 const labelPajangan=p=>petaNamaDepan[p.nama.toUpperCase()]||p.nama;
 const PRODUK={
@@ -522,7 +531,7 @@ tombolSemua.addEventListener('click',()=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 2.0.0-contoh</p>
+        <p>@adzendin · Version 2.0.1</p>
       </div>
       <div></div>
     </div>
