@@ -1,5 +1,5 @@
 {
-  "version": "v1.0.3",
+  "version": "v1.0.4",
   "faqs": [
     {
       "keywords": [
@@ -131,7 +131,7 @@
         "kasih ide",
         "kritik saran"
       ],
-      "answer": "Jika mau kirim saran dan ide, hubungi Kangmas Sabdo di pojok kanan bawah. Saran masuk ke Arsip Saran SRP, tanpa nama / HP / email. Lihat arsip: /asaran.html."
+      "answer": "Jika mau kirim saran dan ide, hubungi Kangmas Sabdo di pojok kanan bawah. Saran masuk tanpa nama / HP / email, tampil di Arsip sesudah ditinjau. Lihat arsip: /profil/arsip-saran.html."
     },
     {
       "keywords": [
@@ -273,7 +273,7 @@
         "baca saran",
         "saran orang"
       ],
-      "answer": "Arsip Saran SRP: saran yang sudah disetujui untuk tampil. Lihat di Beranda, tombol Lihat Arsip Saran SRP, atau /asaran.html. Jika mau kirim saran dan ide, hubungi Kangmas Sabdo."
+      "answer": "Arsip Saran SRP: saran yang sudah disetujui untuk tampil. Lihat di Beranda, tombol Lihat Arsip Saran SRP, atau /profil/arsip-saran.html. Jika mau kirim saran dan ide, hubungi Kangmas Sabdo."
     }
   ]
 }
