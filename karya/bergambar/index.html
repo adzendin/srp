@@ -170,7 +170,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 @media(max-width:760px){.srp-header-inner{padding:10px 14px;flex-wrap:wrap}.srp-brand-mark{width:40px;height:40px}.srp-brand-copy{font-size:11px}.srp-brand-copy small{font-size:9px}.srp-menu-toggle{display:inline-flex}.srp-nav{display:none;width:100%;padding:8px 0 3px;align-items:stretch;flex-direction:column;gap:3px}.srp-nav.is-open{display:flex}.srp-nav a{border-radius:10px;padding:11px 13px;background:rgba(23,42,67,.045)}.srp-nav a.srp-nav-contact{background:var(--srp-red)}.srp-breadcrumb-wrap{padding:0 14px 9px}}
 @media(prefers-reduced-motion:reduce){.srp-nav a{transition:none}}
 </style><style>
-/* SRP 2.0.1: header HP satu baris, cari menempel, tombol ke atas */
+/* SRP 2.1.0: header HP satu baris, cari menempel, tombol ke atas */
 @media(max-width:760px){
  .srp-header-inner{flex-wrap:nowrap;padding:8px 14px}
  .srp-brand-mark{width:36px;height:36px}
@@ -187,7 +187,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 #tombol-ke-atas.tampil{display:block}
 </style>
 <style>
-/* SRP 2.0.1: panah pratinjau menempel pada gambar, bukan tengah layar */
+/* SRP 2.1.0: panah pratinjau menempel pada gambar, bukan tengah layar */
 .pm-panggung{position:relative;display:inline-block;max-width:94vw;line-height:0}
 .pm-panggung img{display:block}
 .pm-panggung .pm-nav{top:50%;z-index:2;width:44px;height:44px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -195,7 +195,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 .pm-panggung .pm-sesudah{right:8px}
 </style>
 <style>
-/* 2.0.1 pratinjau besar: gambar bintang utama */
+/* 2.1.0 pratinjau besar: gambar bintang utama */
 #pratinjau-melayang{overflow-y:auto}
 #pratinjau-melayang .pm-panggung img{max-height:62vh;max-width:94vw}
 @media(min-width:900px){
@@ -210,7 +210,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 }
 </style>
 <style>
-/* 2.0.1 tombol unduh merah di bawah kartu */
+/* 2.1.0 tombol unduh merah di bawah kartu */
 #pm-unduh{display:block;margin-top:12px;background:var(--red);color:#fff;text-align:center;font-weight:800;padding:13px 22px;border-radius:999px;text-decoration:none}
 </style>
 <style>
@@ -233,7 +233,7 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
 .card[aria-expanded=true]{outline:3px solid var(--gold)}
 </style>
 <style>
-/* 2.0.1 kartu pencarian tidak ketutup header */
+/* 2.1.0 kartu pencarian tidak ketutup header */
 .alat-cari{top:95px;z-index:900}
 .filter-dinding{top:172px;z-index:890}
 @media(max-width:760px){
@@ -259,7 +259,7 @@ document.addEventListener('DOMContentLoaded',function(){const main=document.quer
     <p class="lead animasi-kalimat">Karya Bergambar SRP adalah koleksi Pajangan, karya visual dalam berbagai seri, dari gambar edukatif hingga gagasan desain ruang. Tiap Pajangan dapat dilihat pratinjaunya dan diunduh berkasnya secara gratis.</p>
 
     <div class="alat-cari">
-      <input type="search" id="cari-pajangan" placeholder="Cari Pajangan" aria-label="Cari Pajangan">
+      <input type="search" id="cari-pajangan" placeholder="Cari: dokter, tema binatang, motorik halus" aria-label="Cari Pajangan">
       <button type="button" class="tombol-galeri" id="tombol-semua">Lihat Semua Pajangan</button>
     </div>
     <div class="filter-dinding" id="filter-dinding" role="group" aria-label="Saring menurut Dinding"></div>
@@ -476,13 +476,67 @@ fetch('referensi-pajangan.txt?t='+Date.now()).then(r=>r.ok?r.text():'').then(tek
 }).catch(()=>{});
 const kotakCari=document.getElementById('cari-pajangan');
 const hasilCari=document.getElementById('hasil-cari');
+// Pencarian pintar 2.1.0: kamus bahasa guru, abaikan kata pengisi, toleran salah ketik
+const KATA_ABAI=new Set('printable cetak print download unduh gratis tema gambar lembar kerja anak tk paud sd yang dan di ke untuk'.split(' '));
+const KAMUS={binatang:['hewan'],pekerjaan:['profesi'],cita:['profesi'],citacita:['profesi'],mewarna:['mewarnai'],coloring:['mewarnai'],colouring:['mewarnai'],warnai:['mewarnai'],menggunting:['gunting'],menempel:['tempel'],melipat:['gunting','tempel'],transportasi:['kendaraan'],alam:['alam'],pemandangan:['alam'],merdeka:['kemerdekaan'],agustus:['kemerdekaan'],17:['kemerdekaan'],pahlawan:['pahlawan'],guru:['guru'],ibu:['ibu'],ramadhan:['ramadan'],puasa:['ramadan']};
+function normal(s){return (s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+function jarak(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=0;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n];}
+function kataMaksud(q){
+ let s=' '+normal(q)+' ';
+ s=s.replace(/ motorik halus /g,' gunting tempel ').replace(/ 3m /g,' gunting tempel ').replace(/ cita cita /g,' profesi ');
+ let kata=s.trim().split(/\s+/).filter(k=>k&&!KATA_ABAI.has(k));
+ let maksud=[];
+ kata.forEach(k=>{maksud.push([k].concat(KAMUS[k]||[]));});
+ return maksud;
+}
 kotakCari.addEventListener('input',()=>{
- const q=kotakCari.value.trim().toLowerCase();
+ const q=kotakCari.value.trim();
  if(!q){hasilCari.hidden=true;return;}
- const hasil=semuaPajangan.filter(x=>x.p.nama.toLowerCase().includes(q)||x.rak.nama.toLowerCase().includes(q)||x.dinding.toLowerCase().includes(q)||(petaReferensi[x.p.nama.toUpperCase()]||'').includes(q));
+ const maksud=kataMaksud(q);
+ if(!maksud.length){hasilCari.hidden=true;return;}
+ const dinilai=[];
+ semuaPajangan.forEach(x=>{
+  const ref=petaReferensi[x.p.nama.toUpperCase()]||'';
+  const depan=normal(petaNamaDepan[x.p.nama.toUpperCase()]||'');
+  const rak=normal(namaBersih(x.rak)+' '+x.rak.nama);
+  const dinding=normal(x.dinding);
+  const isi=normal(x.rak.isi);
+  const kode=normal(x.p.nama);
+  let skor=0,cocok=0;
+  maksud.forEach(pilihan=>{
+   let terbaik=0;
+   pilihan.forEach(k=>{
+    if(depan===k)terbaik=Math.max(terbaik,100);
+    else if(depan.split(' ').includes(k))terbaik=Math.max(terbaik,80);
+    else if(ref.split(' ').includes(k))terbaik=Math.max(terbaik,70);
+    else if(depan.includes(k)||ref.includes(k))terbaik=Math.max(terbaik,50);
+    else if(rak.split(' ').includes(k))terbaik=Math.max(terbaik,40);
+    else if(dinding.includes(k))terbaik=Math.max(terbaik,25);
+    else if(isi.split(' ').includes(k))terbaik=Math.max(terbaik,15);
+    else if(kode.includes(k))terbaik=Math.max(terbaik,30);
+    else if(k.length>=4){
+     const kataRef=(depan+' '+ref+' '+rak).split(' ');
+     const batas=k.length>=7?2:1;
+     if(kataRef.some(w=>w.length>=4&&jarak(k,w)<=batas))terbaik=Math.max(terbaik,35);
+    }
+   });
+   if(terbaik>0){cocok++;skor+=terbaik;}
+  });
+  if(cocok===maksud.length)dinilai.push({x:x,skor:skor});
+ });
+ dinilai.sort((a,b)=>b.skor-a.skor);
+ const hasil=dinilai.map(d=>d.x);
+ let saran='';
+ if(!hasil.length){
+  const kosakata=new Set();
+  semuaPajangan.forEach(x=>{normal((petaNamaDepan[x.p.nama.toUpperCase()]||'')+' '+(petaReferensi[x.p.nama.toUpperCase()]||'')+' '+namaBersih(x.rak)).split(' ').forEach(w=>{if(w.length>=4)kosakata.add(w);});});
+  const dekat=[...kosakata].map(w=>({w:w,d:Math.min(...maksud.flat().map(k=>jarak(k,w)))}))
+   .filter(o=>o.d<=2).sort((a,b)=>a.d-b.d).slice(0,5).map(o=>o.w);
+  if(dekat.length)saran='<p>Mungkin maksudnya: <strong>'+dekat.join(', ')+'</strong></p>';
+ }
  hasilCari.hidden=false;
- hasilCari.innerHTML='<h3>Hasil pencarian</h3><p>'+hasil.length+' Pajangan</p>'+
-  (hasil.length?'<div class="daftar-pajangan">'+hasil.map(kartuPajangan).join('')+'</div>':'');
+ hasilCari.innerHTML='<h3>Hasil pencarian</h3><p>'+hasil.length+' Pajangan'+(hasil.length>60?', menampilkan 60 paling cocok':'')+'</p>'+saran+
+  (hasil.length?'<div class="daftar-pajangan">'+hasil.slice(0,60).map(kartuPajangan).join('')+'</div>':'');
  pasangKlikPajangan(hasilCari);
 });
 const filterEl=document.getElementById('filter-dinding');
@@ -531,7 +585,7 @@ tombolSemua.addEventListener('click',()=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 2.0.1</p>
+        <p>@adzendin · Version 2.1.0</p>
       </div>
       <div></div>
     </div>
