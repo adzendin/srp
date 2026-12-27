@@ -1,1 +1,115 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAGA — Rampingkan Gambar Arsip | Surabaya Rumah Pahlawan</title>
+<meta name="description" content="Rampingkan Gambar Arsip — kompres, ubah ukuran, ubah format gambar. Gambar diproses di Perangkat Pengguna.">
+<link rel="canonical" href="https://surabayarp.my.id/aplikasi-bantu/raga/">
+<link rel="icon" type="image/png" href="favicon-raga.png"><link rel="apple-touch-icon" href="icon-raga-192.png">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3b2418">
+<style>
+:root{--kopi:#3b2418;--kopi2:#5a3825;--gading:#f5f0e6;--kertas:#fffdf8;--ink:#2b211b;--muted:#77675c;--line:#e3d5c6}
+*{box-sizing:border-box}body{margin:0;background:var(--gading);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:24px 16px 110px}h1{font-family:Georgia,serif;margin:0;font-size:clamp(28px,5vw,42px);color:var(--kopi)}
+.sub{color:var(--muted);margin:4px 0 20px}.grid{display:grid;gap:16px}@media(min-width:860px){.grid{grid-template-columns:1.15fr .85fr}.wrap{padding-bottom:40px}}
+.card{background:var(--kertas);border:1px solid var(--line);border-radius:18px;padding:18px}
+.drop{border:2px dashed #c9ae94;border-radius:16px;padding:28px 16px;text-align:center;cursor:pointer;background:#fbf6ec}.drop.drag{background:#f1e2cf}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:#fff;font-weight:700;cursor:pointer;font-size:14px;color:var(--ink)}
+.btn.primary{background:var(--kopi);color:var(--gading);border-color:var(--kopi)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:650}
+.chip.on{background:var(--kopi);color:var(--gading);border-color:var(--kopi)}label{font-weight:750;display:block;margin-top:14px}
+input[type=range]{width:100%;accent-color:var(--kopi)}input[type=number],input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.compare{position:relative;overflow:hidden;border-radius:14px;background:#e9ded0;min-height:220px;display:none;touch-action:none;user-select:none}
+.compare img{display:block;width:100%;height:auto;pointer-events:none}.compare .after{position:absolute;inset:0;height:100%;object-fit:contain;background:#e9ded0}
+.compare .line{position:absolute;top:0;bottom:0;width:3px;background:var(--gading);box-shadow:0 0 0 1px #0003;left:50%}
+.tag{position:absolute;top:10px;background:#3b2418cc;color:var(--gading);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}.tag.l{left:10px}.tag.r{right:10px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.info div{background:#fbf6ec;border:1px solid var(--line);border-radius:12px;padding:10px}.info b{display:block}
+.install{display:none;margin:0 0 16px;background:var(--kopi);color:var(--gading);border-radius:16px;padding:16px}.install p{margin:0 0 10px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(245,240,230,.97);border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;justify-content:center;z-index:10}
+@media(min-width:860px){.bar{position:static;background:none;border:0;padding:16px 0 0;justify-content:flex-start}}
+header{position:sticky;top:0;z-index:20;background:rgba(245,240,230,.97);border-bottom:1px solid var(--line)}.head{max-width:1100px;margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}.brand{font-family:Georgia,serif;font-weight:800;color:var(--kopi);text-decoration:none;font-size:14px}.brand small{display:block;font-family:system-ui;color:var(--muted)}.menuBtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-weight:750;cursor:pointer}nav{display:none;max-width:1100px;margin:auto;padding:0 16px 12px}nav.open{display:grid;gap:4px}nav a{text-decoration:none;color:var(--kopi);font-weight:700;padding:11px 13px;border-radius:12px;background:#fff8}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}.hint{color:var(--muted);font-size:13px}
+:root{--srp-navy:#172A43;--srp-red:#963F38;--srp-gold:#C49A50;--srp-ivory:#F5F0E6}
+header{background:rgba(245,240,230,.97);backdrop-filter:blur(12px);box-shadow:0 5px 22px rgba(23,42,67,.07)}
+.head{max-width:1180px;padding:12px 20px}.brand{color:var(--srp-navy);font-size:13px;letter-spacing:.045em;display:flex;align-items:center;gap:11px}
+.brand img{width:48px;height:48px;object-fit:contain;border-radius:10px}.brand small{color:#776c5d;letter-spacing:.08em}
+.menuBtn{color:var(--srp-navy);border-color:rgba(23,42,67,.2);padding:9px 13px;font-size:13px}
+nav{max-width:1180px}nav a{color:var(--srp-navy);background:rgba(23,42,67,.045)}nav a:hover{background:var(--srp-navy);color:var(--srp-ivory)}
+@media(min-width:761px){.menuBtn{display:none}nav{display:flex!important;position:absolute;top:22px;right:20px;padding:0;gap:5px}nav a{background:none;padding:8px 11px;border-radius:999px;font-size:13px}header{position:sticky}}
+@media(max-width:760px){.head{padding:10px 14px}.brand{font-size:11px}.brand img{width:40px;height:40px}}
+.raga-head{display:none;align-items:center;justify-content:space-between;max-width:1100px;margin:auto;padding:14px 16px 0}
+.raga-head strong{font-family:Georgia,serif;color:var(--kopi);font-size:22px;letter-spacing:.04em}
+body.standalone header{display:none}body.standalone .raga-head{display:flex}body.standalone h1{display:none}
+body.standalone nav{display:none}body.standalone nav.open{display:grid;position:static;padding:10px 16px}
+</style></head><body><header><div class="head"><a class="brand" href="/"><img src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span>SURABAYA RUMAH PAHLAWAN<small>@Adzendin</small></span></a><button class="menuBtn" id="menuBtn" aria-expanded="false">☰ Menu</button></div><nav id="menu"><a href="/">Beranda</a><a href="/aplikasi-bantu/">Aplikasi Bantu</a><a href="/profil/tentang-srp.html">Tentang SRP</a><a href="/profil/kebijakan-privasi.html">Kebijakan Privasi</a></nav></header><div class="raga-head"><strong>RAGA</strong><button class="menuBtn" id="menuBtn2">☰ Menu</button></div><main class="wrap">
+<h1>RAGA</h1><p class="sub"><strong>Rampingkan Gambar Arsip</strong> — kompres, ubah ukuran, ubah format.<br>Gambar diproses di Perangkat Pengguna.</p>
+<section class="install" id="installBox"><p><strong>Simpan RAGA di Layar Utama</strong> — buka lebih cepat, seperti aplikasi biasa.</p><button class="btn" id="installBtn">Simpan di Layar Utama</button></section>
+<div class="grid">
+<section class="card">
+<div class="drop" id="drop" tabindex="0"><strong>Pilih gambar</strong><br><span class="hint">Sentuh di sini, seret dan lepas, atau tempel Ctrl+V<br>JPG, PNG, WebP</span></div>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+<div class="compare" id="compare"><img id="beforeImg" alt="Gambar asli"><img class="after" id="afterImg" alt="Hasil RAGA"><div class="line" id="cline"></div><span class="tag l">Asli</span><span class="tag r">Hasil</span></div>
+<p class="hint" id="compareHint" style="display:none">Geser garis buat membandingkan. Sentuh dan tahan buat melihat gambar asli.</p>
+<div class="info" id="info" style="display:none"><div>Asli<b id="infoBefore">-</b><span id="dimBefore"></span></div><div>Hasil<b id="infoAfter">-</b><span id="dimAfter"></span></div></div>
+</section>
+<section class="card">
+<label>Kualitas</label><div class="chips" id="qChips"><button class="chip" data-q="45">Kecil</button><button class="chip on" data-q="72">Sedang</button><button class="chip" data-q="88">Bagus</button></div>
+<input type="range" id="quality" min="10" max="100" value="72"><span class="hint">Kualitas <b id="qVal">72</b></span>
+<label>Lebar gambar</label><div class="chips" id="wChips"><button class="chip" data-w="800">800</button><button class="chip" data-w="1200">1200</button><button class="chip" data-w="1600">1600</button><button class="chip on" data-w="0">Ukuran Asli</button></div>
+<input type="number" id="width" min="16" placeholder="Atau isi lebar sendiri, contoh 1000">
+<label>Format hasil</label><div class="chips" id="fChips"><button class="chip on" data-f="image/jpeg">JPG</button><button class="chip" data-f="image/png">PNG</button><button class="chip" data-f="image/webp">WebP</button></div>
+<p class="hint" id="formatHint"></p>
+<label for="suffix">Tanda di belakang nama file <span class="hint">(boleh kosong)</span></label>
+<input type="text" id="suffix" placeholder="Contoh: arsip">
+<div class="bar"><button class="btn primary" id="download" disabled>↓ Unduh Hasil</button><button class="btn" id="reset" disabled>Ganti Gambar</button></div>
+</section></div>
+<footer>SURABAYA RUMAH PAHLAWAN<br>RAGA version 1.0.2</footer>
+</main><script>
+const $=id=>document.getElementById(id);$('menuBtn').onclick=()=>{const o=$('menu').classList.toggle('open');$('menuBtn').textContent=(o?'✕':'☰')+' Menu';};let img=null,srcFile=null,srcURL='',outURL='',outBlob=null,targetW=0;
+const fmt=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
+function chips(id,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;[...$(id).children].forEach(c=>c.classList.remove('on'));b.classList.add('on');fn(b);render();});}
+chips('qChips',b=>{$('quality').value=b.dataset.q;$('qVal').textContent=b.dataset.q;});
+chips('wChips',b=>{targetW=+b.dataset.w;$('width').value='';});
+chips('fChips',()=>{});
+$('quality').oninput=e=>{$('qVal').textContent=e.target.value;[...$('qChips').children].forEach(c=>c.classList.toggle('on',c.dataset.q===e.target.value));render();};
+$('width').oninput=e=>{targetW=+e.target.value||0;[...$('wChips').children].forEach(c=>c.classList.remove('on'));render();};
+$('suffix').oninput=()=>{};
+function setFormat(f,hint){[...$('fChips').children].forEach(c=>c.classList.toggle('on',c.dataset.f===f));$('formatHint').textContent=hint;}
+async function load(file){if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)){alert('Gambar yang bisa masuk: JPG, PNG, WebP.');return;}
+if(file.size>20*1048576&&!confirm('Gambar ini besar, prosesnya agak lama. Lanjut?'))return;
+srcFile=file;if(srcURL)URL.revokeObjectURL(srcURL);srcURL=URL.createObjectURL(file);
+img=new Image();img.onload=()=>{$('beforeImg').src=srcURL;$('drop').style.display='none';$('compare').style.display='block';$('compareHint').style.display='block';$('info').style.display='grid';$('reset').disabled=false;
+if(file.type==='image/png')setFormat('image/png','Saran RAGA: PNG, biar gambar bening tetap bening. Pilihan tetap di kamu.');
+else setFormat('image/jpeg','Saran RAGA: JPG, cocok buat foto dan arsip. Pilihan tetap di kamu.');
+render();};img.src=srcURL;}
+function render(){if(!img)return;const w=targetW&&targetW<img.naturalWidth?targetW:img.naturalWidth;const h=Math.round(img.naturalHeight*w/img.naturalWidth);
+const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');const type=document.querySelector('#fChips .on').dataset.f;
+if(type==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,w,h);}x.drawImage(img,0,0,w,h);
+c.toBlob(b=>{outBlob=b;if(outURL)URL.revokeObjectURL(outURL);outURL=URL.createObjectURL(b);$('afterImg').src=outURL;$('download').disabled=false;
+$('infoBefore').textContent=fmt(srcFile.size);$('dimBefore').textContent=img.naturalWidth+' × '+img.naturalHeight+' • '+srcFile.type.split('/')[1].toUpperCase();
+$('infoAfter').textContent=fmt(b.size);$('dimAfter').textContent=w+' × '+h+' • '+type.split('/')[1].replace('jpeg','JPG').toUpperCase();},type,$('quality').value/100);}
+$('drop').onclick=()=>$('file').click();$('file').onchange=e=>load(e.target.files[0]);
+['dragover','dragenter'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('drag');}));
+['dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.remove('drag');}));
+$('drop').addEventListener('drop',e=>load(e.dataTransfer.files[0]));
+document.addEventListener('paste',e=>{const f=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(f)load(f);});
+const comp=$('compare');function move(e){const r=comp.getBoundingClientRect();const p=Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100));$('cline').style.left=p+'%';$('afterImg').style.clipPath=`inset(0 0 0 ${p}%)`;}
+let down=false,hold;comp.addEventListener('pointerdown',e=>{down=true;move(e);hold=setTimeout(()=>{$('afterImg').style.opacity='0';},450);});
+comp.addEventListener('pointermove',e=>{if(down)move(e);});['pointerup','pointercancel','pointerleave'].forEach(ev=>comp.addEventListener(ev,()=>{down=false;clearTimeout(hold);$('afterImg').style.opacity='1';}));
+$('download').onclick=async()=>{if(!outBlob)return;const type=document.querySelector('#fChips .on').dataset.f;const ext=type==='image/jpeg'?'jpg':type.split('/')[1];
+const base=srcFile.name.replace(/\.[^.]+$/,'');const suf=$('suffix').value.trim().replace(/[\\/:*?"<>|]/g,'');const finalBlob=await addMeta(outBlob,base+(suf?'-'+suf:''));const a=document.createElement('a');a.href=URL.createObjectURL(finalBlob);a.download=base+(suf?'-'+suf:'')+'.'+ext;a.click();};
+$('reset').onclick=()=>location.reload();
+let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBox').style.display='block';});
+$('installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('installBox').style.display='none';};
 
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.body.classList.add('standalone');
+const mb2=$('menuBtn2');if(mb2)mb2.onclick=()=>{const o=$('menu').classList.toggle('open');mb2.textContent=(o?'✕':'☰')+' Menu';document.querySelector('header').style.display=o?'block':'';if(o)document.querySelector('.head').style.display='none';else document.querySelector('.head').style.display='';};
+// keterangan file
+const META={desc:'Diproses dengan RAGA — Rampingkan Gambar Arsip, dari Surabaya Rumah Pahlawan untuk Indonesia',subject:'RAGA',tags:'RAGA, Aplikasi Bantu, Surabaya Rumah Pahlawan'};
+function xmp(title){return `<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/"><dc:title><rdf:Alt><rdf:li xml:lang="x-default">${title}</rdf:li></rdf:Alt></dc:title><dc:description><rdf:Alt><rdf:li xml:lang="x-default">${META.desc}</rdf:li></rdf:Alt></dc:description><dc:subject><rdf:Bag><rdf:li>RAGA</rdf:li><rdf:li>Aplikasi Bantu</rdf:li><rdf:li>Surabaya Rumah Pahlawan</rdf:li></rdf:Bag></dc:subject><photoshop:Headline>RAGA</photoshop:Headline></rdf:Description></rdf:RDF></x:xmpmeta>`;}
+async function addMeta(blob,title){const buf=new Uint8Array(await blob.arrayBuffer());
+if(blob.type==='image/jpeg'){const head=new TextEncoder().encode('http://ns.adobe.com/xap/1.0/\0'+xmp(title));const len=head.length+2;const seg=new Uint8Array(2+len);seg.set([255,225,len>>8,len&255]);seg.set(head,4);return new Blob([buf.slice(0,2),seg,buf.slice(2)],{type:blob.type});}
+if(blob.type==='image/png'){const crcTable=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcTable[n]=c;}
+const crc=b=>{let c=0xFFFFFFFF;for(const x of b)c=crcTable[(c^x)&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
+const chunk=(name,text)=>{const d=new TextEncoder().encode(name+'\0'+text);const out=new Uint8Array(12+d.length);const v=new DataView(out.buffer);v.setUint32(0,d.length);out.set(new TextEncoder().encode('tEXt'),4);out.set(d,8);v.setUint32(8+d.length,crc(out.slice(4,8+d.length)));return out;};
+let pos=8;while(pos<buf.length){const len=new DataView(buf.buffer,pos).getUint32(0);const type=String.fromCharCode(...buf.slice(pos+4,pos+8));pos+=12+len;if(type==='IHDR')break;}
+return new Blob([buf.slice(0,pos),chunk('Title',title),chunk('Description',META.desc),chunk('Subject',META.subject),chunk('Keywords',META.tags),buf.slice(pos)],{type:blob.type});}
+return blob;}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
