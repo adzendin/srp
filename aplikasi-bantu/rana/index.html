@@ -1,1 +1,121 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RANA — Rapikan Nama Arsip | Surabaya Rumah Pahlawan</title>
+<meta name="description" content="Rapikan Nama Arsip — ganti nama banyak file sekaligus. File diproses di Perangkat Pengguna.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#58345c">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RANA">
+<style>
+:root{--ungu:#58345c;--gading:#f5f0e6;--kertas:#fffdf8;--ink:#2b211b;--muted:#77675c;--line:#e3d5c6}
+*{box-sizing:border-box}body{margin:0;background:var(--gading);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:20px 16px 90px}h1{font-family:Georgia,serif;color:var(--ungu);margin:8px 0 0;font-size:40px}.sub{margin-top:4px}
+.card{background:var(--kertas);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
+.drop{border:2px dashed var(--ungu);border-radius:16px;padding:28px;text-align:center;cursor:pointer;background:#fbf6ec}
+.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:750;cursor:pointer;font:inherit}
+.btn.primary{background:var(--ungu);color:var(--gading);border-color:var(--ungu)}.btn:disabled{opacity:.45}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font:inherit}
+.chip.on{background:var(--ungu);color:var(--gading)}
+label{font-weight:750;display:block;margin-top:14px}input[type=text],input[type=number],select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.grid{display:grid;gap:10px}@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}}
+.hint{color:var(--muted);font-size:13px}.item{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fbf6ec;margin-top:10px;word-break:break-all}
+.item .new{color:var(--ungu);font-weight:800}.warn{background:#fdf3e3;border:1px solid #e8cf9f;border-radius:14px;padding:12px;margin-top:12px}
+.install{display:none;margin:16px 0 0;background:var(--ungu);color:var(--gading);border-radius:16px;padding:16px}
+header{position:sticky;top:0;z-index:20;background:rgba(245,240,230,.97);border-bottom:1px solid var(--line)}
+.head{max-width:1100px;margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:Georgia,serif;font-weight:800;color:#172A43;text-decoration:none;font-size:13px;display:flex;align-items:center;gap:11px}
+.brand img{width:44px;height:44px;object-fit:contain;border-radius:10px}.brand small{display:block;font-family:system-ui;color:var(--muted)}
+.menuBtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-weight:750;cursor:pointer}
+nav{display:none;max-width:1100px;margin:auto;padding:0 16px 12px}nav.open{display:grid;gap:4px}
+nav a{text-decoration:none;color:#172A43;font-weight:700;padding:11px 13px;border-radius:12px;background:#fff8}
+@media(min-width:761px){.menuBtn{display:none}nav{display:flex!important;position:absolute;top:22px;right:20px;padding:0;gap:5px}nav a{background:none;padding:8px 11px;border-radius:999px;font-size:13px}}
+.rana-head{display:none;align-items:center;justify-content:space-between;max-width:1100px;margin:auto;padding:14px 16px 0}
+.rana-head strong{font-family:Georgia,serif;color:var(--ungu);font-size:22px}
+body.standalone header{display:none}body.standalone .rana-head{display:flex}body.standalone h1{display:none}
+body.standalone nav{display:none}body.standalone nav.open{display:grid;position:static;padding:10px 16px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+.appIcon{width:64px;height:64px;border-radius:16px;vertical-align:middle;margin-right:14px}.rana-head .appIcon{width:40px;height:40px;border-radius:10px;margin-right:10px}</style></head><body>
+<header><div class="head"><a class="brand" href="/"><img src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span>SURABAYA RUMAH PAHLAWAN<small>@adzendin</small></span></a><button class="menuBtn" id="menuBtn">☰ Menu</button></div>
+<nav id="menu"><a href="/">Beranda</a><a href="/aplikasi-bantu/">Aplikasi Bantu</a><a href="/profil/tentang-srp.html">Tentang SRP</a><a href="/profil/kebijakan-privasi.html">Kebijakan Privasi</a></nav></header>
+<div class="rana-head"><strong><img class="appIcon" src="icon-192.png" alt="Ikon RANA">RANA</strong><button class="menuBtn" id="menuBtn2">☰ Menu</button></div>
+<main class="wrap"><h1><img class="appIcon" src="icon-192.png" alt="Ikon RANA">RANA</h1>
+<p class="sub"><strong>Rapikan Nama Arsip</strong> — ganti nama banyak file sekaligus.<br>File diproses di Perangkat Pengguna.</p>
+<section class="install" id="installBox"><p><strong>Simpan RANA di Layar Utama</strong> — buka lebih cepat, seperti aplikasi biasa di smartphone.</p><button class="btn" id="installBtn">Simpan di Layar Utama</button></section>
 
+<section class="card">
+<div class="drop" id="drop"><strong>Pilih banyak file</strong><br><span class="hint">Sentuh di sini, atau seret dan lepas<br>Semua jenis file bisa masuk</span></div>
+<input type="file" id="file" multiple hidden>
+<div id="tools" style="display:none">
+<label>Pola nama</label>
+<div class="chips" id="modeChips"><button class="chip on" data-m="urut">Nama baru + nomor urut</button><button class="chip" data-m="asli">Nama asli ditambah</button></div>
+<div class="grid">
+<div><label>Nama baru</label><input type="text" id="baseName" placeholder="Contoh: arsip"></div>
+<div><label>Awalan</label><input type="text" id="prefix" placeholder="Contoh: 2026-"></div>
+<div><label>Akhiran</label><input type="text" id="suffix" placeholder="Contoh: -final"></div>
+<div><label>Ganti kata</label><div class="grid"><input type="text" id="findWord" placeholder="Kata lama"><input type="text" id="replWord" placeholder="Kata baru"></div></div>
+</div>
+<div class="grid grid3">
+<div><label>Nomor mulai dari</label><input type="number" id="startNum" value="1" min="0"></div>
+<div><label>Jumlah digit</label><input type="number" id="digits" value="2" min="1" max="6"></div>
+<div><label>Lompat</label><input type="number" id="step" value="1" min="1"></div>
+</div>
+<label>Huruf dan spasi</label>
+<div class="chips" id="caseChips"><button class="chip on" data-c="">Apa adanya</button><button class="chip" data-c="lower">kecil semua</button><button class="chip" data-c="upper">BESAR SEMUA</button><button class="chip" data-c="dash">spasi jadi tanda hubung</button></div>
+
+<label for="newExt">Alat tambahan: ganti ekstensi <span class="hint">(boleh kosong)</span></label>
+<input type="text" id="newExt" placeholder="Contoh: html">
+<div class="warn" id="extWarn" style="display:none">Mengganti ekstensi hanya mengubah nama belakang file, isinya tidak ikut berubah. RANA tidak menjamin file tersebut bisa dibuka sesudah diganti.</div>
+
+<div id="list"></div>
+<p class="hint" id="status"></p>
+<p><button class="btn primary" id="zipAll">Unduh Semua (Zip)</button> <button class="btn" id="clearAll">Kosongkan Daftar</button></p>
+</div></section>
+
+<details class="card"><summary style="font-weight:800;color:var(--ungu);cursor:pointer">Catatan perubahan</summary>
+<p><strong>1.0.1</strong> — Ikon RANA tampil di halaman web, siap simpan di Layar Utama.</p>
+<p><strong>1.0.0</strong> — RANA pertama: ganti nama banyak file sekaligus, pola nama lengkap, nomor urut bisa diatur, ganti ekstensi, unduh zip dan satu-satu.</p></details>
+<footer>SURABAYA RUMAH PAHLAWAN<br>RANA version 1.0.1</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.body.classList.add('standalone');
+$('menuBtn').onclick=()=>$('menu').classList.toggle('open');
+$('menuBtn2').onclick=()=>$('menu').classList.toggle('open');
+let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBox').style.display='block';});
+$('installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('installBox').style.display='none';};
+let files=[],mode='urut',caseMode='';
+function chips(id,fn){$(id).onclick=e=>{const b=e.target.closest('.chip');if(!b)return;[...$(id).children].forEach(c=>c.classList.remove('on'));b.classList.add('on');fn(b);render();};}
+chips('modeChips',b=>mode=b.dataset.m);chips('caseChips',b=>caseMode=b.dataset.c);
+['baseName','prefix','suffix','findWord','replWord','startNum','digits','step','newExt'].forEach(id=>$(id).oninput=render);
+$('drop').onclick=()=>$('file').click();
+$('drop').ondragover=e=>e.preventDefault();
+$('drop').ondrop=e=>{e.preventDefault();add([...e.dataTransfer.files]);};
+$('file').onchange=e=>add([...e.target.files]);
+function add(fs){files.push(...fs);render();}
+const clean=s=>s.replace(/[\\/:*?"<>|]/g,'').trim();
+function newName(f,i){const dot=f.name.lastIndexOf('.');let base=dot>0?f.name.slice(0,dot):f.name;let ext=dot>0?f.name.slice(dot+1):'';
+const num=String((+$('startNum').value||0)+i*(+$('step').value||1)).padStart(+$('digits').value||2,'0');
+let name=mode==='urut'?(clean($('baseName').value)||'arsip')+'-'+num:base;
+if($('findWord').value)name=name.split($('findWord').value).join($('replWord').value);
+name=clean($('prefix').value)+name+clean($('suffix').value);
+if(caseMode==='lower')name=name.toLowerCase();if(caseMode==='upper')name=name.toUpperCase();if(caseMode==='dash')name=name.replace(/\s+/g,'-');
+const ne=clean($('newExt').value).replace(/^\./,'');if(ne)ext=ne;
+return name+(ext?'.'+ext:'');}
+function render(){$('tools').style.display=files.length?'block':'none';
+$('extWarn').style.display=$('newExt').value.trim()?'block':'none';
+const seen={};$('list').innerHTML=files.map((f,i)=>{let n=newName(f,i);if(seen[n]){const p=n.lastIndexOf('.');n=p>0?n.slice(0,p)+'-'+(++seen[newName(f,i)])+n.slice(p):n+'-'+(++seen[newName(f,i)]);}else seen[n]=1;f._new=n;
+return `<div class="item">${f.name}<br>→ <span class="new">${n}</span><br><button class="btn" onclick="dl(${i})" style="margin-top:6px">Unduh</button> <button class="btn" onclick="del(${i})">Hapus</button></div>`;}).join('');
+$('status').textContent=files.length?files.length+' file siap diganti namanya.':'';}
+function del(i){files.splice(i,1);render();}
+function saveBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dl(i){saveBlob(files[i],files[i]._new);}
+$('clearAll').onclick=()=>{files=[];render();};
+const crcTable=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(buf){let c=0xFFFFFFFF;for(const b of buf)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+$('zipAll').onclick=async()=>{const enc=new TextEncoder();let parts=[],central=[],offset=0;
+for(const f of files){const data=new Uint8Array(await f.arrayBuffer());const name=enc.encode(f._new);const crc=crc32(data);
+const head=new DataView(new ArrayBuffer(30));head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(8,0x0800,true);head.setUint32(14,crc,true);head.setUint32(18,data.length,true);head.setUint32(22,data.length,true);head.setUint16(26,name.length,true);
+parts.push(new Uint8Array(head.buffer),name,data);
+const cen=new DataView(new ArrayBuffer(46));cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);cen.setUint16(10,0x0800,true);cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
+central.push(new Uint8Array(cen.buffer),name);offset+=30+name.length+data.length;}
+const cenSize=central.reduce((a,p)=>a+p.length,0);const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
+saveBlob(new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:'application/zip'}),(clean($('baseName').value)||'rana-arsip')+'.zip');};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
