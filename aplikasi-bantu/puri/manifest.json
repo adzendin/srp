@@ -1,4 +1,5 @@
 {
+  "id": "/aplikasi-bantu/puri/",
   "name": "PURI — PDF Untuk Arsip Rapi",
   "short_name": "PURI",
   "description": "PDF Untuk Arsip Rapi, dari Surabaya Rumah Pahlawan untuk Indonesia",
@@ -10,8 +11,23 @@
   "background_color": "#7A1E2B",
   "theme_color": "#7A1E2B",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
