@@ -1,1 +1,228 @@
-halo
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PURI — PDF Untuk Arsip Rapi, Gambar Jadi PDF | Surabaya Rumah Pahlawan</title>
+<meta name="description" content="Gambar jadi PDF online gratis: susun foto KTP, KK, ijazah dan dokumen lain jadi satu file PDF arsip sekaligus, urutan halaman bisa diatur. File diproses di Perangkat Pengguna, tidak dikirim ke mana-mana.">
+<link rel="canonical" href="https://surabayarp.my.id/aplikasi-bantu/puri/">
+<meta property="og:title" content="PURI — PDF Untuk Arsip Rapi">
+<meta property="og:description" content="Gambar jadi PDF arsip, banyak gambar sekaligus, urutan bisa diatur.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://surabayarp.my.id/aplikasi-bantu/puri/">
+<meta property="og:image" content="https://surabayarp.my.id/aplikasi-bantu/puri/icon-512.png">
+<meta name="theme-color" content="#7A1E2B">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PURI — PDF Untuk Arsip Rapi","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"author":{"@type":"Organization","name":"Surabaya Rumah Pahlawan"}}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#2b0a10;color:#f2edd7}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#1d060b;position:sticky;top:0;z-index:5}
+header .srp{font-weight:800;letter-spacing:.06em;font-size:14px;white-space:nowrap}
+header .sp{flex:1}button{font:inherit;cursor:pointer}
+.iconbtn{background:none;border:1px solid #7A1E2B;color:#f2edd7;border-radius:10px;padding:6px 12px;font-size:18px}
+nav{display:none;background:#1d060b;padding:0 16px 12px}nav.open{display:block}nav a{display:block;color:#f2edd7;text-decoration:none;padding:9px 4px;border-top:1px solid #4a1220}
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+.kepala{display:flex;gap:14px;align-items:center}.kepala .ikon{width:64px;height:64px;border-radius:16px;background:#7A1E2B;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:40px;font-weight:700;color:#f2edd7;flex:none}
+h1{margin:0;font-size:26px}.sub{opacity:.85;margin:4px 0 0}
+.meja{margin-top:20px;background:radial-gradient(ellipse at center,#4a1220,#2b0a10 75%);border-radius:20px;padding:26px 16px}
+.kertas{background:#f7f3e2;color:#333;margin:0 auto;max-width:340px;aspect-ratio:210/297;border-radius:4px;box-shadow:0 14px 34px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;transition:aspect-ratio .2s}
+.kertas.mendatar{aspect-ratio:297/210;max-width:460px}
+.kertas img{max-width:100%;max-height:100%;object-fit:contain}
+.kertas.penuh img{width:100%;height:100%;object-fit:cover}
+.kertas .kosong{color:#8a7f63;text-align:center;padding:20px;line-height:1.5}
+.kertas .nohal{position:absolute;bottom:8px;right:12px;font-size:12px;color:#8a7f63}.kertas .kakihalaman{position:absolute;bottom:8px;left:12px;font-size:12px;color:#8a7f63;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deret{display:flex;gap:10px;overflow-x:auto;padding:16px 2px 4px}
+.deret .kecil{flex:none;width:64px;text-align:center}
+.deret img{width:64px;height:80px;object-fit:cover;border-radius:8px;border:3px solid transparent;background:#f7f3e2}
+.deret .pilih img{border-color:#e8b34b}
+.deret .nm{font-size:10px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+label{display:block;margin:14px 0 6px;font-weight:600}
+select,input[type=text]{width:100%;padding:11px;border-radius:10px;border:1px solid #7A1E2B;background:#3a0d16;color:#f2edd7;font:inherit}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.utama{width:100%;margin-top:20px;padding:15px;border:0;border-radius:14px;background:#7A1E2B;color:#fff;font-weight:800;font-size:17px}
+.utama:disabled{opacity:.45}
+.pilihfile{display:block;text-align:center;margin-top:18px;padding:15px;border:2px dashed #a8435a;border-radius:14px;font-weight:700;cursor:pointer}
+.kendali{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.kendali button{flex:1;padding:10px 6px;border-radius:10px;border:1px solid #7A1E2B;background:#3a0d16;color:#f2edd7}
+.cek{display:flex;align-items:center;gap:10px;margin-top:14px}.cek input{width:20px;height:20px}
+details{margin-top:26px;background:#3a0d16;border-radius:12px;padding:12px 16px}
+footer{text-align:center;padding:26px 16px 34px;opacity:.9;line-height:1.7}
+.simpan{display:none;width:100%;margin-top:14px;padding:13px;border-radius:12px;border:1px solid #e8b34b;background:none;color:#e8b34b;font-weight:700}
+</style>
+</head>
+<body>
+<header id="kepalaSrp"><span class="srp">SURABAYA RUMAH PAHLAWAN</span><span class="sp"></span><button class="iconbtn" id="tombolMenu" aria-label="Menu">☰</button></header>
+<nav id="menu">
+<a href="../../">Beranda</a>
+<a href="../">Aplikasi Bantu</a>
+<a href="../../tentang/">Tentang SRP</a>
+<a href="../../kebijakan-privasi/">Kebijakan Privasi</a>
+</nav>
+<main>
+<div class="kepala">
+<div class="ikon" id="ikonApp">P</div>
+<div><h1>PURI</h1><p class="sub">PDF Untuk Arsip Rapi — susun foto dokumen jadi satu file PDF. File diproses di Perangkat Pengguna.</p></div>
+</div>
+
+<label class="pilihfile" for="masukan">Pilih gambar, bisa banyak sekaligus</label>
+<input type="file" id="masukan" accept="image/*" multiple hidden>
+
+<div class="meja">
+<div class="kertas" id="kertas"><div class="kosong" id="kosong">Lembar arsip masih kosong.<br>Pilih gambar dokumen,<br>nanti tersusun di sini.</div><img id="pratinjau" alt="" hidden><div class="kakihalaman" id="kakihalaman"></div><div class="nohal" id="nohal"></div></div>
+<div class="deret" id="deret"></div>
+</div>
+
+<div class="kendali" id="kendali" hidden>
+<button id="naik">← Geser awal</button>
+<button id="turun">Geser akhir →</button>
+<button id="putar">Putar</button>
+<button id="hapus">Hapus</button>
+</div>
+
+<div class="grid2">
+<div><label for="ukuran">Ukuran halaman</label>
+<select id="ukuran"><option value="a4">A4</option><option value="f4">F4</option></select></div>
+<div><label for="arah">Arah halaman</label>
+<select id="arah"><option value="tegak">Tegak</option><option value="mendatar">Mendatar</option></select></div>
+<div><label for="tepi">Jarak tepi</label>
+<select id="tepi"><option value="36">Sedang</option><option value="0">Tanpa jarak</option><option value="18">Tipis</option><option value="72">Lebar</option></select></div>
+<div><label for="isi">Gambar di halaman</label>
+<select id="isi"><option value="pas">Pas satu halaman</option><option value="penuh">Memenuhi halaman</option></select></div>
+<div><label for="perhalaman">Gambar per halaman</label>
+<select id="perhalaman"><option value="1">1 gambar</option><option value="2">2 gambar</option><option value="4">4 gambar</option></select></div>
+<div><label for="namafile">Nama file PDF</label>
+<input type="text" id="namafile" value="arsip-puri"></div>
+</div>
+
+<label for="kaki">Tulisan kaki halaman, boleh dikosongkan</label>
+<input type="text" id="kaki" placeholder="Misalnya nama pemilik arsip">
+<label class="cek"><input type="checkbox" id="nomor" checked> Nomor halaman di pojok kanan bawah</label>
+
+<button class="utama" id="buat" disabled>Buat PDF</button>
+<button class="simpan" id="simpan">Simpan PURI di Layar Utama — buka lebih cepat, seperti aplikasi biasa di smartphone</button>
+
+<details>
+<summary>Riwayat pembaruan PURI</summary>
+<p><strong>1.0.2</strong> — Tulisan kaki halaman diisi sendiri, nomor halaman di pojok kanan bawah.</p>
+<p><strong>1.0.1</strong> — Keterangan halaman diperjelas agar mudah dikenali pencarian.</p>
+<p><strong>1.0.0</strong> — PURI lahir. Banyak gambar jadi satu PDF arsip, urutan bisa diatur, putar gambar, A4 dan F4, tegak dan mendatar, jarak tepi, pas atau memenuhi halaman, beberapa gambar satu halaman, nomor halaman.</p>
+</details>
+</main>
+<footer>SURABAYA RUMAH PAHLAWAN<br>© <span id="tahun"></span> Adzendin • PURI Versi 1.0.2</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let items=[],sel=0;
+const th=new Date().getFullYear();$('tahun').textContent=th>2026?'2026–'+th:'2026';
+$('tombolMenu').onclick=()=>$('menu').classList.toggle('open');
+if(matchMedia('(display-mode: standalone)').matches)$('kepalaSrp').style.display='none';
+let tundaPasang;addEventListener('beforeinstallprompt',e=>{e.preventDefault();tundaPasang=e;$('simpan').style.display='block'});
+$('simpan').onclick=async()=>{if(tundaPasang){tundaPasang.prompt();await tundaPasang.userChoice;$('simpan').style.display='none'}};
+
+$('masukan').onchange=e=>{
+ for(const f of e.target.files)items.push({file:f,url:URL.createObjectURL(f),rot:0});
+ sel=items.length-1;gambar();e.target.value='';
+};
+function gambar(){
+ const d=$('deret');d.innerHTML='';
+ items.forEach((it,i)=>{
+  const w=document.createElement('div');w.className='kecil'+(i===sel?' pilih':'');
+  w.innerHTML='<img src="'+it.url+'" style="transform:rotate('+it.rot+'deg)"><div class="nm">'+(i+1)+'. '+it.file.name+'</div>';
+  w.onclick=()=>{sel=i;gambar()};d.appendChild(w);
+ });
+ const ada=items.length>0;
+ $('kendali').hidden=!ada;$('buat').disabled=!ada;
+ $('kosong').hidden=ada;$('pratinjau').hidden=!ada;
+ if(ada){$('pratinjau').src=items[sel].url;$('pratinjau').style.transform='rotate('+items[sel].rot+'deg)';
+  $('nohal').textContent=$('nomor').checked?String(Math.floor(sel/+$('perhalaman').value)+1):'';
+ }else $('nohal').textContent='';
+ $('kakihalaman').textContent=$('kaki').value.trim();
+ $('kertas').classList.toggle('mendatar',$('arah').value==='mendatar');
+ $('kertas').classList.toggle('penuh',$('isi').value==='penuh');
+}
+['arah','isi','perhalaman','nomor'].forEach(id=>$(id).onchange=gambar);$('kaki').oninput=gambar;
+$('naik').onclick=()=>{if(sel>0){[items[sel-1],items[sel]]=[items[sel],items[sel-1]];sel--;gambar()}};
+$('turun').onclick=()=>{if(sel<items.length-1){[items[sel+1],items[sel]]=[items[sel],items[sel+1]];sel++;gambar()}};
+$('putar').onclick=()=>{items[sel].rot=(items[sel].rot+90)%360;gambar()};
+$('hapus').onclick=()=>{URL.revokeObjectURL(items[sel].url);items.splice(sel,1);sel=Math.max(0,sel-1);gambar()};
+
+async function keJpeg(it){
+ const bmp=await createImageBitmap(it.file);
+ const tegak=it.rot%180!==0;
+ const cv=document.createElement('canvas');
+ cv.width=tegak?bmp.height:bmp.width;cv.height=tegak?bmp.width:bmp.height;
+ const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);
+ c.translate(cv.width/2,cv.height/2);c.rotate(it.rot*Math.PI/180);
+ c.drawImage(bmp,-bmp.width/2,-bmp.height/2);
+ const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.88));
+ return{w:cv.width,h:cv.height,bytes:new Uint8Array(await blob.arrayBuffer())};
+}
+function escPdf(t){return t.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}
+$('buat').onclick=async()=>{
+ $('buat').disabled=true;$('buat').textContent='Menyusun PDF…';
+ try{
+  const dasar=$('ukuran').value==='f4'?[612,936]:[595,842];
+  const mendatar=$('arah').value==='mendatar';
+  const PW=mendatar?dasar[1]:dasar[0],PH=mendatar?dasar[0]:dasar[1];
+  const tepi=+$('tepi').value,per=+$('perhalaman').value,penuh=$('isi').value==='penuh';
+  const kolom=per===4?2:1,baris=per===1?1:2;
+  const jpegs=[];for(const it of items)jpegs.push(await keJpeg(it));
+  const halaman=Math.ceil(items.length/per);
+  const objs=[];const tambah=o=>{objs.push(o);return objs.length};
+  const katalog=tambah(null),halamanRoot=tambah(null);
+  const info=tambah(null);
+  const idHalaman=[];
+  for(let p=0;p<halaman;p++){
+   const isiHalaman=[];
+   let sumberDaya='';
+   for(let k=0;k<per;k++){
+    const idx=p*per+k;if(idx>=items.length)break;
+    const j=jpegs[idx];
+    const idGambar=tambah({dict:'/Type /XObject /Subtype /Image /Width '+j.w+' /Height '+j.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode',stream:j.bytes});
+    const cw=(PW-tepi*2)/kolom,ch=(PH-tepi*2)/baris;
+    const cx=tepi+(k%kolom)*cw,cy=tepi+Math.floor(k/kolom)*ch;
+    const skala=penuh?Math.max(cw/j.w,ch/j.h):Math.min(cw/j.w,ch/j.h);
+    const dw=j.w*skala,dh=j.h*skala;
+    const dx=cx+(cw-dw)/2,dy=PH-(cy+(ch+dh)/2);
+    isiHalaman.push('q '+dw.toFixed(2)+' 0 0 '+dh.toFixed(2)+' '+dx.toFixed(2)+' '+dy.toFixed(2)+' cm /Im'+idx+' Do Q');
+    sumberDaya+='/Im'+idx+' '+idGambar+' 0 R ';
+   }
+   const kakiTeks=$('kaki').value.trim();
+   if(kakiTeks)isiHalaman.push('BT /F1 10 Tf 0.45 g 36 18 Td ('+escPdf(kakiTeks)+') Tj ET');
+   if($('nomor').checked){const noTeks=String(p+1);isiHalaman.push('BT /F1 10 Tf 0.45 g '+(PW-36-noTeks.length*5.6).toFixed(1)+' 18 Td ('+noTeks+') Tj ET')}
+   const isiBytes=new TextEncoder().encode(isiHalaman.join('\n'));
+   const idIsi=tambah({dict:'',stream:isiBytes});
+   const idHal=tambah('/Type /Page /Parent '+halamanRoot+' 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /XObject << '+sumberDaya+'>> /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> >> /Contents '+idIsi+' 0 R');
+   idHalaman.push(idHal);
+  }
+  const nama=($('namafile').value.trim()||'arsip-puri').replace(/[\\/:*?"<>|]/g,'-');
+  objs[katalog-1]='/Type /Catalog /Pages '+halamanRoot+' 0 R';
+  objs[halamanRoot-1]='/Type /Pages /Kids ['+idHalaman.map(i=>i+' 0 R').join(' ')+'] /Count '+halaman;
+  objs[info-1]='/Title ('+escPdf(nama)+') /Author (Surabaya Rumah Pahlawan) /Subject (PURI) /Keywords (PURI, Aplikasi Bantu, Surabaya Rumah Pahlawan) /Creator (PURI — PDF Untuk Arsip Rapi) /Producer (Diproses dengan PURI — PDF Untuk Arsip Rapi, dari Surabaya Rumah Pahlawan untuk Indonesia)';
+  const bagian=[];let panjang=0;
+  const dorong=b=>{const u=typeof b==='string'?new TextEncoder().encode(b):b;bagian.push(u);panjang+=u.length};
+  dorong('%PDF-1.4\n');
+  const offset=[0];
+  objs.forEach((o,i)=>{
+   offset.push(panjang);
+   if(typeof o==='string')dorong((i+1)+' 0 obj\n<< '+o+' >>\nendobj\n');
+   else{dorong((i+1)+' 0 obj\n<< '+o.dict+' /Length '+o.stream.length+' >>\nstream\n');dorong(o.stream);dorong('\nendstream\nendobj\n')}
+  });
+  const xref=panjang;
+  let ekor='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+  for(let i=1;i<=objs.length;i++)ekor+=String(offset[i]).padStart(10,'0')+' 00000 n \n';
+  ekor+='trailer\n<< /Size '+(objs.length+1)+' /Root '+katalog+' 0 R /Info '+info+' 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+  dorong(ekor);
+  const blob=new Blob(bagian,{type:'application/pdf'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nama+'.pdf';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ }catch(err){alert('PDF belum bisa dibuat. Coba gambar lain.')}
+ $('buat').disabled=false;$('buat').textContent='Buat PDF';
+};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
