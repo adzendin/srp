@@ -26,7 +26,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(245,240,230,.97);border-
 .menuBtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-weight:750;cursor:pointer}
 nav{display:none;max-width:1100px;margin:auto;padding:0 16px 12px}nav.open{display:grid;gap:4px}
 nav a{text-decoration:none;color:#172A43;font-weight:700;padding:11px 13px;border-radius:12px;background:#fff8}
-@media(min-width:761px){.menuBtn{display:none}nav{display:flex!important;position:absolute;top:22px;right:20px;padding:0;gap:5px}nav a{background:none;padding:8px 11px;border-radius:999px;font-size:13px}}
+@media(min-width:761px){nav a{background:none;padding:8px 11px;border-radius:999px;font-size:13px}}
 .rana-head{display:none;align-items:center;justify-content:space-between;max-width:1100px;margin:auto;padding:14px 16px 0}
 .rana-head strong{font-family:Georgia,serif;color:var(--ungu);font-size:22px}
 body.standalone header{display:none}body.standalone .rana-head{display:flex}body.standalone h1{display:none}
@@ -45,14 +45,33 @@ body.standalone h1,h1{display:block!important}
 nav{display:none}
 nav.open{display:grid;position:fixed;top:56px;right:12px;z-index:30;background:rgba(245,240,230,.98);border-radius:16px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.4);min-width:200px}
 }
+
+#menu{display:none;position:fixed;top:64px;right:16px;z-index:40;width:max-content;min-width:210px;max-width:82vw;background:var(--kertas);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+#menu.open{display:grid}
+#menu a,#menu button{display:block;width:100%;text-align:left;text-decoration:none;color:var(--ink);font:inherit;font-weight:700;padding:10px 12px;border:0;border-radius:10px;background:none;cursor:pointer}
+#menu a:hover,#menu button:hover{background:var(--gading)}
+#panelPengaturan{display:none;position:fixed;inset:0;z-index:50;background:rgba(20,12,8,.45);align-items:center;justify-content:center;padding:18px}
+#panelPengaturan.open{display:flex}
+.kotakPengaturan{background:var(--kertas);color:var(--ink);border-radius:20px;padding:20px;width:100%;max-width:380px;box-shadow:0 18px 44px rgba(0,0,0,.3)}
+.kotakPengaturan h2{font-family:Georgia,serif;margin:0 0 6px}
+.kotakPengaturan label{display:block;font-weight:700;margin:14px 0 6px}
+.kotakPengaturan select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--kertas);color:var(--ink);font:inherit}
+#tutupPengaturan{width:100%;margin-top:18px;padding:12px;border:0;border-radius:12px;background:var(--ungu);color:var(--gading);font-weight:800;cursor:pointer}
+html[data-cahaya="gelap"]{--gading:#1d1220;--kertas:#2a1a2e;--ink:#f2edd7;--muted:#cbb8cc;--line:#4a3350}
+@media(prefers-color-scheme:dark){html[data-cahaya="ikut"]{--gading:#1d1220;--kertas:#2a1a2e;--ink:#f2edd7;--muted:#cbb8cc;--line:#4a3350}}
+html[data-font="serif"] body{font-family:Georgia,'Times New Roman',serif}
+html[data-font="jelas"] body{font-family:Verdana,Geneva,system-ui,sans-serif;letter-spacing:.02em}
+html[data-ukuran="besar"] body{font-size:17px}
+html[data-ukuran="sangat"] body{font-size:19px}
+@media(display-mode:standalone){#menu{top:56px;right:12px}}
 </style><meta name="robots" content="index,follow"><link rel="canonical" href="https://surabayarp.my.id/aplikasi-bantu/rana/">
 <meta property="og:type" content="website"><meta property="og:title" content="RANA — Rapikan Nama Arsip | Surabaya Rumah Pahlawan">
 <meta property="og:description" content="Ganti nama banyak file sekaligus, atur nomor urut, ganti ekstensi file. File diproses di Perangkat Pengguna."><meta property="og:url" content="https://surabayarp.my.id/aplikasi-bantu/rana/"><meta property="og:image" content="https://surabayarp.my.id/aplikasi-bantu/rana/icon-512.png">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="RANA — Rapikan Nama Arsip"><meta name="twitter:description" content="Ganti nama banyak file sekaligus, atur nomor urut, ganti ekstensi file. File diproses di Perangkat Pengguna."><meta name="twitter:image" content="https://surabayarp.my.id/aplikasi-bantu/rana/icon-512.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"RANA — Rapikan Nama Arsip","url":"https://surabayarp.my.id/aplikasi-bantu/rana/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"id","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"author":{"@type":"Organization","name":"Surabaya Rumah Pahlawan"}}</script></head><body>
-<header><div class="head"><a class="brand" href="/"><img src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span>SURABAYA RUMAH PAHLAWAN<small>@adzendin</small></span></a><button class="menuBtn" id="menuBtn">☰ Menu</button></div>
+<header><div class="head"><a class="brand" href="/"><img src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span>SURABAYA RUMAH PAHLAWAN<small>@adzendin - Ruang Aplikasi Bantu</small></span></a><button class="menuBtn" id="menuBtn">☰ Menu</button></div>
 </header>
-<nav id="menu"><a href="/">Beranda</a><a href="/aplikasi-bantu/">Aplikasi Bantu</a><a href="/profil/tentang-srp.html">Tentang SRP</a><a href="/profil/kebijakan-privasi.html">Kebijakan Privasi</a></nav>
+<nav id="menu"><a href="/">Beranda</a><a href="/profil/kebijakan-privasi.html">Kebijakan Privasi</a><button type="button" id="bukaPengaturan">Pengaturan</button></nav>
 <button id="menuMelayang">☰ Menu</button>
 <main class="wrap"><h1><img class="appIcon" src="icon-192.png" alt="Ikon RANA">RANA</h1>
 <p class="sub"><strong>Rapikan Nama Arsip</strong> — ganti nama banyak file sekaligus.<br>File diproses di Perangkat Pengguna.</p>
@@ -101,6 +120,7 @@ nav.open{display:grid;position:fixed;top:56px;right:12px;z-index:30;background:r
 </div></section>
 
 <details class="card"><summary style="font-weight:800;color:var(--ungu);cursor:pointer">Riwayat pembaruan RANA</summary>
+<p><strong>1.2.0</strong> — Header Ruang Aplikasi Bantu, menu ringkas panel melayang, Pengaturan pencahayaan font dan ukuran tulisan.</p>
 <p><strong>1.1.4</strong> — Tombol menu melayang di PWA disamakan caranya dengan PURI.</p>
 <p><strong>1.1.3</strong> — Tampilan PWA bersih dengan menu melayang, kartu simpan tidak tampil di dalam PWA, footer dan judul riwayat sesuai standar.</p>
 <p><strong>1.1.2</strong> — Tahun footer berjalan sendiri.</p>
@@ -110,7 +130,7 @@ nav.open{display:grid;position:fixed;top:56px;right:12px;z-index:30;background:r
 <p><strong>1.0.2</strong> — Header diperkecil, tulisan SRP satu baris di HP.</p>
 <p><strong>1.0.1</strong> — Ikon RANA tampil di halaman web, siap simpan di Layar Utama.</p>
 <p><strong>1.0.0</strong> — RANA pertama: ganti nama banyak file sekaligus, pola nama lengkap, nomor urut bisa diatur, ganti ekstensi, unduh zip dan satu-satu.</p></details>
-<footer>SURABAYA RUMAH PAHLAWAN<br>© <span class="yr">2026</span> Adzendin • RANA Versi 1.1.4</footer></main>
+<footer>SURABAYA RUMAH PAHLAWAN<br>© <span class="yr">2026</span> Adzendin • RANA Versi 1.2.0</footer></main>
 <script>
 const $=id=>document.getElementById(id);
 if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.body.classList.add('standalone');
@@ -171,4 +191,38 @@ $('txtCopy').onclick=()=>{navigator.clipboard.writeText($('txtOut').value);$('tx
 $('txtDl').onclick=()=>saveBlob(new Blob([$('txtOut').value],{type:'text/plain'}),'tulisan-rapi.txt');
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script><script>(function(){var y=new Date().getFullYear();document.querySelectorAll('.yr').forEach(function(e){e.textContent=y>2026?'2026–'+y:'2026';});})();</script></body></html>
+</script><script>(function(){var y=new Date().getFullYear();document.querySelectorAll('.yr').forEach(function(e){e.textContent=y>2026?'2026–'+y:'2026';});})();</script><div id="panelPengaturan" role="dialog" aria-label="Pengaturan">
+<div class="kotakPengaturan">
+<h2>Pengaturan</h2>
+<label for="aturCahaya">Pencahayaan</label>
+<select id="aturCahaya"><option value="ikut">Ikut HP</option><option value="terang">Terang</option><option value="gelap">Gelap</option></select>
+<label for="aturFont">Font</label>
+<select id="aturFont"><option value="standar">Standar</option><option value="serif">Serif</option><option value="jelas">Jelas</option></select>
+<label for="aturUkuran">Ukuran tulisan</label>
+<select id="aturUkuran"><option value="standar">Standar</option><option value="besar">Besar</option><option value="sangat">Sangat besar</option></select>
+<button id="tutupPengaturan">Selesai</button>
+</div>
+</div>
+
+<script>
+const KUNCI_ATUR='srp-pengaturan';
+const ambil=id=>document.getElementById(id);
+function bacaAtur(){try{return JSON.parse(localStorage.getItem(KUNCI_ATUR))||{}}catch(e){return{}}}
+function terapkanAtur(a){
+ document.documentElement.dataset.cahaya=a.cahaya||'ikut';
+ document.documentElement.dataset.font=a.font||'standar';
+ document.documentElement.dataset.ukuran=a.ukuran||'standar';
+ ambil('aturCahaya').value=a.cahaya||'ikut';ambil('aturFont').value=a.font||'standar';ambil('aturUkuran').value=a.ukuran||'standar';
+}
+let atur=bacaAtur();terapkanAtur(atur);
+[['aturCahaya','cahaya'],['aturFont','font'],['aturUkuran','ukuran']].forEach(function(p){
+ ambil(p[0]).onchange=function(){atur[p[1]]=ambil(p[0]).value;localStorage.setItem(KUNCI_ATUR,JSON.stringify(atur));terapkanAtur(atur)};
+});
+ambil('bukaPengaturan').onclick=function(){ambil('menu').classList.remove('open');ambil('panelPengaturan').classList.add('open')};
+ambil('tutupPengaturan').onclick=function(){ambil('panelPengaturan').classList.remove('open')};
+ambil('panelPengaturan').onclick=function(e){if(e.target.id==='panelPengaturan')e.target.classList.remove('open')};
+document.addEventListener('click',function(e){
+ if(!ambil('menu').contains(e.target)&&e.target.id!=='menuBtn'&&e.target.id!=='menuMelayang')ambil('menu').classList.remove('open');
+});
+</script>
+</body></html>
