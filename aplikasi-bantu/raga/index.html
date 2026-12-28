@@ -42,6 +42,14 @@ select{width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;f
 .standalone .install{display:none!important}
 .standalone #menuMelayang{display:block;position:fixed;top:12px;right:12px;z-index:30;border:0;background:#3F1A07;color:#F2EDD7;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
 .standalone nav.open{display:grid;position:fixed;top:56px;right:12px;z-index:30;background:rgba(245,240,230,.98);border-radius:16px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.4);min-width:200px}
+@media(display-mode:standalone){
+header{display:none!important}
+body.standalone h1,h1{display:block!important}
+.install{display:none!important}
+#menuMelayang{display:block;position:fixed;top:12px;right:12px;z-index:30;border:0;background:#3F1A07;color:#F2EDD7;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+nav{display:none}
+nav.open{display:grid;position:fixed;top:56px;right:12px;z-index:30;background:rgba(245,240,230,.98);border-radius:16px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.4);min-width:200px}
+}
 </style><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="RAGA"><meta name="robots" content="index,follow"><link rel="canonical" href="https://surabayarp.my.id/aplikasi-bantu/raga/">
 <meta property="og:type" content="website"><meta property="og:title" content="RAGA — Rampingkan Gambar Arsip | Surabaya Rumah Pahlawan">
 <meta property="og:description" content="Kompres gambar, ubah ukuran gambar, ubah format JPG PNG WebP, banyak gambar sekaligus. Gambar diproses di Perangkat Pengguna."><meta property="og:url" content="https://surabayarp.my.id/aplikasi-bantu/raga/"><meta property="og:image" content="https://surabayarp.my.id/aplikasi-bantu/raga/icon-512.png">
@@ -85,6 +93,7 @@ select{width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;f
 <p class="hint" id="bulkStatus"></p><div class="info" id="bulkSummary" style="display:none"></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" id="processAll">Proses Semua</button><button class="btn" id="zipAll" disabled>Unduh Semua (Zip)</button><button class="btn" id="clearBulk">Kosongkan Daftar</button></div>
 </div></section><details class="card" style="margin-top:16px"><summary style="font-weight:800;color:var(--kopi);cursor:pointer">Riwayat pembaruan RAGA</summary>
+<p><strong>1.1.9</strong> — Tombol menu melayang di PWA disamakan caranya dengan PURI.</p>
 <p><strong>1.1.8</strong> — Tampilan PWA bersih dengan menu melayang, kartu simpan tidak tampil di dalam PWA, footer dan judul riwayat sesuai standar.</p>
 <p><strong>1.1.7</strong> — Tahun footer berjalan sendiri.</p>
 <p><strong>1.1.6</strong> — Footer mengikuti standar aplikasi.</p>
@@ -97,7 +106,7 @@ select{width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;f
 <p><strong>1.0.6</strong> — Splash cukup bawaan HP, tampil sekali.</p>
 <p><strong>1.0.5</strong> — Splash khusus HP dari Layar Utama.</p>
 <p><strong>1.0.4</strong> — Ikon resmi coklat kopi, siap simpan di Layar Utama.</p>
-<p><strong>1.0.0</strong> — RAGA pertama: kompres, ubah ukuran, ubah format satu gambar.</p></details><footer>SURABAYA RUMAH PAHLAWAN<br>© <span class="yr">2026</span> Adzendin • RAGA Versi 1.1.8</footer>
+<p><strong>1.0.0</strong> — RAGA pertama: kompres, ubah ukuran, ubah format satu gambar.</p></details><footer>SURABAYA RUMAH PAHLAWAN<br>© <span class="yr">2026</span> Adzendin • RAGA Versi 1.1.9</footer>
 </main><script>
 const $=id=>document.getElementById(id);$('menuBtn').onclick=()=>{const o=$('menu').classList.toggle('open');$('menuBtn').textContent=(o?'✕':'☰')+' Menu';};let img=null,srcFile=null,srcURL='',outURL='',outBlob=null,targetW=0,renderToken=0;
 const fmt=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
