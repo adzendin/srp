@@ -33,29 +33,65 @@ header{background:rgba(245,240,230,.97);backdrop-filter:blur(12px);box-shadow:0 
 nav{max-width:1180px}nav a{color:var(--srp-navy);background:rgba(23,42,67,.045)}nav a:hover{background:var(--srp-navy);color:var(--srp-ivory)}
 @media(min-width:761px){.menuBtn{display:none}nav{display:flex!important;position:absolute;top:22px;right:20px;padding:0;gap:5px}nav a{background:none;padding:8px 11px;border-radius:999px;font-size:13px}header{position:sticky}}
 @media(max-width:760px){.head{padding:10px 14px}.brand{font-size:11px}.brand img{width:40px;height:40px}}
-.raga-head{display:none;align-items:center;justify-content:space-between;max-width:1100px;margin:auto;padding:14px 16px 0}
-.raga-head strong{font-family:Georgia,serif;color:var(--kopi);font-size:22px;letter-spacing:.04em}
-body.standalone header{display:none}body.standalone .raga-head{display:flex}body.standalone h1{display:none}
-body.standalone nav{display:none}body.standalone nav.open{display:grid;position:static;padding:10px 16px}
-select{width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}.bulkItem{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fbf6ec}.bulkItem img{width:56px;height:56px;object-fit:cover;border-radius:10px}.bulkTop{display:flex;gap:10px;align-items:center}.bulkTop b{word-break:break-all}.bulkSet{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}.appIcon{width:64px;height:64px;border-radius:16px;vertical-align:middle;margin-right:14px}.raga-head .appIcon{width:40px;height:40px;border-radius:10px;margin-right:10px}#menuMelayang{display:none}
-.standalone h1{display:block}
-.standalone .install{display:none!important}
-.standalone #menuMelayang{display:block;position:fixed;top:12px;right:12px;z-index:30;border:0;background:#3F1A07;color:#F2EDD7;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
-.standalone nav.open{display:grid;position:fixed;top:56px;right:12px;z-index:30;background:rgba(245,240,230,.98);border-radius:16px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.4);min-width:200px}
+
+
+
+
+select{width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}.bulkItem{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fbf6ec}.bulkItem img{width:56px;height:56px;object-fit:cover;border-radius:10px}.bulkTop{display:flex;gap:10px;align-items:center}.bulkTop b{word-break:break-all}.bulkSet{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}.appIcon{width:64px;height:64px;border-radius:16px;vertical-align:middle;margin-right:14px}
+
+
+
+
+
+#menu{display:none;position:fixed;top:64px;right:16px;z-index:40;width:max-content;min-width:210px;max-width:82vw;background:var(--kertas);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+#menu.open{display:grid}
+#menu a,#menu button{display:block;width:100%;text-align:left;text-decoration:none;color:var(--ink);font:inherit;font-weight:700;padding:10px 12px;border:0;border-radius:10px;background:none;cursor:pointer}
+#menu a:hover,#menu button:hover{background:var(--gading)}
+#menuMelayang{display:none}
+#panelPengaturan{display:none;position:fixed;inset:0;z-index:50;background:rgba(20,12,8,.45);align-items:center;justify-content:center;padding:18px}
+#panelPengaturan.open{display:flex}
+.kotakPengaturan{background:var(--kertas);color:var(--ink);border-radius:20px;padding:20px;width:100%;max-width:380px;box-shadow:0 18px 44px rgba(0,0,0,.3)}
+.kotakPengaturan h2{font-family:Georgia,serif;margin:0 0 6px}
+.kotakPengaturan label{display:block;font-weight:700;margin:14px 0 6px}
+.kotakPengaturan select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--kertas);color:var(--ink);font:inherit}
+#tutupPengaturan{width:100%;margin-top:18px;padding:12px;border:0;border-radius:12px;background:var(--kopi);color:var(--gading);font-weight:800;cursor:pointer}
+html[data-cahaya="gelap"]{--gading:#211510;--kertas:#2e1d14;--ink:#f2edd7;--muted:#c9b8a6;--line:#54382a}
+@media(prefers-color-scheme:dark){html[data-cahaya="ikut"]{--gading:#211510;--kertas:#2e1d14;--ink:#f2edd7;--muted:#c9b8a6;--line:#54382a}}
+html[data-font="serif"] body{font-family:Georgia,'Times New Roman',serif}
+html[data-font="jelas"] body{font-family:Verdana,Geneva,system-ui,sans-serif;letter-spacing:.02em}
+html[data-ukuran="besar"] body{font-size:17px}
+html[data-ukuran="sangat"] body{font-size:19px}
 @media(display-mode:standalone){
 header{display:none!important}
-body.standalone h1,h1{display:block!important}
 .install{display:none!important}
 #menuMelayang{display:block;position:fixed;top:12px;right:12px;z-index:30;border:0;background:#3F1A07;color:#F2EDD7;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
-nav{display:none}
-nav.open{display:grid;position:fixed;top:56px;right:12px;z-index:30;background:rgba(245,240,230,.98);border-radius:16px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.4);min-width:200px}
+#menu{top:56px;right:12px}
 }
 </style><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="RAGA"><meta name="robots" content="index,follow"><link rel="canonical" href="https://surabayarp.my.id/aplikasi-bantu/raga/">
 <meta property="og:type" content="website"><meta property="og:title" content="RAGA — Rampingkan Gambar Arsip | Surabaya Rumah Pahlawan">
 <meta property="og:description" content="Kompres gambar, ubah ukuran gambar, ubah format JPG PNG WebP, banyak gambar sekaligus. Gambar diproses di Perangkat Pengguna."><meta property="og:url" content="https://surabayarp.my.id/aplikasi-bantu/raga/"><meta property="og:image" content="https://surabayarp.my.id/aplikasi-bantu/raga/icon-512.png">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="RAGA — Rampingkan Gambar Arsip"><meta name="twitter:description" content="Kompres gambar, ubah ukuran gambar, ubah format JPG PNG WebP, banyak gambar sekaligus. Gambar diproses di Perangkat Pengguna."><meta name="twitter:image" content="https://surabayarp.my.id/aplikasi-bantu/raga/icon-512.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"RAGA — Rampingkan Gambar Arsip","url":"https://surabayarp.my.id/aplikasi-bantu/raga/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","inLanguage":"id","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"author":{"@type":"Organization","name":"Surabaya Rumah Pahlawan"}}</script></head><body><header><div class="head"><a class="brand" href="/"><img src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span>SURABAYA RUMAH PAHLAWAN<small>@Adzendin</small></span></a><button class="menuBtn" id="menuBtn" aria-expanded="false">☰ Menu</button></div></header>
-<nav id="menu"><a href="/">Beranda</a><a href="/aplikasi-bantu/">Aplikasi Bantu</a><a href="/profil/tentang-srp.html">Tentang SRP</a><a href="/profil/kebijakan-privasi.html">Kebijakan Privasi</a></nav><button id="menuMelayang">☰ Menu</button><main class="wrap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"RAGA — Rampingkan Gambar Arsip","url":"https://surabayarp.my.id/aplikasi-bantu/raga/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","inLanguage":"id","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"author":{"@type":"Organization","name":"Surabaya Rumah Pahlawan"}}
+const KUNCI_ATUR='srp-pengaturan';
+function bacaAtur(){try{return JSON.parse(localStorage.getItem(KUNCI_ATUR))||{}}catch(e){return{}}}
+function terapkanAtur(a){
+ document.documentElement.dataset.cahaya=a.cahaya||'ikut';
+ document.documentElement.dataset.font=a.font||'standar';
+ document.documentElement.dataset.ukuran=a.ukuran||'standar';
+ $('aturCahaya').value=a.cahaya||'ikut';$('aturFont').value=a.font||'standar';$('aturUkuran').value=a.ukuran||'standar';
+}
+let atur=bacaAtur();terapkanAtur(atur);
+[['aturCahaya','cahaya'],['aturFont','font'],['aturUkuran','ukuran']].forEach(([id,k])=>{
+ $(id).onchange=()=>{atur[k]=$(id).value;localStorage.setItem(KUNCI_ATUR,JSON.stringify(atur));terapkanAtur(atur)};
+});
+$('bukaPengaturan').onclick=()=>{$('menu').classList.remove('open');$('panelPengaturan').classList.add('open')};
+$('tutupPengaturan').onclick=()=>$('panelPengaturan').classList.remove('open');
+$('panelPengaturan').onclick=e=>{if(e.target.id==='panelPengaturan')e.target.classList.remove('open')};
+document.addEventListener('click',e=>{
+ if(!$('menu').contains(e.target)&&e.target.id!=='menuBtn'&&e.target.id!=='menuMelayang')$('menu').classList.remove('open');
+});
+</script></head><body><header><div class="head"><a class="brand" href="/"><img src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span>SURABAYA RUMAH PAHLAWAN<small>@adzendin - Ruang Aplikasi Bantu</small></span></a><button class="menuBtn" id="menuBtn" aria-expanded="false">☰ Menu</button></div></header>
+<nav id="menu"><a href="/">Beranda</a><a href="/profil/kebijakan-privasi.html">Kebijakan Privasi</a><button type="button" id="bukaPengaturan">Pengaturan</button></nav><button id="menuMelayang">☰ Menu</button><main class="wrap">
 <h1><img class="appIcon" src="icon-192.png" alt="Ikon RAGA">RAGA</h1><p class="sub"><strong>Rampingkan Gambar Arsip</strong> — kompres, ubah ukuran, ubah format.<br>Gambar diproses di Perangkat Pengguna.</p>
 <section class="install" id="installBox"><p><strong>Simpan RAGA di Layar Utama</strong> — buka lebih cepat, seperti aplikasi biasa di smartphone.</p><button class="btn" id="installBtn">Simpan di Layar Utama</button></section>
 <div class="grid">
@@ -93,6 +129,7 @@ nav.open{display:grid;position:fixed;top:56px;right:12px;z-index:30;background:r
 <p class="hint" id="bulkStatus"></p><div class="info" id="bulkSummary" style="display:none"></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" id="processAll">Proses Semua</button><button class="btn" id="zipAll" disabled>Unduh Semua (Zip)</button><button class="btn" id="clearBulk">Kosongkan Daftar</button></div>
 </div></section><details class="card" style="margin-top:16px"><summary style="font-weight:800;color:var(--kopi);cursor:pointer">Riwayat pembaruan RAGA</summary>
+<p><strong>1.2.0</strong> — Header Ruang Aplikasi Bantu, menu ringkas panel melayang, Pengaturan pencahayaan font dan ukuran tulisan, tampilan PWA bersih.</p>
 <p><strong>1.1.9</strong> — Tombol menu melayang di PWA disamakan caranya dengan PURI.</p>
 <p><strong>1.1.8</strong> — Tampilan PWA bersih dengan menu melayang, kartu simpan tidak tampil di dalam PWA, footer dan judul riwayat sesuai standar.</p>
 <p><strong>1.1.7</strong> — Tahun footer berjalan sendiri.</p>
@@ -106,7 +143,7 @@ nav.open{display:grid;position:fixed;top:56px;right:12px;z-index:30;background:r
 <p><strong>1.0.6</strong> — Splash cukup bawaan HP, tampil sekali.</p>
 <p><strong>1.0.5</strong> — Splash khusus HP dari Layar Utama.</p>
 <p><strong>1.0.4</strong> — Ikon resmi coklat kopi, siap simpan di Layar Utama.</p>
-<p><strong>1.0.0</strong> — RAGA pertama: kompres, ubah ukuran, ubah format satu gambar.</p></details><footer>SURABAYA RUMAH PAHLAWAN<br>© <span class="yr">2026</span> Adzendin • RAGA Versi 1.1.9</footer>
+<p><strong>1.0.0</strong> — RAGA pertama: kompres, ubah ukuran, ubah format satu gambar.</p></details><footer>SURABAYA RUMAH PAHLAWAN<br>© <span class="yr">2026</span> Adzendin • RAGA Versi 1.2.0</footer>
 </main><script>
 const $=id=>document.getElementById(id);$('menuBtn').onclick=()=>{const o=$('menu').classList.toggle('open');$('menuBtn').textContent=(o?'✕':'☰')+' Menu';};let img=null,srcFile=null,srcURL='',outURL='',outBlob=null,targetW=0,renderToken=0;
 const fmt=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
@@ -142,13 +179,9 @@ comp.addEventListener('pointermove',e=>{if(down)move(e);});['pointerup','pointer
 $('download').onclick=async()=>{if(!outBlob)return;const type=outBlob.type;const ext=type==='image/jpeg'?'jpg':type.split('/')[1];
 const base=srcFile.name.replace(/\.[^.]+$/,'');const suf=$('suffix').value.trim().replace(/[\\/:*?"<>|]/g,'');const namaHasil=sNameMode==='baru'?(suf||base):base+(suf?'-'+suf:'');const finalBlob=await addMeta(outBlob,namaHasil);const a=document.createElement('a');a.href=URL.createObjectURL(finalBlob);a.download=namaHasil+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
 $('reset').onclick=()=>location.reload();
-let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;deferred=e;$('installBox').style.display='block';});
-$('installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('installBox').style.display='none';};
+let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(matchMedia('(display-mode: standalone)').matches||navigator;
 
-if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.body.classList.add('standalone');
-$('menuMelayang').onclick=()=>$('menu').classList.toggle('open');
-// keterangan file
-const META={desc:'Diproses dengan RAGA — Rampingkan Gambar Arsip, dari Surabaya Rumah Pahlawan untuk Indonesia',subject:'RAGA',tags:'RAGA, Aplikasi Bantu, Surabaya Rumah Pahlawan'};
+if(matchMedia('(display-mode: standalone)').matches||navigator;
 function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}function xmp(title){title=esc(title);return `<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/"><dc:title><rdf:Alt><rdf:li xml:lang="x-default">${title}</rdf:li></rdf:Alt></dc:title><dc:description><rdf:Alt><rdf:li xml:lang="x-default">${META.desc}</rdf:li></rdf:Alt></dc:description><dc:subject><rdf:Bag><rdf:li>RAGA</rdf:li><rdf:li>Aplikasi Bantu</rdf:li><rdf:li>Surabaya Rumah Pahlawan</rdf:li></rdf:Bag></dc:subject><photoshop:Headline>RAGA</photoshop:Headline></rdf:Description></rdf:RDF></x:xmpmeta>`;}
 async function addMeta(blob,title){const buf=new Uint8Array(await blob.arrayBuffer());
 if(blob.type==='image/jpeg'){const head=new TextEncoder().encode('http://ns.adobe.com/xap/1.0/\0'+xmp(title));const len=head.length+2;const seg=new Uint8Array(2+len);seg.set([255,225,len>>8,len&255]);seg.set(head,4);return new Blob([buf.slice(0,2),seg,buf.slice(2)],{type:blob.type});}
@@ -201,4 +234,16 @@ const zipName=nameMode==='urut'?($('nameText').value.trim()||'raga')+'.zip':'rag
 saveBlob(new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:'application/zip'}),zipName);};
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script><script>(function(){var y=new Date().getFullYear();document.querySelectorAll('.yr').forEach(function(e){e.textContent=y>2026?'2026–'+y:'2026';});})();</script></body></html>
+</script><script>(function(){var y=new Date().getFullYear();document.querySelectorAll('.yr').forEach(function(e){e.textContent=y>2026?'2026–'+y:'2026';});})();</script><div id="panelPengaturan" role="dialog" aria-label="Pengaturan">
+<div class="kotakPengaturan">
+<h2>Pengaturan</h2>
+<label for="aturCahaya">Pencahayaan</label>
+<select id="aturCahaya"><option value="ikut">Ikut HP</option><option value="terang">Terang</option><option value="gelap">Gelap</option></select>
+<label for="aturFont">Font</label>
+<select id="aturFont"><option value="standar">Standar</option><option value="serif">Serif</option><option value="jelas">Jelas</option></select>
+<label for="aturUkuran">Ukuran tulisan</label>
+<select id="aturUkuran"><option value="standar">Standar</option><option value="besar">Besar</option><option value="sangat">Sangat besar</option></select>
+<button id="tutupPengaturan">Selesai</button>
+</div>
+</div>
+</body></html>
