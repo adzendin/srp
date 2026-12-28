@@ -37,7 +37,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(245,240,230,.97);border-
 .menuBtn{border:1px solid #e3d5c6;background:#fff;border-radius:999px;padding:9px 14px;font-weight:750;cursor:pointer}
 nav{display:none;max-width:1100px;margin:auto;padding:0 16px 12px}nav.open{display:grid;gap:4px}
 nav a{text-decoration:none;color:#172A43;font-weight:700;padding:11px 13px;border-radius:12px;background:#fff8}
-@media(min-width:761px){.menuBtn{display:none}nav{display:flex!important;position:absolute;top:22px;right:20px;padding:0;gap:5px}nav a{background:none;padding:8px 11px;border-radius:999px;font-size:13px}}
+@media(min-width:761px){nav a{background:none;padding:8px 11px;border-radius:999px;font-size:13px}}
 @media(max-width:760px){.head{padding:8px 12px;gap:8px}.brand{font-size:11px;gap:8px}.brand img{width:36px;height:36px}.menuBtn{padding:7px 10px;font-size:13px;white-space:nowrap}}
 .sera-head{display:none;align-items:center;justify-content:space-between;max-width:1100px;margin:auto;padding:14px 16px 0}
 .sera-head strong{font-family:Georgia,serif;color:var(--lime);font-size:22px}
@@ -59,10 +59,28 @@ body.standalone h1,h1{display:block!important}
 nav{display:none}
 nav.open{display:grid;position:fixed;top:56px;right:12px;z-index:30;background:rgba(245,240,230,.98);border-radius:16px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.4);min-width:200px}
 }
+
+#menu{display:none;position:fixed;top:64px;right:16px;z-index:40;width:max-content;min-width:210px;max-width:82vw;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+#menu.open{display:grid}
+#menu a,#menu button{display:block;width:100%;text-align:left;text-decoration:none;color:var(--ink);font:inherit;font-weight:700;padding:10px 12px;border:0;border-radius:10px;background:none;cursor:pointer}
+#menu a:hover,#menu button:hover{background:var(--line)}
+#panelPengaturan{display:none;position:fixed;inset:0;z-index:50;background:rgba(10,12,6,.55);align-items:center;justify-content:center;padding:18px}
+#panelPengaturan.open{display:flex}
+.kotakPengaturan{background:var(--panel);color:var(--ink);border-radius:20px;padding:20px;width:100%;max-width:380px;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.kotakPengaturan h2{font-family:Georgia,serif;margin:0 0 6px}
+.kotakPengaturan label{display:block;font-weight:700;margin:14px 0 6px}
+.kotakPengaturan select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+#tutupPengaturan{width:100%;margin-top:18px;padding:12px;border:0;border-radius:12px;background:var(--lime);color:#191b14;font-weight:800;cursor:pointer}
+html[data-cahaya="terang"]{--gelap:#f4f6e8;--panel:#fffdf8;--ink:#23261c;--muted:#5c6050;--line:#d8dcc4}
+html[data-font="serif"] body{font-family:Georgia,'Times New Roman',serif}
+html[data-font="jelas"] body{font-family:Verdana,Geneva,system-ui,sans-serif;letter-spacing:.02em}
+html[data-ukuran="besar"] body{font-size:17px}
+html[data-ukuran="sangat"] body{font-size:19px}
+@media(display-mode:standalone){#menu{top:56px;right:12px}}
 </style></head><body>
-<header><div class="head"><a class="brand" href="/"><img src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span>SURABAYA RUMAH PAHLAWAN<small>@adzendin</small></span></a><button class="menuBtn" id="menuBtn">☰ Menu</button></div>
+<header><div class="head"><a class="brand" href="/"><img src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span>SURABAYA RUMAH PAHLAWAN<small>@adzendin - Ruang Aplikasi Bantu</small></span></a><button class="menuBtn" id="menuBtn">☰ Menu</button></div>
 </header>
-<nav id="menu"><a href="/">Beranda</a><a href="/aplikasi-bantu/">Aplikasi Bantu</a><a href="/profil/tentang-srp.html">Tentang SRP</a><a href="/profil/kebijakan-privasi.html">Kebijakan Privasi</a></nav>
+<nav id="menu"><a href="/">Beranda</a><a href="/profil/kebijakan-privasi.html">Kebijakan Privasi</a><button type="button" id="bukaPengaturan">Pengaturan</button></nav>
 <button id="menuMelayang">☰ Menu</button>
 <main class="wrap"><h1><img class="appIcon" src="icon-192.png" alt="Ikon SERA">SERA</h1>
 <p><strong>Segel Gambar Arsip</strong> — beri tanda air tulisan atau logo ke banyak gambar sekaligus.<br>Gambar diproses di Perangkat Pengguna.</p>
@@ -92,13 +110,14 @@ nav.open{display:grid;position:fixed;top:56px;right:12px;z-index:30;background:r
 <p><button class="btn primary" id="processAll" disabled>Proses Semua</button> <button class="btn" id="zipAll" disabled>Unduh Semua (Zip)</button></p>
 </div></div>
 </div><details class="panel"><summary>Riwayat pembaruan SERA</summary>
+<p><strong>1.2.0</strong> — Header Ruang Aplikasi Bantu, menu ringkas panel melayang, Pengaturan pencahayaan font dan ukuran tulisan.</p>
 <p><strong>1.1.4</strong> — Tombol menu melayang di PWA disamakan caranya dengan PURI.</p>
 <p><strong>1.1.3</strong> — Tampilan PWA bersih dengan menu melayang, kartu simpan tidak tampil di dalam PWA, footer dan judul riwayat sesuai standar.</p>
 <p><strong>1.1.2</strong> — Judul riwayat pembaruan menyebut nama aplikasi.</p>
 <p><strong>1.1.1</strong> — Komentar dan tanda SERA di setiap gambar hasil.</p>
 <p><strong>1.1.0</strong> — Layar utama SERA, footer memakai kata Versi.</p>
 <p><strong>1.0.0</strong> — SERA pertama: segel tulisan dan logo, banyak gambar sekaligus, posisi sembilan titik, ukuran, tembus pandang, warna, miring, unduh zip dan satu-satu.</p></details>
-<footer>SURABAYA RUMAH PAHLAWAN<br>© <span class="yr">2026</span> Adzendin • SERA Versi 1.1.4</footer></main>
+<footer>SURABAYA RUMAH PAHLAWAN<br>© <span class="yr">2026</span> Adzendin • SERA Versi 1.2.0</footer></main>
 <script>
 const $=id=>document.getElementById(id);
 (function(){var y=new Date().getFullYear();document.querySelectorAll('.yr').forEach(e=>e.textContent=y>2026?'2026–'+y:'2026');})();
@@ -171,4 +190,38 @@ let pos=8;while(pos<buf.length){const len=new DataView(buf.buffer,pos).getUint32
 return new Blob([buf.slice(0,pos),chunk('Title',title),chunk('Description',META.desc),chunk('Subject',META.subject),chunk('Keywords',META.tags),buf.slice(pos)],{type:blob.type});}
 return blob;}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script></body></html>
+</script><div id="panelPengaturan" role="dialog" aria-label="Pengaturan">
+<div class="kotakPengaturan">
+<h2>Pengaturan</h2>
+<label for="aturCahaya">Pencahayaan</label>
+<select id="aturCahaya"><option value="ikut">Ikut HP</option><option value="terang">Terang</option><option value="gelap">Gelap</option></select>
+<label for="aturFont">Font</label>
+<select id="aturFont"><option value="standar">Standar</option><option value="serif">Serif</option><option value="jelas">Jelas</option></select>
+<label for="aturUkuran">Ukuran tulisan</label>
+<select id="aturUkuran"><option value="standar">Standar</option><option value="besar">Besar</option><option value="sangat">Sangat besar</option></select>
+<button id="tutupPengaturan">Selesai</button>
+</div>
+</div>
+
+<script>
+const KUNCI_ATUR='srp-pengaturan';
+const ambil=id=>document.getElementById(id);
+function bacaAtur(){try{return JSON.parse(localStorage.getItem(KUNCI_ATUR))||{}}catch(e){return{}}}
+function terapkanAtur(a){
+ document.documentElement.dataset.cahaya=a.cahaya||'ikut';
+ document.documentElement.dataset.font=a.font||'standar';
+ document.documentElement.dataset.ukuran=a.ukuran||'standar';
+ ambil('aturCahaya').value=a.cahaya||'ikut';ambil('aturFont').value=a.font||'standar';ambil('aturUkuran').value=a.ukuran||'standar';
+}
+let atur=bacaAtur();terapkanAtur(atur);
+[['aturCahaya','cahaya'],['aturFont','font'],['aturUkuran','ukuran']].forEach(function(p){
+ ambil(p[0]).onchange=function(){atur[p[1]]=ambil(p[0]).value;localStorage.setItem(KUNCI_ATUR,JSON.stringify(atur));terapkanAtur(atur)};
+});
+ambil('bukaPengaturan').onclick=function(){ambil('menu').classList.remove('open');ambil('panelPengaturan').classList.add('open')};
+ambil('tutupPengaturan').onclick=function(){ambil('panelPengaturan').classList.remove('open')};
+ambil('panelPengaturan').onclick=function(e){if(e.target.id==='panelPengaturan')e.target.classList.remove('open')};
+document.addEventListener('click',function(e){
+ if(!ambil('menu').contains(e.target)&&e.target.id!=='menuBtn'&&e.target.id!=='menuMelayang')ambil('menu').classList.remove('open');
+});
+</script>
+</body></html>
