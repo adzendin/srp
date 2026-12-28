@@ -57,7 +57,7 @@ select,input[type=text]{width:100%;padding:11px;border-radius:10px;border:1px so
 .cek{display:flex;align-items:center;gap:10px;margin-top:14px}.cek input{width:20px;height:20px}
 details{margin-top:26px;background:#3a0d16;border-radius:12px;padding:12px 16px}
 footer{text-align:center;padding:26px 16px 34px;opacity:.9;line-height:1.7}
-.simpan{display:none;width:100%;margin-top:14px;padding:13px;border-radius:12px;border:1px solid #e8b34b;background:none;color:#e8b34b;font-weight:700}
+.simpan{display:none;width:100%;margin-top:16px;padding:13px;border-radius:12px;border:1px solid #e8b34b;background:none;color:#e8b34b;font-weight:700}
 </style>
 </head>
 <body>
@@ -69,6 +69,7 @@ footer{text-align:center;padding:26px 16px 34px;opacity:.9;line-height:1.7}
 <div><h1>PURI</h1><p class="sub">PDF Untuk Arsip Rapi — susun foto dokumen jadi satu file PDF. File diproses di Perangkat Pengguna.</p></div>
 </div>
 
+<button class="simpan" id="simpan">Simpan PURI di Layar Utama — buka lebih cepat, seperti aplikasi biasa di smartphone</button>
 <label class="pilihfile" for="masukan">Pilih gambar, bisa banyak sekaligus</label>
 <input type="file" id="masukan" accept="image/*" multiple hidden>
 
@@ -104,17 +105,17 @@ footer{text-align:center;padding:26px 16px 34px;opacity:.9;line-height:1.7}
 <label class="cek"><input type="checkbox" id="nomor" checked> Nomor halaman di pojok kanan bawah</label>
 
 <button class="utama" id="buat" disabled>Buat PDF</button>
-<button class="simpan" id="simpan">Simpan PURI di Layar Utama — buka lebih cepat, seperti aplikasi biasa di smartphone</button>
 
 <details>
 <summary>Riwayat pembaruan PURI</summary>
+<p><strong>1.0.4</strong> — Tombol simpan di Layar Utama di bagian atas halaman.</p>
 <p><strong>1.0.3</strong> — Header disamakan dengan standar Aplikasi Bantu.</p>
 <p><strong>1.0.2</strong> — Tulisan kaki halaman diisi sendiri, nomor halaman di pojok kanan bawah.</p>
 <p><strong>1.0.1</strong> — Keterangan halaman diperjelas agar mudah dikenali pencarian.</p>
 <p><strong>1.0.0</strong> — PURI lahir. Banyak gambar jadi satu PDF arsip, urutan bisa diatur, putar gambar, A4 dan F4, tegak dan mendatar, jarak tepi, pas atau memenuhi halaman, beberapa gambar satu halaman, nomor halaman.</p>
 </details>
 </main>
-<footer>SURABAYA RUMAH PAHLAWAN<br>© <span id="tahun"></span> Adzendin • PURI Versi 1.0.3</footer>
+<footer>SURABAYA RUMAH PAHLAWAN<br>© <span id="tahun"></span> Adzendin • PURI Versi 1.0.4</footer>
 
 <script>
 const $=id=>document.getElementById(id);
