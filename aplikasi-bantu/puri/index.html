@@ -29,7 +29,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(245,240,230,.97);border-
 #menu.open{display:block}
 #menu a{display:block;text-decoration:none;color:#172A43;font-weight:700;padding:11px 13px;border-radius:12px;background:#fff8;margin-top:6px}
 @media(max-width:560px){.head{padding:8px 12px;gap:8px}.brand{font-size:11px;gap:8px}.brand img{width:36px;height:36px}.menuBtn{padding:7px 10px;font-size:13px;white-space:nowrap}}
-@media(display-mode:standalone){header{display:none}}
+#menuMelayang{display:none}
+@media(display-mode:standalone){header{display:none}.install{display:none!important}
+#menuMelayang{display:block;position:fixed;top:12px;right:12px;z-index:30;border:1px solid #7A1E2B;background:rgba(43,10,16,.85);color:#f2edd7;border-radius:999px;padding:8px 14px;font-weight:700}
+#menu{position:fixed;top:56px;right:12px;z-index:30;background:rgba(245,240,230,.98);border-radius:16px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.4);min-width:200px}}
 button{font:inherit;cursor:pointer}
 main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
 h1{font-family:Georgia,serif;margin:0;font-size:clamp(28px,5vw,42px);color:#f2edd7}
@@ -66,6 +69,7 @@ footer{text-align:center;padding:26px 16px 34px;opacity:.9;line-height:1.7}
 <body>
 <header><div class="head"><a class="brand" href="/"><img src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span>SURABAYA RUMAH PAHLAWAN<small>@adzendin</small></span></a><button class="menuBtn" id="menuBtn">☰ Menu</button></div>
 <nav id="menu"><a href="/">Beranda</a><a href="/aplikasi-bantu/">Aplikasi Bantu</a><a href="/profil/tentang-srp.html">Tentang SRP</a><a href="/profil/kebijakan-privasi.html">Kebijakan Privasi</a></nav></header>
+<button id="menuMelayang">☰ Menu</button>
 <main>
 <h1><img class="appIcon" src="icon-192.png" alt="Ikon PURI">PURI</h1>
 <p class="sub"><strong>PDF Untuk Arsip Rapi</strong> — susun foto dokumen jadi satu file PDF.<br>File diproses di Perangkat Pengguna.</p>
@@ -108,6 +112,8 @@ footer{text-align:center;padding:26px 16px 34px;opacity:.9;line-height:1.7}
 
 <details>
 <summary>Riwayat pembaruan PURI</summary>
+<p><strong>1.0.7</strong> — Kartu simpan tidak tampil lagi waktu dibuka dari Layar Utama.</p>
+<p><strong>1.0.6</strong> — Dibuka dari Layar Utama tampil bersih, menu kecil melayang di pojok atas.</p>
 <p><strong>1.0.5</strong> — Kartu kepala dan kartu simpan disamakan dengan standar Aplikasi Bantu.</p>
 <p><strong>1.0.4</strong> — Tombol simpan di Layar Utama di bagian atas halaman.</p>
 <p><strong>1.0.3</strong> — Header disamakan dengan standar Aplikasi Bantu.</p>
@@ -116,14 +122,14 @@ footer{text-align:center;padding:26px 16px 34px;opacity:.9;line-height:1.7}
 <p><strong>1.0.0</strong> — PURI lahir. Banyak gambar jadi satu PDF arsip, urutan bisa diatur, putar gambar, A4 dan F4, tegak dan mendatar, jarak tepi, pas atau memenuhi halaman, beberapa gambar satu halaman, nomor halaman.</p>
 </details>
 </main>
-<footer>SURABAYA RUMAH PAHLAWAN<br>© <span id="tahun"></span> Adzendin • PURI Versi 1.0.5</footer>
+<footer>SURABAYA RUMAH PAHLAWAN<br>© <span id="tahun"></span> Adzendin • PURI Versi 1.0.7</footer>
 
 <script>
 const $=id=>document.getElementById(id);
 let items=[],sel=0;
 const th=new Date().getFullYear();$('tahun').textContent=th>2026?'2026–'+th:'2026';
-$('menuBtn').onclick=()=>$('menu').classList.toggle('open');
-let tundaPasang;addEventListener('beforeinstallprompt',e=>{e.preventDefault();tundaPasang=e;$('installBox').style.display='block'});
+$('menuBtn').onclick=()=>$('menu').classList.toggle('open');$('menuMelayang').onclick=()=>$('menu').classList.toggle('open');
+let tundaPasang;const sudahPasang=matchMedia('(display-mode: standalone)').matches||navigator.standalone;addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(sudahPasang)return;tundaPasang=e;$('installBox').style.display='block'});
 $('simpan').onclick=async()=>{if(tundaPasang){tundaPasang.prompt();await tundaPasang.userChoice;$('installBox').style.display='none'}};
 
 $('masukan').onchange=e=>{
