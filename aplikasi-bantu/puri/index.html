@@ -19,11 +19,18 @@
 </script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#2b0a10;color:#f2edd7}
-header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#1d060b;position:sticky;top:0;z-index:5}
-header .srp{font-weight:800;letter-spacing:.06em;font-size:14px;white-space:nowrap}
-header .sp{flex:1}button{font:inherit;cursor:pointer}
-.iconbtn{background:none;border:1px solid #7A1E2B;color:#f2edd7;border-radius:10px;padding:6px 12px;font-size:18px}
-nav{display:none;background:#1d060b;padding:0 16px 12px}nav.open{display:block}nav a{display:block;color:#f2edd7;text-decoration:none;padding:9px 4px;border-top:1px solid #4a1220}
+header{position:sticky;top:0;z-index:20;background:rgba(245,240,230,.97);border-bottom:1px solid #e3d5c6}
+.head{max-width:1100px;margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:Georgia,serif;font-weight:800;color:#172A43;text-decoration:none;font-size:13px;display:flex;align-items:center;gap:11px;white-space:nowrap}
+.brand img{width:44px;height:44px;object-fit:contain;border-radius:10px}
+.brand small{display:block;font-family:system-ui;color:#77675c}
+.menuBtn{border:1px solid #e3d5c6;background:#fff;border-radius:999px;padding:9px 14px;font-weight:750;cursor:pointer;color:#172A43}
+#menu{display:none;max-width:1100px;margin:auto;padding:0 16px 12px}
+#menu.open{display:block}
+#menu a{display:block;text-decoration:none;color:#172A43;font-weight:700;padding:11px 13px;border-radius:12px;background:#fff8;margin-top:6px}
+@media(max-width:560px){.head{padding:8px 12px;gap:8px}.brand{font-size:11px;gap:8px}.brand img{width:36px;height:36px}.menuBtn{padding:7px 10px;font-size:13px;white-space:nowrap}}
+@media(display-mode:standalone){header{display:none}}
+button{font:inherit;cursor:pointer}
 main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
 .kepala{display:flex;gap:14px;align-items:center}.kepala .ikon{width:64px;height:64px;border-radius:16px;background:#7A1E2B;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:40px;font-weight:700;color:#f2edd7;flex:none}
 h1{margin:0;font-size:26px}.sub{opacity:.85;margin:4px 0 0}
@@ -54,13 +61,8 @@ footer{text-align:center;padding:26px 16px 34px;opacity:.9;line-height:1.7}
 </style>
 </head>
 <body>
-<header id="kepalaSrp"><span class="srp">SURABAYA RUMAH PAHLAWAN</span><span class="sp"></span><button class="iconbtn" id="tombolMenu" aria-label="Menu">☰</button></header>
-<nav id="menu">
-<a href="../../">Beranda</a>
-<a href="../">Aplikasi Bantu</a>
-<a href="../../tentang/">Tentang SRP</a>
-<a href="../../kebijakan-privasi/">Kebijakan Privasi</a>
-</nav>
+<header><div class="head"><a class="brand" href="/"><img src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span>SURABAYA RUMAH PAHLAWAN<small>@adzendin</small></span></a><button class="menuBtn" id="menuBtn">☰ Menu</button></div>
+<nav id="menu"><a href="/">Beranda</a><a href="/aplikasi-bantu/">Aplikasi Bantu</a><a href="/profil/tentang-srp.html">Tentang SRP</a><a href="/profil/kebijakan-privasi.html">Kebijakan Privasi</a></nav></header>
 <main>
 <div class="kepala">
 <div class="ikon" id="ikonApp">P</div>
@@ -106,19 +108,19 @@ footer{text-align:center;padding:26px 16px 34px;opacity:.9;line-height:1.7}
 
 <details>
 <summary>Riwayat pembaruan PURI</summary>
+<p><strong>1.0.3</strong> — Header disamakan dengan standar Aplikasi Bantu.</p>
 <p><strong>1.0.2</strong> — Tulisan kaki halaman diisi sendiri, nomor halaman di pojok kanan bawah.</p>
 <p><strong>1.0.1</strong> — Keterangan halaman diperjelas agar mudah dikenali pencarian.</p>
 <p><strong>1.0.0</strong> — PURI lahir. Banyak gambar jadi satu PDF arsip, urutan bisa diatur, putar gambar, A4 dan F4, tegak dan mendatar, jarak tepi, pas atau memenuhi halaman, beberapa gambar satu halaman, nomor halaman.</p>
 </details>
 </main>
-<footer>SURABAYA RUMAH PAHLAWAN<br>© <span id="tahun"></span> Adzendin • PURI Versi 1.0.2</footer>
+<footer>SURABAYA RUMAH PAHLAWAN<br>© <span id="tahun"></span> Adzendin • PURI Versi 1.0.3</footer>
 
 <script>
 const $=id=>document.getElementById(id);
 let items=[],sel=0;
 const th=new Date().getFullYear();$('tahun').textContent=th>2026?'2026–'+th:'2026';
-$('tombolMenu').onclick=()=>$('menu').classList.toggle('open');
-if(matchMedia('(display-mode: standalone)').matches)$('kepalaSrp').style.display='none';
+$('menuBtn').onclick=()=>$('menu').classList.toggle('open');
 let tundaPasang;addEventListener('beforeinstallprompt',e=>{e.preventDefault();tundaPasang=e;$('simpan').style.display='block'});
 $('simpan').onclick=async()=>{if(tundaPasang){tundaPasang.prompt();await tundaPasang.userChoice;$('simpan').style.display='none'}};
 
