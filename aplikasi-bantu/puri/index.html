@@ -32,7 +32,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(245,240,230,.97);border-
 @media(display-mode:standalone){header{display:none}}
 button{font:inherit;cursor:pointer}
 main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
-.kepala{display:flex;gap:14px;align-items:center}.kepala .ikon{width:64px;height:64px;border-radius:16px;background:#7A1E2B;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:40px;font-weight:700;color:#f2edd7;flex:none}
+.kepala{display:flex;gap:14px;align-items:center}.kepala .ikon{width:64px;height:64px;border-radius:16px;flex:none;object-fit:cover}
 h1{margin:0;font-size:26px}.sub{opacity:.85;margin:4px 0 0}
 .meja{margin-top:20px;background:radial-gradient(ellipse at center,#4a1220,#2b0a10 75%);border-radius:20px;padding:26px 16px}
 .kertas{background:#f7f3e2;color:#333;margin:0 auto;max-width:340px;aspect-ratio:210/297;border-radius:4px;box-shadow:0 14px 34px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;transition:aspect-ratio .2s}
@@ -65,7 +65,7 @@ footer{text-align:center;padding:26px 16px 34px;opacity:.9;line-height:1.7}
 <nav id="menu"><a href="/">Beranda</a><a href="/aplikasi-bantu/">Aplikasi Bantu</a><a href="/profil/tentang-srp.html">Tentang SRP</a><a href="/profil/kebijakan-privasi.html">Kebijakan Privasi</a></nav></header>
 <main>
 <div class="kepala">
-<div class="ikon" id="ikonApp">P</div>
+<img class="ikon" src="icon-192.png" alt="Ikon PURI">
 <div><h1>PURI</h1><p class="sub">PDF Untuk Arsip Rapi — susun foto dokumen jadi satu file PDF. File diproses di Perangkat Pengguna.</p></div>
 </div>
 
@@ -108,13 +108,14 @@ footer{text-align:center;padding:26px 16px 34px;opacity:.9;line-height:1.7}
 
 <details>
 <summary>Riwayat pembaruan PURI</summary>
+<p><strong>1.0.4</strong> — Ikon PURI tampil di halaman.</p>
 <p><strong>1.0.3</strong> — Header disamakan dengan standar Aplikasi Bantu.</p>
 <p><strong>1.0.2</strong> — Tulisan kaki halaman diisi sendiri, nomor halaman di pojok kanan bawah.</p>
 <p><strong>1.0.1</strong> — Keterangan halaman diperjelas agar mudah dikenali pencarian.</p>
 <p><strong>1.0.0</strong> — PURI lahir. Banyak gambar jadi satu PDF arsip, urutan bisa diatur, putar gambar, A4 dan F4, tegak dan mendatar, jarak tepi, pas atau memenuhi halaman, beberapa gambar satu halaman, nomor halaman.</p>
 </details>
 </main>
-<footer>SURABAYA RUMAH PAHLAWAN<br>© <span id="tahun"></span> Adzendin • PURI Versi 1.0.3</footer>
+<footer>SURABAYA RUMAH PAHLAWAN<br>© <span id="tahun"></span> Adzendin • PURI Versi 1.0.4</footer>
 
 <script>
 const $=id=>document.getElementById(id);
