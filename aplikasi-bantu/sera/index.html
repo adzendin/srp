@@ -1,1 +1,143 @@
-coba
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SERA — Segel Gambar Arsip | Surabaya Rumah Pahlawan</title>
+<meta name="description" content="Beri tanda air tulisan atau logo ke banyak gambar sekaligus. Gambar diproses di Perangkat Pengguna.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://surabayarp.my.id/aplikasi-bantu/sera/">
+<meta property="og:type" content="website"><meta property="og:title" content="SERA — Segel Gambar Arsip | Surabaya Rumah Pahlawan">
+<meta property="og:description" content="Beri tanda air tulisan atau logo ke banyak gambar sekaligus. Gambar diproses di Perangkat Pengguna.">
+<meta property="og:url" content="https://surabayarp.my.id/aplikasi-bantu/sera/"><meta property="og:image" content="https://surabayarp.my.id/aplikasi-bantu/sera/icon-512.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="SERA — Segel Gambar Arsip"><meta name="twitter:image" content="https://surabayarp.my.id/aplikasi-bantu/sera/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SERA — Segel Gambar Arsip","url":"https://surabayarp.my.id/aplikasi-bantu/sera/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","inLanguage":"id","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"author":{"@type":"Organization","name":"Surabaya Rumah Pahlawan"}}</script>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#d6f032">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SERA">
+<style>
+:root{--lime:#d6f032;--gelap:#191b14;--panel:#23261c;--ink:#f2f2e9;--muted:#b9bda9;--line:#3a3e30}
+*{box-sizing:border-box}body{margin:0;background:var(--gelap);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:20px 16px 90px}h1{font-family:Georgia,serif;color:var(--lime);margin:8px 0 0;font-size:40px}
+.appIcon{width:64px;height:64px;border-radius:16px;vertical-align:middle;margin-right:14px}
+.stage{background:#101208;border:1px solid var(--line);border-radius:20px;padding:16px;text-align:center;min-height:260px;display:flex;align-items:center;justify-content:center}
+.stage canvas{max-width:100%;height:auto;border-radius:12px}
+.drop{border:2px dashed var(--lime);border-radius:16px;padding:26px;text-align:center;cursor:pointer;color:var(--lime);width:100%}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
+.btn{border:1px solid var(--line);background:#2c3024;color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:750;cursor:pointer;font:inherit}
+.btn.primary{background:var(--lime);color:#191b14;border-color:var(--lime)}.btn:disabled{opacity:.45}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#2c3024;color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font:inherit}
+.chip.on{background:var(--lime);color:#191b14}
+label{font-weight:750;display:block;margin-top:14px}input[type=text],input[type=number]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#191b14;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--lime)}input[type=color]{width:64px;height:40px;border:1px solid var(--line);border-radius:10px;background:none}
+.grid{display:grid;gap:10px}@media(min-width:860px){.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:start}.grid{grid-template-columns:1fr 1fr}}
+.pos{display:grid;grid-template-columns:repeat(3,44px);gap:6px}.pos button{height:40px;border-radius:10px;border:1px solid var(--line);background:#2c3024;color:var(--muted);cursor:pointer;font-size:16px}
+.pos button.on{background:var(--lime);color:#191b14}
+.hint{color:var(--muted);font-size:13px}.item{border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:10px;word-break:break-all}
+.install{display:none;margin:16px 0;background:var(--lime);color:#191b14;border-radius:16px;padding:16px}
+header{position:sticky;top:0;z-index:20;background:rgba(245,240,230,.97);border-bottom:1px solid #e3d5c6}
+.head{max-width:1100px;margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:Georgia,serif;font-weight:800;color:#172A43;text-decoration:none;font-size:13px;display:flex;align-items:center;gap:11px;white-space:nowrap}
+.brand img{width:44px;height:44px;object-fit:contain;border-radius:10px}.brand small{display:block;font-family:system-ui;color:#77675c}
+.menuBtn{border:1px solid #e3d5c6;background:#fff;border-radius:999px;padding:9px 14px;font-weight:750;cursor:pointer}
+nav{display:none;max-width:1100px;margin:auto;padding:0 16px 12px}nav.open{display:grid;gap:4px}
+nav a{text-decoration:none;color:#172A43;font-weight:700;padding:11px 13px;border-radius:12px;background:#fff8}
+@media(min-width:761px){.menuBtn{display:none}nav{display:flex!important;position:absolute;top:22px;right:20px;padding:0;gap:5px}nav a{background:none;padding:8px 11px;border-radius:999px;font-size:13px}}
+@media(max-width:760px){.head{padding:8px 12px;gap:8px}.brand{font-size:11px;gap:8px}.brand img{width:36px;height:36px}.menuBtn{padding:7px 10px;font-size:13px;white-space:nowrap}}
+.sera-head{display:none;align-items:center;justify-content:space-between;max-width:1100px;margin:auto;padding:14px 16px 0}
+.sera-head strong{font-family:Georgia,serif;color:var(--lime);font-size:22px}
+.sera-head .appIcon{width:40px;height:40px;border-radius:10px;margin-right:10px}
+body.standalone header{display:none}body.standalone .sera-head{display:flex}body.standalone h1{display:none}
+body.standalone nav{display:none}body.standalone nav.open{display:grid;position:static;padding:10px 16px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+details.panel summary{font-weight:800;color:var(--lime);cursor:pointer}
+.toolGrid{display:grid;gap:12px;margin-top:16px}@media(min-width:760px){.toolGrid{grid-template-columns:1fr 1fr}}.toolCard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}.toolCard:hover{border-color:var(--lime)}.toolCard b{color:var(--lime);font-size:19px;display:block}</style></head><body>
+<header><div class="head"><a class="brand" href="/"><img src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span>SURABAYA RUMAH PAHLAWAN<small>@adzendin</small></span></a><button class="menuBtn" id="menuBtn">☰ Menu</button></div>
+<nav id="menu"><a href="/">Beranda</a><a href="/aplikasi-bantu/">Aplikasi Bantu</a><a href="/profil/tentang-srp.html">Tentang SRP</a><a href="/profil/kebijakan-privasi.html">Kebijakan Privasi</a></nav></header>
+<div class="sera-head"><strong><img class="appIcon" src="icon-192.png" alt="Ikon SERA">SERA</strong><button class="menuBtn" id="menuBtn2">☰ Menu</button></div>
+<main class="wrap"><h1><img class="appIcon" src="icon-192.png" alt="Ikon SERA">SERA</h1>
+<p><strong>Segel Gambar Arsip</strong> — beri tanda air tulisan atau logo ke banyak gambar sekaligus.<br>Gambar diproses di Perangkat Pengguna.</p>
+<section class="install" id="installBox"><p><strong>Simpan SERA di Layar Utama</strong> — buka lebih cepat, seperti aplikasi biasa di smartphone.</p><button class="btn" id="installBtn">Simpan di Layar Utama</button></section>
+<section id="home"><div class="toolGrid">
+<button class="toolCard" onclick="openTool('text')"><b>Segel Tulisan</b><span class="hint">Tanda air tulisan ke banyak gambar sekaligus, misal nama atau alamat web.</span></button>
+<button class="toolCard" onclick="openTool('logo')"><b>Segel Logo</b><span class="hint">Tanda air gambar logo ke banyak gambar sekaligus.</span></button>
+</div></section><div id="toolMain" style="display:none"><p><button class="btn" onclick="openTool('home')">← Kembali</button></p><div class="cols"><div>
+<div class="stage" id="stage"><div class="drop" id="drop"><strong>Pilih banyak gambar</strong><br><span class="hint">Sentuh di sini, atau seret dan lepas<br>JPG, PNG, WebP</span></div><canvas id="preview" style="display:none"></canvas></div>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<div id="list"></div></div>
+<div class="panel">
+<label>Jenis segel</label><div class="chips" id="kindChips"><button class="chip on" data-k="text">Tulisan</button><button class="chip" data-k="logo">Logo</button></div>
+<div id="textBox"><label>Tulisan segel</label><input type="text" id="wmText" value="© Surabaya Rumah Pahlawan"></div>
+<div id="logoBox" style="display:none"><label>Gambar logo</label><p><button class="btn" id="logoBtn">Pilih Logo</button> <span class="hint" id="logoName">Belum ada logo</span></p>
+<input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" hidden></div>
+<label>Posisi segel</label><div class="pos" id="posGrid"></div>
+<div class="grid">
+<div><label>Ukuran <span class="hint" id="sizeVal">6%</span></label><input type="range" id="wmSize" min="2" max="30" value="6"></div>
+<div><label>Tembus pandang <span class="hint" id="opVal">70%</span></label><input type="range" id="wmOpacity" min="10" max="100" value="70"></div>
+<div><label>Miring <span class="hint" id="rotVal">0°</span></label><input type="range" id="wmRotate" min="-45" max="45" value="0"></div>
+<div><label>Warna tulisan</label><input type="color" id="wmColor" value="#ffffff"></div>
+</div>
+<label>Format hasil</label><div class="chips" id="fmtChips"><button class="chip on" data-f="image/jpeg">JPG</button><button class="chip" data-f="image/png">PNG</button></div>
+<label>Tanda di belakang nama file</label><input type="text" id="suffix" value="segel">
+<p class="hint" id="status"></p>
+<p><button class="btn primary" id="processAll" disabled>Proses Semua</button> <button class="btn" id="zipAll" disabled>Unduh Semua (Zip)</button></p>
+</div></div>
+</div><details class="panel"><summary>Catatan perubahan</summary>
+<p><strong>1.1.0</strong> — Layar utama SERA, footer memakai kata Versi.</p>
+<p><strong>1.0.0</strong> — SERA pertama: segel tulisan dan logo, banyak gambar sekaligus, posisi sembilan titik, ukuran, tembus pandang, warna, miring, unduh zip dan satu-satu.</p></details>
+<footer>SURABAYA RUMAH PAHLAWAN<br>© <span class="yr">2026</span> Adzendin • SERA Versi 1.1.0</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+(function(){var y=new Date().getFullYear();document.querySelectorAll('.yr').forEach(e=>e.textContent=y>2026?'2026–'+y:'2026');})();
+if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.body.classList.add('standalone');
+$('menuBtn').onclick=()=>$('menu').classList.toggle('open');$('menuBtn2').onclick=()=>$('menu').classList.toggle('open');
+let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBox').style.display='block';});
+$('installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('installBox').style.display='none';};
+function openTool(t){$('home').style.display=t==='home'?'block':'none';$('toolMain').style.display=t==='home'?'none':'block';
+if(t!=='home'){kind=t;[...$('kindChips').children].forEach(c=>c.classList.toggle('on',c.dataset.k===t));
+$('textBox').style.display=t==='text'?'block':'none';$('logoBox').style.display=t==='logo'?'block':'none';preview();}window.scrollTo(0,0);}
+let items=[],kind='text',pos=8,fmt='image/jpeg',logoImg=null;
+const arrows=['↖','↑','↗','←','●','→','↙','↓','↘'];
+$('posGrid').innerHTML=arrows.map((a,i)=>`<button data-p="${i}" class="${i===8?'on':''}">${a}</button>`).join('');
+$('posGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;pos=+b.dataset.p;[...$('posGrid').children].forEach(c=>c.classList.toggle('on',+c.dataset.p===pos));preview();};
+function chips(id,fn){$(id).onclick=e=>{const b=e.target.closest('.chip');if(!b)return;[...$(id).children].forEach(c=>c.classList.remove('on'));b.classList.add('on');fn(b);preview();};}
+chips('kindChips',b=>{kind=b.dataset.k;$('textBox').style.display=kind==='text'?'block':'none';$('logoBox').style.display=kind==='logo'?'block':'none';});
+chips('fmtChips',b=>fmt=b.dataset.f);
+['wmText','wmColor'].forEach(id=>$(id).oninput=preview);
+[['wmSize','sizeVal','%'],['wmOpacity','opVal','%'],['wmRotate','rotVal','°']].forEach(([id,out,u])=>$(id).oninput=e=>{$(out).textContent=e.target.value+u;preview();});
+$('drop').onclick=()=>$('file').click();$('stage').ondragover=e=>e.preventDefault();
+$('stage').ondrop=e=>{e.preventDefault();add([...e.dataTransfer.files]);};
+$('file').onchange=e=>add([...e.target.files]);
+function add(fs){fs.filter(f=>['image/jpeg','image/png','image/webp'].includes(f.type)).forEach(f=>items.push({file:f,out:null,outName:''}));
+$('processAll').disabled=!items.length;renderList();preview();}
+$('logoBtn').onclick=()=>$('logoFile').click();
+$('logoFile').onchange=e=>{const f=e.target.files[0];if(!f)return;$('logoName').textContent=f.name;const img=new Image();img.onload=()=>{logoImg=img;preview();};img.src=URL.createObjectURL(f);};
+function drawSegel(cx,W,H){const size=W*(+$('wmSize').value)/100;cx.save();cx.globalAlpha=(+$('wmOpacity').value)/100;
+const col=pos%3,row=Math.floor(pos/3),pad=W*0.03;
+let w,h;if(kind==='logo'&&logoImg){w=size*4;h=w*logoImg.height/logoImg.width;}else{cx.font='700 '+size+'px Georgia,serif';w=cx.measureText($('wmText').value).width;h=size;}
+const x=col===0?pad+w/2:col===1?W/2:W-pad-w/2;const y=row===0?pad+h/2:row===1?H/2:H-pad-h/2;
+cx.translate(x,y);cx.rotate((+$('wmRotate').value)*Math.PI/180);
+if(kind==='logo'&&logoImg)cx.drawImage(logoImg,-w/2,-h/2,w,h);
+else{cx.fillStyle=$('wmColor').value;cx.textAlign='center';cx.textBaseline='middle';cx.fillText($('wmText').value,0,0);}
+cx.restore();}
+async function renderOne(it){const bmp=await createImageBitmap(it.file);const cv=document.createElement('canvas');cv.width=bmp.width;cv.height=bmp.height;
+const cx=cv.getContext('2d');cx.drawImage(bmp,0,0);drawSegel(cx,cv.width,cv.height);return cv;}
+async function preview(){if(!items.length)return;const cv=await renderOne(items[0]);const p=$('preview');
+const scale=Math.min(1,900/cv.width);p.width=cv.width*scale;p.height=cv.height*scale;
+p.getContext('2d').drawImage(cv,0,0,p.width,p.height);$('drop').style.display='none';p.style.display='block';}
+function renderList(){$('list').innerHTML=items.map((it,i)=>`<div class="item">${it.file.name}${it.out?' → <b>'+it.outName+'</b>':''}<br><button class="btn" onclick="dl(${i})" ${it.out?'':'disabled'} style="margin-top:6px">Unduh</button> <button class="btn" onclick="del(${i})">Hapus</button></div>`).join('');}
+function del(i){items.splice(i,1);$('processAll').disabled=!items.length;renderList();preview();}
+$('processAll').onclick=async()=>{$('processAll').disabled=true;const ext=fmt==='image/png'?'png':'jpg';const suf=$('suffix').value.trim();
+for(let i=0;i<items.length;i++){$('status').textContent='Memproses '+(i+1)+' dari '+items.length;const cv=await renderOne(items[i]);
+items[i].out=await new Promise(r=>cv.toBlob(r,fmt,0.88));items[i].outName=items[i].file.name.replace(/\.[^.]+$/,'')+(suf?'-'+suf:'')+'.'+ext;}
+$('status').textContent='Selesai. '+items.length+' gambar sudah disegel.';$('zipAll').disabled=false;$('processAll').disabled=false;renderList();};
+function saveBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function dl(i){saveBlob(items[i].out,items[i].outName);}
+const crcTable=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(buf){let c=0xFFFFFFFF;for(const b of buf)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+$('zipAll').onclick=async()=>{const enc=new TextEncoder();let parts=[],central=[],offset=0;const seen={};
+for(const it of items){let nm=it.outName;if(seen[nm]){const p=nm.lastIndexOf('.');nm=nm.slice(0,p)+'-'+(++seen[it.outName])+nm.slice(p);}else seen[nm]=1;
+const data=new Uint8Array(await it.out.arrayBuffer());const name=enc.encode(nm);const crc=crc32(data);
+const head=new DataView(new ArrayBuffer(30));head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(8,0x0800,true);head.setUint32(14,crc,true);head.setUint32(18,data.length,true);head.setUint32(22,data.length,true);head.setUint16(26,name.length,true);
+parts.push(new Uint8Array(head.buffer),name,data);
+const cen=new DataView(new ArrayBuffer(46));cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);cen.setUint16(10,0x0800,true);cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
+central.push(new Uint8Array(cen.buffer),name);offset+=30+name.length+data.length;}
+const cenSize=central.reduce((a,p)=>a+p.length,0);const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,items.length,true);end.setUint16(10,items.length,true);end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
+saveBlob(new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:'application/zip'}),'sera-arsip.zip');};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
