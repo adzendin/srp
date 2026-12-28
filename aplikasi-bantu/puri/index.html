@@ -32,8 +32,12 @@ header{position:sticky;top:0;z-index:20;background:rgba(245,240,230,.97);border-
 @media(display-mode:standalone){header{display:none}}
 button{font:inherit;cursor:pointer}
 main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
-.kepala{display:flex;gap:14px;align-items:center}.kepala .ikon{width:64px;height:64px;border-radius:16px;flex:none;object-fit:cover}
-h1{margin:0;font-size:26px}.sub{opacity:.85;margin:4px 0 0}
+h1{font-family:Georgia,serif;margin:0;font-size:clamp(28px,5vw,42px);color:#f2edd7}
+.appIcon{width:64px;height:64px;border-radius:16px;vertical-align:middle;margin-right:14px;object-fit:cover}
+.sub{opacity:.85;margin:4px 0 20px}
+.install{display:none;margin:0 0 16px;background:#7A1E2B;color:#f2edd7;border-radius:16px;padding:16px}
+.install p{margin:0 0 12px}
+.install .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:10px 16px;background:#fff;font-weight:700;cursor:pointer;font-size:14px;color:#2b0a10}
 .meja{margin-top:20px;background:radial-gradient(ellipse at center,#4a1220,#2b0a10 75%);border-radius:20px;padding:26px 16px}
 .kertas{background:#f7f3e2;color:#333;margin:0 auto;max-width:340px;aspect-ratio:210/297;border-radius:4px;box-shadow:0 14px 34px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;transition:aspect-ratio .2s}
 .kertas.mendatar{aspect-ratio:297/210;max-width:460px}
@@ -57,19 +61,15 @@ select,input[type=text]{width:100%;padding:11px;border-radius:10px;border:1px so
 .cek{display:flex;align-items:center;gap:10px;margin-top:14px}.cek input{width:20px;height:20px}
 details{margin-top:26px;background:#3a0d16;border-radius:12px;padding:12px 16px}
 footer{text-align:center;padding:26px 16px 34px;opacity:.9;line-height:1.7}
-.simpan{display:none;width:100%;margin-top:16px;padding:13px;border-radius:12px;border:1px solid #e8b34b;background:none;color:#e8b34b;font-weight:700}
 </style>
 </head>
 <body>
 <header><div class="head"><a class="brand" href="/"><img src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span>SURABAYA RUMAH PAHLAWAN<small>@adzendin</small></span></a><button class="menuBtn" id="menuBtn">☰ Menu</button></div>
 <nav id="menu"><a href="/">Beranda</a><a href="/aplikasi-bantu/">Aplikasi Bantu</a><a href="/profil/tentang-srp.html">Tentang SRP</a><a href="/profil/kebijakan-privasi.html">Kebijakan Privasi</a></nav></header>
 <main>
-<div class="kepala">
-<img class="ikon" src="icon-192.png" alt="Ikon PURI">
-<div><h1>PURI</h1><p class="sub">PDF Untuk Arsip Rapi — susun foto dokumen jadi satu file PDF. File diproses di Perangkat Pengguna.</p></div>
-</div>
-
-<button class="simpan" id="simpan">Simpan PURI di Layar Utama — buka lebih cepat, seperti aplikasi biasa di smartphone</button>
+<h1><img class="appIcon" src="icon-192.png" alt="Ikon PURI">PURI</h1>
+<p class="sub"><strong>PDF Untuk Arsip Rapi</strong> — susun foto dokumen jadi satu file PDF.<br>File diproses di Perangkat Pengguna.</p>
+<section class="install" id="installBox"><p><strong>Simpan PURI di Layar Utama</strong> — buka lebih cepat, seperti aplikasi biasa di smartphone.</p><button class="btn" id="simpan">Simpan di Layar Utama</button></section>
 <label class="pilihfile" for="masukan">Pilih gambar, bisa banyak sekaligus</label>
 <input type="file" id="masukan" accept="image/*" multiple hidden>
 
@@ -108,6 +108,7 @@ footer{text-align:center;padding:26px 16px 34px;opacity:.9;line-height:1.7}
 
 <details>
 <summary>Riwayat pembaruan PURI</summary>
+<p><strong>1.0.5</strong> — Kartu kepala dan kartu simpan disamakan dengan standar Aplikasi Bantu.</p>
 <p><strong>1.0.4</strong> — Tombol simpan di Layar Utama di bagian atas halaman.</p>
 <p><strong>1.0.3</strong> — Header disamakan dengan standar Aplikasi Bantu.</p>
 <p><strong>1.0.2</strong> — Tulisan kaki halaman diisi sendiri, nomor halaman di pojok kanan bawah.</p>
@@ -115,15 +116,15 @@ footer{text-align:center;padding:26px 16px 34px;opacity:.9;line-height:1.7}
 <p><strong>1.0.0</strong> — PURI lahir. Banyak gambar jadi satu PDF arsip, urutan bisa diatur, putar gambar, A4 dan F4, tegak dan mendatar, jarak tepi, pas atau memenuhi halaman, beberapa gambar satu halaman, nomor halaman.</p>
 </details>
 </main>
-<footer>SURABAYA RUMAH PAHLAWAN<br>© <span id="tahun"></span> Adzendin • PURI Versi 1.0.4</footer>
+<footer>SURABAYA RUMAH PAHLAWAN<br>© <span id="tahun"></span> Adzendin • PURI Versi 1.0.5</footer>
 
 <script>
 const $=id=>document.getElementById(id);
 let items=[],sel=0;
 const th=new Date().getFullYear();$('tahun').textContent=th>2026?'2026–'+th:'2026';
 $('menuBtn').onclick=()=>$('menu').classList.toggle('open');
-let tundaPasang;addEventListener('beforeinstallprompt',e=>{e.preventDefault();tundaPasang=e;$('simpan').style.display='block'});
-$('simpan').onclick=async()=>{if(tundaPasang){tundaPasang.prompt();await tundaPasang.userChoice;$('simpan').style.display='none'}};
+let tundaPasang;addEventListener('beforeinstallprompt',e=>{e.preventDefault();tundaPasang=e;$('installBox').style.display='block'});
+$('simpan').onclick=async()=>{if(tundaPasang){tundaPasang.prompt();await tundaPasang.userChoice;$('installBox').style.display='none'}};
 
 $('masukan').onchange=e=>{
  for(const f of e.target.files)items.push({file:f,url:URL.createObjectURL(f),rot:0});
