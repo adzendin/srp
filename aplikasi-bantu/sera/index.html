@@ -77,10 +77,12 @@ details.panel summary{font-weight:800;color:var(--lime);cursor:pointer}
 <p class="hint" id="status"></p>
 <p><button class="btn primary" id="processAll" disabled>Proses Semua</button> <button class="btn" id="zipAll" disabled>Unduh Semua (Zip)</button></p>
 </div></div>
-</div><details class="panel"><summary>Catatan perubahan</summary>
+</div><details class="panel"><summary>Riwayat pembaruan SERA</summary>
+<p><strong>1.1.2</strong> — Judul riwayat pembaruan menyebut nama aplikasi.</p>
+<p><strong>1.1.1</strong> — Komentar dan tanda SERA di setiap gambar hasil.</p>
 <p><strong>1.1.0</strong> — Layar utama SERA, footer memakai kata Versi.</p>
 <p><strong>1.0.0</strong> — SERA pertama: segel tulisan dan logo, banyak gambar sekaligus, posisi sembilan titik, ukuran, tembus pandang, warna, miring, unduh zip dan satu-satu.</p></details>
-<footer>SURABAYA RUMAH PAHLAWAN<br>© <span class="yr">2026</span> Adzendin • SERA Versi 1.1.0</footer></main>
+<footer>SURABAYA RUMAH PAHLAWAN<br>© <span class="yr">2026</span> Adzendin • SERA Versi 1.1.2</footer></main>
 <script>
 const $=id=>document.getElementById(id);
 (function(){var y=new Date().getFullYear();document.querySelectorAll('.yr').forEach(e=>e.textContent=y>2026?'2026–'+y:'2026');})();
@@ -124,7 +126,7 @@ function renderList(){$('list').innerHTML=items.map((it,i)=>`<div class="item">$
 function del(i){items.splice(i,1);$('processAll').disabled=!items.length;renderList();preview();}
 $('processAll').onclick=async()=>{$('processAll').disabled=true;const ext=fmt==='image/png'?'png':'jpg';const suf=$('suffix').value.trim();
 for(let i=0;i<items.length;i++){$('status').textContent='Memproses '+(i+1)+' dari '+items.length;const cv=await renderOne(items[i]);
-items[i].out=await new Promise(r=>cv.toBlob(r,fmt,0.88));items[i].outName=items[i].file.name.replace(/\.[^.]+$/,'')+(suf?'-'+suf:'')+'.'+ext;}
+items[i].outName=items[i].file.name.replace(/\.[^.]+$/,'')+(suf?'-'+suf:'')+'.'+ext;const raw=await new Promise(r=>cv.toBlob(r,fmt,0.88));items[i].out=await addMeta(raw,items[i].outName.replace(/\.[^.]+$/,''));}
 $('status').textContent='Selesai. '+items.length+' gambar sudah disegel.';$('zipAll').disabled=false;$('processAll').disabled=false;renderList();};
 function saveBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
 function dl(i){saveBlob(items[i].out,items[i].outName);}
@@ -139,5 +141,18 @@ const cen=new DataView(new ArrayBuffer(46));cen.setUint32(0,0x02014b50,true);cen
 central.push(new Uint8Array(cen.buffer),name);offset+=30+name.length+data.length;}
 const cenSize=central.reduce((a,p)=>a+p.length,0);const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,items.length,true);end.setUint16(10,items.length,true);end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
 saveBlob(new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:'application/zip'}),'sera-arsip.zip');};
+const META={desc:'Diproses dengan SERA — Segel Gambar Arsip, dari Surabaya Rumah Pahlawan untuk Indonesia',subject:'SERA',tags:'SERA, Aplikasi Bantu, Surabaya Rumah Pahlawan'};
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}function xmp(title){title=esc(title);return `<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/"><dc:title><rdf:Alt><rdf:li xml:lang="x-default">${title}</rdf:li></rdf:Alt></dc:title><dc:description><rdf:Alt><rdf:li xml:lang="x-default">${META.desc}</rdf:li></rdf:Alt></dc:description><dc:subject><rdf:Bag><rdf:li>RAGA</rdf:li><rdf:li>Aplikasi Bantu</rdf:li><rdf:li>Surabaya Rumah Pahlawan</rdf:li></rdf:Bag></dc:subject><photoshop:Headline>RAGA</photoshop:Headline></rdf:Description></rdf:RDF></x:xmpmeta>`;}
+async function addMeta(blob,title){const buf=new Uint8Array(await blob.arrayBuffer());
+if(blob.type==='image/jpeg'){const head=new TextEncoder().encode('http://ns.adobe.com/xap/1.0/\0'+xmp(title));const len=head.length+2;const seg=new Uint8Array(2+len);seg.set([255,225,len>>8,len&255]);seg.set(head,4);return new Blob([buf.slice(0,2),seg,buf.slice(2)],{type:blob.type});}
+if(blob.type==='image/png'){$('clearBulk').onclick=()=>{bulk.forEach(it=>URL.revokeObjectURL(it.url));bulk=[];$('zipAll').disabled=true;$('bulkSummary').style.display='none';$('bulkStatus').textContent='';renderBulk();};
+function bulkSummary(){const done=bulk.filter(it=>it.out);if(!done.length)return;const a=done.reduce((x,it)=>x+it.file.size,0),b=done.reduce((x,it)=>x+it.out.size,0);const pct=a?Math.round((1-b/a)*100):0;
+$('bulkSummary').style.display='grid';$('bulkSummary').innerHTML='<div>Total asli<b>'+fmt(a)+'</b>'+done.length+' gambar</div><div>Total hasil<b>'+fmt(b)+'</b>Hemat '+pct+'%</div>';}
+const crcTable=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcTable[n]=c;}
+const crc=b=>{let c=0xFFFFFFFF;for(const x of b)c=crcTable[(c^x)&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
+const chunk=(name,text)=>{const d=new TextEncoder().encode(name+'\0'+text);const out=new Uint8Array(12+d.length);const v=new DataView(out.buffer);v.setUint32(0,d.length);out.set(new TextEncoder().encode('tEXt'),4);out.set(d,8);v.setUint32(8+d.length,crc(out.slice(4,8+d.length)));return out;};
+let pos=8;while(pos<buf.length){const len=new DataView(buf.buffer,pos).getUint32(0);const type=String.fromCharCode(...buf.slice(pos+4,pos+8));pos+=12+len;if(type==='IHDR')break;}
+return new Blob([buf.slice(0,pos),chunk('Title',title),chunk('Description',META.desc),chunk('Subject',META.subject),chunk('Keywords',META.tags),buf.slice(pos)],{type:blob.type});}
+return blob;}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
