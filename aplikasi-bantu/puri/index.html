@@ -64,12 +64,31 @@ select,input[type=text]{width:100%;padding:11px;border-radius:10px;border:1px so
 .cek{display:flex;align-items:center;gap:10px;margin-top:14px}.cek input{width:20px;height:20px}
 details{margin-top:26px;background:#3a0d16;border-radius:12px;padding:12px 16px}
 footer{text-align:center;padding:26px 16px 34px;opacity:.9;line-height:1.7}
+
+#menu{display:none;position:fixed;top:64px;right:16px;z-index:40;width:max-content;min-width:210px;max-width:82vw;background:#f7f3e2;border:1px solid #e3d5c6;border-radius:16px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+#menu.open{display:grid}
+#menu a,#menu button{display:block;width:100%;text-align:left;text-decoration:none;color:#2b211b;font:inherit;font-weight:700;padding:10px 12px;border:0;border-radius:10px;background:none;cursor:pointer}
+#menu a:hover,#menu button:hover{background:#e3d5c6}
+#panelPengaturan{display:none;position:fixed;inset:0;z-index:50;background:rgba(20,5,8,.55);align-items:center;justify-content:center;padding:18px}
+#panelPengaturan.open{display:flex}
+.kotakPengaturan{background:#f7f3e2;color:#2b211b;border-radius:20px;padding:20px;width:100%;max-width:380px;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.kotakPengaturan h2{font-family:Georgia,serif;margin:0 0 6px}
+.kotakPengaturan label{display:block;font-weight:700;margin:14px 0 6px}
+.kotakPengaturan select{width:100%;padding:11px;border-radius:10px;border:1px solid #e3d5c6;background:#fffdf8;color:#2b211b;font:inherit}
+#tutupPengaturan{width:100%;margin-top:18px;padding:12px;border:0;border-radius:12px;background:#7A1E2B;color:#f2edd7;font-weight:800;cursor:pointer}
+html[data-cahaya="terang"] body{background:#f7f3e2;color:#2b211b}
+html[data-cahaya="terang"] .meja{background:radial-gradient(ellipse at center,#fffdf8,#e3d5c6 75%)}
+html[data-font="serif"] body{font-family:Georgia,'Times New Roman',serif}
+html[data-font="jelas"] body{font-family:Verdana,Geneva,system-ui,sans-serif;letter-spacing:.02em}
+html[data-ukuran="besar"] body{font-size:17px}
+html[data-ukuran="sangat"] body{font-size:19px}
+@media(display-mode:standalone){#menu{top:56px;right:12px}}
 </style>
 </head>
 <body>
-<header><div class="head"><a class="brand" href="/"><img src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span>SURABAYA RUMAH PAHLAWAN<small>@adzendin</small></span></a><button class="menuBtn" id="menuBtn">☰ Menu</button></div>
+<header><div class="head"><a class="brand" href="/"><img src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span>SURABAYA RUMAH PAHLAWAN<small>@adzendin - Ruang Aplikasi Bantu</small></span></a><button class="menuBtn" id="menuBtn">☰ Menu</button></div>
 </header>
-<nav id="menu"><a href="/">Beranda</a><a href="/aplikasi-bantu/">Aplikasi Bantu</a><a href="/profil/tentang-srp.html">Tentang SRP</a><a href="/profil/kebijakan-privasi.html">Kebijakan Privasi</a></nav>
+<nav id="menu"><a href="/">Beranda</a><a href="/profil/kebijakan-privasi.html">Kebijakan Privasi</a><button type="button" id="bukaPengaturan">Pengaturan</button></nav>
 <button id="menuMelayang">☰ Menu</button>
 <main>
 <h1><img class="appIcon" src="icon-192.png" alt="Ikon PURI">PURI</h1>
@@ -113,6 +132,7 @@ footer{text-align:center;padding:26px 16px 34px;opacity:.9;line-height:1.7}
 
 <details>
 <summary>Riwayat pembaruan PURI</summary>
+<p><strong>1.1.0</strong> — Header Ruang Aplikasi Bantu, menu ringkas panel melayang, Pengaturan pencahayaan font dan ukuran tulisan.</p>
 <p><strong>1.0.8</strong> — Menu melayang berfungsi waktu dibuka dari Layar Utama.</p>
 <p><strong>1.0.7</strong> — Kartu simpan tidak tampil lagi waktu dibuka dari Layar Utama.</p>
 <p><strong>1.0.6</strong> — Dibuka dari Layar Utama tampil bersih, menu kecil melayang di pojok atas.</p>
@@ -124,7 +144,7 @@ footer{text-align:center;padding:26px 16px 34px;opacity:.9;line-height:1.7}
 <p><strong>1.0.0</strong> — PURI lahir. Banyak gambar jadi satu PDF arsip, urutan bisa diatur, putar gambar, A4 dan F4, tegak dan mendatar, jarak tepi, pas atau memenuhi halaman, beberapa gambar satu halaman, nomor halaman.</p>
 </details>
 </main>
-<footer>SURABAYA RUMAH PAHLAWAN<br>© <span id="tahun"></span> Adzendin • PURI Versi 1.0.8</footer>
+<footer>SURABAYA RUMAH PAHLAWAN<br>© <span id="tahun"></span> Adzendin • PURI Versi 1.1.0</footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -235,6 +255,40 @@ $('buat').onclick=async()=>{
  $('buat').disabled=false;$('buat').textContent='Buat PDF';
 };
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+<div id="panelPengaturan" role="dialog" aria-label="Pengaturan">
+<div class="kotakPengaturan">
+<h2>Pengaturan</h2>
+<label for="aturCahaya">Pencahayaan</label>
+<select id="aturCahaya"><option value="ikut">Ikut HP</option><option value="terang">Terang</option><option value="gelap">Gelap</option></select>
+<label for="aturFont">Font</label>
+<select id="aturFont"><option value="standar">Standar</option><option value="serif">Serif</option><option value="jelas">Jelas</option></select>
+<label for="aturUkuran">Ukuran tulisan</label>
+<select id="aturUkuran"><option value="standar">Standar</option><option value="besar">Besar</option><option value="sangat">Sangat besar</option></select>
+<button id="tutupPengaturan">Selesai</button>
+</div>
+</div>
+
+<script>
+const KUNCI_ATUR='srp-pengaturan';
+const ambil=id=>document.getElementById(id);
+function bacaAtur(){try{return JSON.parse(localStorage.getItem(KUNCI_ATUR))||{}}catch(e){return{}}}
+function terapkanAtur(a){
+ document.documentElement.dataset.cahaya=a.cahaya||'ikut';
+ document.documentElement.dataset.font=a.font||'standar';
+ document.documentElement.dataset.ukuran=a.ukuran||'standar';
+ ambil('aturCahaya').value=a.cahaya||'ikut';ambil('aturFont').value=a.font||'standar';ambil('aturUkuran').value=a.ukuran||'standar';
+}
+let atur=bacaAtur();terapkanAtur(atur);
+[['aturCahaya','cahaya'],['aturFont','font'],['aturUkuran','ukuran']].forEach(function(p){
+ ambil(p[0]).onchange=function(){atur[p[1]]=ambil(p[0]).value;localStorage.setItem(KUNCI_ATUR,JSON.stringify(atur));terapkanAtur(atur)};
+});
+ambil('bukaPengaturan').onclick=function(){ambil('menu').classList.remove('open');ambil('panelPengaturan').classList.add('open')};
+ambil('tutupPengaturan').onclick=function(){ambil('panelPengaturan').classList.remove('open')};
+ambil('panelPengaturan').onclick=function(e){if(e.target.id==='panelPengaturan')e.target.classList.remove('open')};
+document.addEventListener('click',function(e){
+ if(!ambil('menu').contains(e.target)&&e.target.id!=='menuBtn'&&e.target.id!=='menuMelayang')ambil('menu').classList.remove('open');
+});
 </script>
 </body>
 </html>
