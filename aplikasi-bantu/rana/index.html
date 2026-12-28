@@ -32,7 +32,7 @@ nav a{text-decoration:none;color:#172A43;font-weight:700;padding:11px 13px;borde
 body.standalone header{display:none}body.standalone .rana-head{display:flex}body.standalone h1{display:none}
 body.standalone nav{display:none}body.standalone nav.open{display:grid;position:static;padding:10px 16px}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
-.appIcon{width:64px;height:64px;border-radius:16px;vertical-align:middle;margin-right:14px}.rana-head .appIcon{width:40px;height:40px;border-radius:10px;margin-right:10px}@media(max-width:760px){.head{padding:8px 12px;gap:8px}.brand{font-size:11px;white-space:nowrap;gap:8px}.brand img{width:36px;height:36px}.brand small{font-size:10px}.menuBtn{padding:7px 10px;font-size:13px;white-space:nowrap}}</style><meta name="robots" content="index,follow"><link rel="canonical" href="https://surabayarp.my.id/aplikasi-bantu/rana/">
+.appIcon{width:64px;height:64px;border-radius:16px;vertical-align:middle;margin-right:14px}.rana-head .appIcon{width:40px;height:40px;border-radius:10px;margin-right:10px}@media(max-width:760px){.head{padding:8px 12px;gap:8px}.brand{font-size:11px;white-space:nowrap;gap:8px}.brand img{width:36px;height:36px}.brand small{font-size:10px}.menuBtn{padding:7px 10px;font-size:13px;white-space:nowrap}}.toolGrid{display:grid;gap:12px;margin-top:16px}@media(min-width:760px){.toolGrid{grid-template-columns:1fr 1fr}}.toolCard{background:var(--kertas);border:1px solid var(--line);border-radius:18px;padding:20px;cursor:pointer;text-align:left;font:inherit}.toolCard:hover{border-color:var(--ungu)}.toolCard b{color:var(--ungu);font-size:18px;display:block}.backBtn{margin-top:16px}textarea{width:100%;min-height:160px;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}</style><meta name="robots" content="index,follow"><link rel="canonical" href="https://surabayarp.my.id/aplikasi-bantu/rana/">
 <meta property="og:type" content="website"><meta property="og:title" content="RANA — Rapikan Nama Arsip | Surabaya Rumah Pahlawan">
 <meta property="og:description" content="Ganti nama banyak file sekaligus, atur nomor urut, ganti ekstensi file. File diproses di Perangkat Pengguna."><meta property="og:url" content="https://surabayarp.my.id/aplikasi-bantu/rana/"><meta property="og:image" content="https://surabayarp.my.id/aplikasi-bantu/rana/icon-512.png">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="RANA — Rapikan Nama Arsip"><meta name="twitter:description" content="Ganti nama banyak file sekaligus, atur nomor urut, ganti ekstensi file. File diproses di Perangkat Pengguna."><meta name="twitter:image" content="https://surabayarp.my.id/aplikasi-bantu/rana/icon-512.png">
@@ -44,7 +44,20 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
 <p class="sub"><strong>Rapikan Nama Arsip</strong> — ganti nama banyak file sekaligus.<br>File diproses di Perangkat Pengguna.</p>
 <section class="install" id="installBox"><p><strong>Simpan RANA di Layar Utama</strong> — buka lebih cepat, seperti aplikasi biasa di smartphone.</p><button class="btn" id="installBtn">Simpan di Layar Utama</button></section>
 
-<section class="card">
+<section id="home"><div class="toolGrid">
+<button class="toolCard" onclick="openTool('rename')"><b>Ganti Nama File</b><span class="hint">Ganti nama banyak file sekaligus, atur nomor urut, sekalian ganti ekstensi.</span></button>
+<button class="toolCard" onclick="openTool('text')"><b>Rapikan Tulisan</b><span class="hint">Spasi ganda, huruf awal kalimat, baris kosong berlebih, hitung kata dan huruf.</span></button>
+</div></section>
+<section id="toolText" style="display:none"><button class="btn backBtn" onclick="openTool('home')">← Kembali</button>
+<div class="card"><label>Tulisan</label><textarea id="txtIn" placeholder="Tempel tulisan di sini"></textarea>
+<label>Pilihan rapikan</label><div class="chips" id="txtChips">
+<button class="chip on" data-t="space">Spasi ganda jadi satu</button>
+<button class="chip on" data-t="cap">Huruf awal kalimat besar</button>
+<button class="chip on" data-t="blank">Baris kosong berlebih dibuang</button>
+<button class="chip on" data-t="trim">Spasi ujung baris dibuang</button></div>
+<label>Hasil</label><textarea id="txtOut" readonly></textarea>
+<p class="hint" id="txtCount"></p>
+<p><button class="btn primary" id="txtCopy">Salin Hasil</button> <button class="btn" id="txtDl">Unduh txt</button></p></div></section><section class="card" id="toolRename" style="display:none"><button class="btn" onclick="openTool('home')">← Kembali</button>
 <div class="drop" id="drop"><strong>Pilih banyak file</strong><br><span class="hint">Sentuh di sini, atau seret dan lepas<br>Semua jenis file bisa masuk</span></div>
 <input type="file" id="file" multiple hidden>
 <div id="tools" style="display:none">
@@ -74,11 +87,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
 </div></section>
 
 <details class="card"><summary style="font-weight:800;color:var(--ungu);cursor:pointer">Catatan perubahan</summary>
+<p><strong>1.1.1</strong> — Footer mengikuti standar aplikasi.</p>
+<p><strong>1.1.0</strong> — Layar utama RANA, alat Rapikan Tulisan.</p>
 <p><strong>1.0.3</strong> — Bahasa publik memakai kata sekaligus, SEO dilengkapi biar mudah dikenali mesin pencari.</p>
 <p><strong>1.0.2</strong> — Header diperkecil, tulisan SRP satu baris di HP.</p>
 <p><strong>1.0.1</strong> — Ikon RANA tampil di halaman web, siap simpan di Layar Utama.</p>
 <p><strong>1.0.0</strong> — RANA pertama: ganti nama banyak file sekaligus, pola nama lengkap, nomor urut bisa diatur, ganti ekstensi, unduh zip dan satu-satu.</p></details>
-<footer>SURABAYA RUMAH PAHLAWAN<br>RANA version 1.0.3</footer></main>
+<footer>SURABAYA RUMAH PAHLAWAN<br>© 2026 Adzendin • RANA v1.1.1</footer></main>
 <script>
 const $=id=>document.getElementById(id);
 if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.body.classList.add('standalone');
@@ -123,5 +138,20 @@ const cen=new DataView(new ArrayBuffer(46));cen.setUint32(0,0x02014b50,true);cen
 central.push(new Uint8Array(cen.buffer),name);offset+=30+name.length+data.length;}
 const cenSize=central.reduce((a,p)=>a+p.length,0);const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
 saveBlob(new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:'application/zip'}),(clean($('baseName').value)||'rana-arsip')+'.zip');};
+
+function openTool(t){$('home').style.display=t==='home'?'block':'none';$('toolRename').style.display=t==='rename'?'block':'none';$('toolText').style.display=t==='text'?'block':'none';window.scrollTo(0,0);}
+const txtOpt={space:true,cap:true,blank:true,trim:true};
+$('txtChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;b.classList.toggle('on');txtOpt[b.dataset.t]=b.classList.contains('on');tidy();};
+$('txtIn').oninput=tidy;
+function tidy(){let t=$('txtIn').value;
+if(txtOpt.trim)t=t.split('\n').map(l=>l.trim()).join('\n');
+if(txtOpt.space)t=t.replace(/[ \t]{2,}/g,' ');
+if(txtOpt.blank)t=t.replace(/\n{3,}/g,'\n\n');
+if(txtOpt.cap)t=t.replace(/(^\s*[a-z])|([.!?]\s+[a-z])/g,m=>m.toUpperCase());
+$('txtOut').value=t;const words=t.trim()?t.trim().split(/\s+/).length:0;
+$('txtCount').textContent=words+' kata · '+t.length+' huruf';}
+$('txtCopy').onclick=()=>{navigator.clipboard.writeText($('txtOut').value);$('txtCopy').textContent='Tersalin';setTimeout(()=>$('txtCopy').textContent='Salin Hasil',1500);};
+$('txtDl').onclick=()=>saveBlob(new Blob([$('txtOut').value],{type:'text/plain'}),'tulisan-rapi.txt');
+
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
