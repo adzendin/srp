@@ -39,7 +39,7 @@ body.standalone header{display:none}body.standalone .raga-head{display:flex}body
 body.standalone nav{display:none}body.standalone nav.open{display:grid;position:static;padding:10px 16px}
 select{width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}.bulkItem{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fbf6ec}.bulkItem img{width:56px;height:56px;object-fit:cover;border-radius:10px}.bulkTop{display:flex;gap:10px;align-items:center}.bulkTop b{word-break:break-all}.bulkSet{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}</style><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="RAGA"></head><body><header><div class="head"><a class="brand" href="/"><img src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span>SURABAYA RUMAH PAHLAWAN<small>@Adzendin</small></span></a><button class="menuBtn" id="menuBtn" aria-expanded="false">☰ Menu</button></div><nav id="menu"><a href="/">Beranda</a><a href="/aplikasi-bantu/">Aplikasi Bantu</a><a href="/profil/tentang-srp.html">Tentang SRP</a><a href="/profil/kebijakan-privasi.html">Kebijakan Privasi</a></nav></header><div class="raga-head"><strong>RAGA</strong><button class="menuBtn" id="menuBtn2">☰ Menu</button></div><main class="wrap">
 <h1>RAGA</h1><p class="sub"><strong>Rampingkan Gambar Arsip</strong> — kompres, ubah ukuran, ubah format.<br>Gambar diproses di Perangkat Pengguna.</p>
-<section class="install" id="installBox"><p><strong>Simpan RAGA di Layar Utama</strong> — buka lebih cepat, seperti aplikasi biasa.</p><button class="btn" id="installBtn">Simpan di Layar Utama</button></section>
+<section class="install" id="installBox"><p><strong>Simpan RAGA di Layar Utama</strong> — buka lebih cepat, seperti aplikasi biasa di smartphone.</p><button class="btn" id="installBtn">Simpan di Layar Utama</button></section>
 <div class="grid">
 <section class="card">
 <div class="drop" id="drop" tabindex="0"><strong>Pilih gambar</strong><br><span class="hint">Sentuh di sini, seret dan lepas, atau tempel Ctrl+V<br>JPG, PNG, WebP</span></div>
@@ -72,9 +72,17 @@ select{width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;f
 <div class="chips" id="nameChips"><button class="chip on" data-n="asli">Nama asli + akhiran</button><button class="chip" data-n="urut">Nama baru + nomor urut</button></div>
 <input type="text" id="nameText" placeholder="Akhiran, contoh: arsip" style="margin-top:8px"><label for="startNum">Nomor mulai dari</label><input type="number" id="startNum" min="1" value="1">
 <div id="bulkList" style="margin-top:14px;display:grid;gap:10px"></div>
-<p class="hint" id="bulkStatus"></p>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" id="processAll">Proses Semua</button><button class="btn" id="zipAll" disabled>Unduh Semua (Zip)</button></div>
-</div></section><footer>SURABAYA RUMAH PAHLAWAN<br>RAGA version 1.1.1</footer>
+<p class="hint" id="bulkStatus"></p><div class="info" id="bulkSummary" style="display:none"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" id="processAll">Proses Semua</button><button class="btn" id="zipAll" disabled>Unduh Semua (Zip)</button><button class="btn" id="clearBulk">Kosongkan Daftar</button></div>
+</div></section><details class="card" style="margin-top:16px"><summary style="font-weight:800;color:var(--kopi);cursor:pointer">Catatan perubahan</summary>
+<p><strong>1.1.3</strong> — Kalimat simpan di Layar Utama ditambah kata smartphone.</p>
+<p><strong>1.1.2</strong> — Keterangan RAGA di hasil borongan, seret-lepas dan tempel banyak gambar, tombol kosongkan daftar, ringkasan total hemat.</p>
+<p><strong>1.1.1</strong> — Perubahan nama di satu gambar, isi lebar sendiri di borongan, nomor mulai dari.</p>
+<p><strong>1.1.0</strong> — Borongan: centang, pengaturan tiap gambar, pola nama, unduh zip.</p>
+<p><strong>1.0.6</strong> — Splash cukup bawaan HP, tampil sekali.</p>
+<p><strong>1.0.5</strong> — Splash khusus HP dari Layar Utama.</p>
+<p><strong>1.0.4</strong> — Ikon resmi coklat kopi, siap simpan di Layar Utama.</p>
+<p><strong>1.0.0</strong> — RAGA pertama: kompres, ubah ukuran, ubah format satu gambar.</p></details><footer>SURABAYA RUMAH PAHLAWAN<br>RAGA version 1.1.3</footer>
 </main><script>
 const $=id=>document.getElementById(id);$('menuBtn').onclick=()=>{const o=$('menu').classList.toggle('open');$('menuBtn').textContent=(o?'✕':'☰')+' Menu';};let img=null,srcFile=null,srcURL='',outURL='',outBlob=null,targetW=0,renderToken=0;
 const fmt=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
@@ -103,7 +111,7 @@ $('drop').onclick=()=>$('file').click();$('file').onchange=e=>load(e.target.file
 ['dragover','dragenter'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('drag');}));
 ['dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.remove('drag');}));
 $('drop').addEventListener('drop',e=>load(e.dataTransfer.files[0]));
-document.addEventListener('paste',e=>{const f=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(f)load(f);});
+document.addEventListener('paste',e=>{const fs=[...e.clipboardData.files].filter(f=>f.type.startsWith('image/'));if(fs.length>1)addBulk(fs);else if(fs.length)load(fs[0]);});
 const comp=$('compare');function move(e){const r=comp.getBoundingClientRect();const p=Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100));$('cline').style.left=p+'%';$('afterImg').style.clipPath=`inset(0 0 0 ${p}%)`;}
 let down=false,hold;comp.addEventListener('pointerdown',e=>{down=true;move(e);hold=setTimeout(()=>{$('afterImg').style.opacity='0';},450);});
 comp.addEventListener('pointermove',e=>{if(down)move(e);});['pointerup','pointercancel','pointerleave'].forEach(ev=>comp.addEventListener(ev,()=>{down=false;clearTimeout(hold);$('afterImg').style.opacity='1';}));
@@ -120,7 +128,10 @@ const META={desc:'Diproses dengan RAGA — Rampingkan Gambar Arsip, dari Surabay
 function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}function xmp(title){title=esc(title);return `<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/"><dc:title><rdf:Alt><rdf:li xml:lang="x-default">${title}</rdf:li></rdf:Alt></dc:title><dc:description><rdf:Alt><rdf:li xml:lang="x-default">${META.desc}</rdf:li></rdf:Alt></dc:description><dc:subject><rdf:Bag><rdf:li>RAGA</rdf:li><rdf:li>Aplikasi Bantu</rdf:li><rdf:li>Surabaya Rumah Pahlawan</rdf:li></rdf:Bag></dc:subject><photoshop:Headline>RAGA</photoshop:Headline></rdf:Description></rdf:RDF></x:xmpmeta>`;}
 async function addMeta(blob,title){const buf=new Uint8Array(await blob.arrayBuffer());
 if(blob.type==='image/jpeg'){const head=new TextEncoder().encode('http://ns.adobe.com/xap/1.0/\0'+xmp(title));const len=head.length+2;const seg=new Uint8Array(2+len);seg.set([255,225,len>>8,len&255]);seg.set(head,4);return new Blob([buf.slice(0,2),seg,buf.slice(2)],{type:blob.type});}
-if(blob.type==='image/png'){const crcTable=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcTable[n]=c;}
+if(blob.type==='image/png'){$('clearBulk').onclick=()=>{bulk.forEach(it=>URL.revokeObjectURL(it.url));bulk=[];$('zipAll').disabled=true;$('bulkSummary').style.display='none';$('bulkStatus').textContent='';renderBulk();};
+function bulkSummary(){const done=bulk.filter(it=>it.out);if(!done.length)return;const a=done.reduce((x,it)=>x+it.file.size,0),b=done.reduce((x,it)=>x+it.out.size,0);const pct=a?Math.round((1-b/a)*100):0;
+$('bulkSummary').style.display='grid';$('bulkSummary').innerHTML='<div>Total asli<b>'+fmt(a)+'</b>'+done.length+' gambar</div><div>Total hasil<b>'+fmt(b)+'</b>Hemat '+pct+'%</div>';}
+const crcTable=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcTable[n]=c;}
 const crc=b=>{let c=0xFFFFFFFF;for(const x of b)c=crcTable[(c^x)&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
 const chunk=(name,text)=>{const d=new TextEncoder().encode(name+'\0'+text);const out=new Uint8Array(12+d.length);const v=new DataView(out.buffer);v.setUint32(0,d.length);out.set(new TextEncoder().encode('tEXt'),4);out.set(d,8);v.setUint32(8+d.length,crc(out.slice(4,8+d.length)));return out;};
 let pos=8;while(pos<buf.length){const len=new DataView(buf.buffer,pos).getUint32(0);const type=String.fromCharCode(...buf.slice(pos+4,pos+8));pos+=12+len;if(type==='IHDR')break;}
@@ -129,7 +140,7 @@ return blob;}
 
 let bulk=[],nameMode='asli';
 $('nameChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;[...$('nameChips').children].forEach(c=>c.classList.remove('on'));b.classList.add('on');nameMode=b.dataset.n;$('nameText').placeholder=nameMode==='asli'?'Akhiran, contoh: arsip':'Nama baru, contoh: arsip';};
-$('dropBulk').onclick=()=>$('fileBulk').click();
+$('dropBulk').onclick=()=>$('fileBulk').click();$('dropBulk').ondragover=e=>e.preventDefault();$('dropBulk').ondrop=e=>{e.preventDefault();addBulk([...e.dataTransfer.files]);};
 $('fileBulk').onchange=e=>addBulk([...e.target.files]);
 function addBulk(files){files=files.filter(f=>['image/jpeg','image/png','image/webp'].includes(f.type));if(bulk.length+files.length>20){alert('Paling banyak 20 gambar sekali masuk.');files=files.slice(0,20-bulk.length);}
 files.forEach(f=>bulk.push({file:f,url:URL.createObjectURL(f),q:72,w:0,f:'image/jpeg',out:null,outName:''}));renderBulk();}
@@ -149,8 +160,8 @@ $('processAll').onclick=async()=>{$('processAll').disabled=true;
 for(let i=0;i<bulk.length;i++){const it=bulk[i];$('bulkStatus').textContent='Memproses '+(i+1)+' dari '+bulk.length+': '+it.file.name;
 const bmp=await createImageBitmap(it.file);const w=it.w&&bmp.width>it.w?it.w:bmp.width;const h=Math.round(bmp.height*w/bmp.width);
 const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');if(it.f==='image/jpeg'){cx.fillStyle='#fff';cx.fillRect(0,0,w,h);}cx.drawImage(bmp,0,0,w,h);
-it.out=await new Promise(r=>cv.toBlob(r,it.f,it.q/100));it.outName=outName(it,i);}
-$('bulkStatus').textContent='Selesai. '+bulk.length+' gambar siap diunduh.';$('zipAll').disabled=false;$('processAll').disabled=false;renderBulk();};
+it.outName=outName(it,i);const raw=await new Promise(r=>cv.toBlob(r,it.f,it.q/100));it.out=await addMeta(raw,it.outName.replace(/\.[^.]+$/,''));}
+$('bulkStatus').textContent='Selesai. '+bulk.length+' gambar siap diunduh.';$('zipAll').disabled=false;$('processAll').disabled=false;renderBulk();bulkSummary();};
 function saveBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
 function dlBulk(i){saveBlob(bulk[i].out,bulk[i].outName);}
 const crcTable=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
