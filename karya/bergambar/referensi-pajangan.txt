@@ -428,3 +428,4 @@ RBS-37 | Bawang Merah | pajangan/buah-dan-sayur/RBS-37.jpg
 RBS-38 | Bayam | pajangan/buah-dan-sayur/RBS-38.jpg
 RBS-39 | Belimbing | pajangan/buah-dan-sayur/RBS-39.jpg
 RBS-40 | Brokoli | pajangan/buah-dan-sayur/RBS-40.jpg
+RKMH-02 | Alpukat | pajangan/km-karya-mewarnai-hewan/RKMH-02.jpg
