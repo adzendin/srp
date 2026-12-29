@@ -298,6 +298,8 @@ var kata=el.textContent.trim().split(/\s+/);
 el.innerHTML=kata.map(function(k,i){return '<span class="kata" style="--i:'+i+'">'+k+'</span>';}).join(' ');})();
 </script>
 <script>
+const PENANDA_BERKALA=Math.floor(Date.now()/600000);
+function alamatKecil(p){return p.kecil+'?v='+PENANDA_BERKALA;}
 function mulai(){
 const DINDING=[
  {nama:"Dinding Mewarnai & Menebak",rak:[
@@ -368,7 +370,7 @@ let pmDaftar=[],pmIndeks=0;
 const pm=document.getElementById('pratinjau-melayang');
 function pmTampil(){
  const p=pmDaftar[pmIndeks];if(!p)return;
- document.getElementById('pm-gambar').src=p.kecil;
+ document.getElementById('pm-gambar').src=alamatKecil(p);
  document.getElementById('pm-gambar').alt='Pratinjau '+labelPajangan(p);
  document.getElementById('pm-nama').textContent=labelPajangan(p);
  document.getElementById('pm-unduh').href=p.penuh.replace('https://srp-pintu-unduh.adzentech.workers.dev/','https://unduh.surabayarp.my.id/');
@@ -420,7 +422,7 @@ function bukaRak(s,kartu){
  let isi='<span class="penanda"><img src="aset/icon-rak-srp.png" alt="">RAK</span><h3>'+namaBersih(s)+'</h3><p>'+s.isi+'</p>'+(s.alat?'<p class="kelengkapan">Kelengkapan: '+s.alat+'</p>':'')+'<p>'+s.pajangan.length+' Pajangan</p>';
  if(s.pajangan.length){
   isi+='<div class="daftar-pajangan">'+s.pajangan.map((p,i)=>
-   '<button type="button" class="pajangan" data-i="'+i+'" data-kode="'+p.nama+'"><span class="penanda"><img src="aset/icon-pajangan-tongkat-srp.png" alt="">PAJANGAN</span><img src="'+p.kecil+'" alt="Pratinjau '+labelPajangan(p)+'" loading="lazy"><span class="label-pajangan">'+labelPajangan(p)+'</span></button>').join('')+'</div>';
+   '<button type="button" class="pajangan" data-i="'+i+'" data-kode="'+p.nama+'"><span class="penanda"><img src="aset/icon-pajangan-tongkat-srp.png" alt="">PAJANGAN</span><img src="'+alamatKecil(p)+'" alt="Pratinjau '+labelPajangan(p)+'" loading="lazy"><span class="label-pajangan">'+labelPajangan(p)+'</span></button>').join('')+'</div>';
  }
  galeri.innerHTML=isi;
  kartu.after(galeri);
@@ -433,7 +435,7 @@ DINDING.forEach(d=>{
  d.rak.forEach(s=>{
   const kartu=document.createElement('button');
   kartu.type='button';kartu.className='card';kartu.setAttribute('aria-expanded','false');
-  const sampul=s.pajangan.slice(0,3).map(p=>'<img src="'+p.kecil+'" alt="" loading="lazy">').join('');
+  const sampul=s.pajangan.slice(0,3).map(p=>'<img src="'+alamatKecil(p)+'" alt="" loading="lazy">').join('');
   kartu.innerHTML='<span class="sampul-rak'+(s.pajangan.length?'':' kosong')+'">'+(sampul||'Segera Hadir')+'</span><span class="isi-kartu"><h3>'+namaBersih(s)+'</h3>'+
    '<span class="meta"><strong>'+s.pajangan.length+' Pajangan</strong>'+(s.alat?' · '+s.alat:'')+'</span></span>';
   kartu.addEventListener('click',()=>bukaRak(s,kartu));
@@ -446,7 +448,7 @@ const semuaPajangan=[];
 DINDING.forEach(d=>d.rak.forEach(s=>s.pajangan.forEach(p=>semuaPajangan.push({p:p,rak:s,dinding:d.nama}))));
 function kartuPajangan(item){
  return '<button type="button" class="pajangan" data-nama="'+item.p.nama+'" data-kode="'+item.p.nama+'"><span class="penanda"><img src="aset/icon-pajangan-tongkat-srp.png" alt="">PAJANGAN</span>'+
-  '<img src="'+item.p.kecil+'" alt="Pratinjau '+labelPajangan(item.p)+'" loading="lazy"><span class="label-pajangan">'+labelPajangan(item.p)+' ⬇</span>'+
+  '<img src="'+alamatKecil(item.p)+'" alt="Pratinjau '+labelPajangan(item.p)+'" loading="lazy"><span class="label-pajangan">'+labelPajangan(item.p)+' ⬇</span>'+
   '<small>'+item.rak.nama+'</small></button>';
 }
 function pasangKlikPajangan(wadahEl){
@@ -456,7 +458,7 @@ function pasangKlikPajangan(wadahEl){
 }
 
 const petaReferensi={};
-fetch('referensi-pajangan.txt?t='+Date.now()).then(r=>r.ok?r.text():'').then(teks=>{
+fetch('referensi-pajangan.txt?v='+PENANDA_BERKALA).then(r=>r.ok?r.text():'').then(teks=>{
  teks.split(/\r?\n/).forEach(baris=>{
   const kolom=baris.split('|').map(s=>s.trim());
   if(kolom.length<2||!kolom[0])return;
@@ -569,7 +571,7 @@ tombolSemua.addEventListener('click',()=>{
 });
 
 }
-(function(){var s=document.createElement("script");s.src="daftar-pajangan.js?t="+Date.now();s.onload=mulai;s.onerror=mulai;document.head.appendChild(s);})();
+(function(){var s=document.createElement("script");s.src="daftar-pajangan.js?v="+PENANDA_BERKALA;s.onload=mulai;s.onerror=mulai;document.head.appendChild(s);})();
 </script>
   <div class="wrap glosarium-judul"><h2>Istilah dalam SRP</h2></div>
   <div class="wrap glosarium-ikon">
@@ -585,7 +587,7 @@ tombolSemua.addEventListener('click',()=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Version 2.1.0</p>
+        <p>@adzendin · Versi 2.2.0</p>
       </div>
       <div></div>
     </div>
