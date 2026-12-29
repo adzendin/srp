@@ -26,7 +26,7 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Push main branch to private backup
+      - name: Verify access to private backup repository
         env:
           BACKUP_TOKEN: ${{ secrets.SRP_BACKUP_TOKEN }}
         run: |
@@ -34,5 +34,19 @@ jobs:
             echo "Missing repository secret: SRP_BACKUP_TOKEN" >&2
             exit 1
           fi
+          STATUS=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --header "Authorization: Bearer $BACKUP_TOKEN" \
+            --header "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/adzendin/srp-backup)
+          if [ "$STATUS" != "200" ]; then
+            echo "Backup token cannot read destination repository metadata (HTTP $STATUS). Check that the secret contains the active fine-grained token with access to adzendin/srp-backup." >&2
+            exit 1
+          fi
+          echo "Backup token can read destination repository metadata."
+
+      - name: Push main branch to private backup
+        env:
+          BACKUP_TOKEN: ${{ secrets.SRP_BACKUP_TOKEN }}
+        run: |
           AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$BACKUP_TOKEN" | base64 -w0)"
           git -c http.extraheader="$AUTH_HEADER" push --force https://github.com/adzendin/srp-backup.git HEAD:refs/heads/main
