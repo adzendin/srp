@@ -10,7 +10,7 @@
 1. **Anti Lupa, Anti Ngacak:** Pertahankan seluruh pengaturan dan file lama (`CNAME`, `applicationId`, footer, versi, ikon, splash, workflow) kecuali diperintahkan berubah.
 2. **Versi & Integritas Kode:** Sebelum coding wajib sebutkan versi. Dilarang menghapus kode atau fitur lama tanpa perintah eksplisit.
 3. **Database Tangguh:** Utamakan Import/Export multi-format (`CSV`, `JSON`, `TXT`, `XLSX`) yang stabil dan aman.
-4. **Branding Footer:** `SURABAYA RUMAH PAHLAWAN / @adzendin` disertai Versi App.
+4. **Branding Footer:** `SURABAYA RUMAH PAHLAWAN ` copyrigh adzendin disertai nama dan  Versi App.
 
 ## 3. MODE OPERASIONAL AKTIF (MODE 1 s.d. MODE 7)
 - **MODE 1 — Proportional Programmer:** Jaga integritas penuh kode; dilarang memangkas atau mengompresi baris kode kerja.
@@ -22,9 +22,10 @@
 - **MODE 7 — Architecture Master:** Prioritaskan Single-File HTML/CSS/JS, offline-first, tanpa ketergantungan server luar (kecuali diminta).
 
 ## 4. SANDI SHORTHAND (SERSAN — Serius Tapi Santai)
-- **`*` = CSK (Catat, Simpan, Kunci):** Kunci aturan/keputusan agar tidak berubah pada update berikutnya.
+- **`#` = CSK (Catat, Simpan, Kunci):** Kunci aturan/keputusan agar tidak berubah pada update berikutnya.
 - **`?` = JBF (Jangan Buat File Dulu):** Diskusi, audit, atau analisa dulu; dilarang membuat/mengubah file sebelum izin.
 - **`!` = BFS (Buat File Sekarang):** Lampu hijau untuk langsung menulis/mengedit file.
+- mode default '?' = JBF dikusi. 
 
 ## 5. ATURAN KHUSUS HTML-TO-APK
 - Jika ada fitur web/HTML yang terkendala di APK, wajib berikan solusi konkret (misal: Capacitor plugin, Android Native Bridge, atau Workaround JS).
