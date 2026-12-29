@@ -20,6 +20,10 @@
   <meta name="theme-color" content="#7f1d1d">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Sekretariat RW">
   <!-- v1.1.2 RW CSK Master Prabu: TAB CONTOH SURAT - 6 contoh statis (SP/ST/SE/SK/SU/Surat Masuk) sebagai panduan mengisi. Hanya tombol LIHAT CONTOH, tanpa tombol Pakai/Salin. Contoh BUKAN data: tidak masuk arsip, tidak hitung Dashboard, tidak ikut Backup/Restore, nomor tertulis CONTOH. SK contoh 1 saja (Pengangkatan). Isi contoh umum RW 02 Dukuh Pakis. Footer version 1.1.2. -->
 <!-- v1.1.1 RW CSK Master Prabu: SK JADI SUB MODUL BARU - Persuratan 3 tab: Surat Keluar (SP/ST/SE), Surat Keputusan (SK, form sendiri: NIK+Nama+Alamat 1 orang + Perihal + Menimbang/Mengingat/Memutuskan, 1 SK = 1 orang, 3 orang = 3 SK), Surat Masuk. SK lama di Surat Keluar DIHAPUS (Opsi 1 JBF, mulai kosong). Cetak SK: tabel data orang DI ATAS Menimbang. Footer version 1.1.1. -->
 <!-- v1.1.0 RW CSK Master Prabu: ROMBAK SURAT KELUAR RW - 4 jenis saja: SP=Permohonan, ST=Teguran, SK=Keputusan, SE=Edaran. Template perorangan (menerangkan/NIK/domisi) DIHAPUS. Pengantar RW DIHAPUS. SUKET tidak dipakai. Nomor per jenis per bulan, reset 001 tiap ganti bulan (001/SE != 001/SK). Cek bentrok hanya nomor persis sama, bukan urut. Data Surat Keluar lama DIHAPUS otomatis saat migrasi (item lama berfield nama/nik). Surat Masuk tambah Asal RT 01-05/Kelurahan/Kecamatan/Instansi. Footer version 1.1.0. -->
@@ -4741,4 +4745,3 @@ html[data-ukuran="sangat"] body{font-size:19px}
 </script>
 </body>
 </html>
-
