@@ -1,3 +1,7 @@
+<!-- SURABAYA RUMAH PAHLAWAN @adzendin Struktur Repository v1.1.8 -->
+<!-- Sumber peta: main-struktur_srp.json | truncated: false -->
+<!-- Tag: srp, struktur repo, beranda, karya, ujian, aplikasi-bantu, profil, utility -->
+
 # SURABAYA RUMAH PAHLAWAN (SRP)
 
 Repository website resmi: https://surabayarp.my.id/
@@ -5,10 +9,10 @@ Repository website resmi: https://surabayarp.my.id/
 ## Struktur repository
 
 ```text
-srp-main/
+srp/
+├── .github/workflows/
+│   └── backup-to-srp-backup.yml
 ├── index.html                  # Beranda utama
-├── tentang-srp.html            # Profil SRP
-├── asaran.html                 # Arsip saran
 ├── README.md                   # Pengenalan ekosistem SRP
 ├── Struktur.md                 # Dokumentasi teknis repository
 ├── CNAME                       # Domain GitHub Pages
@@ -16,6 +20,7 @@ srp-main/
 ├── BingSiteAuth.xml            # Verifikasi Bing
 ├── robots.txt                  # Aturan crawler dan daftar sitemap
 ├── sitemap.xml                 # Sitemap utama
+├── sitemap-rumah.xml
 ├── manifest.json               # PWA
 ├── sw.js                       # Service worker
 ├── favicon-*.png               # Ikon tab browser
@@ -23,24 +28,40 @@ srp-main/
 ├── og-image.jpg                # Gambar pratinjau berbagi
 ├── karya/
 │   ├── index.html              # Katalog utama Karya SRP
+│   ├── sitemap-karya.xml
 │   ├── novella/
 │   │   └── index.html          # Novella, cerita, dan KIMO
 │   └── bergambar/
-│       └── index.html          # Pusat Karya Edukasi Bergambar
+│       ├── index.html          # Pusat Karya Edukasi Bergambar
+│       ├── cms.html
+│       ├── daftar-pajangan.js
+│       ├── referensi-pajangan.txt
+│       ├── aset/               # Ikon dan og-bergambar
+│       └── pajangan/           # Gambar *-kecil.jpg per kategori
 ├── aplikasi-bantu/
 │   ├── index.html              # Pusat Aplikasi Bantu
-│   ├── raka/                   # Halaman, panduan, dan APK RAKA
-│   ├── raiki/                  # Halaman, panduan, dan APK RAIKI
-│   ├── rt-terpadu/             # Halaman, panduan, dan APK RT Terpadu
-│   └── bendahara-rt-terpadu/   # Halaman, panduan, dan APK Bendahara
+│   ├── sitemap-aplikasi-bantu.xml
+│   ├── bendahara-rt-terpadu/   # Halaman dan panduan
+│   ├── puri/                   # Halaman, manifest, sw, ikon
+│   ├── raga/                   # Halaman, manifest, sw, ikon, splash
+│   ├── raiki/                  # Halaman dan panduan
+│   ├── raka/                   # Halaman, panduan, manifest, sw, ikon
+│   ├── rana/                   # Halaman, manifest, sw, ikon
+│   ├── rt-terpadu/             # Halaman, panduan, dan APK
+│   ├── sekretariat-rw/         # Halaman, panduan, manifest, sw, ikon
+│   └── sera/                   # Halaman, manifest, sw, ikon
+├── profil/
+│   ├── tentang-srp.html        # Profil SRP
+│   ├── arsip-saran.html        # Arsip saran
+│   ├── kebijakan-privasi.html
+│   └── sitemap-profil.xml
 ├── utility/
 │   ├── iconsrp/                # Logo dan ikon SRP
 │   └── kangmas-sabdo/          # Widget, knowledge, aturan, avatar, dokumentasi
-├── panduan/                    # Pengalihan URL panduan lama
 └── ujian/
     ├── index.html              # Pusat Ujian
     ├── ujian.html              # Halaman ujian
-    ├── sitemap.xml             # Sitemap khusus Ujian
+    ├── sitemap-ujian.xml       # Sitemap khusus Ujian
     ├── README.MD               # Dokumentasi Ujian
     ├── bank/                   # Bank soal JSON
     └── kelas-*/                # Halaman ujian per kelas
@@ -72,27 +93,33 @@ srp-main/
 ## SEO dan publikasi
 
 - Sitemap utama: `https://surabayarp.my.id/sitemap.xml`
-- Sitemap Ujian: `https://surabayarp.my.id/ujian/sitemap.xml`
-- Kedua sitemap diumumkan melalui `robots.txt`.
+- Sitemap rumah: `https://surabayarp.my.id/sitemap-rumah.xml`
+- Sitemap per ruang tercatat di folder masing-masing: `karya/sitemap-karya.xml`, `aplikasi-bantu/sitemap-aplikasi-bantu.xml`, `profil/sitemap-profil.xml`, dan `ujian/sitemap-ujian.xml`.
+- Sitemap diumumkan melalui `robots.txt`.
 - Pembaruan sitemap untuk halaman Karya SRP menjadi pekerjaan audit SEO berikutnya.
 
 ## Kompatibilitas URL
 
-- Folder `panduan/` di root dipertahankan sementara sebagai pengalihan dari URL panduan lama ke lokasi panduan baru. Jangan hapus sebelum tautan lama dan kebutuhan indeks Google dipastikan aman.
+- Folder `panduan/` di root pada versi sebelumnya tidak terbaca pada struktur repo yang diaudit. Tautan panduan lama dan kebutuhan indeks Google perlu dipastikan aman sebelum dinyatakan selesai.
 - Karya novella menggunakan URL `/karya/novella/` dan tetap dipertahankan.
 - Halaman induk Karya SRP menggunakan URL `/karya/`.
 - Karya Edukasi Bergambar menggunakan URL `/karya/bergambar/`.
-- Sitemap Ujian berada di `/ujian/sitemap.xml`; sitemap duplikat di root tidak digunakan.
+- Profil SRP menggunakan URL `/profil/tentang-srp.html` dan Arsip Saran menggunakan URL `/profil/arsip-saran.html`.
+- Sitemap Ujian berada di `/ujian/sitemap-ujian.xml`.
 - Beranda memanggil logo dari `/utility/iconsrp/` dan widget Kangmas Sabdo dari `/utility/kangmas-sabdo/`.
 
 ## Berkas yang dipertahankan di root
 
-`CNAME`, `.nojekyll`, `BingSiteAuth.xml`, `robots.txt`, `sitemap.xml`, `manifest.json`, `sw.js`, ikon PWA, favicon, dan `og-image.jpg` tetap berada di root karena digunakan oleh domain, crawler, browser, PWA, atau pratinjau berbagi.
+`CNAME`, `.nojekyll`, `BingSiteAuth.xml`, `robots.txt`, `sitemap.xml`, `sitemap-rumah.xml`, `manifest.json`, `sw.js`, ikon PWA, favicon, dan `og-image.jpg` tetap berada di root karena digunakan oleh domain, crawler, browser, PWA, atau pratinjau berbagi.
 
 ## Batasan audit
 
 Kode sumber Cloudflare Worker Kangmas Sabdo berada di layanan Cloudflare dan tidak termasuk repository ini. Repository hanya menyimpan integrasi widget, knowledge, aturan, dokumentasi, serta aset pendukung.
 
+## Riwayat pembaruan Struktur
+
+- Versi 1.1.8: peta folder diselaraskan dengan `main-struktur_srp.json`. Ruang `profil/` dicatat, Aplikasi Bantu dilengkapi PURI, RAGA, RANA, Sekretariat RW, dan SERA, isi `karya/bergambar/` dilengkapi, nama sitemap ujian disesuaikan, dan APK yang tercatat hanya RT Terpadu. Prinsip navigasi dan penataan dari versi sebelumnya dipertahankan.
+
 ---
 
-SURABAYA RUMAH PAHLAWAN @adzendin [Struktur Repository / Version 1.1.7]
+SURABAYA RUMAH PAHLAWAN © 2026 Adzendin • Struktur Repository Versi 1.1.8
