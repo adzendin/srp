@@ -1,394 +1,593 @@
-// SURABAYA RUMAH PAHLAWAN @adzendin Worker Pintu Pajangan v2.4.8
-// Unduh + publish/laporan/proyeksi berkunci + POST /catatan ke D1 (binding DB). Alamat: unduh.surabayarp.my.id
-// Riwayat pembaruan Worker Pintu Pajangan v2.4.8: masa simpan tepi naik dari 1 hari menjadi 7 hari, keputusan Master Prabu.
-// v2.4.6: masa simpan 1 hari khusus tepi Cloudflare, browser wajib bertanya lagi tiap unduh.
-// v2.4.5: Workers Cache dengan Cache-Tag per kode, publish menghapus cache kode itu, cache bernama dicabut, respons gagal no-store.
-// v2.4.4: cache unduh memakai cache bernama srp-unduh, simpanan bersih tanpa header unduhan.
-// v2.4.3: simpan cache unduh ditunggu selesai dan hasilnya dilaporkan di header X-SRP-Cache-Simpan.
-// v2.4.2: cache unduh HD, publish menghapus dan menghangatkan cache kode yang sama,
-// respons gagal tidak masuk cache, siapkanTabel dicabut dari /catatan. Index bergambar tidak disentuh.
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CMS Pajangan SRP v1.8.2</title>
+<style>
+:root{--navy:#172A43;--gold:#C49A50;--ivory:#F5F0E6;--red:#963F38;--line:#ddd3bd}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--ivory);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:18px 20px;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:1.4rem}header p{margin:4px 0 0;opacity:.85}
+main{max-width:980px;margin:auto;padding:20px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+label{font-weight:800;display:block;margin-bottom:6px}
+select,input[type=number]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.baris{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+@media(max-width:650px){.baris{grid-template-columns:1fr}}
+#area-masuk{border:2px dashed var(--gold);border-radius:14px;padding:34px 16px;text-align:center;background:#fffdf6;cursor:pointer}
+#area-masuk.seret{background:#f7ead0}
+button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}
+.tombol-utama{background:var(--navy);color:#fff}
+.tombol-emas{background:var(--gold);color:var(--navy)}
+button:disabled{opacity:.45;cursor:not-allowed}
+#antrean{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.kartu{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+.kartu img{width:100%;height:auto;display:block;border-radius:8px;background:#fff}
+.kartu .baru{font-weight:800;margin-top:8px}
+.kartu .sunting-nama{width:100%;box-sizing:border-box;font:inherit;font-weight:800;padding:7px 9px;border:1px solid var(--line);border-radius:8px;margin:6px 0}
+.kartu .asli{font-size:.82rem;color:#667;word-break:break-all}
+.kartu .ukuran{font-size:.82rem;color:#667}
+.kartu button{background:var(--red);color:#fff;padding:6px 14px;margin-top:8px}
+textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:monospace;font-size:.85rem}
+.aksi{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+#status{font-weight:700}
 
-const REPO_GUDANG = 'adzendin/srp-gudang-pajangan';
-const REPO_ETALASE = 'adzendin/srp';
-const FOLDER_RAK = {
-  RKMH: 'km-karya-mewarnai-hewan',
-  RPC: 'profesi-cita-cita',
-  RKD: 'kendaraan',
-  RBS: 'buah-dan-sayur',
-  RBH: 'benda-sehari-hari',
-  RAS: 'alam-sketsa',
-  RWGT: 'warnai-gunting-tempel',
-  RSW: 'seri-warna',
-  RHM: 'hewan-dan-makanannya',
-  RAB: 'alam-berwarna',
-  RKRI: 'kemerdekaan-ri',
-  RHP: 'hari-pahlawan',
-  RHG: 'hari-guru',
-  RHI: 'hari-ibu',
-  RRM: 'ramadan',
-  RLL: 'lain-lain'
-};
+body{padding-bottom:92px}
+#bilah-status{position:fixed;left:0;right:0;bottom:0;z-index:999;background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 -4px 18px rgba(0,0,0,.25);font-weight:700}
+#putaran{width:22px;height:22px;flex:0 0 22px;border:3px solid rgba(255,255,255,.35);border-top-color:var(--gold);border-radius:50%;display:none;animation:putar .8s linear infinite}
+#putaran.jalan{display:block}
+@keyframes putar{to{transform:rotate(360deg)}}
+#status{margin:0}
 
-function kepalaGithub(env) {
-  return {
-    'Authorization': 'Bearer ' + env.GITHUB_TOKEN,
-    'Accept': 'application/vnd.github+json',
-    'User-Agent': 'srp-pintu-pajangan'
-  };
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+#lencana-versi{background:var(--gold);color:var(--navy);font-weight:900;padding:6px 14px;border-radius:999px;white-space:nowrap;font-size:.95rem}
+#versi-bilah{margin-left:auto;opacity:.75;font-size:.85rem;white-space:nowrap}
+
+#gerbang{max-width:520px;margin:24px auto}
+#gerbang .baris-gerbang{display:flex;gap:10px;flex-wrap:wrap}
+#kunci{flex:1;min-width:200px;padding:12px;border:1px solid var(--line);border-radius:999px;font:inherit}
+#ruang-kerja.pasif{opacity:.3;pointer-events:none;filter:grayscale(.6)}
+#dashboard{display:none}
+#dashboard.tampil{display:block}
+#grid-rak{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.kartu-rak{border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:#fffdf6;text-align:left;width:100%}
+.kartu-rak:hover{border-color:var(--gold)}
+.kartu-rak .nama-rak{font-weight:900}
+.kartu-rak .isi-rak{font-size:.86rem;color:#556;margin-top:4px;line-height:1.5}
+.kartu-rak .masalah{color:var(--red);font-weight:800}
+.kartu-rak .aman{color:#2e7d32;font-weight:800}
+#lapis-konfirmasi{position:fixed;inset:0;background:rgba(23,42,67,.65);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+#lapis-konfirmasi.tampil{display:flex}
+#kotak-konfirmasi{background:#fff;border-radius:16px;padding:26px;max-width:480px;width:100%;text-align:center}
+#kotak-konfirmasi .rak-besar{font-size:1.7rem;font-weight:900;margin:10px 0}
+#kotak-konfirmasi .aksi{justify-content:center}
+.tombol-merah{background:var(--red);color:#fff}
+</style>
+</head>
+<body>
+<header>
+<div><h1>CMS Pajangan SRP</h1>
+<p>Ruang kerja satu pintu. Antrean borongan, rename, kompres, referensi, publish berkunci.</p></div>
+<div id="lencana-versi">v1.8.2</div>
+</header>
+<main>
+<section class="panel" id="gerbang">
+<label for="kunci">Password CMS</label>
+<div class="baris-gerbang">
+<input type="password" id="kunci" placeholder="Password CMS" autocomplete="current-password">
+<button type="button" class="tombol-utama" id="buka-cms">Buka CMS</button>
+</div>
+<p id="pesan-gerbang">CMS terkunci. Masukkan password untuk membuka dashboard dan ruang kerja.</p>
+</section>
+<section class="panel" id="dashboard">
+<label>Dashboard Sinkron Repo</label>
+<div id="grid-rak"></div>
+<div class="aksi"><button type="button" class="tombol-emas" id="segarkan">Segarkan Laporan</button>
+<button type="button" class="tombol-utama" id="sinkron-daftar">Sinkronkan Daftar</button></div>
+</section>
+<div id="proyeksi" style="margin-top:18px"><label>Proyeksi Karya Bergambar</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0">
+<span>Dari</span><input type="date" id="proy-dari"><span>sampai</span><input type="date" id="proy-sampai">
+<button type="button" id="proy-lihat">Lihat</button>
+<button type="button" class="proy-cepat" data-hari="7">7 hari</button>
+<button type="button" class="proy-cepat" data-hari="30">30 hari</button>
+<button type="button" class="proy-cepat" data-hari="90">90 hari</button></div>
+<div id="isi-proyeksi">Memuat...</div></div>
+<div id="ruang-kerja" class="pasif">
+<section class="panel">
+<div class="baris">
+<div>
+<label for="rak">Rak</label>
+<select id="rak"></select>
+</div>
+<div>
+<label for="nomor">Nomor mulai</label>
+<input type="number" id="nomor" min="1" value="1">
+</div>
+</div>
+</section>
+
+<section class="panel">
+<div id="area-masuk" tabindex="0">
+<strong>Seret gambar ke sini</strong><br>atau klik untuk memilih berkas borongan
+<input type="file" id="berkas" accept="image/*" multiple hidden>
+</div>
+
+<div id="antrean"></div>
+</section>
+
+<section class="panel">
+<label for="referensi">Baris referensi untuk referensi-pajangan.txt</label>
+<textarea id="referensi" readonly placeholder="Baris referensi terbentuk otomatis setelah gambar masuk antrean."></textarea>
+<div class="aksi">
+<button type="button" class="tombol-emas" id="unduh-zip" disabled>Unduh Zip Antrean</button>
+<button type="button" class="tombol-utama" id="salin-referensi" disabled>Salin Referensi</button>
+<button type="button" class="tombol-merah" id="hapus-semua" disabled>Hapus Semua</button>
+<button type="button" class="tombol-utama" id="publish" disabled>Publish</button>
+<button type="button" class="tombol-merah" id="berhenti" hidden>Berhenti Sesudah Ini</button>
+</div>
+</section>
+</div>
+</main>
+<div id="lapis-konfirmasi"><div id="kotak-konfirmasi">
+<div>Publish ke Rak ini?</div>
+<div class="rak-besar" id="konfirmasi-rak"></div>
+<p id="konfirmasi-isi"></p>
+<div class="aksi">
+<button type="button" id="konfirmasi-batal">Batal</button>
+<button type="button" class="tombol-utama" id="konfirmasi-ya">Ya, Publish ke Rak Ini</button>
+</div></div></div>
+<div id="bilah-status"><div id="putaran"></div><p id="status">Belum ada antrean.</p><span id="versi-bilah">CMS v1.8.2</span></div>
+
+<script>
+const RAK=[
+ {kode:'RKMH',nama:'KM - Karya Mewarnai Hewan',folder:'km-karya-mewarnai-hewan'},
+ {kode:'RPC',nama:'Profesi & Cita-Cita',folder:'profesi-cita-cita'},
+ {kode:'RKD',nama:'Kendaraan',folder:'kendaraan'},
+ {kode:'RBS',nama:'Buah dan Sayur',folder:'buah-dan-sayur'},
+ {kode:'RBH',nama:'Benda Sehari-hari',folder:'benda-sehari-hari'},
+ {kode:'RAS',nama:'Alam Sketsa',folder:'alam-sketsa'},
+ {kode:'RWGT',nama:'Warnai Gunting Tempel',folder:'warnai-gunting-tempel'},
+ {kode:'RSW',nama:'Seri Warna',folder:'seri-warna'},
+ {kode:'RHM',nama:'Hewan dan Makanannya',folder:'hewan-dan-makanannya'},
+ {kode:'RAB',nama:'Alam Berwarna',folder:'alam-berwarna'},
+ {kode:'RKRI',nama:'Kemerdekaan RI',folder:'kemerdekaan-ri'},
+ {kode:'RHP',nama:'Hari Pahlawan',folder:'hari-pahlawan'},
+ {kode:'RHG',nama:'Hari Guru',folder:'hari-guru'},
+ {kode:'RHI',nama:'Hari Ibu',folder:'hari-ibu'},
+ {kode:'RRM',nama:'Ramadan',folder:'ramadan'},
+ {kode:'RLL',nama:'Lain-Lain',folder:'lain-lain'}
+];
+const pilihRak=document.getElementById('rak');
+RAK.forEach((r,i)=>{
+ const o=document.createElement('option');o.value=i;
+ o.textContent=r.nama+' ('+r.kode+')';pilihRak.appendChild(o);
+});
+let antrean=[];
+let kunciCMS='';
+let laporanRak=null;
+let mintaBerhenti=false;
+const area=document.getElementById('area-masuk');
+const masukan=document.getElementById('berkas');
+area.addEventListener('click',()=>masukan.click());
+area.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')masukan.click();});
+['dragenter','dragover'].forEach(ev=>area.addEventListener(ev,e=>{e.preventDefault();area.classList.add('seret');}));
+['dragleave','drop'].forEach(ev=>area.addEventListener(ev,e=>{e.preventDefault();area.classList.remove('seret');}));
+area.addEventListener('drop',e=>tambahBerkas(e.dataTransfer.files));
+masukan.addEventListener('change',()=>{tambahBerkas(masukan.files);masukan.value='';});
+pilihRak.addEventListener('change',gambarUlang);
+document.getElementById('nomor').addEventListener('input',gambarUlang);
+
+function ubahUkuran(img,maks,kualitas){
+ const skala=Math.min(1,maks/Math.max(img.naturalWidth,img.naturalHeight));
+ const kanvas=document.createElement('canvas');
+ kanvas.width=Math.round(img.naturalWidth*skala);
+ kanvas.height=Math.round(img.naturalHeight*skala);
+ const ctx=kanvas.getContext('2d');
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,kanvas.width,kanvas.height);
+ ctx.drawImage(img,0,0,kanvas.width,kanvas.height);
+ return new Promise(selesai=>kanvas.toBlob(selesai,'image/jpeg',kualitas));
+}
+async function tambahBerkas(daftar){
+ const berkas=[...daftar].filter(f=>f.type.startsWith('image/'));
+ for(const f of berkas){
+  const url=URL.createObjectURL(f);
+  const img=new Image();
+  await new Promise((selesai,gagal)=>{img.onload=selesai;img.onerror=gagal;img.src=url;});
+  const penuh=(f.type==='image/jpeg')?f:await ubahUkuran(img,100000,.95);
+  const kecil=await ubahUkuran(img,480,.82);
+  antrean.push({asli:f.name,url:url,penuh:penuh,kecil:kecil,namaSunting:null});
+ }
+ gambarUlang();
 }
 
-async function ambilBerkasGithub(env, repo, jalur) {
-  const r = await fetch('https://api.github.com/repos/' + repo + '/contents/' + jalur, {
-    headers: kepalaGithub(env)
+function tanamMetadata(buf,judul,rakNama){
+ function utf16(s){const b=new Uint8Array((s.length+1)*2);for(let i=0;i<s.length;i++){b[i*2]=s.charCodeAt(i)&255;b[i*2+1]=(s.charCodeAt(i)>>8)&255;}return b;}
+ const entri=[
+  [0x9C9B,utf16(judul)],
+  [0x9C9C,utf16('dari Surabaya Rumah Pahlawan untuk Indonesia, surabayarp.my.id')],
+  [0x9C9D,utf16('SURABAYA RUMAH PAHLAWAN @adzendin')],
+  [0x9C9E,utf16('Karya Edukasi Bergambar; '+rakNama+'; Pajangan SRP')],
+  [0x9C9F,utf16(rakNama)]];
+ const jumlah=entri.length;
+ const awalData=8+2+jumlah*12+4;
+ let ukuranData=0;entri.forEach(e=>{ukuranData+=e[1].length+(e[1].length%2);});
+ const tiff=new Uint8Array(awalData+ukuranData);
+ const dv=new DataView(tiff.buffer);
+ tiff[0]=0x49;tiff[1]=0x49;dv.setUint16(2,42,true);dv.setUint32(4,8,true);
+ dv.setUint16(8,jumlah,true);
+ let geser=awalData;
+ entri.forEach((e,i)=>{
+  const p=10+i*12;
+  dv.setUint16(p,e[0],true);dv.setUint16(p+2,1,true);dv.setUint32(p+4,e[1].length,true);
+  dv.setUint32(p+8,geser,true);
+  tiff.set(e[1],geser);geser+=e[1].length+(e[1].length%2);
+ });
+ dv.setUint32(10+jumlah*12,0,true);
+ const kepala=new TextEncoder().encode('Exif\0\0');
+ const panjang=2+kepala.length+tiff.length;
+ const seg=new Uint8Array(2+panjang);
+ seg[0]=0xFF;seg[1]=0xE1;seg[2]=(panjang>>8)&255;seg[3]=panjang&255;
+ seg.set(kepala,4);seg.set(tiff,4+kepala.length);
+ const asli=new Uint8Array(buf);
+ const hasil=new Uint8Array(asli.length+seg.length);
+ hasil.set(asli.subarray(0,2),0);hasil.set(seg,2);hasil.set(asli.subarray(2),2+seg.length);
+ return hasil.buffer;
+}
+async function blobSiap(blob,i){
+ const rak=RAK[Number(pilihRak.value)];
+ const nd=antrean[i]?namaTampil(antrean[i]):'';const buf=tanamMetadata(await blob.arrayBuffer(),(nd?nd+' · ':'')+namaBaru(i),rak.nama);
+ return new Blob([buf],{type:'image/jpeg'});
+}
+function namaDepan(asli){
+ const rak=RAK[Number(pilihRak.value)];
+ let s=asli.replace(/\.[^.]+$/,'');
+ const akhiran=['warnai-gunting-tempel','warnai_gunting_tempel','mewarnai-profesi','mewarnai_profesi',rak.folder,rak.folder.replace(/-/g,'_'),'mewarnai','profesi','km'];
+ akhiran.forEach(a=>{const r=new RegExp('[-_ ]'+a.replace(/[-]/g,'[-_]')+'$','i');s=s.replace(r,'');});
+ let kata=s.split(/[-_ ]+/).filter(k=>k&&!/^[0-9]+$/.test(k)&&!/^[0-9a-f]{8}$/i.test(k));
+ const buang=['alam','warnai','gunting','tempel'];
+ while(kata.length>1&&buang.includes(kata[0].toLowerCase()))kata.shift();
+ if(!kata.length)return '';
+ return kata.map(k=>k.charAt(0).toUpperCase()+k.slice(1).toLowerCase()).join(' ');
+}
+function namaBaru(i){
+ const rak=RAK[Number(pilihRak.value)];
+ const mulai=Math.max(1,Number(document.getElementById('nomor').value)||1);
+ return rak.kode+'-'+String(mulai+i).padStart(2,'0');
+}
+function kb(b){return Math.round(b.size/1024)+' KB';}
+function namaTampil(item){
+ if(item.namaSunting===null)item.namaSunting=namaDepan(item.asli);
+ return item.namaSunting;
+}
+function barisReferensi(item,i){
+ const rak=RAK[Number(pilihRak.value)];
+ return namaBaru(i)+' | '+(namaTampil(item)||item.asli.replace(/\.[^.]+$/,''))+' | pajangan/'+rak.folder+'/'+namaBaru(i)+'.jpg';
+}
+function perbaruiReferensi(){
+ document.getElementById('referensi').value=antrean.map((item,i)=>{
+  const tanda=item.statusPublish==='beres'?'✓ ':item.statusPublish==='gagal'?'✗ ':item.statusPublish==='jalan'?'… ':'';
+  return tanda+barisReferensi(item,i);
+ }).join('\n');
+}
+function gambarUlang(){
+ const wadah=document.getElementById('antrean');
+ const rak=RAK[Number(pilihRak.value)];
+ wadah.innerHTML='';
+ antrean.forEach((item,i)=>{
+  const kartu=document.createElement('div');kartu.className='kartu';
+  kartu.innerHTML='<img src="'+item.url+'" alt="">'+
+   '<input class="sunting-nama" type="text" value="'+namaTampil(item).replace(/"/g,'&quot;')+'" aria-label="Nama depan Pajangan">'+
+   '<div class="baru">'+namaBaru(i)+'.jpg</div>'+
+   '<div class="asli">'+item.asli+'</div>'+
+   '<div class="ukuran">Penuh '+kb(item.penuh)+' · Kecil '+kb(item.kecil)+'</div>';
+  const kotakNama=kartu.querySelector('.sunting-nama');
+  kotakNama.addEventListener('input',()=>{item.namaSunting=kotakNama.value.trim();perbaruiReferensi();});
+  const buang=document.createElement('button');buang.type='button';buang.textContent='Buang';
+  buang.addEventListener('click',()=>{antrean.splice(i,1);gambarUlang();});
+  kartu.appendChild(buang);wadah.appendChild(kartu);
+ });
+ perbaruiReferensi();
+ document.getElementById('status').textContent=antrean.length?
+  antrean.length+' Pajangan dalam antrean Rak '+rak.nama+'.':
+  'Belum ada antrean.';
+ document.getElementById('unduh-zip').disabled=!antrean.length;
+ document.getElementById('salin-referensi').disabled=!antrean.length;
+ document.getElementById('publish').disabled=!antrean.length;
+ document.getElementById('hapus-semua').disabled=!antrean.length;
+}
+document.getElementById('salin-referensi').addEventListener('click',async()=>{
+ await navigator.clipboard.writeText(document.getElementById('referensi').value.replace(/^[✓✗…] /gm,''));
+ document.getElementById('status').textContent='Referensi tersalin.';
+});
+// ZIP sederhana tanpa kompresi, cukup untuk cadangan antrean
+const tabelCrc=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(bytes){let c=0xFFFFFFFF;for(const b of bytes)c=tabelCrc[(c^b)&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+async function buatZip(isi){
+ const enc=new TextEncoder();const bagian=[];const pusat=[];let offset=0;
+ for(const f of isi){
+  const nama=enc.encode(f.nama);const data=new Uint8Array(await f.blob.arrayBuffer());
+  const crc=crc32(data);
+  const kepala=new DataView(new ArrayBuffer(30));
+  kepala.setUint32(0,0x04034b50,true);kepala.setUint16(4,20,true);
+  kepala.setUint32(14,crc,true);kepala.setUint32(18,data.length,true);kepala.setUint32(22,data.length,true);
+  kepala.setUint16(26,nama.length,true);
+  bagian.push(new Uint8Array(kepala.buffer),nama,data);
+  const tengah=new DataView(new ArrayBuffer(46));
+  tengah.setUint32(0,0x02014b50,true);tengah.setUint16(4,20,true);tengah.setUint16(6,20,true);
+  tengah.setUint32(16,crc,true);tengah.setUint32(20,data.length,true);tengah.setUint32(24,data.length,true);
+  tengah.setUint16(28,nama.length,true);tengah.setUint32(42,offset,true);
+  pusat.push(new Uint8Array(tengah.buffer),nama);
+  offset+=30+nama.length+data.length;
+ }
+ const ukuranPusat=pusat.reduce((a,b)=>a+b.length,0);
+ const akhir=new DataView(new ArrayBuffer(22));
+ akhir.setUint32(0,0x06054b50,true);
+ akhir.setUint16(8,isi.length,true);akhir.setUint16(10,isi.length,true);
+ akhir.setUint32(12,ukuranPusat,true);akhir.setUint32(16,offset,true);
+ return new Blob([...bagian,...pusat,new Uint8Array(akhir.buffer)],{type:'application/zip'});
+}
+document.getElementById('unduh-zip').addEventListener('click',async()=>{
+ const rak=RAK[Number(pilihRak.value)];const isi=[];
+ for(let i=0;i<antrean.length;i++){
+  isi.push({nama:rak.folder+'/'+namaBaru(i)+'.jpg',blob:await blobSiap(antrean[i].penuh,i)});
+  isi.push({nama:rak.folder+'/'+namaBaru(i)+'-kecil.jpg',blob:await blobSiap(antrean[i].kecil,i)});
+ }
+ isi.push({nama:rak.folder+'/referensi.txt',blob:new Blob([document.getElementById('referensi').value],{type:'text/plain'})});
+ const zip=await buatZip(isi);
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(zip);a.download=rak.folder+'.zip';a.click();
+});
+
+function blobKeBase64(blob){
+ return new Promise(selesai=>{
+  const pembaca=new FileReader();
+  pembaca.onload=()=>selesai(String(pembaca.result).split(',')[1]);
+  pembaca.readAsDataURL(blob);
+ });
+}
+async function jalankanPublish(){
+ const kunci=kunciCMS;
+ const status=document.getElementById('status');
+ const putaran=document.getElementById('putaran');
+ const tombol=document.getElementById('publish');
+ const tombolBerhenti=document.getElementById('berhenti');
+ if(!kunci){status.textContent='CMS masih terkunci.';return;}
+ const rak=RAK[Number(pilihRak.value)];
+ const mulai=Math.max(1,Number(document.getElementById('nomor').value)||1);
+ const total=antrean.length;
+ mintaBerhenti=false;
+ antrean.forEach(item=>item.statusPublish='');
+ perbaruiReferensi();
+ tombol.disabled=true;putaran.classList.add('jalan');
+ tombolBerhenti.hidden=false;tombolBerhenti.disabled=false;tombolBerhenti.textContent='Berhenti Sesudah Ini';
+ document.querySelectorAll('#antrean button, #antrean .sunting-nama').forEach(b=>b.disabled=true);
+ document.getElementById('hapus-semua').disabled=true;pilihRak.disabled=true;document.getElementById('nomor').disabled=true;
+ let beres=0;const gagal=[];const barisBeres=[];let diproses=0;let berhenti=false;
+ for(let i=0;i<total;i++){
+  antrean[i].statusPublish='jalan';perbaruiReferensi();
+  status.textContent='Publish '+(i+1)+' dari '+total+': '+namaBaru(i)+'...';
+  try{
+   const r=await fetch('https://unduh.surabayarp.my.id/publish',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','X-CMS-Kunci':kunci},
+    body:JSON.stringify({kodeRak:rak.kode,
+     berkas:[{nama:namaBaru(i),
+      penuhBase64:await blobKeBase64(await blobSiap(antrean[i].penuh,i)),
+      kecilBase64:await blobKeBase64(await blobSiap(antrean[i].kecil,i))}],
+     referensi:''})
+   });
+   const hasil=await r.json();
+   if(!r.ok)throw new Error(hasil.pesan||('HTTP '+r.status));
+   const laporanBerkas=hasil.laporan.find(x=>x.nama===namaBaru(i));
+   if(laporanBerkas&&laporanBerkas.ok){
+    beres++;antrean[i].statusPublish='beres';barisBeres.push(barisReferensi(antrean[i],i));
+    status.textContent='Menghangatkan cache '+namaBaru(i)+'...';
+    try{const hangat=await fetch('https://unduh.surabayarp.my.id/'+namaBaru(i)+'.jpg');await hangat.arrayBuffer();}catch(e){}
+   }
+   else{antrean[i].statusPublish='gagal';gagal.push(namaBaru(i)+' '+(laporanBerkas?laporanBerkas.pesan||'':''));}
+  }catch(e){
+   antrean[i].statusPublish='gagal';
+   gagal.push(namaBaru(i)+' '+e.message);
+   diproses=i+1;perbaruiReferensi();
+   if(String(e.message).includes('Kata sandi'))break;
+   if(mintaBerhenti){berhenti=true;break;}
+   continue;
+  }
+  diproses=i+1;perbaruiReferensi();
+  if(mintaBerhenti&&i<total-1){berhenti=true;break;}
+ }
+ let pesanReferensi='';
+ if(barisBeres.length){
+  status.textContent='Menulis referensi '+barisBeres.length+' baris yang beres...';
+  try{
+   const r=await fetch('https://unduh.surabayarp.my.id/publish',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','X-CMS-Kunci':kunci},
+    body:JSON.stringify({kodeRak:rak.kode,berkas:[],referensi:barisBeres.join('\n')})
+   });
+   const hasil=await r.json();
+   if(!r.ok)throw new Error(hasil.pesan||('HTTP '+r.status));
+   const lap=hasil.laporan.find(x=>x.nama==='referensi-pajangan.txt');
+   pesanReferensi=(lap&&lap.ok)?' Referensi '+barisBeres.length+' baris tertulis.':' Referensi gagal: '+((lap&&lap.pesan)||'tidak diketahui');
+  }catch(e){pesanReferensi=' Referensi gagal: '+e.message;}
+ }
+ putaran.classList.remove('jalan');tombol.disabled=false;
+ tombolBerhenti.hidden=true;
+ document.querySelectorAll('#antrean button, #antrean .sunting-nama').forEach(b=>b.disabled=false);
+ pilihRak.disabled=false;document.getElementById('nomor').disabled=false;
+ const sisa=total-diproses;
+ let pesan=(berhenti?'Publish berhenti: ':'Publish selesai: ')+beres+' beres dari '+total+
+  (sisa?', sisa '+sisa+' belum naik':'')+
+  (gagal.length?', '+gagal.length+' gagal: '+gagal.join(' · '):'')+'.'+pesanReferensi;
+ if(beres&&!gagal.length){
+  antrean=antrean.slice(diproses);
+  antrean.forEach(item=>item.statusPublish='');
+  document.getElementById('nomor').value=mulai+diproses;
+  gambarUlang();
+ }else{
+  document.getElementById('hapus-semua').disabled=!antrean.length;
+ }
+ status.textContent=pesan;
+ if(beres){
+  try{
+   const hasilSinkron=await sinkronDaftar();
+   status.textContent+=' Daftar tersinkron, '+hasilSinkron.total+' Pajangan tampil.';
+  }catch(e){status.textContent+=' Sinkron daftar gagal: '+e.message;}
+  muatLaporan();
+ }
+}
+document.getElementById('berhenti').addEventListener('click',()=>{
+ mintaBerhenti=true;
+ const b=document.getElementById('berhenti');
+ b.disabled=true;b.textContent='Menunggu file ini selesai...';
+ document.getElementById('status').textContent+=' Berhenti diminta, menunggu file ini tuntas.';
+});
+document.getElementById('publish').addEventListener('click',()=>{
+ const rak=RAK[Number(pilihRak.value)];
+ document.getElementById('konfirmasi-rak').textContent=rak.nama+' ('+rak.kode+')';
+ document.getElementById('konfirmasi-isi').textContent=
+  antrean.length+' gambar, '+namaBaru(0)+' sampai '+namaBaru(antrean.length-1)+'.';
+ document.getElementById('lapis-konfirmasi').classList.add('tampil');
+});
+document.getElementById('konfirmasi-batal').addEventListener('click',()=>{
+ document.getElementById('lapis-konfirmasi').classList.remove('tampil');
+});
+document.getElementById('konfirmasi-ya').addEventListener('click',()=>{
+ document.getElementById('lapis-konfirmasi').classList.remove('tampil');
+ jalankanPublish();
+});
+document.getElementById('hapus-semua').addEventListener('click',()=>{
+ antrean.forEach(item=>URL.revokeObjectURL(item.url));
+ antrean=[];gambarUlang();
+ document.getElementById('status').textContent='Antrean dikosongkan.';
+});
+
+function masalahRak(d){
+ const masalah=[];
+ const maks=d.penuh.length?Math.max(...d.penuh):0;
+ for(let n=1;n<=maks;n++)if(!d.penuh.includes(n))masalah.push('lubang '+n);
+ d.kecil.forEach(n=>{if(!d.penuh.includes(n))masalah.push('kecil tanpa penuh '+n);});
+ d.penuh.forEach(n=>{
+  if(!d.kecil.includes(n))masalah.push('penuh tanpa kecil '+n);
+  if(!d.referensi.includes(n))masalah.push('tanpa referensi '+n);
+  if(!d.tampil.includes(n))masalah.push('belum tampil '+n);
+ });
+ [...new Set(d.referensi)].forEach(n=>{if(!d.penuh.includes(n))masalah.push('referensi yatim '+n);});
+ if(d.referensi.length!==new Set(d.referensi).size)masalah.push('referensi dobel');
+ return masalah;
+}
+function gambarDashboard(){
+ const grid=document.getElementById('grid-rak');grid.innerHTML='';
+ RAK.forEach((rak,i)=>{
+  const d=laporanRak[rak.kode]||{penuh:[],kecil:[],referensi:[],tampil:[]};
+  const maks=d.penuh.length?Math.max(...d.penuh):0;
+  const masalah=masalahRak(d);
+  const kartu=document.createElement('button');kartu.type='button';kartu.className='kartu-rak';
+  kartu.innerHTML='<div class="nama-rak">'+rak.nama+' ('+rak.kode+')</div>'+
+   '<div class="isi-rak">'+d.penuh.length+' Pajangan · terakhir '+
+   (maks?rak.kode+'-'+String(maks).padStart(2,'0'):'belum ada')+
+   ' · berikutnya '+rak.kode+'-'+String(maks+1).padStart(2,'0')+'<br>'+
+   (masalah.length?'<span class="masalah">'+masalah.length+' masalah: '+masalah.slice(0,4).join(', ')+'</span>'
+    :'<span class="aman">sinkron</span>')+'</div>';
+  kartu.addEventListener('click',()=>{
+   pilihRak.value=i;
+   document.getElementById('nomor').value=maks+1;
+   gambarUlang();
+   document.getElementById('status').textContent='Rak '+rak.nama+', nomor mulai '+(maks+1)+'.';
   });
-  if (r.status === 404) return null;
-  if (!r.ok) throw new Error('GitHub ambil ' + jalur + ': ' + r.status);
-  return r.json();
+  grid.appendChild(kartu);
+ });
 }
 
-async function tulisBerkasGithub(env, repo, jalur, isiBase64, pesan) {
-  const lama = await ambilBerkasGithub(env, repo, jalur);
-  const badan = { message: pesan, content: isiBase64 };
-  if (lama && lama.sha) badan.sha = lama.sha;
-  const r = await fetch('https://api.github.com/repos/' + repo + '/contents/' + jalur, {
-    method: 'PUT',
-    headers: { ...kepalaGithub(env), 'Content-Type': 'application/json' },
-    body: JSON.stringify(badan)
-  });
-  if (!r.ok) throw new Error('GitHub tulis ' + jalur + ': ' + r.status + ' ' + (await r.text()).slice(0, 200));
-  return true;
+function hariWib(offset){
+ const kini=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(new Date());
+ return new Date(Date.parse(kini)+(offset||0)*864e5).toISOString().slice(0,10);
+}
+function aturRentangProyeksi(hari){
+ document.getElementById('proy-sampai').value=hariWib(0);
+ document.getElementById('proy-dari').value=hariWib(-(hari-1));
+}
+async function muatProyeksi(){
+ const wadah=document.getElementById('isi-proyeksi');
+ const dariEl=document.getElementById('proy-dari'),sampaiEl=document.getElementById('proy-sampai');
+ if(!dariEl.value||!sampaiEl.value) aturRentangProyeksi(30);
+ try{
+  const r=await fetch('https://unduh.surabayarp.my.id/proyeksi',{method:'POST',
+   headers:{'Content-Type':'application/json','X-CMS-Kunci':document.getElementById('kunci').value},
+   body:JSON.stringify({dari:dariEl.value,sampai:sampaiEl.value})});
+  const h=await r.json(); if(!h.ok) throw new Error(h.pesan||'gagal');
+  dariEl.value=h.dari; sampaiEl.value=h.sampai;
+  wadah.innerHTML='<p><strong>'+h.total.pengunjung+'</strong> pengunjung unik &middot; <strong>'+h.total.unduh+'</strong> unduh &middot; <strong>'+h.total.afs+'</strong> klik AFS</p>'
+   +'<p>Per Rak:<br>'+(h.perRak.map(x=>x.rak+' ('+x.unduh+' unduh, '+x.afs+' AFS)').join('<br>')||'belum ada')+'</p>'
+   +'<p>Per produk: '+(h.perProduk.map(x=>x.produk+' '+x.klik).join(' &middot; ')||'belum ada')+'</p>';
+ }catch(e){wadah.textContent='Proyeksi belum tampil: '+e.message;}
+}
+document.getElementById('proy-lihat').addEventListener('click',muatProyeksi);
+document.querySelectorAll('.proy-cepat').forEach(b=>b.addEventListener('click',()=>{
+ aturRentangProyeksi(Number(b.dataset.hari));muatProyeksi();
+}));
+
+async function muatLaporan(){
+ const r=await fetch('https://unduh.surabayarp.my.id/laporan',{
+  method:'POST',headers:{'X-CMS-Kunci':kunciCMS}});
+ const hasil=await r.json();
+ if(!r.ok)throw new Error(hasil.pesan||('HTTP '+r.status));
+ laporanRak=hasil.rak;gambarDashboard();muatProyeksi();
 }
 
-function teksKeBase64(teks) {
-  const bytes = new TextEncoder().encode(teks);
-  let biner = '';
-  bytes.forEach(b => biner += String.fromCharCode(b));
-  return btoa(biner);
+async function sinkronDaftar(){
+ const r=await fetch('https://unduh.surabayarp.my.id/sinkron-daftar',{
+  method:'POST',headers:{'X-CMS-Kunci':kunciCMS}});
+ const hasil=await r.json();
+ if(!r.ok)throw new Error(hasil.pesan||('HTTP '+r.status));
+ return hasil;
 }
-
-function base64KeTeks(b64) {
-  const biner = atob(b64.replace(/\n/g, ''));
-  const bytes = Uint8Array.from(biner, c => c.charCodeAt(0));
-  return new TextDecoder().decode(bytes);
+document.getElementById('sinkron-daftar').addEventListener('click',async()=>{
+ const status=document.getElementById('status');
+ status.textContent='Menyinkronkan daftar Pajangan dari repo...';
+ try{
+  const hasil=await sinkronDaftar();
+  await muatLaporan();
+  status.textContent='Daftar tersinkron: '+hasil.total+' Pajangan tampil di etalase.';
+ }catch(e){status.textContent='Sinkron daftar gagal: '+e.message;}
+});
+document.getElementById('segarkan').addEventListener('click',async()=>{
+ try{await muatLaporan();document.getElementById('status').textContent='Laporan disegarkan.';}
+ catch(e){document.getElementById('status').textContent='Gagal memuat laporan: '+e.message;}
+});
+pilihRak.addEventListener('change',()=>{
+ if(laporanRak){
+  const rak=RAK[Number(pilihRak.value)];
+  const d=laporanRak[rak.kode];
+  if(d)document.getElementById('nomor').value=(d.penuh.length?Math.max(...d.penuh):0)+1;
+ }
+});
+async function bukaCMS(){
+ const pesan=document.getElementById('pesan-gerbang');
+ kunciCMS=document.getElementById('kunci').value;
+ if(!kunciCMS){pesan.textContent='Isi password dulu.';return;}
+ pesan.textContent='Memeriksa password dan mengambil laporan repo...';
+ try{
+  await muatLaporan();
+  document.getElementById('gerbang').style.display='none';
+  document.getElementById('dashboard').classList.add('tampil');
+  document.getElementById('ruang-kerja').classList.remove('pasif');
+  const rak=RAK[Number(pilihRak.value)];
+  const d=laporanRak[rak.kode];
+  if(d)document.getElementById('nomor').value=(d.penuh.length?Math.max(...d.penuh):0)+1;
+  gambarUlang();
+  document.getElementById('status').textContent='CMS terbuka. Dashboard sinkron tampil.';
+ }catch(e){
+  kunciCMS='';pesan.textContent=e.message;
+ }
 }
-
-
-// Batas percobaan password: 5x salah, kunci 15 menit per alamat.
-// Catatan ingatan Worker, tanpa KV. Cukup untuk robot iseng.
-const percobaanSalah = new Map();
-function alamatPeminta(request) {
-  return request.headers.get('CF-Connecting-IP') || 'tanpa-alamat';
-}
-function periksaKunci(request, env) {
-  const alamat = alamatPeminta(request);
-  const catatan = percobaanSalah.get(alamat);
-  const sekarang = Date.now();
-  if (catatan && catatan.terkunciSampai > sekarang) {
-    const menit = Math.ceil((catatan.terkunciSampai - sekarang) / 60000);
-    return { ok: false, status: 429, pesan: 'Terlalu banyak password salah. Coba lagi ' + menit + ' menit lagi.' };
-  }
-  const kunci = request.headers.get('X-CMS-Kunci') || '';
-  if (!env.CMS_KUNCI || kunci !== env.CMS_KUNCI) {
-    const jumlah = (catatan && sekarang - catatan.terakhir < 15 * 60000 ? catatan.jumlah : 0) + 1;
-    percobaanSalah.set(alamat, {
-      jumlah: jumlah, terakhir: sekarang,
-      terkunciSampai: jumlah >= 5 ? sekarang + 15 * 60000 : 0
-    });
-    return { ok: false, status: 401, pesan: 'Kata sandi CMS salah.' };
-  }
-  percobaanSalah.delete(alamat);
-  return { ok: true };
-}
-
-async function ambilPohonRepo(env, repo) {
-  const info = await fetch('https://api.github.com/repos/' + repo, { headers: kepalaGithub(env) });
-  if (!info.ok) throw new Error('GitHub repo ' + repo + ': ' + info.status);
-  const cabang = (await info.json()).default_branch;
-  const r = await fetch('https://api.github.com/repos/' + repo + '/git/trees/' +
-    encodeURIComponent(cabang) + '?recursive=1', { headers: kepalaGithub(env) });
-  if (!r.ok) throw new Error('GitHub pohon ' + repo + ': ' + r.status);
-  const data = await r.json();
-  return (data.tree || []).filter(x => x.type === 'blob').map(x => x.path);
-}
-
-async function tanganiLaporan(request, env) {
-  const periksa = periksaKunci(request, env);
-  if (!periksa.ok) return Response.json({ ok: false, pesan: periksa.pesan }, { status: periksa.status });
-  try {
-    const [jalurGudang, jalurEtalase] = await Promise.all([
-      ambilPohonRepo(env, REPO_GUDANG), ambilPohonRepo(env, REPO_ETALASE)
-    ]);
-    let teksReferensi = '', teksDaftar = '';
-    const berkasRef = await ambilBerkasGithub(env, REPO_ETALASE, 'karya/bergambar/referensi-pajangan.txt');
-    if (berkasRef) teksReferensi = base64KeTeks(berkasRef.content);
-    const berkasDaftar = await ambilBerkasGithub(env, REPO_ETALASE, 'karya/bergambar/daftar-pajangan.js');
-    if (berkasDaftar) teksDaftar = base64KeTeks(berkasDaftar.content);
-    const rak = {};
-    for (const [kodeRak, folder] of Object.entries(FOLDER_RAK)) {
-      const nomorDari = (daftarJalur, pola) => daftarJalur
-        .map(j => { const m = j.match(pola); return m ? Number(m[1]) : null; })
-        .filter(n => n !== null).sort((a, b) => a - b);
-      rak[kodeRak] = {
-        folder: folder,
-        penuh: nomorDari(jalurGudang, new RegExp('^' + folder + '/' + kodeRak + '-(\\d+)\\.jpg$')),
-        kecil: nomorDari(jalurEtalase, new RegExp('^karya/bergambar/pajangan/' + folder + '/' + kodeRak + '-(\\d+)-kecil\\.jpg$')),
-        referensi: [...teksReferensi.matchAll(new RegExp('^' + kodeRak + '-(\\d+)\\s*\\|', 'gm'))]
-          .map(m => Number(m[1])).sort((a, b) => a - b),
-        tampil: [...new Set([...teksDaftar.matchAll(new RegExp(kodeRak + '-(\\d+)', 'g'))]
-          .map(m => Number(m[1])))].sort((a, b) => a - b)
-      };
-    }
-    return Response.json({ ok: true, rak: rak });
-  } catch (e) {
-    return Response.json({ ok: false, pesan: String(e.message || e) }, { status: 502 });
-  }
-}
-
-
-async function tanganiSinkronDaftar(request, env) {
-  const periksa = periksaKunci(request, env);
-  if (!periksa.ok) return Response.json({ ok: false, pesan: periksa.pesan }, { status: periksa.status });
-  try {
-    const [jalurGudang, jalurEtalase] = await Promise.all([
-      ambilPohonRepo(env, REPO_GUDANG), ambilPohonRepo(env, REPO_ETALASE)
-    ]);
-    const daftar = {};
-    let total = 0;
-    for (const [kodeRak, folder] of Object.entries(FOLDER_RAK)) {
-      const nomorPenuh = new Set(jalurGudang
-        .map(j => { const m = j.match(new RegExp('^' + folder + '/' + kodeRak + '-(\\d+)\\.jpg$')); return m ? Number(m[1]) : null; })
-        .filter(n => n !== null));
-      const nomorKecil = jalurEtalase
-        .map(j => { const m = j.match(new RegExp('^karya/bergambar/pajangan/' + folder + '/' + kodeRak + '-(\\d+)-kecil\\.jpg$')); return m ? Number(m[1]) : null; })
-        .filter(n => n !== null && nomorPenuh.has(n))
-        .sort((a, b) => a - b);
-      if (!nomorKecil.length) continue;
-      daftar[folder] = nomorKecil.map(n => {
-        const kode = kodeRak + '-' + String(n).padStart(2, '0');
-        return { nama: kode,
-          kecil: 'pajangan/' + folder + '/' + kode + '-kecil.jpg',
-          penuh: 'https://unduh.surabayarp.my.id/' + kode + '.jpg' };
-      });
-      total += nomorKecil.length;
-    }
-    let isi = '// Berkas daftar Pajangan Ruang Bergambar SRP\n' +
-      '// Dibangun otomatis oleh CMS lewat Worker, jangan sunting manual.\n' +
-      'window.DAFTAR_PAJANGAN = {\n';
-    const folderList = Object.keys(daftar);
-    folderList.forEach((folder, fi) => {
-      isi += '  "' + folder + '": [\n';
-      daftar[folder].forEach((p, i) => {
-        isi += '    { nama: "' + p.nama + '",\n' +
-          '      kecil: "' + p.kecil + '",\n' +
-          '      penuh: "' + p.penuh + '" }' + (i < daftar[folder].length - 1 ? ',' : '') + '\n';
-      });
-      isi += '  ]' + (fi < folderList.length - 1 ? ',' : '') + '\n';
-    });
-    isi += '};\n';
-    await tulisBerkasGithub(env, REPO_ETALASE, 'karya/bergambar/daftar-pajangan.js',
-      teksKeBase64(isi), 'CMS sinkron daftar Pajangan ' + total + ' Pajangan');
-    return Response.json({ ok: true, total: total,
-      perRak: Object.fromEntries(Object.entries(daftar).map(([f, a]) => [f, a.length])) });
-  } catch (e) {
-    return Response.json({ ok: false, pesan: String(e.message || e) }, { status: 502 });
-  }
-}
-
-const MASA_CACHE_UNDUH = 7 * 24 * 60 * 60;
-function tagCacheUnduh(nama) {
-  return 'srp-unduh-' + nama.replace(/\.jpg$/, '');
-}
-function responsUnduh(isi, nama) {
-  return new Response(isi, {
-    headers: {
-      'Content-Type': 'image/jpeg',
-      'Content-Disposition': 'attachment; filename="' + nama + '"',
-      'Cache-Control': 'public, max-age=0, must-revalidate',
-      'Cloudflare-CDN-Cache-Control': 'public, max-age=' + MASA_CACHE_UNDUH,
-      'Cache-Tag': tagCacheUnduh(nama),
-      'X-SRP-Worker': '2.4.8'
-    }
-  });
-}
-function responsGagal(pesan, status) {
-  return new Response(pesan, {
-    status: status,
-    headers: { 'Cache-Control': 'no-store' }
-  });
-}
-async function hapusCacheUnduh(ctx, nama) {
-  if (!ctx || !ctx.cache || typeof ctx.cache.purge !== 'function') {
-    throw new Error('Workers Cache belum aktif');
-  }
-  await ctx.cache.purge({
-    tags: [tagCacheUnduh(nama)],
-    pathPrefixes: ['/' + nama]
-  });
-}
-
-async function tanganiPublish(request, env, ctx) {
-  const periksa = periksaKunci(request, env);
-  if (!periksa.ok) return Response.json({ ok: false, pesan: periksa.pesan }, { status: periksa.status });
-  const data = await request.json();
-  const folder = FOLDER_RAK[data.kodeRak];
-  if (!folder || !Array.isArray(data.berkas) || (!data.berkas.length && !data.referensi)) {
-    return Response.json({ ok: false, pesan: 'Data publish tidak lengkap.' }, { status: 400 });
-  }
-  const laporan = [];
-  for (const b of data.berkas) {
-    try {
-      await tulisBerkasGithub(env, REPO_GUDANG, folder + '/' + b.nama + '.jpg',
-        b.penuhBase64, 'CMS publish ' + b.nama + ' berkas penuh');
-      await tulisBerkasGithub(env, REPO_ETALASE,
-        'karya/bergambar/pajangan/' + folder + '/' + b.nama + '-kecil.jpg',
-        b.kecilBase64, 'CMS publish ' + b.nama + ' pratinjau');
-      let cacheOk = true;
-      try { await hapusCacheUnduh(ctx, b.nama + '.jpg'); }
-      catch (e) { cacheOk = false; }
-      laporan.push({ nama: b.nama, ok: true, cache: cacheOk });
-    } catch (e) {
-      laporan.push({ nama: b.nama, ok: false, pesan: String(e.message || e) });
-    }
-  }
-  if (data.referensi) {
-    try {
-      const jalur = 'karya/bergambar/referensi-pajangan.txt';
-      const lama = await ambilBerkasGithub(env, REPO_ETALASE, jalur);
-      const isiLama = lama ? base64KeTeks(lama.content) : '';
-      const kodeTerlihat = new Set();
-      const barisBersih = [];
-      for (const baris of isiLama.split(/\r?\n/)) {
-        const kode = (baris.split('|')[0] || '').trim().toUpperCase();
-        if (kode && !baris.trim().startsWith('#')) {
-          if (kodeTerlihat.has(kode)) continue;
-          kodeTerlihat.add(kode);
-        }
-        if (baris.trim()) barisBersih.push(baris);
-      }
-      for (const baris of data.referensi.trim().split(/\r?\n/)) {
-        const kode = (baris.split('|')[0] || '').trim().toUpperCase();
-        if (kode && kodeTerlihat.has(kode)) continue;
-        if (kode) kodeTerlihat.add(kode);
-        if (baris.trim()) barisBersih.push(baris);
-      }
-      const isiBaru = barisBersih.join('\n') + '\n';
-      await tulisBerkasGithub(env, REPO_ETALASE, jalur, teksKeBase64(isiBaru),
-        'CMS tambah referensi ' + data.kodeRak);
-      laporan.push({ nama: 'referensi-pajangan.txt', ok: true });
-    } catch (e) {
-      laporan.push({ nama: 'referensi-pajangan.txt', ok: false, pesan: String(e.message || e) });
-    }
-  }
-  return Response.json({ ok: laporan.every(x => x.ok), laporan });
-}
-
-async function tanganiUnduh(url, env, ctx) {
-  const nama = decodeURIComponent(url.pathname.slice(1));
-  const cocok = nama.match(/^([A-Z]+)-\d+\.jpg$/);
-  if (!cocok || !FOLDER_RAK[cocok[1]]) return responsGagal('Tidak ditemukan', 404);
-  const jalur = FOLDER_RAK[cocok[1]] + '/' + nama;
-  let r = null;
-  for (let percobaan = 0; percobaan < 2; percobaan++) {
-    try {
-      r = await fetch('https://api.github.com/repos/' + REPO_GUDANG + '/contents/' + jalur, {
-        headers: { ...kepalaGithub(env), 'Accept': 'application/vnd.github.raw' }
-      });
-    } catch (e) {
-      r = null;
-    }
-    const ditolakSesaat = !r || r.status === 403 || r.status === 429 || r.status >= 500;
-    if (!ditolakSesaat || percobaan === 1) break;
-    await new Promise(selesai => setTimeout(selesai, 700));
-  }
-  if (!r) {
-    return responsGagal('Gudang gambar sedang tidak dapat dijangkau. Coba lagi sebentar.', 502);
-  }
-  if (r.status === 404) return responsGagal('Tidak ditemukan', 404);
-  if (!r.ok) return responsGagal('Gudang gambar sedang tidak dapat dijangkau. Coba lagi sebentar.', 502);
-  const isi = await r.arrayBuffer();
-  return responsUnduh(isi, nama);
-}
-
-
-async function siapkanTabel(env) {
-  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS catatan (
-    id INTEGER PRIMARY KEY AUTOINCREMENT, waktu TEXT NOT NULL, hari TEXT NOT NULL,
-    jenis TEXT NOT NULL, pengunjung TEXT, kode TEXT, rak TEXT, produk TEXT)`).run();
-}
-async function tanganiCatatan(request, env) {
-  if (!env.DB) return Response.json({ ok: false, pesan: 'D1 belum terhubung.' }, { status: 503 });
-  const ua = request.headers.get('User-Agent') || '';
-  if (/bot|crawl|spider|preview|facebookexternalhit/i.test(ua)) return Response.json({ ok: true, diabaikan: true });
-  let data; try { data = await request.json(); } catch (e) { return Response.json({ ok: false }, { status: 400 }); }
-  if (!['kunjung', 'unduh', 'afs'].includes(data.jenis)) return Response.json({ ok: false }, { status: 400 });
-  const bersih = (v, n) => String(v || '').slice(0, n).replace(/[^A-Za-z0-9._-]/g, '');
-  const sekarang = new Date();
-  const hariWib = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(sekarang);
-  await env.DB.prepare('INSERT INTO catatan (waktu,hari,jenis,pengunjung,kode,rak,produk) VALUES (?,?,?,?,?,?,?)')
-    .bind(sekarang.toISOString(), hariWib, data.jenis,
-      bersih(data.pengunjung, 64), bersih(data.kode, 16), bersih(data.rak, 40), bersih(data.produk, 16)).run();
-  return Response.json({ ok: true });
-}
-async function tanganiProyeksi(request, env) {
-  const periksa = periksaKunci(request, env);
-  if (!periksa.ok) return Response.json({ ok: false, pesan: periksa.pesan }, { status: periksa.status });
-  if (!env.DB) return Response.json({ ok: false, pesan: 'D1 belum terhubung ke Worker (binding DB).' }, { status: 503 });
-  await siapkanTabel(env);
-  const hariIniWib = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(new Date());
-  let data = {};
-  try { data = await request.json(); } catch (e) {}
-  const pola = /^\d{4}-\d{2}-\d{2}$/;
-  let sampai = pola.test(data.sampai || '') ? data.sampai : hariIniWib;
-  let dari = pola.test(data.dari || '') ? data.dari
-    : new Date(Date.parse(sampai) - 29 * 864e5).toISOString().slice(0, 10);
-  if (dari > sampai) { const t = dari; dari = sampai; sampai = t; }
-  const total = await env.DB.prepare(`SELECT
-    COUNT(DISTINCT CASE WHEN jenis='kunjung' THEN pengunjung END) AS pengunjung,
-    SUM(jenis='unduh') AS unduh, SUM(jenis='afs') AS afs
-    FROM catatan WHERE hari BETWEEN ? AND ?`).bind(dari, sampai).first();
-  const perRak = await env.DB.prepare(`SELECT rak, SUM(jenis='unduh') AS unduh, SUM(jenis='afs') AS afs
-    FROM catatan WHERE hari BETWEEN ? AND ? AND rak <> '' GROUP BY rak ORDER BY unduh DESC, afs DESC`).bind(dari, sampai).all();
-  const perProduk = await env.DB.prepare(`SELECT produk, COUNT(*) AS klik FROM catatan
-    WHERE hari BETWEEN ? AND ? AND jenis='afs' GROUP BY produk ORDER BY klik DESC`).bind(dari, sampai).all();
-  return Response.json({ ok: true, dari: dari, sampai: sampai,
-    total: { pengunjung: total.pengunjung || 0, unduh: total.unduh || 0, afs: total.afs || 0 },
-    perRak: perRak.results, perProduk: perProduk.results });
-}
-
-export default {
-  async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    const cors = {
-      'Access-Control-Allow-Origin': 'https://surabayarp.my.id',
-      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, X-CMS-Kunci'
-    };
-    if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
-    if (url.pathname === '/laporan' && request.method === 'POST') {
-      const hasil = await tanganiLaporan(request, env);
-      Object.entries(cors).forEach(([k, v]) => hasil.headers.set(k, v));
-      return hasil;
-    }
-    if (url.pathname === '/sinkron-daftar' && request.method === 'POST') {
-      const hasil = await tanganiSinkronDaftar(request, env);
-      Object.entries(cors).forEach(([k, v]) => hasil.headers.set(k, v));
-      return hasil;
-    }
-    if (url.pathname === '/publish' && request.method === 'POST') {
-      const hasil = await tanganiPublish(request, env, ctx);
-      Object.entries(cors).forEach(([k, v]) => hasil.headers.set(k, v));
-      return hasil;
-    }
-    if (url.pathname === '/catatan' && request.method === 'POST') {
-      const hasil = await tanganiCatatan(request, env);
-      Object.entries(cors).forEach(([k, v]) => hasil.headers.set(k, v));
-      return hasil;
-    }
-    if (url.pathname === '/proyeksi' && request.method === 'POST') {
-      const hasil = await tanganiProyeksi(request, env);
-      Object.entries(cors).forEach(([k, v]) => hasil.headers.set(k, v));
-      return hasil;
-    }
-    return tanganiUnduh(url, env, ctx);
-  }
-};
+document.getElementById('buka-cms').addEventListener('click',bukaCMS);
+document.getElementById('kunci').addEventListener('keydown',e=>{if(e.key==='Enter')bukaCMS();});
+gambarUlang();
+</script>
+</body>
+</html>
+<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.8.2 -->
