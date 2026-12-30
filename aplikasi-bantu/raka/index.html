@@ -1,50 +1,829 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-  <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
-  <link rel="manifest" href="/manifest.json">
-<title>RAKA | Aplikasi Bantu SRP</title><meta name="description" content="Survey lapangan — catat material."><style>
-:root{color-scheme:light;--bg:#f7f4ef;--card:#fff;--ink:#27231f;--muted:#746b62;--line:#e7dfd5;--accent:#82552f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:inherit}.wrap{max-width:1050px;margin:auto;padding:28px 18px 42px}
-.brand{font-family:Georgia,serif;font-weight:700;letter-spacing:.04em;font-size:clamp(23px,4vw,34px);line-height:1.15}
-.credit{font-size:12px;color:var(--muted);margin-top:7px}.intro{color:var(--muted);margin:10px 0 24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 18px #30201008}
-.card h2{font-size:18px;margin:0 0 5px}.card p{font-size:13px;color:var(--muted);margin:0 0 14px}
-.actions{display:flex;flex-wrap:wrap;gap:8px}.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:8px 13px;text-decoration:none;font-size:13px;font-weight:650;background:#fff}.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
-.status{font-size:11px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
-footer{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;text-align:center;color:var(--muted);font-size:12px}
-footer a{margin:0 7px;text-decoration:none;border-bottom:1px solid #c8b9a8}
-@media(max-width:480px){.wrap{padding:22px 14px 32px}.card{padding:16px}}
-</style><style id="srp-universal-header-style">
-:root{--srp-navy:#172A43;--srp-red:#963F38;--srp-gold:#C49A50;--srp-ivory:#F5F0E6}
-.srp-site-header{position:sticky;top:0;z-index:9999;background:rgba(245,240,230,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(23,42,67,.12);box-shadow:0 5px 22px rgba(23,42,67,.07);color:var(--srp-navy);font:inherit}
-.srp-header-inner{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.srp-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--srp-navy);min-width:0}
-.srp-brand-mark{width:48px;height:48px;display:block;object-fit:contain;flex:none;border-radius:10px;background:transparent;border:0}.srp-brand-copy small{letter-spacing:.045em}
-.srp-brand-copy{font-family:Georgia,"Times New Roman",serif;display:block;font-size:13px;line-height:1.2;font-weight:850;letter-spacing:.045em}
-.srp-brand-copy small{display:block;margin-top:4px;font-size:10px;font-weight:600;letter-spacing:.08em;color:#776c5d}
-.srp-nav{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap}
-.srp-nav a{display:inline-flex;align-items:center;min-height:38px;padding:8px 11px;border-radius:999px;text-decoration:none;color:var(--srp-navy);font-size:13px;font-weight:700;transition:background .18s,color .18s}
-.srp-nav a:hover,.srp-nav a[aria-current=page]{background:var(--srp-navy);color:var(--srp-ivory)}
-.srp-nav a.srp-nav-contact{background:var(--srp-red);color:white}
-.srp-menu-toggle{display:none;align-items:center;gap:8px;border:1px solid rgba(23,42,67,.2);border-radius:999px;padding:9px 13px;background:white;color:var(--srp-navy);font-weight:750;font-size:13px;cursor:pointer}
-.srp-breadcrumb-wrap{max-width:1180px;margin:auto;padding:0 20px 10px}
-.srp-breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:#786e61}
-.srp-breadcrumb a{color:#43556b;text-decoration:none;font-weight:700}
-.srp-breadcrumb a:hover{text-decoration:underline}
-.srp-breadcrumb .srp-current{color:var(--srp-red);font-weight:800}
-.srp-skip{position:absolute;left:-9999px;top:auto}.srp-skip:focus{left:12px;top:12px;z-index:10001;background:white;padding:10px;border-radius:8px}
-@media(max-width:760px){.srp-header-inner{padding:10px 14px;flex-wrap:wrap}.srp-brand-mark{width:40px;height:40px}.srp-brand-copy{font-size:11px}.srp-brand-copy small{font-size:9px}.srp-menu-toggle{display:inline-flex}.srp-nav{display:none;width:100%;padding:8px 0 3px;align-items:stretch;flex-direction:column;gap:3px}.srp-nav.is-open{display:flex}.srp-nav a{border-radius:10px;padding:11px 13px;background:rgba(23,42,67,.045)}.srp-nav a.srp-nav-contact{background:var(--srp-red)}.srp-breadcrumb-wrap{padding:0 14px 9px}}
-@media(prefers-reduced-motion:reduce){.srp-nav a{transition:none}}
-</style></head><body><a class="srp-skip" href="#srp-main-content">Lewati navigasi</a>
-<header class="srp-site-header" id="srp-site-header"><div class="srp-header-inner">
-<a class="srp-brand" href="/" aria-label="Surabaya Rumah Pahlawan — Beranda utama"><img class="srp-brand-mark" src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span class="srp-brand-copy">SURABAYA RUMAH PAHLAWAN<small>DARI SURABAYA, BERKARYA UNTUK INDONESIA</small></span></a>
-<button class="srp-menu-toggle" type="button" aria-expanded="false" aria-controls="srp-main-nav"><span aria-hidden="true">☰</span> Menu</button>
-<nav class="srp-nav" id="srp-main-nav" aria-label="Navigasi utama"><a href="/karya/">Karya</a><a href="/ujian/">Ujian Mandiri</a><a href="/aplikasi-bantu/">Aplikasi Bantu</a><a href="/tentang-srp.html">Tentang SRP</a><a href="/asaran.html">Kotak Saran</a><a class="srp-nav-contact" href="mailto:admin@surabayarp.my.id">Kontak</a></nav>
-</div><div class="srp-breadcrumb-wrap"><nav class="srp-breadcrumb" id="srp-breadcrumb" aria-label="Lokasi halaman"></nav></div></header>
-<script id="srp-universal-header-script">(function(){const btn=document.querySelector('.srp-menu-toggle'),nav=document.getElementById('srp-main-nav');if(btn&&nav){btn.addEventListener('click',function(){const open=nav.classList.toggle('is-open');btn.setAttribute('aria-expanded',String(open));btn.innerHTML=(open?'✕':'☰')+' Menu';});}
-const routes=[{p:'/',n:'Beranda',parent:null},{p:'/karya/',n:'Karya SRP',parent:'/'},{p:'/karya/novella/',n:'Novella',parent:'/karya/'},{p:'/karya/bergambar/',n:'Karya Bergambar',parent:'/karya/'},{p:'/ujian/',n:'Ujian Mandiri',parent:'/'},{p:'/aplikasi-bantu/',n:'Aplikasi Bantu',parent:'/'},{p:'/aplikasi-bantu/raka/',n:'RAKA',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/raiki/',n:'RAIKI',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/rt-terpadu/',n:'RT Terpadu',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/bendahara-rt-terpadu/',n:'Bendahara RT',parent:'/aplikasi-bantu/'},{p:'/utility/kangmas-sabdo/',n:'Kangmas Sabdo',parent:'/'}];
-let path=location.pathname.replace('index.html','');if(!path.endsWith('/'))path+='/';const current=routes.find(x=>x.p===path),crumb=document.getElementById('srp-breadcrumb');if(current&&crumb&&path!=='/'){const chain=[];let item=current;while(item){chain.unshift(item);item=routes.find(x=>x.p===item.parent);}crumb.innerHTML=chain.map((x,i)=>i===chain.length-1?'<span class="srp-current" aria-current="page">'+x.n+'</span>':'<a href="'+x.p+'">'+x.n+'</a><span aria-hidden="true">/</span>').join('');}else if(crumb){crumb.style.display='none';}
-document.addEventListener('DOMContentLoaded',function(){const main=document.querySelector('#root main, body main, main');if(main&&!main.id)main.id='srp-main-content';});})();</script><main class="wrap"><article class="card" style="margin-top:28px"><div class="status">Aplikasi tersedia</div><h1>RAKA</h1><p>Survey lapangan — catat material.</p><div class="actions"><a class="btn primary" href="../raka/RAKA.apk">↓ Unduh APK</a><a class="btn" href="panduan.html">▤ Buka panduan</a><a class="btn" href="../index.html">← Semua aplikasi</a></div></article><footer><strong>SURABAYA RUMAH PAHLAWAN @adzendin · Version 1.1.4</strong></footer></main></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>RAKA Versi 1.2.0 | Surabaya Rumah Pahlawan</title>
+  <meta name="theme-color" content="#047857">
+  <meta name="description" content="RAKA Rekam dan Analisis Kebutuhan Awal: survei lapangan, catat material, kirim ringkasan ke klien. Data tersimpan di Perangkat Pengguna, bisa dipasang dan dipakai tanpa internet.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="RAKA">
+
+  <!-- TAILWIND CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- ALPINE.JS DEFER -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <!-- FONT AWESOME ICONS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      background-color: #064e3b;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .mobile-container {
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: #f8fafc;
+      min-height: 100vh;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+    [x-cloak] { display: none !important; }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-700 selection:text-white" x-data="rakaApp()">
+
+  <!-- CONTAINER KHUSUS LAYAR MOBILE ONLY -->
+  <div class="mobile-container flex flex-col justify-between min-h-screen relative">
+
+    <!-- HEADER APLIKASI RAKA -->
+    <header class="bg-emerald-800 text-white p-4 shadow-md border-b border-emerald-700">
+      <div class="flex items-center gap-3">
+        <div class="h-11 w-11 rounded-lg bg-emerald-900 border border-emerald-600 flex items-center justify-center text-emerald-300 font-black text-xl tracking-wider shadow-sm">
+          R
+        </div>
+        <div class="flex-1 min-w-0">
+          <h1 class="text-base font-black tracking-wider text-white uppercase leading-tight">APLIKASI RAKA</h1>
+          <p class="text-[11px] font-medium text-emerald-200">Rekam & Analisis Kebutuhan Awal</p>
+          <p class="text-[11px] font-bold text-emerald-300 truncate mt-0.5" x-text="config.namaUsaha || 'SURABAYA RUMAH PAHLAWAN'"></p>
+        </div>
+      </div>
+      
+      <div class="mt-3 pt-2 border-t border-emerald-700 flex justify-between items-center text-[10px] text-emerald-200">
+        <div>
+          <span>Pengguna: </span>
+          <span class="font-bold text-white" x-text="config.namaPengguna || 'Pengguna'"></span>
+        </div>
+        <div class="bg-emerald-900 px-2 py-0.5 rounded text-emerald-300 border border-emerald-600">
+          <span class="font-medium" x-text="config.jabatan || 'Teknisi'"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB NAVIGASI UTAMA MOBILE -->
+    <nav class="bg-emerald-900 text-emerald-200 sticky top-0 z-30 border-b border-emerald-800 shadow-sm">
+      <div class="flex text-xs font-semibold">
+        <button @click="activeTab = 'survei'" :class="{'text-white border-b-2 border-emerald-300 bg-emerald-950': activeTab === 'survei'}" class="flex-1 py-2.5 px-2 text-center transition flex flex-col items-center gap-1">
+          <i class="fa-solid fa-clipboard-list text-emerald-300 text-sm"></i>
+          <span class="text-[10px]">Survei</span>
+        </button>
+        <button @click="activeTab = 'master'" :class="{'text-white border-b-2 border-emerald-300 bg-emerald-950': activeTab === 'master'}" class="flex-1 py-2.5 px-2 text-center transition flex flex-col items-center gap-1">
+          <i class="fa-solid fa-boxes-stacked text-emerald-300 text-sm"></i>
+          <span class="text-[10px]">Data Material</span>
+        </button>
+        <button @click="activeTab = 'pengaturan'" :class="{'text-white border-b-2 border-emerald-300 bg-emerald-950': activeTab === 'pengaturan'}" class="flex-1 py-2.5 px-2 text-center transition flex flex-col items-center gap-1">
+          <i class="fa-solid fa-sliders text-emerald-300 text-sm"></i>
+          <span class="text-[10px]">Pengaturan</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- AREA KONTEN UTAMA -->
+    <main class="p-3.5 flex-grow w-full space-y-4">
+
+      <!-- 1. MODUL ARSIP & DAFTAR SURVEI -->
+      <div x-show="activeTab === 'survei'" x-transition class="space-y-4">
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex justify-between items-center border-b pb-2.5">
+            <h2 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-folder-open text-emerald-700"></i> Daftar Hasil Survei Lapangan
+            </h2>
+            <button @click="bukaFormSurveiBaru()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold shadow flex items-center gap-1">
+              <i class="fa-solid fa-plus"></i> Buat Survei
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input type="text" x-model="searchQuery" placeholder="Cari klien atau alamat..." class="border rounded-lg px-2.5 py-1.5 text-xs w-full focus:outline-none focus:border-emerald-700">
+            <template x-if="selectedIds.length > 0">
+              <button @click="hapusTerpilih()" class="bg-rose-600 text-white px-2 py-1.5 rounded text-[10px] font-bold whitespace-nowrap">
+                Hapus (<span x-text="selectedIds.length"></span>)
+              </button>
+            </template>
+            <button @click="hapusSemuaSurvei()" class="bg-slate-200 text-slate-700 px-2 py-1.5 rounded text-[10px] font-bold whitespace-nowrap">
+              Hapus Semua
+            </button>
+          </div>
+
+          <!-- DAFTAR KARTU SURVEI -->
+          <div class="space-y-2">
+            <template x-for="(srv, sIdx) in filteredSurveiList" :key="srv.id">
+              <div class="border rounded-lg p-2.5 bg-slate-50/70 hover:bg-white transition space-y-2">
+                <div class="flex justify-between items-start">
+                  <div class="flex items-start gap-2">
+                    <input type="checkbox" :value="srv.id" x-model="selectedIds" class="mt-0.5 rounded text-emerald-700">
+                    <div>
+                      <span class="font-bold text-xs text-slate-900 block uppercase" x-text="srv.namaKlien"></span>
+                      <span class="text-[10px] text-slate-500 block truncate max-w-[200px]" x-text="srv.alamat"></span>
+                    </div>
+                  </div>
+                  <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded" x-text="formatDate(srv.tanggal)"></span>
+                </div>
+
+                <div class="bg-white p-2 rounded border border-slate-200 text-[11px] text-slate-700 space-y-1">
+                  <div><span class="font-semibold text-slate-500">No WA:</span> <span x-text="srv.noWa || '-'"></span></div>
+                  <div><span class="font-semibold text-slate-500">Catatan:</span> <span x-text="srv.catatanScope || '-'"></span></div>
+                  <div><span class="font-semibold text-slate-500">Material:</span> <span x-text="(srv.items || []).length + ' item terdaftar'"></span></div>
+                </div>
+
+                <div class="flex justify-end items-center gap-1.5 pt-1 border-t border-slate-200/60">
+                  <button @click="editSurvei(srv)" class="bg-blue-600 text-white px-2.5 py-1 rounded text-[10px] font-bold"><i class="fa-solid fa-pen"></i> Edit</button>
+                  <button @click="salinTeksSurvei(srv)" class="bg-slate-800 text-white px-2.5 py-1 rounded text-[10px] font-bold"><i class="fa-solid fa-copy"></i> Salin Teks</button>
+                  <button @click="kirimWaSurvei(srv)" class="bg-emerald-600 text-white px-2.5 py-1 rounded text-[10px] font-bold"><i class="fa-brands fa-whatsapp"></i> Kirim WA</button>
+                  <button @click="deleteSurvei(srv.id)" class="text-rose-600 px-1 text-xs"><i class="fa-solid fa-trash"></i></button>
+                </div>
+              </div>
+            </template>
+            <template x-if="filteredSurveiList.length === 0">
+              <p class="text-center text-xs text-slate-400 py-6">Belum ada data survei tersimpan.</p>
+            </template>
+          </div>
+        </div>
+
+        <!-- FORM MODAL INPUT / EDIT SURVEI -->
+        <div x-show="showForm" x-cloak class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2 overflow-y-auto">
+          <div class="bg-white rounded-xl shadow-2xl w-full max-w-md max-h-[92vh] overflow-y-auto p-4 space-y-3">
+            <div class="flex justify-between items-center border-b pb-2">
+              <h3 class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-clipboard-check text-emerald-700"></i> <span x-text="activeSurvei.id ? 'Edit Data Survei' : 'Form Input Survei Baru'"></span>
+              </h3>
+              <button @click="showForm = false" class="text-slate-400 hover:text-slate-700 text-lg font-bold">&times;</button>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-0.5">Nama Klien</label>
+                <input type="text" x-model="activeSurvei.namaKlien" required placeholder="Nama Klien / Pemesan" class="w-full border rounded-lg px-2.5 py-1.5 font-bold">
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-0.5">Nomor WhatsApp</label>
+                  <input type="text" inputmode="numeric" pattern="[0-9]*" x-model="activeSurvei.noWa" @input="filterNumberInput($event, activeSurvei, 'noWa')" placeholder="08123456789" class="w-full border rounded-lg px-2 py-1.5 font-bold text-emerald-800">
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-0.5">Tanggal Survei</label>
+                  <input type="date" x-model="activeSurvei.tanggal" class="w-full border rounded-lg px-2 py-1.5">
+                </div>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-0.5">Alamat / Lokasi Proyek</label>
+                <input type="text" x-model="activeSurvei.alamat" placeholder="Alamat lengkap lokasi..." class="w-full border rounded-lg px-2.5 py-1.5">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-0.5">Catatan / Lingkup Pekerjaan</label>
+                <textarea x-model="activeSurvei.catatanScope" rows="3" placeholder="Hasil temuan, kendala, atau ruang lingkup pekerjaan..." class="w-full border rounded-lg px-2.5 py-1.5"></textarea>
+              </div>
+            </div>
+
+            <!-- PENCARIAN / AUTO-TEXT MASTER MATERIAL DENGAN TOMBOL DAFTAR ARSIP & ADD -->
+            <div class="bg-emerald-50/70 p-2.5 rounded-lg border border-emerald-200 space-y-2 relative">
+              <label class="block text-[11px] font-bold text-emerald-900 flex justify-between items-center">
+                <span><i class="fa-solid fa-magnifying-glass"></i> Tarik dari Arsip Master Material</span>
+                <span class="text-[10px] text-emerald-700 font-semibold cursor-pointer underline" @click="showMasterDropdown = !showMasterDropdown">
+                  <span x-text="showMasterDropdown ? 'Tutup Daftar Arsip' : 'Buka Semua Arsip'"></span>
+                </span>
+              </label>
+              
+              <div class="flex gap-1.5 relative">
+                <input type="text" x-model="masterSearchQuery" @focus="showMasterDropdown = true" @input="showMasterDropdown = true" placeholder="Ketik nama material atau pilih..." class="w-full border rounded-lg px-2.5 py-1.5 text-xs bg-white font-semibold">
+                <button @click="stageMasterItem()" type="button" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow whitespace-nowrap">
+                  <i class="fa-solid fa-plus"></i> Add
+                </button>
+
+                <!-- Dropdown Daftar Arsip (Nama tetap di kotak input saat diklik) -->
+                <div x-show="showMasterDropdown" class="absolute z-30 left-0 right-14 top-full mt-1 bg-white border rounded-lg shadow-xl max-h-44 overflow-y-auto divide-y">
+                  <template x-for="(m, mIdx) in filteredMasterArchiveList" :key="mIdx">
+                    <div @click="selectMasterAutoText(m)" class="p-2.5 hover:bg-emerald-50 cursor-pointer flex justify-between items-center text-xs">
+                      <span class="font-bold text-slate-900" x-text="m.nama"></span>
+                      <span class="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded uppercase font-bold" x-text="m.satuan"></span>
+                    </div>
+                  </template>
+                  <template x-if="filteredMasterArchiveList.length === 0">
+                    <div class="p-2.5 text-center text-xs text-slate-400">Tidak ada arsip material yang cocok.</div>
+                  </template>
+                </div>
+              </div>
+            </div>
+
+            <!-- RINCIAN KEBUTUHAN MATERIAL DENGAN NOMOR URUT -->
+            <div class="space-y-2 border-t pt-2">
+              <label class="block text-xs font-bold text-slate-800">Daftar Kebutuhan Material / Jasa</label>
+
+              <template x-for="(item, idx) in activeSurvei.items" :key="idx">
+                <div class="border rounded-lg p-2 bg-slate-50 space-y-1.5 text-xs relative">
+                  <div class="flex justify-between items-center">
+                    <span class="bg-emerald-700 text-white text-[10px] font-black px-1.5 py-0.5 rounded" x-text="'Item #' + (idx + 1)"></span>
+                    <button @click="hapusItemMaterial(idx)" type="button" class="text-rose-600 text-xs font-bold hover:underline"><i class="fa-solid fa-trash"></i> Hapus</button>
+                  </div>
+                  <input type="text" x-model="item.nama" placeholder="Nama material / jasa..." class="w-full border rounded px-2 py-1 font-semibold bg-white">
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <div>
+                      <span class="text-[9px] text-slate-500 block">Volume / Jumlah</span>
+                      <input type="text" inputmode="numeric" pattern="[0-9]*" x-model.number="item.qty" @input="filterNumberInput($event, item, 'qty')" class="w-full border rounded px-1.5 py-1 text-center font-bold bg-white">
+                    </div>
+                    <div>
+                      <span class="text-[9px] text-slate-500 block">Satuan</span>
+                      <input type="text" x-model="item.satuan" placeholder="Pcs, Unit, Meter" class="w-full border rounded px-1.5 py-1 text-center bg-white">
+                    </div>
+                  </div>
+                </div>
+              </template>
+              <template x-if="activeSurvei.items.length === 0">
+                <p class="text-center text-[11px] text-slate-400 py-2">Belum ada item material ditambahkan.</p>
+              </template>
+            </div>
+
+            <!-- TOMBOL AKSI: TAMBAH ITEM DI KIRI, SIMPAN & TUTUP DI KANAN -->
+            <div class="flex justify-between items-center pt-3 border-t">
+              <button @click="tambahItemMaterial()" type="button" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-900 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm flex items-center gap-1">
+                <i class="fa-solid fa-plus"></i> Tambah Manual
+              </button>
+              <div class="flex gap-1.5">
+                <button @click="showForm = false" type="button" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-3 py-1.5 rounded-lg text-xs font-bold">Tutup</button>
+                <button @click="saveSurvei()" type="button" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-1.5 rounded-lg text-xs font-bold shadow">Simpan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 2. MODUL MASTER DATA MATERIAL (PERBAIKAN RENDER DAFTAR ARSIP) -->
+      <div x-show="activeTab === 'master'" x-transition class="space-y-4">
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <h2 class="text-xs font-bold text-slate-800 border-b pb-2 flex items-center justify-between">
+            <span class="flex items-center gap-1.5">
+              <i class="fa-solid fa-boxes-stacked text-emerald-700"></i> <span x-text="formMaster.id ? 'Edit Arsip Material' : 'Tambah Arsip Material Baru'"></span>
+            </span>
+          </h2>
+
+          <form @submit.prevent="saveMasterItem()" class="space-y-2 text-xs">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-0.5">Nama Material / Jasa</label>
+              <input type="text" x-model="formMaster.nama" required placeholder="Contoh: Baut 10mm, Kabel NYM..." class="w-full border rounded-lg px-2.5 py-1.5 font-bold">
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-0.5">Satuan Default</label>
+              <input type="text" x-model="formMaster.satuan" required placeholder="Pcs, Unit, Meter, Roll" class="w-full border rounded-lg px-2.5 py-1.5">
+            </div>
+
+            <div class="flex gap-2 pt-1">
+              <template x-if="formMaster.id">
+                <button type="button" @click="resetFormMaster()" class="flex-1 bg-slate-200 text-slate-800 py-1.5 rounded-lg font-bold">Batal</button>
+              </template>
+              <button type="submit" class="flex-1 bg-emerald-700 text-white py-1.5 rounded-lg font-bold shadow" x-text="formMaster.id ? 'Perbarui' : 'Simpan ke Arsip'"></button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex justify-between items-center border-b pb-2">
+            <h2 class="text-xs font-bold text-slate-800">Daftar Arsip Material Tersimpan</h2>
+            <div class="flex items-center gap-1">
+              <template x-if="selectedMasterIds.length > 0">
+                <button @click="hapusMasterTerpilih()" class="bg-rose-600 text-white px-2 py-1 rounded text-[9px] font-bold">
+                  Hapus (<span x-text="selectedMasterIds.length"></span>)
+                </button>
+              </template>
+              <button @click="hapusSemuaMaster()" class="bg-slate-200 text-slate-700 px-2 py-1 rounded text-[9px] font-bold">
+                Hapus Semua
+              </button>
+            </div>
+          </div>
+
+          <input type="text" x-model="searchMasterQuery" placeholder="Cari nama material..." class="w-full border rounded-lg px-2.5 py-1.5 text-xs">
+
+          <div class="space-y-1.5">
+            <template x-for="(m, mIdx) in filteredMasterList" :key="m.id || mIdx">
+              <div class="border rounded-lg p-2 bg-slate-50 flex justify-between items-center text-xs">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" :value="m.id" x-model="selectedMasterIds" class="rounded text-emerald-700">
+                  <div>
+                    <span class="font-bold text-slate-900 block text-[11px]" x-text="m.nama"></span>
+                    <span class="text-[9px] text-slate-500 uppercase font-semibold" x-text="'Satuan: ' + m.satuan"></span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button @click="editMaster(m)" type="button" class="text-blue-600 text-[10px] px-1"><i class="fa-solid fa-pen"></i></button>
+                  <button @click="deleteMaster(m.id)" type="button" class="text-rose-600 text-[10px] px-1"><i class="fa-solid fa-trash"></i></button>
+                </div>
+              </div>
+            </template>
+            <template x-if="filteredMasterList.length === 0">
+              <p class="text-center text-xs text-slate-400 py-3">Belum ada arsip material tersimpan.</p>
+            </template>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. MODUL PENGATURAN PENGGUNA -->
+      <div x-show="activeTab === 'pengaturan'" x-transition class="space-y-4">
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <h2 class="text-xs font-bold text-slate-800 border-b pb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-sliders text-emerald-700"></i> Identitas Pengguna RAKA
+          </h2>
+
+          <form @submit.prevent="saveConfig()" class="space-y-2.5 text-xs">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-0.5">Nama Usaha / Instansi</label>
+              <input type="text" x-model="config.namaUsaha" class="w-full border rounded-lg px-2.5 py-1.5 font-bold">
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-0.5">Nama Pengguna</label>
+                <input type="text" x-model="config.namaPengguna" placeholder="Nama Anda..." class="w-full border rounded-lg px-2.5 py-1.5 font-bold">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-0.5">Jabatan / Job</label>
+                <input type="text" x-model="config.jabatan" placeholder="Teknisi" class="w-full border rounded-lg px-2.5 py-1.5 font-semibold text-emerald-900">
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-0.5">No. Telepon / WhatsApp Pengguna</label>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" x-model="config.noTelepon" @input="filterNumberInput($event, config, 'noTelepon')" class="w-full border rounded-lg px-2.5 py-1.5 font-bold text-emerald-800">
+            </div>
+
+            <button type="submit" class="w-full bg-emerald-700 text-white py-2 rounded-lg font-bold shadow">Simpan Pengaturan</button>
+          </form>
+        </div>
+
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+          <h2 class="text-xs font-bold text-slate-800 border-b pb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-database text-emerald-700"></i> Cadangan dan Pemulihan Data
+          </h2>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button @click="downloadBackup()" class="bg-slate-800 text-white py-2 rounded-lg font-semibold flex items-center justify-center gap-1">
+              <i class="fa-solid fa-download"></i> Unduh Cadangan
+            </button>
+            <button @click="shareBackup()" class="bg-emerald-700 text-white py-2 rounded-lg font-semibold flex items-center justify-center gap-1">
+              <i class="fa-solid fa-share-nodes"></i> Bagikan
+            </button>
+          </div>
+          <label class="w-full bg-amber-600 text-white py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer">
+            <i class="fa-solid fa-upload"></i> Pulihkan Data JSON
+            <input type="file" accept=".json" @change="restoreDatabase($event)" class="hidden">
+          </label>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- FOOTER APLIKASI RESMI TERKUNCI (VERSI 1.2) -->
+    <footer class="bg-emerald-900 text-emerald-200 border-t border-emerald-800 text-[10px] p-3 mt-auto text-center space-y-0.5">
+      <div class="font-black tracking-wider text-white uppercase">SURABAYA RUMAH PAHLAWAN</div>
+      <div class="text-emerald-300 font-medium">SURABAYA RUMAH PAHLAWAN © 2026 Adzendin • RAKA Versi 1.2.0</div>
+    </footer>
+
+  </div>
+
+  <!-- SCRIPT LOGIKA APLIKASI RAKA V1.2 -->
+  <script>
+    document.addEventListener('alpine:init', () => {
+      Alpine.data('rakaApp', () => ({
+        activeTab: 'survei',
+
+        config: {
+          namaUsaha: 'SURABAYA RUMAH PAHLAWAN',
+          namaPengguna: 'Mas Prabu',
+          jabatan: 'Teknisi',
+          noTelepon: '081234567890'
+        },
+
+        surveiList: [],
+        masterList: [
+          { id: crypto.randomUUID(), nama: 'Baut Roofing 10x19', satuan: 'Pcs' },
+          { id: crypto.randomUUID(), nama: 'Kabel NYM 2x1.5mm', satuan: 'Meter' },
+          { id: crypto.randomUUID(), nama: 'Pipa Conduit 20mm', satuan: 'Batang' },
+          { id: crypto.randomUUID(), nama: 'Jasa Instalasi Titik Lampu', satuan: 'Titik' }
+        ],
+
+        selectedIds: [],
+        selectedMasterIds: [],
+        searchQuery: '',
+        searchMasterQuery: '',
+        masterSearchQuery: '',
+        showMasterDropdown: false,
+        showForm: false,
+
+        formMaster: { id: null, nama: '', satuan: 'Pcs' },
+
+        activeSurvei: {
+          id: null,
+          namaKlien: '',
+          noWa: '',
+          alamat: '',
+          tanggal: new Date().toISOString().split('T')[0],
+          catatanScope: '',
+          items: []
+        },
+
+        init() {
+          const STORAGE_KEY = 'RAKA_DB_V120';
+          const savedData = localStorage.getItem(STORAGE_KEY);
+          if (savedData) {
+            try {
+              const parsed = JSON.parse(savedData);
+              if (parsed.config) this.config = parsed.config;
+              if (parsed.surveiList) this.surveiList = parsed.surveiList;
+              // Jika masterList tersimpan dan berupa array, muat; jika kosong/tidak ada, gunakan default
+              if (parsed.masterList && Array.isArray(parsed.masterList) && parsed.masterList.length > 0) {
+                this.masterList = parsed.masterList;
+              }
+            } catch (err) {}
+          }
+          this.saveAllData();
+
+          this.$watch('config', () => this.saveAllData(), { deep: true });
+          this.$watch('surveiList', () => this.saveAllData(), { deep: true });
+          this.$watch('masterList', () => this.saveAllData(), { deep: true });
+        },
+
+        filterNumberInput(e, targetObj, key) {
+          const val = e.target.value.replace(/[^0-9]/g, '');
+          targetObj[key] = val;
+          e.target.value = val;
+        },
+
+        saveAllData() {
+          const payload = {
+            config: this.config,
+            surveiList: this.surveiList,
+            masterList: this.masterList,
+            version: '1.2'
+          };
+          localStorage.setItem('RAKA_DB_V120', JSON.stringify(payload));
+        },
+
+        saveConfig() {
+          this.saveAllData();
+          alert('Pengaturan identitas RAKA berhasil disimpan!');
+        },
+
+        bukaFormSurveiBaru() {
+          this.activeSurvei = {
+            id: null,
+            namaKlien: '',
+            noWa: '',
+            alamat: '',
+            tanggal: new Date().toISOString().split('T')[0],
+            catatanScope: '',
+            items: []
+          };
+          this.masterSearchQuery = '';
+          this.showMasterDropdown = false;
+          this.showForm = true;
+        },
+
+        editSurvei(srv) {
+          this.activeSurvei = JSON.parse(JSON.stringify(srv));
+          this.masterSearchQuery = '';
+          this.showMasterDropdown = false;
+          this.showForm = true;
+        },
+
+        tambahItemMaterial() {
+          this.activeSurvei.items.push({ nama: '', qty: 1, satuan: 'Pcs' });
+        },
+
+        hapusItemMaterial(idx) {
+          this.activeSurvei.items.splice(idx, 1);
+        },
+
+        get filteredMasterList() {
+          if (!this.searchMasterQuery || !this.searchMasterQuery.trim()) return this.masterList;
+          const q = this.searchMasterQuery.toLowerCase();
+          return this.masterList.filter(m => m.nama && m.nama.toLowerCase().includes(q));
+        },
+
+        get filteredMasterArchiveList() {
+          if (!this.masterSearchQuery || !this.masterSearchQuery.trim()) return this.masterList;
+          const q = this.masterSearchQuery.toLowerCase();
+          return this.masterList.filter(m => m.nama && m.nama.toLowerCase().includes(q));
+        },
+
+        selectMasterAutoText(m) {
+          this.masterSearchQuery = m.nama;
+          this.showMasterDropdown = false;
+        },
+
+        stageMasterItem() {
+          const queryText = this.masterSearchQuery.trim();
+          if (!queryText) {
+            alert('Ketik atau pilih nama material dari arsip terlebih dahulu!');
+            return;
+          }
+          const found = this.masterList.find(m => m.nama.toLowerCase() === queryText.toLowerCase());
+          const satuanDefault = found ? found.satuan : 'Pcs';
+
+          this.activeSurvei.items.push({
+            nama: queryText,
+            qty: 1,
+            satuan: satuanDefault
+          });
+          this.masterSearchQuery = '';
+          this.showMasterDropdown = false;
+        },
+
+        saveMasterItem() {
+          if (!this.formMaster.nama.trim()) {
+            alert('Nama material harus diisi!');
+            return;
+          }
+          if (this.formMaster.id) {
+            const idx = this.masterList.findIndex(m => m.id === this.formMaster.id);
+            if (idx !== -1) {
+              this.masterList[idx] = { ...this.formMaster };
+            }
+          } else {
+            this.masterList.push({
+              id: crypto.randomUUID(),
+              nama: this.formMaster.nama.trim(),
+              satuan: this.formMaster.satuan.trim() || 'Pcs'
+            });
+          }
+          this.saveAllData();
+          this.resetFormMaster();
+          alert('Arsip material berhasil disimpan!');
+        },
+
+        editMaster(m) {
+          this.formMaster = JSON.parse(JSON.stringify(m));
+        },
+
+        resetFormMaster() {
+          this.formMaster = { id: null, nama: '', satuan: 'Pcs' };
+        },
+
+        deleteMaster(id) {
+          if (confirm('Hapus arsip material ini?')) {
+            this.masterList = this.masterList.filter(m => m.id !== id);
+            this.selectedMasterIds = this.selectedMasterIds.filter(i => i !== id);
+            this.saveAllData();
+          }
+        },
+
+        hapusMasterTerpilih() {
+          if (confirm(`Hapus ${this.selectedMasterIds.length} arsip material terpilih?`)) {
+            this.masterList = this.masterList.filter(m => !this.selectedMasterIds.includes(m.id));
+            this.selectedMasterIds = [];
+            this.saveAllData();
+          }
+        },
+
+        hapusSemuaMaster() {
+          if (confirm('Hapus SELURUH arsip material?')) {
+            this.masterList = [];
+            this.selectedMasterIds = [];
+            this.saveAllData();
+          }
+        },
+
+        saveSurvei() {
+          if (!this.activeSurvei.namaKlien.trim()) {
+            alert('Nama klien harus diisi!');
+            return;
+          }
+
+          if (!confirm(`Simpan data survei untuk klien "${this.activeSurvei.namaKlien}"?`)) {
+            return;
+          }
+
+          (this.activeSurvei.items || []).forEach(item => {
+            if (item.nama && item.nama.trim()) {
+              const exists = this.masterList.some(m => m.nama.toLowerCase() === item.nama.trim().toLowerCase());
+              if (!exists) {
+                this.masterList.push({
+                  id: crypto.randomUUID(),
+                  nama: item.nama.trim(),
+                  satuan: item.satuan || 'Pcs'
+                });
+              }
+            }
+          });
+
+          const idx = this.surveiList.findIndex(s => s.id === this.activeSurvei.id);
+          if (idx !== -1) {
+            this.surveiList[idx] = JSON.parse(JSON.stringify(this.activeSurvei));
+          } else {
+            if (!this.activeSurvei.id) this.activeSurvei.id = crypto.randomUUID();
+            this.surveiList.unshift(JSON.parse(JSON.stringify(this.activeSurvei)));
+          }
+          this.saveAllData();
+          
+          alert('✅ SUKSES! Data survei lapangan berhasil disimpan dan tersimpan permanen di perangkat.');
+          this.showForm = false;
+        },
+
+        deleteSurvei(id) {
+          if (confirm('Hapus arsip survei ini?')) {
+            this.surveiList = this.surveiList.filter(s => s.id !== id);
+            this.saveAllData();
+          }
+        },
+
+        hapusTerpilih() {
+          if (confirm(`Hapus ${this.selectedIds.length} arsip survei yang dipilih?`)) {
+            this.surveiList = this.surveiList.filter(s => !this.selectedIds.includes(s.id));
+            this.selectedIds = [];
+            this.saveAllData();
+          }
+        },
+
+        hapusSemuaSurvei() {
+          if (confirm('Hapus SELURUH arsip survei lapangan?')) {
+            this.surveiList = [];
+            this.selectedIds = [];
+            this.saveAllData();
+          }
+        },
+
+        get filteredSurveiList() {
+          if (!this.searchQuery.trim()) return this.surveiList;
+          const q = this.searchQuery.toLowerCase();
+          return this.surveiList.filter(s => s.namaKlien.toLowerCase().includes(q) || s.alamat.toLowerCase().includes(q));
+        },
+
+        formatDate(dateStr) {
+          if (!dateStr) return '-';
+          const parts = dateStr.split('-');
+          return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        },
+
+        buatPesanWa(srv) {
+          const rawSrv = (typeof Alpine !== 'undefined' && Alpine.raw) ? (Alpine.raw(srv) || srv) : srv;
+          let text = `📋 *RINGKASAN HASIL SURVEI LAPANGAN*\n`;
+          text += `━━━━━━━━━━━━━━━━━━━\n`;
+          text += `👤 *Klien:* ${rawSrv.namaKlien || '-'}\n`;
+          text += `📅 *Tanggal:* ${this.formatDate(rawSrv.tanggal)}\n`;
+          text += `📍 *Alamat:* ${rawSrv.alamat || '-'}\n`;
+          text += `📞 *No WA:* ${rawSrv.noWa || '-'}\n\n`;
+          text += `📝 *Catatan / Scope:*\n${rawSrv.catatanScope || '-'}\n\n`;
+          text += `🛠️ *Daftar Kebutuhan Material:*\n`;
+          if (rawSrv.items && rawSrv.items.length > 0) {
+            rawSrv.items.forEach((item, i) => {
+              text += `${i + 1}. ${item.nama || '-'} - *${item.qty || 0} ${item.satuan || 'Pcs'}*\n`;
+            });
+          } else {
+            text += `- Belum ada material terdaftar -\n`;
+          }
+          text += `\n━━━━━━━━━━━━━━━━━━━\n`;
+          text += `SURABAYA RUMAH PAHLAWAN\n`;
+          text += `SURABAYA RUMAH PAHLAWAN © 2026 Adzendin • RAKA Versi 1.2.0`;
+          return text;
+        },
+
+        salinTeksSurvei(srv) {
+          const pesan = this.buatPesanWa(srv);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(pesan).then(() => {
+              alert('Ringkasan survei berhasil disalin ke clipboard!');
+            }).catch(err => {
+              this.fallbackCopyText(pesan);
+            });
+          } else {
+            this.fallbackCopyText(pesan);
+          }
+        },
+
+        fallbackCopyText(text) {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          try {
+            document.execCommand('copy');
+            alert('Ringkasan survei berhasil disalin ke clipboard!');
+          } catch (err) {
+            alert('Gagal menyalin teks.');
+          }
+          document.body.removeChild(textarea);
+        },
+
+        kirimWaSurvei(srv) {
+          const rawSrv = (typeof Alpine !== 'undefined' && Alpine.raw) ? (Alpine.raw(srv) || srv) : srv;
+          const pesan = this.buatPesanWa(rawSrv);
+          const encoded = encodeURIComponent(pesan);
+          let targetWa = rawSrv.noWa ? String(rawSrv.noWa).trim().replace(/^0/, '62') : '';
+          const url = targetWa ? `https://wa.me/${targetWa}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+          window.open(url, '_blank');
+        },
+
+        downloadBackup() {
+          const data = {
+            config: this.config,
+            surveiList: this.surveiList,
+            masterList: this.masterList,
+            version: '1.2',
+            appName: 'APLIKASI RAKA',
+            date: new Date().toISOString()
+          };
+          const fileName = `Backup_RAKA_v1.2_${new Date().toISOString().split('T')[0]}.json`;
+          const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.setAttribute('download', fileName);
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        },
+
+        async shareBackup() {
+          const data = {
+            config: this.config,
+            surveiList: this.surveiList,
+            masterList: this.masterList,
+            version: '1.2',
+            appName: 'APLIKASI RAKA',
+            date: new Date().toISOString()
+          };
+          const fileName = `Backup_RAKA_v1.2_${new Date().toISOString().split('T')[0]}.json`;
+          const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+
+          if (navigator.share) {
+            try {
+              const file = new File([blob], fileName, { type: 'application/json' });
+              if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({ title: 'Backup Data RAKA v1.2', files: [file] });
+                return;
+              }
+            } catch (err) {}
+          }
+          this.downloadBackup();
+        },
+
+        restoreDatabase(event) {
+          const file = event.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            try {
+              const data = JSON.parse(e.target.result);
+              if (data.config) {
+                if (confirm('Pulihkan seluruh database dari file backup RAKA v1.2?')) {
+                  this.config = data.config;
+                  if (data.surveiList) this.surveiList = data.surveiList;
+                  if (data.masterList) this.masterList = data.masterList;
+                  this.saveAllData();
+                  alert('Database RAKA berhasil dipulihkan!');
+                }
+              }
+            } catch (err) { alert('File JSON tidak valid!'); }
+          };
+          reader.readAsText(file);
+        }
+      }));
+    });
+  </script>
+
+<div id="srpPasang" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:60;background:#064e3b;color:#fff;border-radius:14px;padding:14px;font-family:system-ui,sans-serif">
+  <strong>Simpan RAKA di Layar Utama</strong>
+  <p style="margin:6px 0;font-size:14px">Buka lebih cepat, seperti aplikasi biasa di smartphone.</p>
+  <button id="srpPasangBtn" style="background:#fff;color:#064e3b;border:0;border-radius:10px;padding:9px 16px;font-weight:700">Pasang</button>
+  <button id="srpPasangTutup" style="background:transparent;color:#fff;border:1px solid #ffffff88;border-radius:10px;padding:9px 14px">Nanti</button>
+</div>
+<div id="srpSetuju" style="display:none;position:fixed;inset:0;z-index:70;background:#000a;align-items:center;justify-content:center;padding:16px;font-family:system-ui,sans-serif">
+  <div style="background:#fff;border-radius:16px;padding:20px;max-width:420px">
+    <strong>Data di Perangkat Pengguna</strong>
+    <p style="font-size:14px;line-height:1.6">Data survei RAKA tersimpan di perangkat ini, tidak dikirim ke server. Pindah perangkat lewat Cadangan dan Pemulihan Data di Pengaturan.</p>
+    <button id="srpSetujuBtn" style="background:#047857;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;width:100%">Saya Mengerti</button>
+  </div>
+</div>
+<script>
+(function(){
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+  var kunci='srp-setuju-privasi-raka';
+  try{
+    if(!localStorage.getItem(kunci)){
+      var panel=document.getElementById('srpSetuju');panel.style.display='flex';
+      document.getElementById('srpSetujuBtn').onclick=function(){
+        try{localStorage.setItem(kunci,JSON.stringify({setuju:true,pada:new Date().toISOString()}));}catch(e){}
+        panel.style.display='none';
+      };
+    }
+  }catch(e){}
+  var tawaran=null;
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();tawaran=e;
+    document.getElementById('srpPasang').style.display='block';
+  });
+  document.getElementById('srpPasangBtn').onclick=function(){
+    document.getElementById('srpPasang').style.display='none';
+    if(tawaran){tawaran.prompt();tawaran=null;}
+  };
+  document.getElementById('srpPasangTutup').onclick=function(){
+    document.getElementById('srpPasang').style.display='none';
+  };
+})();
+</script>
+</body>
+</html>
