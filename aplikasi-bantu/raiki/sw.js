@@ -1,6 +1,6 @@
-/* RAIKI Service Worker — V1.6.0 / update-safe */
+/* RAIKI Service Worker — V1.6.1 / update-safe */
 const CACHE_PREFIX = 'raiki-shell-';
-const CACHE_NAME = `${CACHE_PREFIX}v1.6.0-r4`;
+const CACHE_NAME = `${CACHE_PREFIX}v1.6.1-r1`;
 const APP_FILES = [
   './',
   './index.html',
