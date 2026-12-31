@@ -1631,7 +1631,7 @@ window.__matriksQR=matriksQR;
     <!-- FOOTER APLIKASI RESMI TERKUNCI -->
     <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 text-[10px] p-3 no-print mt-auto text-center space-y-0.5">
       <div class="font-black tracking-wider text-sky-300 uppercase">SURABAYA RUMAH PAHLAWAN</div>
-      <div class="text-slate-400 font-medium">© 2026–2027 Adzendin • RAIKI Versi 1.6.1</div>
+      <div class="text-slate-400 font-medium">© <span id="tahunKaki">2026–2027</span> Adzendin • RAIKI Versi 1.6.1</div>
     </footer>
 
   </div>
@@ -2551,16 +2551,18 @@ window.__matriksQR=matriksQR;
   </script>
 <script>
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,select'))e.preventDefault()});
-const thn=new Date().getFullYear();if(thn>2026)document.getElementById('tahunKaki').textContent='2026–'+thn;
+const thn=new Date().getFullYear();const elTahun=document.getElementById('tahunKaki');if(elTahun&&thn>2026)elTahun.textContent='2026–'+thn;
 let promptPasang=null;const kartu=document.getElementById('pasangRaiki');
-function modeTerpasang(){return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true||localStorage.getItem('raiki-terpasang')==='1'}
-function terapkanPasang(){kartu.style.display=modeTerpasang()?'none':'block'}
+function bacaTanda(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function tulisTanda(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function modeTerpasang(){return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true||bacaTanda('raiki-terpasang')==='1'}
+function terapkanPasang(){kartu.style.display=modeTerpasang()?'none':'block';document.getElementById('tombolPasangRaiki').style.display=promptPasang?'':'none'}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptPasang=e;terapkanPasang()});
-window.addEventListener('appinstalled',()=>{localStorage.setItem('raiki-terpasang','1');promptPasang=null;terapkanPasang()});
-document.getElementById('tombolPasangRaiki').onclick=async()=>{if(promptPasang){promptPasang.prompt();const hasil=await promptPasang.userChoice;if(hasil.outcome==='accepted'){localStorage.setItem('raiki-terpasang','1');promptPasang=null;terapkanPasang()}}};
+window.addEventListener('appinstalled',()=>{tulisTanda('raiki-terpasang','1');promptPasang=null;terapkanPasang()});
+document.getElementById('tombolPasangRaiki').onclick=async()=>{if(promptPasang){promptPasang.prompt();const hasil=await promptPasang.userChoice;if(hasil.outcome==='accepted'){tulisTanda('raiki-terpasang','1');promptPasang=null;terapkanPasang()}}};
 terapkanPasang();
-    if(localStorage.getItem('raiki-setuju-privasi')!=='1')document.getElementById('setujuPrivasiRaiki').style.display='flex';
-    document.getElementById('tombolSetujuPrivasiRaiki').onclick=()=>{localStorage.setItem('raiki-setuju-privasi','1');document.getElementById('setujuPrivasiRaiki').style.display='none'};
+if(bacaTanda('raiki-setuju-privasi')!=='1')document.getElementById('setujuPrivasiRaiki').style.display='flex';
+document.getElementById('tombolSetujuPrivasiRaiki').onclick=()=>{tulisTanda('raiki-setuju-privasi','1');document.getElementById('setujuPrivasiRaiki').style.display='none'};
 const KUNCI_TAMPILAN='srp-pengaturan';
 let tampilan={tema:'ikut',font:'sistem',ukuran:'normal'};
 try{const tersimpan=JSON.parse(localStorage.getItem(KUNCI_TAMPILAN)||'{}');if(tersimpan&&typeof tersimpan==='object')tampilan={...tampilan,...tersimpan}}catch(e){}
