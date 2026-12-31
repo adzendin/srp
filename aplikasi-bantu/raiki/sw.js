@@ -1,6 +1,6 @@
 /* RAIKI Service Worker — V1.6.0 / update-safe */
 const CACHE_PREFIX = 'raiki-shell-';
-const CACHE_NAME = `${CACHE_PREFIX}v1.6.0-r3`;
+const CACHE_NAME = `${CACHE_PREFIX}v1.6.0-r4`;
 const APP_FILES = [
   './',
   './index.html',
@@ -8,7 +8,9 @@ const APP_FILES = [
   './panduan.html',
   './icon-192.png',
   './icon-512.png',
-  './icon-maskable-512.png'
+  './icon-maskable-512.png',
+  './favicon.ico',
+  './favicon-48.png'
 ];
 
 self.addEventListener('install', event => {
