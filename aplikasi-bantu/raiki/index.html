@@ -17,7 +17,8 @@
   <meta name="twitter:description" content="Aplikasi administrasi usaha untuk membuat RAB, invoice, dan kwitansi. Data disimpan secara lokal di perangkat pengguna.">
   <meta name="twitter:image" content="https://surabayarp.my.id/aplikasi-bantu/raiki/icon-512.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon-192.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1610,6 +1611,7 @@ window.__matriksQR=matriksQR;
             <i class="fa-solid fa-clock-rotate-left text-blue-600"></i> Riwayat pembaruan RAIKI
           </summary>
           <div class="space-y-2 text-[11px] leading-relaxed text-slate-600 pt-3">
+            <p><strong class="text-slate-900">Versi 1.6.1</strong> — Peringatan masuk Kebijakan Privasi sekali tampil, favicon dan ikon transparan kecuali maskable.</p>
             <p><strong class="text-slate-900">Versi 1.6.0</strong> — Alur persetujuan RAB, Invoice bertahap dari SPH, ketentuan penawaran otomatis, dan penyempurnaan tampilan desktop/mobile.</p>
             <p><strong class="text-slate-900">Versi 1.4.2</strong> — Kartu Simpan di Layar Utama cukup di Dashboard dan hilang sesudah terpasang, mengikuti RAKA.</p>
             <p><strong class="text-slate-900">Versi 1.4.1</strong> — Dashboard ditambah, header hanya di Dashboard, menu rumah pindah ke Pengaturan buka-tutup, nomor WhatsApp angka saja, edit master langsung ke atas.</p>
@@ -1629,7 +1631,7 @@ window.__matriksQR=matriksQR;
     <!-- FOOTER APLIKASI RESMI TERKUNCI -->
     <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 text-[10px] p-3 no-print mt-auto text-center space-y-0.5">
       <div class="font-black tracking-wider text-sky-300 uppercase">SURABAYA RUMAH PAHLAWAN</div>
-      <div class="text-slate-400 font-medium">© 2026–2027 Adzendin • RAIKI Versi 1.6.0</div>
+      <div class="text-slate-400 font-medium">© 2026–2027 Adzendin • RAIKI Versi 1.6.1</div>
     </footer>
 
   </div>
@@ -1649,6 +1651,14 @@ window.__matriksQR=matriksQR;
     #srpPanelYa.bahaya{background:#b91c1c}
     @media(prefers-color-scheme:dark){.srp-panel{background:#1e293b;color:#f8fafc}.srp-panel p{color:#e2e8f0}#srpPanelBatal{background:#334155;color:#f8fafc}}
   </style>
+  <div id="setujuPrivasiRaiki" class="no-print" style="display:none;position:fixed;inset:0;z-index:9998;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,23,.62)">
+    <div style="width:100%;max-width:360px;background:#fff;color:#0f172a;border-radius:20px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)">
+      <h2 style="margin:0 0 8px;font-size:18px;font-weight:900">Selamat Datang di RAIKI</h2>
+      <p style="margin:0;color:#334155;line-height:1.55;font-size:15px">RAB, Invoice &amp; Kwitansi. Data usaha, klien, dan logo tersimpan di Perangkat Pengguna, tidak dikirim ke server.</p>
+      <p style="margin:12px 0"><a href="/profil/kebijakan-privasi.html" style="color:#047857;font-weight:700">Baca Kebijakan Privasi</a></p>
+      <button id="tombolSetujuPrivasiRaiki" style="width:100%;background:#047857;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:800">Setuju dan Lanjutkan</button>
+    </div>
+  </div>
   <div id="srpPanelLatar" class="no-print" role="dialog" aria-modal="true" aria-labelledby="srpPanelJudul">
     <div class="srp-panel">
       <h2 id="srpPanelJudul">RAIKI</h2>
@@ -1835,7 +1845,7 @@ window.__matriksQR=matriksQR;
             masterList: this.masterList,
             penawaranList: this.penawaranList,
             invoiceList: this.invoiceList,
-            version: '1.6.0'
+            version: '1.6.1'
           };
           try{localStorage.setItem('RAIKI_RAHAYU_DB_V127',JSON.stringify(payload));return true}catch(e){const kini=Date.now();if(kini-this.terakhirPeringatanSimpan>10000){this.terakhirPeringatanSimpan=kini;srpPesan('Penyimpanan perangkat penuh atau tidak tersedia. Unduh Cadangan, lalu kosongkan ruang sebelum melanjutkan.')}return false}
         },
@@ -2410,7 +2420,7 @@ window.__matriksQR=matriksQR;
             masterList: this.masterList,
             penawaranList: this.penawaranList,
             invoiceList: this.invoiceList,
-            version: '1.6.0',
+            version: '1.6.1',
             appName: 'RAIKI',
             date: new Date().toISOString()
           };
@@ -2430,7 +2440,7 @@ window.__matriksQR=matriksQR;
             masterList: this.masterList,
             penawaranList: this.penawaranList,
             invoiceList: this.invoiceList,
-            version: '1.6.0',
+            version: '1.6.1',
             appName: 'RAIKI',
             date: new Date().toISOString()
           };
@@ -2549,6 +2559,8 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptPasan
 window.addEventListener('appinstalled',()=>{localStorage.setItem('raiki-terpasang','1');promptPasang=null;terapkanPasang()});
 document.getElementById('tombolPasangRaiki').onclick=async()=>{if(promptPasang){promptPasang.prompt();const hasil=await promptPasang.userChoice;if(hasil.outcome==='accepted'){localStorage.setItem('raiki-terpasang','1');promptPasang=null;terapkanPasang()}}};
 terapkanPasang();
+    if(localStorage.getItem('raiki-setuju-privasi')!=='1')document.getElementById('setujuPrivasiRaiki').style.display='flex';
+    document.getElementById('tombolSetujuPrivasiRaiki').onclick=()=>{localStorage.setItem('raiki-setuju-privasi','1');document.getElementById('setujuPrivasiRaiki').style.display='none'};
 const KUNCI_TAMPILAN='srp-pengaturan';
 let tampilan={tema:'ikut',font:'sistem',ukuran:'normal'};
 try{const tersimpan=JSON.parse(localStorage.getItem(KUNCI_TAMPILAN)||'{}');if(tersimpan&&typeof tersimpan==='object')tampilan={...tampilan,...tersimpan}}catch(e){}
