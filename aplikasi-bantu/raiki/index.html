@@ -289,7 +289,17 @@
     .whitespace-nowrap{white-space:nowrap}
     .z-30{z-index:30}
     .z-50{z-index:50}
-  </style>
+  
+    /* Kunci layar HP: halaman tidak melebar, tabel bergulir di kotaknya */
+    html,body{overflow-x:clip;max-width:100%}
+    .tabel-gulir{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+    .tabel-gulir>table{min-width:620px}
+    @media(max-width:767px){
+      nav button{min-width:0!important;flex:1 1 0!important;padding-left:2px!important;padding-right:2px!important}
+      nav button span{font-size:9px!important}
+    }
+    @media print{.tabel-gulir{overflow:visible}.tabel-gulir>table{min-width:0}}
+</style>
   <script>
 /* Mesin tampilan RAIKI: mendukung ekspresi tunggal dan rangkaian perintah pada event. */
 (function(){
@@ -963,7 +973,7 @@ window.__matriksQR=matriksQR;
             <div><span class="font-semibold text-slate-500">Perihal</span>: <span class="font-bold italic text-slate-900" x-text="activePenawaran.perihal"></span></div>
           </div>
 
-          <table class="print-excel-table w-full text-left text-xs">
+          <div class="tabel-gulir"><table class="print-excel-table w-full text-left text-xs">
             <thead class="bg-slate-100 text-slate-900 uppercase font-bold border-b-2 border-slate-900">
               <tr>
                 <th class="p-1.5 text-center w-6">NO</th>
@@ -992,7 +1002,7 @@ window.__matriksQR=matriksQR;
                 <td class="p-1.5 text-right text-slate-900 font-black text-xs" x-text="formatRupiah(totalPenawaranActive)"></td>
               </tr>
             </tfoot>
-          </table>
+          </table></div>
 
           <section class="border border-slate-300 rounded-lg p-3 text-[10px] text-slate-800 space-y-1.5">
             <h3 class="font-black uppercase text-[11px]">Catatan Penawaran</h3>
@@ -1219,7 +1229,7 @@ window.__matriksQR=matriksQR;
             <div x-show="activeInvoice.noPenawaranRef"><span class="font-semibold text-slate-500">Referensi SPH</span>: <span class="font-bold" x-text="activeInvoice.noPenawaranRef"></span></div>
           </div>
 
-          <table class="print-excel-table w-full text-left text-xs">
+          <div class="tabel-gulir"><table class="print-excel-table w-full text-left text-xs">
             <thead class="bg-slate-100 text-slate-900 uppercase font-bold border-b-2 border-slate-900">
               <tr>
                 <th class="p-1.5 text-center w-6">NO</th>
@@ -1248,7 +1258,7 @@ window.__matriksQR=matriksQR;
                 <td class="p-1.5 text-right text-slate-900 font-black text-xs" x-text="formatRupiah(hitungTotalInvoice(activeInvoice))"></td>
               </tr>
             </tfoot>
-          </table>
+          </table></div>
 
           <div class="grid grid-cols-2 gap-2 text-xs">
             <div class="border p-2 rounded bg-amber-50/50 border-amber-200">
@@ -1611,6 +1621,7 @@ window.__matriksQR=matriksQR;
             <i class="fa-solid fa-clock-rotate-left text-blue-600"></i> Riwayat pembaruan RAIKI
           </summary>
           <div class="space-y-2 text-[11px] leading-relaxed text-slate-600 pt-3">
+            <p><strong class="text-slate-900">Versi 1.6.2</strong> — Layar HP dikunci selebar perangkat, tabel RAB dan Invoice bergulir di dalam kotaknya, menu atas pas tanpa gulir.</p>
             <p><strong class="text-slate-900">Versi 1.6.1</strong> — Peringatan masuk Kebijakan Privasi sekali tampil, favicon dan ikon transparan kecuali maskable.</p>
             <p><strong class="text-slate-900">Versi 1.6.0</strong> — Alur persetujuan RAB, Invoice bertahap dari SPH, ketentuan penawaran otomatis, dan penyempurnaan tampilan desktop/mobile.</p>
             <p><strong class="text-slate-900">Versi 1.4.2</strong> — Kartu Simpan di Layar Utama cukup di Dashboard dan hilang sesudah terpasang, mengikuti RAKA.</p>
@@ -1631,7 +1642,7 @@ window.__matriksQR=matriksQR;
     <!-- FOOTER APLIKASI RESMI TERKUNCI -->
     <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 text-[10px] p-3 no-print mt-auto text-center space-y-0.5">
       <div class="font-black tracking-wider text-sky-300 uppercase">SURABAYA RUMAH PAHLAWAN</div>
-      <div class="text-slate-400 font-medium">© <span id="tahunKaki">2026–2027</span> Adzendin • RAIKI Versi 1.6.1</div>
+      <div class="text-slate-400 font-medium">© <span id="tahunKaki">2026–2027</span> Adzendin • RAIKI Versi 1.6.2</div>
     </footer>
 
   </div>
@@ -1845,7 +1856,7 @@ window.__matriksQR=matriksQR;
             masterList: this.masterList,
             penawaranList: this.penawaranList,
             invoiceList: this.invoiceList,
-            version: '1.6.1'
+            version: '1.6.2'
           };
           try{localStorage.setItem('RAIKI_RAHAYU_DB_V127',JSON.stringify(payload));return true}catch(e){const kini=Date.now();if(kini-this.terakhirPeringatanSimpan>10000){this.terakhirPeringatanSimpan=kini;srpPesan('Penyimpanan perangkat penuh atau tidak tersedia. Unduh Cadangan, lalu kosongkan ruang sebelum melanjutkan.')}return false}
         },
@@ -2420,7 +2431,7 @@ window.__matriksQR=matriksQR;
             masterList: this.masterList,
             penawaranList: this.penawaranList,
             invoiceList: this.invoiceList,
-            version: '1.6.1',
+            version: '1.6.2',
             appName: 'RAIKI',
             date: new Date().toISOString()
           };
@@ -2440,7 +2451,7 @@ window.__matriksQR=matriksQR;
             masterList: this.masterList,
             penawaranList: this.penawaranList,
             invoiceList: this.invoiceList,
-            version: '1.6.1',
+            version: '1.6.2',
             appName: 'RAIKI',
             date: new Date().toISOString()
           };
