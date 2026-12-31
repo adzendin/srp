@@ -1,50 +1,2626 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-  <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
-  <link rel="manifest" href="/manifest.json">
-<title>RAIKI | Aplikasi Bantu SRP</title><meta name="description" content="RAB, invoice, dan kwitansi."><style>
-:root{color-scheme:light;--bg:#f7f4ef;--card:#fff;--ink:#27231f;--muted:#746b62;--line:#e7dfd5;--accent:#82552f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:inherit}.wrap{max-width:1050px;margin:auto;padding:28px 18px 42px}
-.brand{font-family:Georgia,serif;font-weight:700;letter-spacing:.04em;font-size:clamp(23px,4vw,34px);line-height:1.15}
-.credit{font-size:12px;color:var(--muted);margin-top:7px}.intro{color:var(--muted);margin:10px 0 24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 18px #30201008}
-.card h2{font-size:18px;margin:0 0 5px}.card p{font-size:13px;color:var(--muted);margin:0 0 14px}
-.actions{display:flex;flex-wrap:wrap;gap:8px}.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:8px 13px;text-decoration:none;font-size:13px;font-weight:650;background:#fff}.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
-.status{font-size:11px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
-footer{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;text-align:center;color:var(--muted);font-size:12px}
-footer a{margin:0 7px;text-decoration:none;border-bottom:1px solid #c8b9a8}
-@media(max-width:480px){.wrap{padding:22px 14px 32px}.card{padding:16px}}
-</style><style id="srp-universal-header-style">
-:root{--srp-navy:#172A43;--srp-red:#963F38;--srp-gold:#C49A50;--srp-ivory:#F5F0E6}
-.srp-site-header{position:sticky;top:0;z-index:9999;background:rgba(245,240,230,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(23,42,67,.12);box-shadow:0 5px 22px rgba(23,42,67,.07);color:var(--srp-navy);font:inherit}
-.srp-header-inner{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.srp-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--srp-navy);min-width:0}
-.srp-brand-mark{width:48px;height:48px;display:block;object-fit:contain;flex:none;border-radius:10px;background:transparent;border:0}.srp-brand-copy small{letter-spacing:.045em}
-.srp-brand-copy{font-family:Georgia,"Times New Roman",serif;display:block;font-size:13px;line-height:1.2;font-weight:850;letter-spacing:.045em}
-.srp-brand-copy small{display:block;margin-top:4px;font-size:10px;font-weight:600;letter-spacing:.08em;color:#776c5d}
-.srp-nav{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap}
-.srp-nav a{display:inline-flex;align-items:center;min-height:38px;padding:8px 11px;border-radius:999px;text-decoration:none;color:var(--srp-navy);font-size:13px;font-weight:700;transition:background .18s,color .18s}
-.srp-nav a:hover,.srp-nav a[aria-current=page]{background:var(--srp-navy);color:var(--srp-ivory)}
-.srp-nav a.srp-nav-contact{background:var(--srp-red);color:white}
-.srp-menu-toggle{display:none;align-items:center;gap:8px;border:1px solid rgba(23,42,67,.2);border-radius:999px;padding:9px 13px;background:white;color:var(--srp-navy);font-weight:750;font-size:13px;cursor:pointer}
-.srp-breadcrumb-wrap{max-width:1180px;margin:auto;padding:0 20px 10px}
-.srp-breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:#786e61}
-.srp-breadcrumb a{color:#43556b;text-decoration:none;font-weight:700}
-.srp-breadcrumb a:hover{text-decoration:underline}
-.srp-breadcrumb .srp-current{color:var(--srp-red);font-weight:800}
-.srp-skip{position:absolute;left:-9999px;top:auto}.srp-skip:focus{left:12px;top:12px;z-index:10001;background:white;padding:10px;border-radius:8px}
-@media(max-width:760px){.srp-header-inner{padding:10px 14px;flex-wrap:wrap}.srp-brand-mark{width:40px;height:40px}.srp-brand-copy{font-size:11px}.srp-brand-copy small{font-size:9px}.srp-menu-toggle{display:inline-flex}.srp-nav{display:none;width:100%;padding:8px 0 3px;align-items:stretch;flex-direction:column;gap:3px}.srp-nav.is-open{display:flex}.srp-nav a{border-radius:10px;padding:11px 13px;background:rgba(23,42,67,.045)}.srp-nav a.srp-nav-contact{background:var(--srp-red)}.srp-breadcrumb-wrap{padding:0 14px 9px}}
-@media(prefers-reduced-motion:reduce){.srp-nav a{transition:none}}
-</style></head><body><a class="srp-skip" href="#srp-main-content">Lewati navigasi</a>
-<header class="srp-site-header" id="srp-site-header"><div class="srp-header-inner">
-<a class="srp-brand" href="/" aria-label="Surabaya Rumah Pahlawan — Beranda utama"><img class="srp-brand-mark" src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span class="srp-brand-copy">SURABAYA RUMAH PAHLAWAN<small>DARI SURABAYA, BERKARYA UNTUK INDONESIA</small></span></a>
-<button class="srp-menu-toggle" type="button" aria-expanded="false" aria-controls="srp-main-nav"><span aria-hidden="true">☰</span> Menu</button>
-<nav class="srp-nav" id="srp-main-nav" aria-label="Navigasi utama"><a href="/karya/">Karya</a><a href="/ujian/">Ujian Mandiri</a><a href="/aplikasi-bantu/">Aplikasi Bantu</a><a href="/tentang-srp.html">Tentang SRP</a><a href="/asaran.html">Kotak Saran</a><a class="srp-nav-contact" href="mailto:admin@surabayarp.my.id">Kontak</a></nav>
-</div><div class="srp-breadcrumb-wrap"><nav class="srp-breadcrumb" id="srp-breadcrumb" aria-label="Lokasi halaman"></nav></div></header>
-<script id="srp-universal-header-script">(function(){const btn=document.querySelector('.srp-menu-toggle'),nav=document.getElementById('srp-main-nav');if(btn&&nav){btn.addEventListener('click',function(){const open=nav.classList.toggle('is-open');btn.setAttribute('aria-expanded',String(open));btn.innerHTML=(open?'✕':'☰')+' Menu';});}
-const routes=[{p:'/',n:'Beranda',parent:null},{p:'/karya/',n:'Karya SRP',parent:'/'},{p:'/karya/novella/',n:'Novella',parent:'/karya/'},{p:'/karya/bergambar/',n:'Karya Bergambar',parent:'/karya/'},{p:'/ujian/',n:'Ujian Mandiri',parent:'/'},{p:'/aplikasi-bantu/',n:'Aplikasi Bantu',parent:'/'},{p:'/aplikasi-bantu/raka/',n:'RAKA',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/raiki/',n:'RAIKI',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/rt-terpadu/',n:'RT Terpadu',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/bendahara-rt-terpadu/',n:'Bendahara RT',parent:'/aplikasi-bantu/'},{p:'/utility/kangmas-sabdo/',n:'Kangmas Sabdo',parent:'/'}];
-let path=location.pathname.replace('index.html','');if(!path.endsWith('/'))path+='/';const current=routes.find(x=>x.p===path),crumb=document.getElementById('srp-breadcrumb');if(current&&crumb&&path!=='/'){const chain=[];let item=current;while(item){chain.unshift(item);item=routes.find(x=>x.p===item.parent);}crumb.innerHTML=chain.map((x,i)=>i===chain.length-1?'<span class="srp-current" aria-current="page">'+x.n+'</span>':'<a href="'+x.p+'">'+x.n+'</a><span aria-hidden="true">/</span>').join('');}else if(crumb){crumb.style.display='none';}
-document.addEventListener('DOMContentLoaded',function(){const main=document.querySelector('#root main, body main, main');if(main&&!main.id)main.id='srp-main-content';});})();</script><main class="wrap"><article class="card" style="margin-top:28px"><div class="status">Aplikasi tersedia</div><h1>RAIKI</h1><p>RAB, invoice, dan kwitansi.</p><div class="actions"><a class="btn primary" href="raiki.apk">↓ Unduh APK</a><a class="btn" href="panduan.html">▤ Buka panduan</a><a class="btn" href="../index.html">← Semua aplikasi</a></div></article><footer><strong>SURABAYA RUMAH PAHLAWAN @adzendin · Version 1.1.4</strong></footer></main></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>RAIKI — Aplikasi RAB, Invoice &amp; Kwitansi | Surabaya Rumah Pahlawan</title>
+  <meta name="description" content="RAIKI adalah aplikasi administrasi usaha untuk membuat RAB penawaran, invoice tagihan, dan kwitansi dari master barang dan jasa. Data disimpan secara lokal di perangkat pengguna.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://surabayarp.my.id/aplikasi-bantu/raiki/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RAIKI — Aplikasi RAB, Invoice &amp; Kwitansi">
+  <meta property="og:description" content="Aplikasi administrasi usaha untuk membuat RAB penawaran, invoice tagihan, dan kwitansi. Data disimpan secara lokal di perangkat pengguna.">
+  <meta property="og:url" content="https://surabayarp.my.id/aplikasi-bantu/raiki/">
+  <meta property="og:image" content="https://surabayarp.my.id/aplikasi-bantu/raiki/icon-512.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RAIKI — Aplikasi RAB, Invoice &amp; Kwitansi">
+  <meta name="twitter:description" content="Aplikasi administrasi usaha untuk membuat RAB, invoice, dan kwitansi. Data disimpan secara lokal di perangkat pengguna.">
+  <meta name="twitter:image" content="https://surabayarp.my.id/aplikasi-bantu/raiki/icon-512.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="RAIKI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"RAIKI","alternateName":"RAIKI RAB Invoice Kwitansi","description":"Aplikasi administrasi usaha untuk membuat RAB penawaran, invoice tagihan, dan kwitansi dengan master barang dan jasa. Data disimpan secara lokal di perangkat pengguna.","url":"https://surabayarp.my.id/aplikasi-bantu/raiki/","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Memerlukan browser modern dengan dukungan JavaScript.","inLanguage":"id","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"featureList":["Membuat RAB penawaran","Membuat invoice tagihan","Membuat kwitansi pelunasan","Master data barang dan jasa","Cadangan dan pemulihan data lokal"],"author":{"@type":"Person","name":"Adzendin"},"publisher":{"@type":"Organization","name":"Surabaya Rumah Pahlawan"}}</script>
+  <meta name="theme-color" content="#172f49">
+
+  <!-- RAIKI mandiri: tampilan, mesin, ikon, dan QR ada di berkas ini. Tanpa CDN. -->
+  <style>
+    *,::before,::after{box-sizing:border-box;border:0 solid #e5e7eb}
+    html{line-height:1.5;-webkit-text-size-adjust:100%}body{margin:0}
+    h1,h2,h3,p{margin:0;font-size:inherit;font-weight:inherit}
+    button,input,select,textarea{font:inherit;color:inherit;margin:0}button{background:transparent;cursor:pointer;padding:0}
+    img,canvas{display:block;max-width:100%}img{height:auto}a{color:inherit;text-decoration:inherit}
+    table{border-collapse:collapse}ul{margin:0;padding:0;list-style:none}
+    [x-cloak]{display:none!important}
+    .fa-solid{font-style:normal;display:inline-block;line-height:1}
+    .absolute{position:absolute}
+    .antialiased{-webkit-font-smoothing:antialiased}
+    .backdrop-blur-sm{backdrop-filter:blur(4px)}
+    .bg-amber-100{background-color:#fef3c7}
+    .bg-amber-50\/50{background-color:rgba(255,251,235,0.5)}
+    .bg-amber-600{background-color:#d97706}
+    .bg-blue-600{background-color:#2563eb}
+    .bg-blue-700{background-color:#1d4ed8}
+    .bg-cyan-700{background-color:#0e7490}
+    .bg-cyan-800{background-color:#155e75}
+    .bg-emerald-100{background-color:#d1fae5}
+    .bg-emerald-50{background-color:#ecfdf5}
+    .bg-emerald-50\/50{background-color:rgba(236,253,245,0.5)}
+    .bg-emerald-600{background-color:#059669}
+    .bg-emerald-700{background-color:#047857}
+    .bg-rose-100{background-color:#ffe4e6}
+    .bg-rose-600{background-color:#e11d48}
+    .bg-slate-100{background-color:#f1f5f9}
+    .bg-slate-200{background-color:#e2e8f0}
+    .bg-slate-50{background-color:#f8fafc}
+    .bg-slate-50\/70{background-color:rgba(248,250,252,0.7)}
+    .bg-slate-800{background-color:#1e293b}
+    .bg-slate-900{background-color:#0f172a}
+    .bg-slate-900\/70{background-color:rgba(15,23,42,0.7)}
+    .bg-slate-950{background-color:#020617}
+    .bg-white{background-color:#fff}
+    .block{display:block}
+    .border{border-width:1px}
+    .border-amber-200{border-color:#fde68a}
+    .border-amber-300{border-color:#fcd34d}
+    .border-amber-400{border-color:#fbbf24}
+    .border-b{border-bottom-width:1px}
+    .border-b-2{border-bottom-width:2px}
+    .border-blue-400{border-color:#60a5fa}
+    .border-cyan-400{border-color:#22d3ee}
+    .border-dashed{border-style:dashed}
+    .border-emerald-200{border-color:#a7f3d0}
+    .border-emerald-300{border-color:#6ee7b7}
+    .border-emerald-400{border-color:#34d399}
+    .border-emerald-500{border-color:#10b981}
+    .border-emerald-800{border-color:#065f46}
+    .border-rose-300{border-color:#fda4af}
+    .border-slate-200{border-color:#e2e8f0}
+    .border-slate-200\/60{border-color:rgba(226,232,240,0.6)}
+    .border-slate-300{border-color:#cbd5e1}
+    .border-slate-400{border-color:#94a3b8}
+    .border-slate-700{border-color:#334155}
+    .border-slate-800{border-color:#1e293b}
+    .border-slate-800\/80{border-color:rgba(30,41,59,0.8)}
+    .border-slate-900{border-color:#0f172a}
+    .border-t{border-top-width:1px}
+    .border-t-2{border-top-width:2px}
+    .cursor-not-allowed{cursor:not-allowed}
+    .cursor-pointer{cursor:pointer}
+    .divide-slate-300>:not([hidden])~:not([hidden]){border-color:#cbd5e1}
+    .divide-y>:not([hidden])~:not([hidden]){border-top-width:1px}
+    .fa-boxes-stacked::before{content:"▦"}
+    .fa-clock-rotate-left::before{content:"↺"}
+    .fa-database::before{content:"⛃"}
+    .fa-download::before{content:"⬇"}
+    .fa-eye::before{content:"◉"}
+    .fa-file-arrow-down::before{content:"⇩"}
+    .fa-file-export::before{content:"⇪"}
+    .fa-file-import::before{content:"⇩"}
+    .fa-file-invoice::before{content:"▤"}
+    .fa-file-invoice-dollar::before{content:"▤"}
+    .fa-file-pen::before{content:"✎"}
+    .fa-file-signature::before{content:"✍"}
+    .fa-folder-open::before{content:"▸"}
+    .fa-pen::before{content:"✎"}
+    .fa-plus::before{content:"+"}
+    .fa-print::before{content:"⎙"}
+    .fa-receipt::before{content:"▥"}
+    .fa-rotate-left::before{content:"↺"}
+    .fa-share-nodes::before{content:"⇪"}
+    .fa-sliders::before{content:"☰"}
+    .fa-trash::before{content:"✕"}
+    .fa-upload::before{content:"⬆"}
+    .fixed{position:fixed}
+    .flex{display:flex}
+    .flex-1{flex:1 1 0%}
+    .flex-col{flex-direction:column}
+    .flex-grow{flex-grow:1}
+    .flex-wrap{flex-wrap:wrap}
+    .focus\:border-slate-800:focus{border-color:#1e293b}
+    .focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}
+    .font-black{font-weight:900}
+    .font-bold{font-weight:700}
+    .font-medium{font-weight:500}
+    .font-semibold{font-weight:600}
+    .gap-1{gap:0.25rem}
+    .gap-1\.5{gap:0.375rem}
+    .gap-2{gap:0.5rem}
+    .gap-3{gap:0.75rem}
+    .grid{display:grid}
+    .grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .h-10{height:2.5rem}
+    .h-11{height:2.75rem}
+    .h-12{height:3rem}
+    .h-14{height:3.5rem}
+    .h-20{height:5rem}
+    .hidden{display:none}
+    .hover\:bg-amber-50:hover{background-color:#fffbeb}
+    .hover\:bg-amber-700:hover{background-color:#b45309}
+    .hover\:bg-emerald-50:hover{background-color:#ecfdf5}
+    .hover\:bg-emerald-700:hover{background-color:#047857}
+    .hover\:bg-emerald-800:hover{background-color:#065f46}
+    .hover\:bg-slate-50:hover{background-color:#f8fafc}
+    .hover\:bg-white:hover{background-color:#fff}
+    .hover\:text-slate-700:hover{color:#334155}
+    .hover\:underline:hover{text-decoration-line:underline}
+    .inline-block{display:inline-block}
+    .inset-0{inset:0}
+    .italic{font-style:italic}
+    .items-center{align-items:center}
+    .items-end{align-items:flex-end}
+    .items-start{align-items:flex-start}
+    .justify-between{justify-content:space-between}
+    .justify-center{justify-content:center}
+    .justify-end{justify-content:flex-end}
+    .leading-none{line-height:1}
+    .leading-relaxed{line-height:1.625}
+    .leading-tight{line-height:1.25}
+    .left-0{left:0}
+    .max-h-40{max-height:10rem}
+    .max-h-\[92vh\]{max-height:92vh}
+    .max-w-md{max-width:28rem}
+    .mb-0\.5{margin-bottom:0.125rem}
+    .mb-1{margin-bottom:0.25rem}
+    .min-h-screen{min-height:100vh}
+    .min-w-0{min-width:0}
+    .min-w-\[90px\]{min-width:90px}
+    .mt-0\.5{margin-top:0.125rem}
+    .mt-1{margin-top:0.25rem}
+    .mt-2{margin-top:0.5rem}
+    .mt-3{margin-top:0.75rem}
+    .mt-auto{margin-top:auto}
+    .my-1{margin-top:0.25rem;margin-bottom:0.25rem}
+    .object-contain{object-fit:contain}
+    .opacity-40{opacity:.4}
+    .overflow-hidden{overflow:hidden}
+    .overflow-x-auto{overflow-x:auto}
+    .overflow-y-auto{overflow-y:auto}
+    .p-0\.5{padding:0.125rem}
+    .p-1{padding:0.25rem}
+    .p-1\.5{padding:0.375rem}
+    .p-2{padding:0.5rem}
+    .p-2\.5{padding:0.625rem}
+    .p-3{padding:0.75rem}
+    .p-3\.5{padding:0.875rem}
+    .p-4{padding:1rem}
+    .p-6{padding:1.5rem}
+    .pb-1{padding-bottom:0.25rem}
+    .pb-1\.5{padding-bottom:0.375rem}
+    .pb-2{padding-bottom:0.5rem}
+    .pb-2\.5{padding-bottom:0.625rem}
+    .pb-3{padding-bottom:0.75rem}
+    .pt-1{padding-top:0.25rem}
+    .pt-2{padding-top:0.5rem}
+    .pt-2\.5{padding-top:0.625rem}
+    .pt-4{padding-top:1rem}
+    .px-1{padding-left:0.25rem;padding-right:0.25rem}
+    .px-1\.5{padding-left:0.375rem;padding-right:0.375rem}
+    .px-2{padding-left:0.5rem;padding-right:0.5rem}
+    .px-2\.5{padding-left:0.625rem;padding-right:0.625rem}
+    .px-3{padding-left:0.75rem;padding-right:0.75rem}
+    .px-4{padding-left:1rem;padding-right:1rem}
+    .py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}
+    .py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+    .py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+    .py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+    .py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+    .py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+    .py-4{padding-top:1rem;padding-bottom:1rem}
+    .relative{position:relative}
+    .right-0{right:0}
+    .rounded{border-radius:.25rem}
+    .rounded-full{border-radius:9999px}
+    .rounded-lg{border-radius:.5rem}
+    .rounded-xl{border-radius:.75rem}
+    .scrollbar-none{scrollbar-width:none}
+    .selection\:bg-slate-700::selection{background-color:#334155}
+    .selection\:text-white::selection{color:#fff}
+    .shadow{box-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1)}
+    .shadow-2xl{box-shadow:0 25px 50px -12px rgba(0,0,0,.25)}
+    .shadow-md{box-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1)}
+    .shadow-sm{box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}
+    .shadow-xl{box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1)}
+    .space-y-0\.5>:not([hidden])~:not([hidden]){margin-top:0.125rem}
+    .space-y-1\.5>:not([hidden])~:not([hidden]){margin-top:0.375rem}
+    .space-y-2>:not([hidden])~:not([hidden]){margin-top:0.5rem}
+    .space-y-2\.5>:not([hidden])~:not([hidden]){margin-top:0.625rem}
+    .space-y-3>:not([hidden])~:not([hidden]){margin-top:0.75rem}
+    .space-y-4>:not([hidden])~:not([hidden]){margin-top:1rem}
+    .sticky{position:sticky}
+    .text-\[10px\]{font-size:10px}
+    .text-\[11px\]{font-size:11px}
+    .text-\[9px\]{font-size:9px}
+    .text-amber-400{color:#fbbf24}
+    .text-amber-600{color:#d97706}
+    .text-amber-700{color:#b45309}
+    .text-amber-800{color:#92400e}
+    .text-amber-900{color:#78350f}
+    .text-base{font-size:1rem;line-height:1.5rem}
+    .text-blue-400{color:#60a5fa}
+    .text-blue-600{color:#2563eb}
+    .text-blue-900{color:#1e3a8a}
+    .text-center{text-align:center}
+    .text-cyan-400{color:#22d3ee}
+    .text-cyan-600{color:#0891b2}
+    .text-emerald-400{color:#34d399}
+    .text-emerald-600{color:#059669}
+    .text-emerald-700{color:#047857}
+    .text-emerald-800{color:#065f46}
+    .text-emerald-900{color:#064e3b}
+    .text-left{text-align:left}
+    .text-lg{font-size:1.125rem;line-height:1.75rem}
+    .text-right{text-align:right}
+    .text-rose-600{color:#e11d48}
+    .text-rose-700{color:#be123c}
+    .text-rose-800{color:#9f1239}
+    .text-slate-300{color:#cbd5e1}
+    .text-slate-400{color:#94a3b8}
+    .text-slate-500{color:#64748b}
+    .text-slate-600{color:#475569}
+    .text-slate-700{color:#334155}
+    .text-slate-800{color:#1e293b}
+    .text-slate-900{color:#0f172a}
+    .text-sm{font-size:.875rem;line-height:1.25rem}
+    .text-white{color:#fff}
+    .text-xs{font-size:.75rem;line-height:1rem}
+    .top-0{top:0}
+    .touch-none{touch-action:none}
+    .tracking-wider{letter-spacing:.05em}
+    .transition{transition:all .15s ease}
+    .truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .underline{text-decoration-line:underline}
+    .uppercase{text-transform:uppercase}
+    .w-10{width:2.5rem}
+    .w-11{width:2.75rem}
+    .w-12{width:3rem}
+    .w-14{width:3.5rem}
+    .w-24{width:6rem}
+    .w-28{width:7rem}
+    .w-32{width:8rem}
+    .w-40{width:10rem}
+    .w-56{width:14rem}
+    .w-6{width:1.5rem}
+    .w-full{width:100%}
+    .whitespace-nowrap{white-space:nowrap}
+    .z-30{z-index:30}
+    .z-50{z-index:50}
+  </style>
+  <script>
+/* Mesin tampilan RAIKI: mendukung ekspresi tunggal dan rangkaian perintah pada event. */
+(function(){
+'use strict';
+var factories={},root=null,rootEl=null,watchers=[],terjadwal=false,sedangRender=false;
+var cacheExpr={},cacheSet={};
+function compile(expr){if(!cacheExpr[expr]){try{cacheExpr[expr]=new Function('scope','$event','with(scope){return ('+expr+')}')}catch(err){cacheExpr[expr]=new Function('scope','$event','with(scope){'+expr+'}')}}return cacheExpr[expr]}
+function compileSet(expr){if(!cacheSet[expr])cacheSet[expr]=new Function('scope','$value','with(scope){'+expr+'=$value}');return cacheSet[expr]}
+function buatScope(locals){locals=locals||{};return new Proxy(locals,{
+ has:function(t,k){return k in t||k in root||k===Symbol.unscopables},
+ get:function(t,k){if(k===Symbol.unscopables)return undefined;if(k in t)return t[k];return root[k]},
+ set:function(t,k,v){if(Object.prototype.hasOwnProperty.call(t,k)){t[k]=v;return true}root[k]=v;return true}
+})}
+function nilai(expr,scope,ev){try{return compile(expr)(scope,ev)}catch(e){console.warn('RAIKI:',expr,e);return undefined}}
+function jadwal(){if(terjadwal)return;terjadwal=true;requestAnimationFrame(function(){terjadwal=false;render();watchers.slice().forEach(function(w){try{w()}catch(e){console.warn(e)}})})}
+var proxyCache=new WeakMap();
+function bungkus(obj){
+ if(!obj||typeof obj!=='object')return obj;
+ if(proxyCache.has(obj))return proxyCache.get(obj);
+ var p=new Proxy(obj,{
+  get:function(t,k){var v=Reflect.get(t,k,p);if(typeof v==='function')return v.bind(p);return bungkus(v)},
+  set:function(t,k,v){var lama=t[k],ok=Reflect.set(t,k,v);if(lama!==v)jadwal();return ok},
+  deleteProperty:function(t,k){var ok=Reflect.deleteProperty(t,k);jadwal();return ok}
+ });
+ proxyCache.set(obj,p);return p;
+}
+function kelasDari(v){if(!v)return '';if(typeof v==='string')return v;if(Array.isArray(v))return v.map(kelasDari).join(' ');return Object.keys(v).filter(function(k){return v[k]}).join(' ')}
+function ikatEvent(el,nama,expr,scope){
+ el._scope=scope;el._events=el._events||{};var kunci=nama+'|'+expr;
+ if(el._events[kunci])return;el._events[kunci]=true;
+ var bagian=nama.split('.'),jenis=bagian[0],mods=bagian.slice(1);
+ if(mods.indexOf('outside')>=0){document.addEventListener(jenis,function(ev){if(!el.contains(ev.target))nilai(expr,el._scope,ev)});return}
+ el.addEventListener(jenis,function(ev){if(mods.indexOf('prevent')>=0)ev.preventDefault();if(mods.indexOf('stop')>=0)ev.stopPropagation();nilai(expr,el._scope,ev)});
+}
+function ikatModel(el,expr,scope,number){
+ el._scope=scope;
+ if(el._modelTerikat===expr)return;el._modelTerikat=expr;
+ var jenis=(el.type==='checkbox'||el.type==='radio')?'change':'input';
+ el.addEventListener(jenis,function(){
+  var kini=nilai(expr,el._scope);
+  if(el.type==='checkbox'&&Array.isArray(kini)){
+   var v=el.value,arr=kini.slice(),i=arr.indexOf(v);
+   if(el.checked&&i<0)arr.push(v);if(!el.checked&&i>=0)arr.splice(i,1);
+   compileSet(expr)(el._scope,arr);
+  }else if(el.type==='checkbox'){compileSet(expr)(el._scope,el.checked)}
+  else{var val=el.value;if(number)val=val===''? '':Number(val);compileSet(expr)(el._scope,val)}
+ });
+}
+function prosesEl(el,scope){
+ el._scope=scope;el.removeAttribute('x-cloak');
+ if(el.hasAttribute('x-show'))el.style.display=nilai(el.getAttribute('x-show'),scope)?'':'none';
+ if(el.hasAttribute('x-text')){var t=nilai(el.getAttribute('x-text'),scope);t=t===undefined||t===null?'':String(t);if(el.textContent!==t)el.textContent=t}
+ if(el.hasAttribute(':class')){
+  if(el._kelasDasar===undefined)el._kelasDasar=el.getAttribute('class')||'';
+  el.setAttribute('class',(el._kelasDasar+' '+kelasDari(nilai(el.getAttribute(':class'),scope))).trim());
+ }
+ ['src','value','disabled','checked','title','href'].forEach(function(a){
+  if(el.hasAttribute(':'+a)){var v=nilai(el.getAttribute(':'+a),scope);
+   if(a==='disabled'||a==='checked')el[a]=!!v;
+   else if(v!==undefined&&el.getAttribute(a)!==String(v))el.setAttribute(a,v);
+   if(a==='value')el.value=v;}
+ });
+ Array.prototype.forEach.call(el.attributes,function(at){if(at.name.charAt(0)==='@')ikatEvent(el,at.name.slice(1),at.value,scope)});
+ var model=el.getAttribute('x-model')||el.getAttribute('x-model.number');
+ if(model){
+  ikatModel(el,model,scope,el.hasAttribute('x-model.number'));
+  var v=nilai(model,scope);
+  if(el.type==='checkbox')el.checked=Array.isArray(v)?v.indexOf(el.value)>=0:!!v;
+  else if(el.type==='radio')el.checked=String(v)===el.value;
+  else if(document.activeElement!==el&&String(el.value)!==String(v===undefined||v===null?'':v))el.value=v===undefined||v===null?'':v;
+ }
+}
+function salinTemplate(tpl){
+ var frag=tpl.content.cloneNode(true);
+ var nodes=Array.prototype.slice.call(frag.childNodes).filter(function(n){return n.nodeType===1});
+ nodes.forEach(function(n){n._hasilTemplate=true;tpl.parentNode.insertBefore(n,tpl.nextSibling)});
+ return nodes;
+}
+function prosesTemplate(tpl,scope){
+ if(tpl.hasAttribute('x-for')){
+  var m=tpl.getAttribute('x-for').match(/^\s*\(?\s*([A-Za-z_$][\w$]*)\s*(?:,\s*([A-Za-z_$][\w$]*))?\s*\)?\s+in\s+([\s\S]+)$/);
+  if(!m)return;
+  var list=nilai(m[3],scope)||[];tpl._clones=tpl._clones||[];
+  while(tpl._clones.length>list.length)tpl._clones.pop().forEach(function(n){n.remove()});
+  list.forEach(function(item,i){
+   if(!tpl._clones[i])tpl._clones[i]=salinTemplate(tpl);
+   var locals={};locals[m[1]]=item;if(m[2])locals[m[2]]=i;
+   var sc=buatScope(locals);
+   tpl._clones[i].forEach(function(n){prosesNode(n,sc)});
+  });
+  var ref=tpl;
+  tpl._clones.forEach(function(grup){grup.forEach(function(n){ref.parentNode.insertBefore(n,ref.nextSibling);ref=n})});
+  return;
+ }
+ if(tpl.hasAttribute('x-if')){
+  var tampil=!!nilai(tpl.getAttribute('x-if'),scope);
+  if(tampil&&!tpl._clones)tpl._clones=salinTemplate(tpl);
+  if(!tampil&&tpl._clones){tpl._clones.forEach(function(n){n.remove()});tpl._clones=null}
+  if(tpl._clones)tpl._clones.forEach(function(n){prosesNode(n,scope)});
+ }
+}
+function prosesNode(node,scope){
+ if(node.nodeType!==1)return;
+ if(node.tagName==='TEMPLATE'){prosesTemplate(node,scope);return}
+ prosesEl(node,scope);
+ Array.prototype.slice.call(node.children).forEach(function(anak){if(!anak._hasilTemplate)prosesNode(anak,scope)});
+}
+function render(){if(!rootEl||sedangRender)return;sedangRender=true;try{prosesNode(rootEl,buatScope({}))}finally{sedangRender=false}}
+window.Alpine={data:function(nama,factory){factories[nama]=factory}};
+document.addEventListener('DOMContentLoaded',function(){
+ document.dispatchEvent(new Event('alpine:init'));
+ rootEl=document.querySelector('[x-data]');if(!rootEl)return;
+ var nama=rootEl.getAttribute('x-data').replace(/\(\)\s*$/,'').trim();
+ var state=factories[nama]();
+ state.$watch=function(jalur,cb){watchers.push(cb)};
+ root=bungkus(state);window.raikiAppState=root;
+ if(typeof root.init==='function')root.init();
+ render();jadwal();
+});
+})();
+
+  </script>
+  <script>
+/* Pembuat QR RAIKI: mode byte, koreksi M, versi 1-10. Pengganti QRious. */
+(function(){
+'use strict';
+var TABEL=[null,
+[26,10,[[1,16]],[],0],[44,16,[[1,28]],[6,18],7],[70,26,[[1,44]],[6,22],7],
+[100,18,[[2,32]],[6,26],7],[134,24,[[2,43]],[6,30],7],[172,16,[[4,27]],[6,34],7],
+[196,18,[[4,31]],[6,22,38],0],[242,22,[[2,38],[2,39]],[6,24,42],0],
+[292,22,[[3,36],[2,37]],[6,26,46],0],[346,26,[[4,43],[1,44]],[6,28,50],0]];
+var EXP=new Array(512),LOG=new Array(256);
+(function(){var x=1;for(var i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&0x100)x^=0x11d}for(var j=255;j<512;j++)EXP[j]=EXP[j-255]})();
+function kali(a,b){return a&&b?EXP[LOG[a]+LOG[b]]:0}
+function generator(n){var g=[1];for(var i=0;i<n;i++){var baru=new Array(g.length+1).fill(0);for(var j=0;j<g.length;j++){baru[j]^=kali(g[j],EXP[i]);baru[j+1]^=g[j]}g=baru}return g.reverse()}
+function ecBlok(data,n){var gen=generator(n),sisa=new Array(n).fill(0);data.forEach(function(b){var faktor=b^sisa.shift();sisa.push(0);for(var i=0;i<n;i++)sisa[i]^=kali(gen[i+1],faktor)});return sisa}
+function kapasitas(v){return TABEL[v][2].reduce(function(a,g){return a+g[0]*g[1]},0)}
+function buatData(teks,versi){
+ var bytes=Array.prototype.slice.call(new TextEncoder().encode(teks)),bits=[];
+ function tambah(v,n){for(var i=n-1;i>=0;i--)bits.push((v>>>i)&1)}
+ tambah(4,4);tambah(bytes.length,versi>=10?16:8);bytes.forEach(function(b){tambah(b,8)});
+ var maks=kapasitas(versi)*8;tambah(0,Math.min(4,maks-bits.length));
+ while(bits.length%8)bits.push(0);
+ var pad=[0xec,0x11],pi=0;while(bits.length<maks)tambah(pad[pi++%2],8);
+ var data=[];for(var i=0;i<bits.length;i+=8){var v=0;for(var j=0;j<8;j++)v=(v<<1)|bits[i+j];data.push(v)}
+ var blok=[],pos=0;
+ TABEL[versi][2].forEach(function(g){for(var i=0;i<g[0];i++){blok.push(data.slice(pos,pos+g[1]));pos+=g[1]}});
+ var ecs=blok.map(function(b){return ecBlok(b,TABEL[versi][1])}),hasil=[];
+ var terpanjang=Math.max.apply(null,blok.map(function(b){return b.length}));
+ for(var a=0;a<terpanjang;a++)blok.forEach(function(b){if(a<b.length)hasil.push(b[a])});
+ for(var b=0;b<TABEL[versi][1];b++)ecs.forEach(function(e){hasil.push(e[b])});
+ var bitHasil=[];hasil.forEach(function(x){for(var k=7;k>=0;k--)bitHasil.push((x>>>k)&1)});
+ for(var r=0;r<TABEL[versi][4];r++)bitHasil.push(0);
+ return bitHasil;
+}
+function pilihVersi(teks){var n=new TextEncoder().encode(teks).length;for(var v=1;v<=10;v++)if(4+(v>=10?16:8)+n*8<=kapasitas(v)*8)return v;return 10}
+function formatBits(mask){var data=mask,d=data<<10;for(var i=14;i>=10;i--)if(d&(1<<i))d^=0x537<<(i-10);return ((data<<10)|d)^0x5412}
+function versiBits(v){var d=v<<12;for(var i=17;i>=12;i--)if(d&(1<<i))d^=0x1f25<<(i-12);return (v<<12)|d}
+function matriksQR(teks){
+ var versi=pilihVersi(teks),ukuran=versi*4+17,m=[],tetap=[];
+ for(var y=0;y<ukuran;y++){m.push(new Array(ukuran).fill(0));tetap.push(new Array(ukuran).fill(false))}
+ function set(x,y,v){if(x>=0&&x<ukuran&&y>=0&&y<ukuran){m[y][x]=v;tetap[y][x]=true}}
+ function penemu(cx,cy){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var d=Math.max(Math.abs(dx),Math.abs(dy));set(cx+dx,cy+dy,(d!==2&&d!==4)?1:0)}}
+ penemu(3,3);penemu(ukuran-4,3);penemu(3,ukuran-4);
+ for(var i=8;i<ukuran-8;i++){set(i,6,i%2===0?1:0);set(6,i,i%2===0?1:0)}
+ TABEL[versi][3].forEach(function(cy){TABEL[versi][3].forEach(function(cx){
+  if((cx<9&&cy<9)||(cx>ukuran-10&&cy<9)||(cx<9&&cy>ukuran-10))return;
+  for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)set(cx+dx,cy+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1?1:0);
+ })});
+ for(var f=0;f<9;f++)if(f!==6){set(8,f,0);set(f,8,0)}
+ for(var f2=0;f2<8;f2++){set(ukuran-1-f2,8,0);set(8,ukuran-1-f2,0)}
+ set(8,ukuran-8,1);
+ if(versi>=7){var vb=versiBits(versi);for(var k=0;k<18;k++){var bit=(vb>>>k)&1;set(ukuran-11+k%3,Math.floor(k/3),bit);set(Math.floor(k/3),ukuran-11+k%3,bit)}}
+ var bits=buatData(teks,versi),idx=0,mask=2;
+ for(var kanan=ukuran-1;kanan>=1;kanan-=2){
+  if(kanan===6)kanan=5;
+  for(var vert=0;vert<ukuran;vert++)for(var j=0;j<2;j++){
+   var x=kanan-j,naik=((kanan+1)&2)===0,y2=naik?ukuran-1-vert:vert;
+   if(!tetap[y2][x]){var bit2=idx<bits.length?bits[idx++]:0;if(x%3===0)bit2^=1;m[y2][x]=bit2}
+  }
+ }
+ var fb=formatBits(mask);function fbit(i){return (fb>>>i)&1}
+ for(var a=0;a<=5;a++)set(8,a,fbit(a));
+ set(8,7,fbit(6));set(8,8,fbit(7));set(7,8,fbit(8));
+ for(var b=9;b<15;b++)set(14-b,8,fbit(b));
+ for(var c=0;c<8;c++)set(ukuran-1-c,8,fbit(c));
+ for(var d=8;d<15;d++)set(8,ukuran-15+d,fbit(d));
+ set(8,ukuran-8,1);
+ return m;
+}
+window.QRious=function(pilihan){
+ var kanvas=pilihan.element,m=matriksQR(String(pilihan.value||'')),ukuran=pilihan.size||80,n=m.length,tepi=2,sel=ukuran/(n+tepi*2);
+ kanvas.width=ukuran;kanvas.height=ukuran;
+ var ctx=kanvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,ukuran,ukuran);ctx.fillStyle='#000';
+ for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(m[y][x])ctx.fillRect((x+tepi)*sel,(y+tepi)*sel,Math.ceil(sel),Math.ceil(sel));
+};
+window.__matriksQR=matriksQR;
+})();
+
+  </script>
+
+  <style>
+    body {
+      background-color: #0f172a;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .mobile-container {
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: #f8fafc;
+      min-height: 100vh;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      body { 
+        background: white !important; 
+        color: black !important; 
+        font-size: 8.5pt !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .mobile-container {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        background: white !important;
+      }
+      .print-excel-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+      }
+      .print-excel-table th, 
+      .print-excel-table td {
+        border: 1px solid #333 !important;
+        padding: 4px 6px !important;
+        line-height: 1.2 !important;
+      }
+      .print-excel-table th {
+        background-color: #f1f5f9 !important;
+        -webkit-print-color-adjust: exact;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 0.8cm;
+      }
+    }
+    .print-only { display: none; }
+    [x-cloak] { display: none !important; }
+  body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select{-webkit-user-select:text;user-select:text}
+    html.font-serif body,html.font-serif button,html.font-serif input,html.font-serif select,html.font-serif textarea{font-family:Georgia,'Times New Roman',serif!important}
+    html.font-mono body,html.font-mono button,html.font-mono input,html.font-mono select,html.font-mono textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important}
+    html.ukuran-kecil .mobile-container{zoom:.92}
+    html.ukuran-besar .mobile-container{zoom:1.08}
+    .pilihan-tampilan{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:7px 10px;font-weight:700}
+    .pilihan-tampilan.pilihan-aktif{background:#047857;border-color:#047857;color:#fff}
+    html.tema-gelap body{background:#020617}
+    html.tema-gelap .mobile-container{background:#0f172a;color:#e2e8f0}
+    html.tema-gelap [class~="bg-white"]{background-color:#1e293b!important}
+    html.tema-gelap [class~="bg-slate-50"],html.tema-gelap [class~="bg-slate-50/70"],html.tema-gelap [class~="bg-slate-100"]{background-color:#172033!important}
+    html.tema-gelap [class~="text-slate-900"],html.tema-gelap [class~="text-slate-800"],html.tema-gelap [class~="text-slate-700"]{color:#f1f5f9!important}
+    html.tema-gelap [class~="text-slate-600"],html.tema-gelap [class~="text-slate-500"],html.tema-gelap [class~="text-slate-400"]{color:#cbd5e1!important}
+    html.tema-gelap [class~="border-slate-200"],html.tema-gelap [class~="border-slate-300"],html.tema-gelap [class~="border"]{border-color:#334155!important}
+    html.tema-gelap input,html.tema-gelap select,html.tema-gelap textarea{background:#0f172a;color:#f8fafc;border-color:#475569}
+    html.tema-gelap .pilihan-tampilan{background:#0f172a;color:#e2e8f0;border-color:#475569}
+    html.tema-gelap .pilihan-tampilan.pilihan-aktif{background:#047857;color:#fff}
+    html.tema-gelap #printAreaPenawaran,html.tema-gelap #printAreaInvoice,html.tema-gelap #printAreaKwitansiMurni{background:#fff!important;color:#0f172a!important}
+    html.tema-gelap #printAreaPenawaran [class~="text-slate-900"],html.tema-gelap #printAreaInvoice [class~="text-slate-900"],html.tema-gelap #printAreaKwitansiMurni [class~="text-slate-900"],
+    html.tema-gelap #printAreaPenawaran [class~="text-slate-800"],html.tema-gelap #printAreaInvoice [class~="text-slate-800"],html.tema-gelap #printAreaKwitansiMurni [class~="text-slate-800"]{color:#0f172a!important}
+    html.tema-gelap #printAreaPenawaran [class~="text-slate-600"],html.tema-gelap #printAreaInvoice [class~="text-slate-600"],html.tema-gelap #printAreaKwitansiMurni [class~="text-slate-600"],
+    html.tema-gelap #printAreaPenawaran [class~="text-slate-500"],html.tema-gelap #printAreaInvoice [class~="text-slate-500"],html.tema-gelap #printAreaKwitansiMurni [class~="text-slate-500"]{color:#475569!important}
+    @media print{.mobile-container{zoom:1!important}}
+  </style>
+  <style>
+    details>summary{list-style:none;cursor:pointer}
+    details>summary::-webkit-details-marker{display:none}
+    details>summary::after{content:"▸";float:right;color:#64748b}
+    details[open]>summary::after{content:"▾"}
+    .fa-gauge::before{content:"◈"}
+    @media (min-width:768px){
+      .mobile-container{max-width:1024px}
+      .mobile-container>main{padding:24px}
+      .mobile-container>header,.mobile-container>nav{padding-left:24px;padding-right:24px}
+    }
+    @media (min-width:900px){
+      .dasbor-angka{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .dasbor-keuangan{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+    }
+  </style>
+
+  <style>
+    :root{color-scheme:light;--raiki-green:#245b86;--raiki-green-dark:#173b5a;--raiki-ink:#17283a;--raiki-muted:#64748b;--raiki-line:#e2e8f0;--raiki-canvas:#f4f7fb}
+    html{scroll-behavior:smooth;scroll-padding-top:5rem}
+    body{background:var(--raiki-canvas);color:var(--raiki-ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .mobile-container{width:100%;max-width:1600px;min-height:100vh;margin:0 auto;background:#f8fafc;box-shadow:0 12px 48px rgba(23,43,65,.08)}
+    .mobile-container>header{background:linear-gradient(120deg,#172f49,#245b86)!important;border-bottom-color:#315f85!important;padding:20px 24px!important}
+    .mobile-container>header h1{font-size:1.25rem;letter-spacing:.08em}
+    .mobile-container>header p{font-size:.78rem}
+    .mobile-container>nav{background:#fff!important;color:#52647a!important;border-bottom:1px solid var(--raiki-line)!important;box-shadow:0 3px 12px rgba(23,43,65,.045)}
+    .mobile-container>nav>div{max-width:100%;gap:4px;padding:6px 12px}
+    .mobile-container>nav button{min-width:76px;min-height:54px;padding:8px 12px!important;border-radius:10px 10px 7px 7px;color:#5e7188!important;transition:background .18s ease,color .18s ease}
+    .mobile-container>nav button:hover{background:#eef4fa}
+    .mobile-container>nav button[class*="border-b-2"]{background:#eaf1f8!important;color:#173f63!important;border-bottom-color:#3979aa!important}
+    .mobile-container>nav button i{font-size:17px!important;color:inherit!important}
+    .mobile-container>nav button span{font-size:11px!important}
+    .mobile-container>main{padding:24px!important;gap:20px!important}
+    .mobile-container main .bg-white.rounded-xl{border-color:#e3ebe7!important;box-shadow:0 3px 12px rgba(26,62,48,.045)!important;border-radius:16px!important}
+    .mobile-container main h2{font-size:15px;letter-spacing:-.01em}
+    .mobile-container main input:not([type=checkbox]):not([type=radio]),.mobile-container main select,.mobile-container main textarea{min-height:42px;border-color:#d8e1eb;border-radius:10px;padding:9px 11px;font-size:13px;background:#fff}
+    .mobile-container main input:focus,.mobile-container main select:focus,.mobile-container main textarea:focus{outline:3px solid rgba(57,121,170,.16);border-color:#3979aa!important}
+    .mobile-container main button{transition:transform .12s ease,filter .12s ease,box-shadow .12s ease}
+    .mobile-container main button:active{transform:translateY(1px)}
+    .mobile-container main button.bg-emerald-600,.mobile-container main button.bg-amber-600{min-height:42px;padding-left:14px;padding-right:14px}
+    .mobile-container main button.bg-emerald-600{background:#245b86!important}
+    .mobile-container main button.bg-emerald-600:hover{background:#1d4c72!important}
+    .mobile-container main .text-\[10px\]{font-size:11px}
+    .mobile-container main .text-\[9px\]{font-size:10px}
+    .dasbor-angka button{min-height:102px;text-align:left!important;padding:17px!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;border-radius:15px!important;transition:transform .16s ease,box-shadow .16s ease}
+    .dasbor-angka button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(23,58,88,.09)!important}
+    .dasbor-angka button span:first-child{font-size:25px;line-height:1.2}
+    .dasbor-angka button span:last-child{font-size:12px;color:#64748b}
+    .dasbor-keuangan{row-gap:14px!important}
+    .dasbor-keuangan>div{padding:9px 0;border-bottom:1px solid #e8edf3}
+    .dasbor-keuangan>div:last-child{border-bottom:0}
+    .mobile-container footer{background:#172f49!important;border-color:#315f85!important;padding:16px!important;font-size:11px!important}
+    .skip-link{position:absolute;top:-60px;left:12px;z-index:100;background:#fff;color:#173f63;padding:10px 14px;border-radius:8px;font-weight:700;box-shadow:0 3px 12px #0002}
+    .skip-link:focus{top:12px}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #4d87b5;outline-offset:2px}
+    @media(min-width:768px){
+      .mobile-container>header{padding:22px 32px!important}
+      .mobile-container>nav>div{justify-content:center;gap:8px;padding:8px 24px}
+      .mobile-container>nav button{flex:0 1 150px;min-width:110px}
+      .mobile-container>main{padding:30px 36px!important;gap:22px!important}
+      .mobile-container main .max-w-md{max-width:680px}
+      .dasbor-angka{gap:14px!important}
+      .dasbor-keuangan{column-gap:44px!important}
+    }
+    @media(min-width:1100px){.mobile-container>main{padding:34px 56px!important}.mobile-container>header{padding-left:56px!important;padding-right:56px!important}.mobile-container>nav>div{max-width:1480px;margin:auto}.mobile-container main .max-w-md{max-width:980px!important}}
+    @media(min-width:1450px){.mobile-container>main{padding-left:72px!important;padding-right:72px!important}.mobile-container main .max-w-md{max-width:1120px!important}}
+    .mobile-container main{min-width:0}.mobile-container main table{min-width:620px}.mobile-container main .overflow-x-auto{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.mobile-container main input,.mobile-container main select,.mobile-container main textarea{max-width:100%;min-width:0}.mobile-container main button{touch-action:manipulation}
+    .raiki-form-modal{align-items:flex-start!important;padding:clamp(8px,2vw,28px)!important}.raiki-form-panel{width:min(100%,1100px)!important;max-width:1100px!important;max-height:calc(100dvh - 24px)!important;margin:auto!important;overscroll-behavior:contain}
+    @media(max-width:767px){.raiki-form-modal{padding:6px!important}.raiki-form-panel{width:100%!important;max-height:calc(100dvh - 12px)!important;border-radius:14px!important;padding:13px!important}.mobile-container>main{padding:12px!important}.mobile-container main .flex.justify-between{gap:8px}.mobile-container main .flex.justify-between>div:last-child{flex-wrap:wrap}.mobile-container main input,.mobile-container main select,.mobile-container main textarea{font-size:16px!important}.mobile-container main button{min-height:40px}.mobile-container main .grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:600px){
+      .mobile-container{box-shadow:none}
+      .mobile-container>header{padding:16px!important}
+      .mobile-container>nav>div{justify-content:flex-start;padding:5px 7px;gap:2px}
+      .mobile-container>nav button{flex:0 0 76px;min-width:76px;min-height:52px;padding:7px 5px!important}
+      .mobile-container>main{padding:14px!important;gap:15px!important}
+      .dasbor-angka{gap:9px!important}
+      .dasbor-angka button{min-height:88px;padding:13px!important}
+      .dasbor-angka button span:first-child{font-size:22px}
+      .dasbor-keuangan>div{align-items:flex-start;flex-direction:column;gap:3px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+    @media print{body{background:#fff!important}.mobile-container{max-width:100%!important;box-shadow:none!important}.skip-link{display:none!important}}
+    html.tema-gelap{color-scheme:dark}
+    html.tema-gelap body{background:#020617!important}
+    html.tema-gelap .mobile-container{background:#0f172a!important;color:#e2e8f0}
+    html.tema-gelap .mobile-container>nav{background:#111d2d!important;border-color:#334155!important}
+    html.tema-gelap .mobile-container>nav button{color:#cbd5e1!important}
+    html.tema-gelap .mobile-container>nav button[class*="border-b-2"]{background:#17372f!important;color:#d1fae5!important}
+    html.tema-gelap .dasbor-keuangan>div{border-color:#334155}
+    html.tema-gelap .mobile-container>nav button[class*="border-b-2"]{background:#1e3b57!important;color:#dbeafe!important;border-bottom-color:#60a5fa!important}
+  </style>
+
+</head>
+<body class="antialiased selection:bg-slate-700 selection:text-white" x-data="raikiApp()">
+  <a class="skip-link no-print" href="#kontenUtama">Lewati ke konten utama</a>
+
+  <!-- CONTAINER KHUSUS LAYAR MOBILE ONLY -->
+  <div class="mobile-container flex flex-col justify-between min-h-screen relative">
+
+    <!-- HEADER APLIKASI RAIKI -->
+    <header x-show="activeTab === 'dashboard'" class="bg-slate-900 text-white p-4 shadow-md no-print border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <template x-if="config.logoBase64">
+          <img :src="config.logoBase64" class="h-11 w-11 object-contain rounded-lg bg-white p-1 border border-slate-700 shadow-sm" alt="Logo usaha">
+        </template>
+        <template x-if="!config.logoBase64">
+          <img src="icon-192.png" alt="Logo RAIKI" class="h-11 w-11 object-contain rounded-lg bg-white p-1 border border-slate-700 shadow-sm">
+        </template>
+        <div class="flex-1 min-w-0">
+          <h1 class="text-base font-black tracking-wider text-white uppercase leading-tight">RAIKI</h1>
+          <p class="text-[11px] font-medium text-slate-300">RAB, Invoice &amp; Kwitansi</p>
+          <p class="text-[11px] font-bold text-sky-300 truncate mt-0.5" x-text="config.namaUsaha || 'Nama Usaha Belum Diatur'"></p>
+        </div>
+      </div>
+      
+      <div class="mt-3 pt-2 border-t border-slate-800/80 flex justify-between items-center text-[10px] text-slate-400">
+        <div>
+          <span>Pengguna : </span>
+          <span class="font-bold text-white" x-text="config.namaPengguna || 'Pengguna'"></span>
+        </div>
+        <div class="bg-slate-800 px-2 py-0.5 rounded text-slate-300 border border-slate-700">
+          <span class="font-medium" x-text="config.jabatan || 'Penanggung Jawab'"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB NAVIGASI UTAMA MOBILE -->
+    <nav class="bg-slate-900 text-slate-300 no-print sticky top-0 z-30 border-b border-slate-800">
+      <div class="flex overflow-x-auto scrollbar-none text-xs font-semibold">
+        <button @click="activeTab = 'dashboard'" :class="{'text-white border-b-2 border-slate-300 bg-slate-950': activeTab === 'dashboard'}" class="flex-1 min-w-[90px] py-2.5 px-2 text-center transition flex flex-col items-center gap-1">
+          <i class="fa-solid fa-gauge text-slate-300 text-sm"></i>
+          <span class="text-[10px]">Dashboard</span>
+        </button>
+        <button @click="activeTab = 'penawaran'" :class="{'text-white border-b-2 border-emerald-400 bg-slate-950': activeTab === 'penawaran'}" class="flex-1 min-w-[90px] py-2.5 px-2 text-center transition flex flex-col items-center gap-1">
+          <i class="fa-solid fa-file-signature text-emerald-400 text-sm"></i>
+          <span class="text-[10px]">RAB</span>
+        </button>
+        <button @click="activeTab = 'invoice'" :class="{'text-white border-b-2 border-amber-400 bg-slate-950': activeTab === 'invoice'}" class="flex-1 min-w-[90px] py-2.5 px-2 text-center transition flex flex-col items-center gap-1">
+          <i class="fa-solid fa-file-invoice-dollar text-amber-400 text-sm"></i>
+          <span class="text-[10px]">Invoice</span>
+        </button>
+        <button @click="activeTab = 'kwitansi'" :class="{'text-white border-b-2 border-emerald-500 bg-slate-950': activeTab === 'kwitansi'}" class="flex-1 min-w-[90px] py-2.5 px-2 text-center transition flex flex-col items-center gap-1">
+          <i class="fa-solid fa-receipt text-emerald-400 text-sm"></i>
+          <span class="text-[10px]">Kwitansi</span>
+        </button>
+        <button @click="activeTab = 'master'" :class="{'text-white border-b-2 border-cyan-400 bg-slate-950': activeTab === 'master'}" class="flex-1 min-w-[90px] py-2.5 px-2 text-center transition flex flex-col items-center gap-1">
+          <i class="fa-solid fa-boxes-stacked text-cyan-400 text-sm"></i>
+          <span class="text-[10px]">Master Data</span>
+        </button>
+        <button @click="activeTab = 'pengaturan'" :class="{'text-white border-b-2 border-blue-400 bg-slate-950': activeTab === 'pengaturan'}" class="flex-1 min-w-[90px] py-2.5 px-2 text-center transition flex flex-col items-center gap-1">
+          <i class="fa-solid fa-sliders text-blue-400 text-sm"></i>
+          <span class="text-[10px]">Pengaturan</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- AREA KONTEN UTAMA -->
+    <main id="kontenUtama" class="p-3.5 flex-grow w-full space-y-4">
+
+      <!-- 0. MODUL DASHBOARD -->
+      <div x-show="activeTab === 'dashboard'" class="no-print space-y-4">
+        <div class="flex justify-end">
+          <a href="panduan.html" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50">
+            <i class="fa-solid fa-book-open text-sky-700"></i> Panduan RAIKI
+          </a>
+        </div>
+    <div id="pasangRaiki" class="no-print" style="display:none;padding:14px;border-radius:16px;background:#ecfdf5;color:#134e4a;border:1px solid #a7f3d0">
+      <strong>Simpan RAIKI di Layar Utama</strong><br>Buka lebih cepat, seperti aplikasi di smartphone.
+      <div style="margin-top:10px"><button id="tombolPasangRaiki" style="background:#047857;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700">Simpan Sekarang</button></div>
+      <p style="font-size:13px;margin:10px 0 0">Android: menu titik tiga, Instal aplikasi. iPhone: Bagikan, Tambah ke Layar Utama. Komputer: ikon pasang di kolom alamat.</p>
+    </div>
+        <div class="grid grid-cols-2 gap-2 text-center dasbor-angka">
+          <button @click="activeTab = 'penawaran'" class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+            <span class="block text-lg font-black text-blue-700" x-text="penawaranList.length"></span>
+            <span class="text-[11px] font-bold text-slate-600">Arsip RAB</span>
+          </button>
+          <button @click="activeTab = 'invoice'" class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+            <span class="block text-lg font-black text-amber-700" x-text="invoiceList.filter(i => i.statusBayar !== 'Lunas').length"></span>
+            <span class="text-[11px] font-bold text-slate-600">Invoice Belum Lunas</span>
+          </button>
+          <button @click="activeTab = 'kwitansi'" class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+            <span class="block text-lg font-black text-emerald-700" x-text="invoiceList.filter(i => i.statusBayar === 'Lunas').length"></span>
+            <span class="text-[11px] font-bold text-slate-600">Kwitansi Lunas</span>
+          </button>
+          <button @click="activeTab = 'master'" class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+            <span class="block text-lg font-black text-cyan-700" x-text="masterList.length"></span>
+            <span class="text-[11px] font-bold text-slate-600">Master Barang/Jasa</span>
+          </button>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+          <h2 class="text-xs font-bold text-slate-800 border-b pb-2">Ringkasan Keuangan</h2>
+          <div class="grid grid-cols-1 gap-2 dasbor-keuangan text-xs">
+            <div class="flex justify-between items-center gap-2"><span class="font-semibold text-slate-600">Nilai RAB Penawaran</span><span class="font-black text-slate-900" x-text="formatRupiah(ringkasanKeuangan.nilaiRab)"></span></div>
+            <div class="flex justify-between items-center gap-2"><span class="font-semibold text-slate-600">Total Tagihan Invoice</span><span class="font-black text-slate-900" x-text="formatRupiah(ringkasanKeuangan.tagihan)"></span></div>
+            <div class="flex justify-between items-center gap-2"><span class="font-semibold text-slate-600">Sudah Diterima</span><span class="font-black text-emerald-700" x-text="formatRupiah(ringkasanKeuangan.diterima)"></span></div>
+            <div class="flex justify-between items-center gap-2"><span class="font-semibold text-slate-600">Piutang Belum Lunas</span><span class="font-black text-amber-700" x-text="formatRupiah(ringkasanKeuangan.piutang)"></span></div>
+          </div>
+          <p class="text-[10px] text-slate-500">Pembayaran DP dihitung sesuai persentase yang tercatat pada masing-masing Invoice.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+          <button @click="activeTab = 'penawaran'; bukaFormPenawaranBaru()" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-lg shadow">+ Buat RAB</button>
+          <button @click="activeTab = 'invoice'; bukaFormInvoiceBaru()" class="bg-amber-600 hover:bg-amber-700 text-white py-2.5 rounded-lg shadow">+ Buat Invoice</button>
+        </div>
+      </div>
+
+      <!-- 1. MODUL RAB PENAWARAN -->
+      <div x-show="activeTab === 'penawaran'" x-transition class="space-y-4">
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm no-print space-y-3">
+          <div class="flex justify-between items-center border-b pb-2.5">
+            <h2 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-folder-open text-emerald-600"></i> Arsip RAB Penawaran
+            </h2>
+            <button @click="bukaFormPenawaranBaru()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold shadow flex items-center gap-1">
+              <i class="fa-solid fa-plus"></i> Buat RAB
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input type="text" x-model="searchArsipPenawaranQuery" placeholder="Cari nomor atau pemesan..." class="border rounded-lg px-2.5 py-1.5 text-xs w-full focus:outline-none focus:border-slate-800">
+            <template x-if="selectedPenawaranIds.length > 0">
+              <button @click="hapusPenawaranTerpilih()" class="bg-rose-600 text-white px-2 py-1.5 rounded text-[10px] font-bold whitespace-nowrap">
+                Hapus (<span x-text="selectedPenawaranIds.length"></span>)
+              </button>
+            </template>
+            <button @click="hapusSemuaPenawaran()" class="bg-slate-200 text-slate-700 px-2 py-1.5 rounded text-[10px] font-bold whitespace-nowrap">
+              Hapus Semua
+            </button>
+          </div>
+
+          <div class="space-y-2">
+            <template x-for="(pnw, pIdx) in filteredPenawaranList" :key="pIdx">
+              <div class="border rounded-lg p-2.5 bg-slate-50/70 hover:bg-white transition space-y-1.5">
+                <div class="flex justify-between items-start">
+                  <div class="flex items-start gap-2">
+                    <input type="checkbox" :value="pnw.id" x-model="selectedPenawaranIds" class="mt-0.5 rounded">
+                    <div>
+                      <span class="font-bold text-xs text-slate-900 block" x-text="pnw.noPenawaran"></span>
+                      <span class="text-[10px] text-slate-500 block" x-text="pnw.namaKlien"></span>
+                      <span class="text-[10px] block" :class="penawaranKedaluwarsa(pnw) ? 'text-rose-600 font-bold' : 'text-slate-400'" x-text="penawaranKedaluwarsa(pnw) ? 'Masa berlaku terlewati · perlu konfirmasi harga/ketersediaan' : 'Berlaku ' + (pnw.masaBerlakuHari || 14) + ' hari kalender'"></span>
+                    </div>
+                  </div>
+                  <span class="text-[10px] text-slate-400 font-medium" x-text="formatDate(pnw.tanggal)"></span>
+                </div>
+                <div class="flex justify-between items-center pt-1 border-t border-slate-200/60">
+                  <span class="font-black text-slate-900 text-xs" x-text="formatRupiah((pnw.items || []).reduce((s, i) => s + (i.qty * i.harga), 0))"></span>
+                  <div class="flex items-center gap-1">
+                    <button @click="editPenawaran(pnw)" class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px] font-bold" aria-label="Edit penawaran" title="Edit penawaran"><i class="fa-solid fa-pen"></i></button>
+                    <button @click="tampilkanPenawaran(pnw)" class="bg-slate-800 text-white px-2 py-0.5 rounded text-[10px] font-bold"><i class="fa-solid fa-print"></i> Cetak</button>
+                    <button @click="ubahStatusPenawaran(pnw)" :class="pnw.statusPersetujuan === 'Final' ? 'bg-emerald-700' : 'bg-slate-500'" class="text-white px-2 py-0.5 rounded text-[10px] font-bold" x-text="pnw.statusPersetujuan === 'Final' ? 'Final' : 'Draft'"></button>
+                    <button @click="buatInvoiceDariPenawaran(pnw)" :disabled="pnw.statusPersetujuan !== 'Final'" :class="pnw.statusPersetujuan !== 'Final' ? 'opacity-30 cursor-not-allowed' : ''" class="bg-amber-600 text-white px-2 py-0.5 rounded text-[10px] font-bold" aria-label="Buat invoice dari penawaran final" title="Buat invoice dari penawaran final"><i class="fa-solid fa-file-export"></i></button>
+                    <button @click="deletePenawaran(pnw.id)" class="text-rose-600 px-1 text-xs" aria-label="Hapus penawaran" title="Hapus penawaran"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </div>
+              </div>
+            </template>
+            <template x-if="filteredPenawaranList.length === 0">
+              <p class="text-center text-xs text-slate-400 py-4">Belum ada dokumen penawaran.</p>
+            </template>
+          </div>
+        </div>
+
+        <!-- FORM MODAL RAB -->
+        <div x-show="showPenawaranForm" x-cloak class="raiki-form-modal no-print fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2 overflow-y-auto">
+          <div class="raiki-form-panel bg-white rounded-xl shadow-2xl w-full max-w-md max-h-[92vh] overflow-y-auto p-4 space-y-3">
+            <div class="flex justify-between items-center border-b pb-2">
+              <h3 class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-file-pen text-emerald-600"></i> Form Input RAB Penawaran
+              </h3>
+              <button @click="showPenawaranForm = false" class="text-slate-400 hover:text-slate-700 text-lg font-bold">&times;</button>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-0.5">Nama Pemesan</label>
+                <input type="text" x-model="activePenawaran.namaKlien" required placeholder="Nama Klien / Perusahaan" class="w-full border rounded-lg px-2.5 py-1.5 font-bold">
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-0.5">Nomor SPH</label>
+                  <input type="text" x-model="activePenawaran.noPenawaran" class="w-full border rounded-lg px-2 py-1.5 font-semibold text-blue-900">
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-0.5">Tanggal</label>
+                  <input type="date" x-model="activePenawaran.tanggal" class="w-full border rounded-lg px-2 py-1.5">
+                </div>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-0.5">Lokasi Proyek</label>
+                <input type="text" x-model="activePenawaran.alamat" placeholder="Alamat pengerjaan..." class="w-full border rounded-lg px-2.5 py-1.5">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-0.5">Perihal</label>
+                <input type="text" x-model="activePenawaran.perihal" placeholder="Perihal pengadaan..." class="w-full border rounded-lg px-2.5 py-1.5 font-bold text-blue-900">
+              </div>
+              <div class="grid grid-cols-2 gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <div><label class="block font-semibold text-slate-700 mb-1">Masa berlaku (hari kalender)</label><input type="number" min="1" max="365" x-model.number="activePenawaran.masaBerlakuHari" class="w-full border rounded-lg px-2.5 py-1.5"></div>
+                <div><label class="block font-semibold text-slate-700 mb-1">DP (%)</label><input type="number" min="0" max="100" x-model.number="activePenawaran.dpPersen" class="w-full border rounded-lg px-2.5 py-1.5"></div>
+                <p class="col-span-2 text-[10px] text-slate-500">Bawaan: 14 hari kalender dan DP 50%. Pelunasan dihitung otomatis dari sisa persentase.</p>
+              </div>
+            </div>
+
+            <!-- AUTOCOMPLETE MASTER -->
+            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-1.5 relative">
+              <label class="block text-[11px] font-bold text-slate-800">Pilih Dari Master Data</label>
+              <div class="relative">
+                <input type="text" x-model="masterSearchQuery" @focus="showMasterDropdown = true" @input="showMasterDropdown = true" placeholder="Ketik nama atau kode..." class="w-full border rounded-lg px-2.5 py-1.5 text-xs bg-white font-semibold">
+
+                <div x-show="showMasterDropdown" @click.outside="showMasterDropdown = false" class="absolute z-30 left-0 right-0 mt-1 bg-white border rounded-lg shadow-xl max-h-40 overflow-y-auto divide-y">
+                  <template x-for="(m, mIdx) in autocompleteMasterList" :key="mIdx">
+                    <div @click="pilihMasterItem(m)" class="p-2 hover:bg-emerald-50 cursor-pointer flex justify-between items-center text-xs">
+                      <div>
+                        <span class="font-bold text-slate-900 block text-[11px]" x-text="'[' + m.kode + '] ' + m.nama"></span>
+                        <span class="text-[9px] text-slate-500 uppercase" x-text="m.tipe + ' • ' + m.satuan"></span>
+                      </div>
+                      <span class="font-black text-emerald-700 text-[11px]" x-text="formatRupiah(m.harga)"></span>
+                    </div>
+                  </template>
+                  <template x-if="autocompleteMasterList.length === 0">
+                    <div class="p-2 text-center text-xs text-slate-400">Data master tidak ditemukan.</div>
+                  </template>
+                </div>
+              </div>
+            </div>
+
+            <!-- RINCIAN TABLE CONTAINER -->
+            <div class="space-y-2 border-t pt-2">
+              <label class="block text-xs font-bold text-slate-800">Rincian Barang dan Jasa</label>
+              <template x-for="(item, idx) in activePenawaran.items" :key="idx">
+                <div class="border rounded-lg p-2 bg-slate-50 space-y-1.5 text-xs">
+                  <input type="text" x-model="item.nama" placeholder="Nama item/uraian..." class="w-full border rounded px-2 py-1 font-semibold">
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <div>
+                      <span class="text-[9px] text-slate-500 block">Volume</span>
+                      <input type="text" inputmode="decimal" x-model.number="item.qty" @input="filterDecimalInput($event, item, 'qty')" class="w-full border rounded px-1.5 py-1 text-center font-bold">
+                    </div>
+                    <div>
+                      <span class="text-[9px] text-slate-500 block">Satuan</span>
+                      <input type="text" x-model="item.satuan" class="w-full border rounded px-1.5 py-1 text-center">
+                    </div>
+                    <div>
+                      <span class="text-[9px] text-slate-500 block">Harga Satuan</span>
+                      <input type="text" inputmode="numeric" pattern="[0-9]*" x-model.number="item.harga" @input="filterNumberInput($event, item, 'harga')" class="w-full border rounded px-1.5 py-1 text-right font-bold">
+                    </div>
+                  </div>
+                  <div class="flex justify-between items-center pt-1">
+                    <span class="font-black text-slate-800 text-[11px]" x-text="'Subtotal: ' + formatRupiah(item.qty * item.harga)"></span>
+                    <button @click="hapusItemPenawaran(idx)" class="text-rose-600 text-xs hover:underline"><i class="fa-solid fa-trash"></i> Hapus</button>
+                  </div>
+                </div>
+              </template>
+              <div class="flex justify-between items-center bg-slate-100 p-2 rounded-lg font-bold text-xs">
+                <span>Total Estimasi Biaya:</span>
+                <span class="text-emerald-700 font-black text-sm" x-text="formatRupiah(totalPenawaranActive)"></span>
+              </div>
+            </div>
+
+            <!-- TTD CANVAS -->
+            <div class="border p-2 rounded-lg bg-slate-50 space-y-1.5">
+              <div class="flex justify-between items-center">
+                <label class="block text-[11px] font-bold text-slate-800">Tanda Tangan Pemesan</label>
+                <button type="button" @click="clearSignature('penawaran')" class="text-[10px] text-rose-600 font-bold">Bersihkan</button>
+              </div>
+              <div class="bg-white border border-dashed border-slate-300 rounded flex justify-center">
+                <canvas id="signatureCanvasPenawaran" class="w-full h-20 touch-none bg-white"></canvas>
+              </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t">
+              <button @click="showPenawaranForm = false" class="bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg text-xs font-bold">Batal</button>
+              <button @click="if(savePenawaran()) showPenawaranForm = false" class="bg-emerald-600 text-white px-4 py-1.5 rounded-lg text-xs font-bold shadow">Simpan SPH</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRINT AREA RAB -->
+        <div id="printAreaPenawaran" class="bg-white p-6 rounded-xl border shadow-sm space-y-4">
+          <div class="flex justify-between items-start border-b-2 border-slate-900 pb-3">
+            <div class="flex items-center gap-3">
+              <template x-if="config.logoBase64">
+                <img :src="config.logoBase64" class="h-12 w-12 object-contain" alt="Logo usaha">
+              </template>
+              <div>
+                <h2 class="text-base font-black uppercase text-slate-900" x-text="config.namaUsaha || 'NAMA USAHA'"></h2>
+                <p class="text-[10px] text-slate-600" x-text="config.alamatUsaha || '-'"></p>
+                <p class="text-[10px] text-slate-600">Telepon: <span class="font-bold" x-text="config.noTelepon || '-'"></span></p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="inline-block bg-slate-900 text-white font-bold text-[10px] px-2 py-0.5 rounded uppercase">SURAT PENAWARAN HARGA</span>
+              <p class="text-xs font-bold text-slate-800 mt-1">No: <span x-text="activePenawaran.noPenawaran"></span></p>
+              <p class="text-[10px] text-slate-600">Tgl: <span x-text="formatDate(activePenawaran.tanggal)"></span></p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 p-2.5 rounded border border-slate-200 text-xs space-y-0.5">
+            <div><span class="font-semibold text-slate-500">Kepada Yth.</span>: <span class="font-bold text-slate-900 uppercase" x-text="activePenawaran.namaKlien"></span></div>
+            <div><span class="font-semibold text-slate-500">Lokasi Proyek</span>: <span x-text="activePenawaran.alamat"></span></div>
+            <div><span class="font-semibold text-slate-500">Perihal</span>: <span class="font-bold italic text-slate-900" x-text="activePenawaran.perihal"></span></div>
+          </div>
+
+          <table class="print-excel-table w-full text-left text-xs">
+            <thead class="bg-slate-100 text-slate-900 uppercase font-bold border-b-2 border-slate-900">
+              <tr>
+                <th class="p-1.5 text-center w-6">NO</th>
+                <th class="p-1.5">URAIAN PEKERJAAN / MATERIAL</th>
+                <th class="p-1.5 text-center w-12">VOL</th>
+                <th class="p-1.5 text-center w-12">SAT</th>
+                <th class="p-1.5 text-right w-24">HARGA SATUAN</th>
+                <th class="p-1.5 text-right w-28">TOTAL BIAYA</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-300">
+              <template x-for="(item, i) in activePenawaran.items" :key="i">
+                <tr>
+                  <td class="p-1.5 text-center" x-text="i + 1"></td>
+                  <td class="p-1.5 font-bold text-slate-800" x-text="item.nama"></td>
+                  <td class="p-1.5 text-center font-bold" x-text="item.qty"></td>
+                  <td class="p-1.5 text-center uppercase" x-text="item.satuan"></td>
+                  <td class="p-1.5 text-right" x-text="formatRupiah(item.harga)"></td>
+                  <td class="p-1.5 text-right font-bold text-slate-900" x-text="formatRupiah(item.qty * item.harga)"></td>
+                </tr>
+              </template>
+            </tbody>
+            <tfoot class="bg-slate-100 font-bold border-t-2 border-slate-900">
+              <tr>
+                <td colspan="5" class="p-1.5 text-right text-xs uppercase">TOTAL ESTIMASI BIAYA:</td>
+                <td class="p-1.5 text-right text-slate-900 font-black text-xs" x-text="formatRupiah(totalPenawaranActive)"></td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <section class="border border-slate-300 rounded-lg p-3 text-[10px] text-slate-800 space-y-1.5">
+            <h3 class="font-black uppercase text-[11px]">Catatan Penawaran</h3>
+            <p>1. Penawaran ini berlaku selama <strong x-text="Number(activePenawaran.masaBerlakuHari || 14) + ' hari kalender'"></strong> sejak tanggal diterbitkan. Apabila melewati masa berlaku dan belum ada persetujuan, harga serta ketersediaan barang/jasa dapat dikonfirmasi atau disesuaikan kembali berdasarkan kondisi penyedia. Setiap perubahan harus mendapat persetujuan pemesan.</p>
+            <p>2. Pembayaran dilakukan dengan uang muka (DP) sebesar <strong x-text="Number(activePenawaran.dpPersen ?? 50) + '%' "></strong> dari nilai penawaran sebelum pekerjaan dimulai, dan pelunasan sebesar <strong x-text="(100 - Number(activePenawaran.dpPersen ?? 50)) + '%' "></strong> setelah pekerjaan selesai serta diterima pemesan. Ketentuan dapat disesuaikan berdasarkan kesepakatan kedua pihak.</p>
+          </section>
+
+          <div class="flex justify-between items-end pt-4 border-t border-slate-300 text-xs">
+            <div class="text-center w-40">
+              <p class="text-[9px] text-slate-500 mb-1">Disetujui Oleh Pemesan,</p>
+              <div class="h-12 border-b border-dashed border-slate-400 flex items-center justify-center pb-1">
+                <template x-if="activePenawaran.ttdBase64">
+                  <img :src="activePenawaran.ttdBase64" class="h-10 object-contain" alt="Tanda tangan">
+                </template>
+              </div>
+              <p class="font-bold text-[11px] mt-1 uppercase" x-text="activePenawaran.namaKlien || 'Pemesan'"></p>
+            </div>
+
+            <div class="text-center w-40">
+              <p class="text-[9px] text-slate-500" x-text="(config.kotaUsaha || 'Surabaya') + ', ' + formatDate(activePenawaran.tanggal)"></p>
+              <p class="font-bold text-[11px] mb-1" x-text="config.namaUsaha || 'Hormat Kami'"></p>
+              <div class="flex justify-center my-1">
+                <canvas id="qrCanvasPenawaran" class="w-14 h-14 border p-0.5 bg-white shadow-sm"></canvas>
+              </div>
+              <p class="font-bold underline text-[11px]" x-text="config.namaPengguna || 'Nama Pengguna'"></p>
+              <p class="text-[9px] text-slate-500" x-text="config.jabatan || 'Jabatan'"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. MODUL INVOICE TAGIHAN -->
+      <div x-show="activeTab === 'invoice'" x-transition class="space-y-4">
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm no-print space-y-3">
+          <div class="flex justify-between items-center border-b pb-2.5">
+            <h2 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-receipt text-amber-600"></i> Arsip Invoice Tagihan
+            </h2>
+            <button @click="bukaFormInvoiceBaru()" class="bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold shadow flex items-center gap-1">
+              <i class="fa-solid fa-plus"></i> Buat Invoice
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input type="text" x-model="searchArsipInvoiceQuery" placeholder="Cari nomor invoice / pemesan..." class="border rounded-lg px-2.5 py-1.5 text-xs w-full focus:outline-none focus:border-slate-800">
+            <template x-if="selectedInvoiceIds.length > 0">
+              <button @click="hapusInvoiceTerpilih()" class="bg-rose-600 text-white px-2 py-1.5 rounded text-[10px] font-bold whitespace-nowrap">
+                Hapus (<span x-text="selectedInvoiceIds.length"></span>)
+              </button>
+            </template>
+            <button @click="hapusSemuaInvoice()" class="bg-slate-200 text-slate-700 px-2 py-1.5 rounded text-[10px] font-bold whitespace-nowrap">
+              Hapus Semua
+            </button>
+          </div>
+
+          <div class="space-y-2">
+            <template x-for="(inv, invIdx) in filteredInvoiceList" :key="invIdx">
+              <div class="border rounded-lg p-2.5 bg-slate-50/70 hover:bg-white transition space-y-1.5">
+                <div class="flex justify-between items-start">
+                  <div class="flex items-start gap-2">
+                    <input type="checkbox" :value="inv.id" x-model="selectedInvoiceIds" class="mt-0.5 rounded">
+                    <div>
+                      <span class="font-bold text-xs text-slate-900 block" x-text="inv.noInvoice"></span>
+                      <span class="text-[10px] text-slate-500 block" x-text="inv.namaKlien"></span>
+                    </div>
+                  </div>
+                  <select x-model="inv.statusBayar" @change="updateStatusInvoice(inv)" class="border rounded px-1 py-0.5 text-[9px] font-bold" :class="{'bg-emerald-100 text-emerald-800 border-emerald-300': inv.statusBayar === 'Lunas', 'bg-amber-100 text-amber-800 border-amber-300': String(inv.statusBayar || '').startsWith('DP '), 'bg-rose-100 text-rose-800 border-rose-300': inv.statusBayar === 'Belum Bayar'}">
+                    <option value="Belum Bayar">Belum Bayar</option>
+                    <option :value="'DP ' + Number(inv.persenDP ?? 50) + '%'" x-text="'DP ' + Number(inv.persenDP ?? 50) + '%'"></option>
+                    <option value="Lunas">Lunas</option>
+                  </select>
+                </div>
+                <div class="flex justify-between items-center pt-1 border-t border-slate-200/60">
+                  <span class="font-black text-slate-900 text-xs" x-text="formatRupiah(hitungTotalInvoice(inv))"></span>
+                  <div class="flex items-center gap-1">
+                    <button @click="editInvoice(inv)" class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px] font-bold" aria-label="Edit invoice" title="Edit invoice"><i class="fa-solid fa-pen"></i></button>
+                    <button @click="tampilkanInvoice(inv)" class="bg-slate-800 text-white px-2 py-0.5 rounded text-[10px] font-bold"><i class="fa-solid fa-print"></i> Cetak</button>
+                    <template x-if="inv.statusBayar === 'Lunas'">
+                      <button @click="bukaKwitansiMurni(inv)" class="bg-emerald-600 text-white px-2 py-0.5 rounded text-[10px] font-bold"><i class="fa-solid fa-receipt"></i> Kwitansi</button>
+                    </template>
+                    <button @click="deleteInvoice(inv.id)" class="text-rose-600 px-1 text-xs" aria-label="Hapus invoice" title="Hapus invoice"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </div>
+              </div>
+            </template>
+            <template x-if="filteredInvoiceList.length === 0">
+              <p class="text-center text-xs text-slate-400 py-4">Belum ada dokumen invoice.</p>
+            </template>
+          </div>
+        </div>
+
+        <!-- FORM MODAL INVOICE -->
+        <div x-show="showInvoiceForm" x-cloak class="raiki-form-modal no-print fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2 overflow-y-auto">
+          <div class="raiki-form-panel bg-white rounded-xl shadow-2xl w-full max-w-md max-h-[92vh] overflow-y-auto p-4 space-y-3">
+            <div class="flex justify-between items-center border-b pb-2">
+              <h3 class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-receipt text-amber-600"></i> Form Input Invoice Tagihan
+              </h3>
+              <button @click="showInvoiceForm = false" class="text-slate-400 hover:text-slate-700 text-lg font-bold">&times;</button>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-0.5">Nama Pemesan</label>
+                <input type="text" x-model="activeInvoice.namaKlien" required placeholder="Nama Klien / Perusahaan" class="w-full border rounded-lg px-2.5 py-1.5 font-bold">
+              </div>
+              <div x-show="activeInvoice.noPenawaranRef" class="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-[11px] text-blue-900">Invoice bersumber dari SPH <strong x-text="activeInvoice.noPenawaranRef"></strong>. Referensi ini otomatis ikut tercetak. Sesuaikan rincian atau nilai tagihan untuk setiap tahap pekerjaan sebelum menyimpan.</div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-0.5">Nomor Invoice</label>
+                  <input type="text" x-model="activeInvoice.noInvoice" class="w-full border rounded-lg px-2 py-1.5 font-semibold text-blue-900">
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-0.5">Tanggal</label>
+                  <input type="date" x-model="activeInvoice.tanggal" class="w-full border rounded-lg px-2 py-1.5">
+                </div>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-0.5">Status Pembayaran</label>
+                <select x-model="activeInvoice.statusBayar" class="w-full border rounded-lg px-2.5 py-1.5 font-bold">
+                  <option value="Belum Bayar">Belum Bayar</option>
+                  <option :value="'DP ' + Number(activeInvoice.persenDP ?? 50) + '%'" x-text="'DP ' + Number(activeInvoice.persenDP ?? 50) + '%'"></option>
+                  <option value="Lunas">Lunas</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- AUTOCOMPLETE MASTER -->
+            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-1.5 relative">
+              <label class="block text-[11px] font-bold text-slate-800">Pilih Dari Master Data</label>
+              <div class="relative">
+                <input type="text" x-model="invoiceMasterSearchQuery" @focus="showInvoiceMasterDropdown = true" @input="showInvoiceMasterDropdown = true" placeholder="Ketik nama atau kode..." class="w-full border rounded-lg px-2.5 py-1.5 text-xs bg-white font-semibold">
+
+                <div x-show="showInvoiceMasterDropdown" @click.outside="showInvoiceMasterDropdown = false" class="absolute z-30 left-0 right-0 mt-1 bg-white border rounded-lg shadow-xl max-h-40 overflow-y-auto divide-y">
+                  <template x-for="(m, mIdx) in autocompleteInvoiceMasterList" :key="mIdx">
+                    <div @click="pilihMasterItemInvoice(m)" class="p-2 hover:bg-amber-50 cursor-pointer flex justify-between items-center text-xs">
+                      <div>
+                        <span class="font-bold text-slate-900 block text-[11px]" x-text="'[' + m.kode + '] ' + m.nama"></span>
+                        <span class="text-[9px] text-slate-500 uppercase" x-text="m.tipe + ' • ' + m.satuan"></span>
+                      </div>
+                      <span class="font-black text-amber-700 text-[11px]" x-text="formatRupiah(m.harga)"></span>
+                    </div>
+                  </template>
+                  <template x-if="autocompleteInvoiceMasterList.length === 0">
+                    <div class="p-2 text-center text-xs text-slate-400">Data master tidak ditemukan.</div>
+                  </template>
+                </div>
+              </div>
+            </div>
+
+            <!-- RINCIAN TABLE -->
+            <div class="space-y-2 border-t pt-2">
+              <label class="block text-xs font-bold text-slate-800">Rincian Barang dan Jasa</label>
+              <template x-for="(item, idx) in activeInvoice.items" :key="idx">
+                <div class="border rounded-lg p-2 bg-slate-50 space-y-1.5 text-xs">
+                  <input type="text" x-model="item.nama" placeholder="Nama item/uraian..." class="w-full border rounded px-2 py-1 font-semibold">
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <div>
+                      <span class="text-[9px] text-slate-500 block">Volume</span>
+                      <input type="text" inputmode="decimal" x-model.number="item.qty" @input="filterDecimalInput($event, item, 'qty')" class="w-full border rounded px-1.5 py-1 text-center font-bold">
+                    </div>
+                    <div>
+                      <span class="text-[9px] text-slate-500 block">Satuan</span>
+                      <input type="text" x-model="item.satuan" class="w-full border rounded px-1.5 py-1 text-center">
+                    </div>
+                    <div>
+                      <span class="text-[9px] text-slate-500 block">Harga Satuan</span>
+                      <input type="text" inputmode="numeric" pattern="[0-9]*" x-model.number="item.harga" @input="filterNumberInput($event, item, 'harga')" class="w-full border rounded px-1.5 py-1 text-right font-bold">
+                    </div>
+                  </div>
+                  <div class="flex justify-between items-center pt-1">
+                    <span class="font-black text-slate-800 text-[11px]" x-text="'Subtotal: ' + formatRupiah(item.qty * item.harga)"></span>
+                    <button @click="hapusItemInvoice(idx)" class="text-rose-600 text-xs hover:underline"><i class="fa-solid fa-trash"></i> Hapus</button>
+                  </div>
+                </div>
+              </template>
+              <div class="flex justify-between items-center bg-slate-100 p-2 rounded-lg font-bold text-xs">
+                <span>Total Netto Tagihan:</span>
+                <span class="text-amber-700 font-black text-sm" x-text="formatRupiah(hitungTotalInvoice(activeInvoice))"></span>
+              </div>
+            </div>
+
+            <!-- TTD CANVAS -->
+            <div class="border p-2 rounded-lg bg-slate-50 space-y-1.5">
+              <div class="flex justify-between items-center">
+                <label class="block text-[11px] font-bold text-slate-800">Tanda Tangan Penerima</label>
+                <button type="button" @click="clearSignature('invoice')" class="text-[10px] text-rose-600 font-bold">Bersihkan</button>
+              </div>
+              <div class="bg-white border border-dashed border-slate-300 rounded flex justify-center">
+                <canvas id="signatureCanvasInvoice" class="w-full h-20 touch-none bg-white"></canvas>
+              </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t">
+              <button @click="showInvoiceForm = false" class="bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg text-xs font-bold">Batal</button>
+              <button @click="if(saveInvoice()) showInvoiceForm = false" class="bg-amber-600 text-white px-4 py-1.5 rounded-lg text-xs font-bold shadow">Simpan Invoice</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRINT AREA INVOICE -->
+        <div id="printAreaInvoice" class="bg-white p-6 rounded-xl border shadow-sm space-y-4">
+          <div class="flex justify-between items-start border-b-2 border-slate-900 pb-3">
+            <div class="flex items-center gap-3">
+              <template x-if="config.logoBase64">
+                <img :src="config.logoBase64" class="h-12 w-12 object-contain" alt="Logo usaha">
+              </template>
+              <div>
+                <h2 class="text-base font-black uppercase text-slate-900" x-text="config.namaUsaha || 'NAMA USAHA'"></h2>
+                <p class="text-[10px] text-slate-600" x-text="config.alamatUsaha || '-'"></p>
+                <p class="text-[10px] text-slate-600">Telepon: <span class="font-bold" x-text="config.noTelepon || '-'"></span></p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="inline-block bg-amber-600 text-white font-bold text-[10px] px-2 py-0.5 rounded uppercase">INVOICE TAGIHAN</span>
+              <p class="text-xs font-bold text-slate-800 mt-1">No: <span x-text="activeInvoice.noInvoice"></span></p>
+              <p class="text-[10px] text-slate-600">Tgl: <span x-text="formatDate(activeInvoice.tanggal)"></span></p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 p-2.5 rounded border border-slate-200 text-xs space-y-0.5">
+            <div><span class="font-semibold text-slate-500">Tagihan Untuk</span>: <span class="font-bold text-slate-900 uppercase" x-text="activeInvoice.namaKlien"></span></div>
+            <div><span class="font-semibold text-slate-500">Status Pembayaran</span>: <span class="font-bold uppercase" x-text="activeInvoice.statusBayar"></span></div>
+            <div x-show="activeInvoice.noPenawaranRef"><span class="font-semibold text-slate-500">Referensi SPH</span>: <span class="font-bold" x-text="activeInvoice.noPenawaranRef"></span></div>
+          </div>
+
+          <table class="print-excel-table w-full text-left text-xs">
+            <thead class="bg-slate-100 text-slate-900 uppercase font-bold border-b-2 border-slate-900">
+              <tr>
+                <th class="p-1.5 text-center w-6">NO</th>
+                <th class="p-1.5">RINCIAN BARANG ATAU JASA</th>
+                <th class="p-1.5 text-center w-12">VOL</th>
+                <th class="p-1.5 text-center w-12">SAT</th>
+                <th class="p-1.5 text-right w-24">HARGA</th>
+                <th class="p-1.5 text-right w-28">TOTAL</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-300">
+              <template x-for="(item, i) in activeInvoice.items" :key="i">
+                <tr>
+                  <td class="p-1.5 text-center" x-text="i + 1"></td>
+                  <td class="p-1.5 font-bold text-slate-800" x-text="item.nama"></td>
+                  <td class="p-1.5 text-center font-bold" x-text="item.qty"></td>
+                  <td class="p-1.5 text-center uppercase" x-text="item.satuan"></td>
+                  <td class="p-1.5 text-right" x-text="formatRupiah(item.harga)"></td>
+                  <td class="p-1.5 text-right font-bold text-slate-900" x-text="formatRupiah(item.qty * item.harga)"></td>
+                </tr>
+              </template>
+            </tbody>
+            <tfoot class="bg-slate-100 font-bold border-t-2 border-slate-900">
+              <tr>
+                <td colspan="5" class="p-1.5 text-right text-xs uppercase">TOTAL NETTO TAGIHAN:</td>
+                <td class="p-1.5 text-right text-slate-900 font-black text-xs" x-text="formatRupiah(hitungTotalInvoice(activeInvoice))"></td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="border p-2 rounded bg-amber-50/50 border-amber-200">
+              <p class="font-bold text-amber-900 text-[9px] uppercase">Pembayaran Transfer Bank:</p>
+              <p class="font-semibold text-slate-800" x-text="config.rekeningBank || '-'"></p>
+            </div>
+            <div class="border p-2 rounded bg-slate-50">
+              <p class="font-bold text-slate-700 text-[9px] uppercase">Terbilang Pembayaran:</p>
+              <p class="italic font-semibold text-slate-900" x-text="terbilang(hitungTotalInvoice(activeInvoice)) + ' Rupiah'"></p>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-end pt-4 border-t border-slate-300 text-xs">
+            <div class="text-center w-40">
+              <p class="text-[9px] text-slate-500 mb-1">Penerima Tagihan,</p>
+              <div class="h-12 border-b border-dashed border-slate-400 flex items-center justify-center pb-1">
+                <template x-if="activeInvoice.ttdBase64">
+                  <img :src="activeInvoice.ttdBase64" class="h-10 object-contain" alt="Tanda tangan">
+                </template>
+              </div>
+              <p class="font-bold text-[11px] mt-1 uppercase" x-text="activeInvoice.namaKlien || 'Pemesan'"></p>
+            </div>
+
+            <div class="text-center w-40">
+              <p class="text-[9px] text-slate-500" x-text="(config.kotaUsaha || 'Surabaya') + ', ' + formatDate(activeInvoice.tanggal)"></p>
+              <p class="font-bold text-[11px] mb-1" x-text="config.namaUsaha || 'Hormat Kami'"></p>
+              <div class="flex justify-center my-1">
+                <canvas id="qrCanvasInvoice" class="w-14 h-14 border p-0.5 bg-white shadow-sm"></canvas>
+              </div>
+              <p class="font-bold underline text-[11px]" x-text="config.namaPengguna || 'Nama Pengguna'"></p>
+              <p class="text-[9px] text-slate-500" x-text="config.jabatan || 'Jabatan'"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. MODUL KWITANSI MURNI -->
+      <div x-show="activeTab === 'kwitansi'" x-transition class="space-y-4">
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm no-print space-y-3">
+          <div class="flex justify-between items-center border-b pb-2.5">
+            <h2 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-file-invoice text-emerald-600"></i> Modul Kwitansi Murni
+            </h2>
+            <button @click="printKwitansiMurni()" :disabled="activeInvoice.statusBayar !== 'Lunas'" :class="activeInvoice.statusBayar !== 'Lunas' ? 'opacity-40 cursor-not-allowed' : ''" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow flex items-center gap-1">
+              <i class="fa-solid fa-print"></i> Cetak Kwitansi
+            </button>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="block text-[11px] font-bold text-slate-700">Pilih Invoice Lunas:</label>
+            <select x-model="selectedKwitansiInvoiceId" @change="pilihKwitansiDariDropdown($event)" class="w-full border rounded-lg px-2.5 py-1.5 text-xs font-bold bg-emerald-50 text-emerald-900">
+              <option value="">-- Pilih Arsip Invoice Lunas --</option>
+              <template x-for="inv in invoiceList.filter(i => i.statusBayar === 'Lunas')" :key="inv.id">
+                <option :value="inv.id" x-text="inv.noInvoice + ' - ' + inv.namaKlien + ' (' + formatRupiah(hitungTotalInvoice(inv)) + ')'"></option>
+              </template>
+            </select>
+          </div>
+          <p class="text-[10px] text-slate-500">Lembar cetak kwitansi ini murni tanpa lampiran rincian tabel barang, menggunakan <strong>Nomor Invoice</strong> sebagai rujukan resmi.</p>
+        </div>
+
+        <!-- PRINT AREA KWITANSI MURNI -->
+        <div id="printAreaKwitansiMurni" class="bg-white p-6 rounded-xl border shadow-sm space-y-4">
+          <div class="flex justify-between items-start border-b-2 border-emerald-800 pb-3">
+            <div class="flex items-center gap-3">
+              <template x-if="config.logoBase64">
+                <img :src="config.logoBase64" class="h-12 w-12 object-contain" alt="Logo usaha">
+              </template>
+              <div>
+                <h2 class="text-base font-black uppercase text-slate-900" x-text="config.namaUsaha || 'NAMA USAHA'"></h2>
+                <p class="text-[10px] text-slate-600" x-text="config.alamatUsaha || '-'"></p>
+                <p class="text-[10px] text-slate-600">Telepon: <span class="font-bold" x-text="config.noTelepon || '-'"></span></p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="inline-block bg-emerald-700 text-white font-bold text-[10px] px-2.5 py-0.5 rounded uppercase">KWITANSI PELUNASAN</span>
+              <p class="text-xs font-bold text-slate-800 mt-1">No: <span x-text="'KW-' + (activeInvoice.noInvoice || 'INV-001')"></span></p>
+              <p class="text-[10px] text-slate-600">Tgl: <span x-text="formatDate(activeInvoice.tanggal)"></span></p>
+            </div>
+          </div>
+
+          <div class="bg-emerald-50/50 p-4 rounded-lg border border-emerald-200 space-y-2 text-xs">
+            <div class="flex border-b border-emerald-200 pb-1.5">
+              <span class="w-32 font-semibold text-slate-600">Sudah Terima Dari</span>: 
+              <span class="font-bold text-slate-900 uppercase" x-text="activeInvoice.namaKlien || '-'"></span>
+            </div>
+            <div class="flex border-b border-emerald-200 pb-1.5">
+              <span class="w-32 font-semibold text-slate-600">Uang Sejumlah</span>: 
+              <span class="font-black italic text-emerald-900 bg-white px-2 py-0.5 rounded border border-emerald-300 w-full" x-text="terbilang(hitungTotalInvoice(activeInvoice)) + ' Rupiah'"></span>
+            </div>
+            <div class="flex">
+              <span class="w-32 font-semibold text-slate-600">Untuk Pembayaran</span>: 
+              <span class="font-bold text-slate-900" x-text="'Pelunasan Tagihan Pembayaran Berdasarkan Nomor Invoice: ' + (activeInvoice.noInvoice || '-')"></span>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center bg-slate-900 text-white p-3 rounded-lg">
+            <span class="text-xs font-bold uppercase">Total Pelunasan:</span>
+            <span class="text-lg font-black text-emerald-400" x-text="formatRupiah(hitungTotalInvoice(activeInvoice))"></span>
+          </div>
+
+          <div class="flex justify-between items-end pt-4 border-t border-slate-300 text-xs">
+            <div class="text-center w-40">
+              <p class="text-[9px] text-slate-500 mb-1">Penyetor / Pemesan,</p>
+              <div class="h-12 border-b border-dashed border-slate-400 flex items-center justify-center pb-1">
+                <template x-if="activeInvoice.ttdBase64">
+                  <img :src="activeInvoice.ttdBase64" class="h-10 object-contain" alt="Tanda tangan">
+                </template>
+              </div>
+              <p class="font-bold text-[11px] mt-1 uppercase" x-text="activeInvoice.namaKlien || 'Pemesan'"></p>
+            </div>
+
+            <div class="text-center w-40">
+              <p class="text-[9px] text-slate-500" x-text="(config.kotaUsaha || 'Surabaya') + ', ' + formatDate(activeInvoice.tanggal)"></p>
+              <p class="font-bold text-[11px] mb-1" x-text="config.namaUsaha || 'Hormat Kami'"></p>
+              <div class="flex justify-center my-1">
+                <canvas id="qrCanvasKwitansi" class="w-14 h-14 border p-0.5 bg-white shadow-sm"></canvas>
+              </div>
+              <p class="font-bold underline text-[11px]" x-text="config.namaPengguna || 'Nama Pengguna'"></p>
+              <p class="text-[9px] text-slate-500" x-text="config.jabatan || 'Jabatan'"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. MODUL MASTER DATA -->
+      <div x-show="activeTab === 'master'" x-transition class="no-print space-y-4">
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <h2 class="text-xs font-bold text-slate-800 border-b pb-2 flex items-center justify-between">
+            <span class="flex items-center gap-1.5">
+              <i class="fa-solid fa-boxes-stacked text-cyan-600"></i> <span x-text="formMaster.id ? 'Edit Master Data' : 'Tambah Master Data Baru'"></span>
+            </span>
+            <span class="text-[9px] bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-600" x-text="'Kode: ' + (formMaster.kode || 'Otomatis')"></span>
+          </h2>
+
+          <form @submit.prevent="saveMasterItem()" class="space-y-2 text-xs">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-0.5">Nama Barang / Jasa</label>
+              <input type="text" x-model="formMaster.nama" required placeholder="Deskripsi barang atau layanan..." class="w-full border rounded-lg px-2.5 py-1.5 font-bold">
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-0.5">Tipe Item</label>
+                <select x-model="formMaster.tipe" class="w-full border rounded-lg px-2 py-1.5 font-bold">
+                  <option value="Barang">Barang</option>
+                  <option value="Jasa">Jasa</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-0.5">Satuan</label>
+                <input type="text" x-model="formMaster.satuan" required placeholder="Unit, Meter, LS" class="w-full border rounded-lg px-2.5 py-1.5">
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-0.5">Harga Acuan Satuan (Rp)</label>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" x-model.number="formMaster.harga" @input="filterNumberInput($event, formMaster, 'harga')" required placeholder="150000" class="w-full border rounded-lg px-2.5 py-1.5 font-bold text-emerald-700">
+            </div>
+
+            <div class="flex gap-2 pt-1">
+              <template x-if="formMaster.id">
+                <button type="button" @click="resetFormMaster()" class="flex-1 bg-slate-200 text-slate-800 py-1.5 rounded-lg font-bold">Batal</button>
+              </template>
+              <button type="submit" class="flex-1 bg-cyan-700 text-white py-1.5 rounded-lg font-bold shadow" x-text="formMaster.id ? 'Perbarui' : 'Simpan'"></button>
+            </div>
+          </form>
+
+          <div class="border-t pt-2.5 space-y-2">
+            <p class="font-bold text-slate-700 text-xs">Manajemen CSV Master:</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button @click="downloadCsvTemplate()" class="bg-slate-800 text-white py-1.5 px-2 rounded text-[10px] font-semibold flex items-center justify-center gap-1">
+                <i class="fa-solid fa-file-arrow-down"></i> Template CSV
+              </button>
+              <button @click="exportMasterCsv()" class="bg-cyan-800 text-white py-1.5 px-2 rounded text-[10px] font-semibold flex items-center justify-center gap-1">
+                <i class="fa-solid fa-file-export"></i> Ekspor CSV
+              </button>
+            </div>
+            <div>
+              <label class="w-full bg-emerald-700 text-white py-1.5 px-2 rounded text-[10px] font-semibold flex items-center justify-center gap-1 cursor-pointer">
+                <i class="fa-solid fa-file-import"></i> Impor dari CSV
+                <input type="file" accept=".csv" @change="importMasterCsv($event)" class="hidden">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex justify-between items-center border-b pb-2">
+            <h2 class="text-xs font-bold text-slate-800">Database Master</h2>
+            <div class="flex items-center gap-1">
+              <template x-if="selectedMasterIds.length > 0">
+                <button @click="hapusMasterTerpilih()" class="bg-rose-600 text-white px-2 py-1 rounded text-[9px] font-bold">
+                  Hapus (<span x-text="selectedMasterIds.length"></span>)
+                </button>
+              </template>
+              <button @click="hapusSemuaMaster()" class="bg-slate-200 text-slate-700 px-2 py-1 rounded text-[9px] font-bold">
+                Hapus Semua
+              </button>
+            </div>
+          </div>
+
+          <input type="text" x-model="searchMasterQuery" placeholder="Cari nama atau kode..." class="w-full border rounded-lg px-2.5 py-1.5 text-xs">
+
+          <div class="space-y-1.5">
+            <template x-for="(m, mIdx) in filteredMasterList" :key="mIdx">
+              <div class="border rounded-lg p-2 bg-slate-50 flex justify-between items-center text-xs">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" :value="m.id" x-model="selectedMasterIds" class="rounded">
+                  <div>
+                    <span class="font-bold text-slate-900 block text-[11px]" x-text="'[' + m.kode + '] ' + m.nama"></span>
+                    <span class="text-[9px] text-slate-500 uppercase" x-text="m.tipe + ' • ' + m.satuan"></span>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="font-black text-slate-900 block text-[11px]" x-text="formatRupiah(m.harga)"></span>
+                  <div class="flex justify-end gap-1 mt-0.5">
+                    <button @click="editMaster(m)" class="text-blue-600 text-[10px]" aria-label="Edit master" title="Edit master"><i class="fa-solid fa-pen"></i></button>
+                    <button @click="deleteMaster(m.id)" class="text-rose-600 text-[10px]" aria-label="Hapus master" title="Hapus master"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </div>
+              </div>
+            </template>
+            <template x-if="filteredMasterList.length === 0">
+              <p class="text-center text-xs text-slate-400 py-3">Tidak ada data master.</p>
+            </template>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. MODUL PENGATURAN USAHA -->
+      <div x-show="activeTab === 'pengaturan'" x-transition class="no-print space-y-4">
+        <details class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+          <summary class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+            <i class="fa-solid fa-eye text-blue-600"></i> Pengaturan Tampilan
+          </summary>
+          <div class="space-y-3 pt-3">
+          <div class="space-y-1.5 text-xs">
+            <p class="font-semibold text-slate-700">Tema</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="pilihan-tampilan" data-atur="tema" data-nilai="ikut">Ikut HP</button>
+              <button type="button" class="pilihan-tampilan" data-atur="tema" data-nilai="terang">Terang</button>
+              <button type="button" class="pilihan-tampilan" data-atur="tema" data-nilai="gelap">Gelap</button>
+            </div>
+          </div>
+          <div class="space-y-1.5 text-xs">
+            <p class="font-semibold text-slate-700">Huruf</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="pilihan-tampilan" data-atur="font" data-nilai="sistem">Sistem</button>
+              <button type="button" class="pilihan-tampilan" data-atur="font" data-nilai="serif">Serif</button>
+              <button type="button" class="pilihan-tampilan" data-atur="font" data-nilai="mono">Mono</button>
+            </div>
+          </div>
+          <div class="space-y-1.5 text-xs">
+            <p class="font-semibold text-slate-700">Ukuran Tulisan</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="pilihan-tampilan" data-atur="ukuran" data-nilai="kecil">Kecil</button>
+              <button type="button" class="pilihan-tampilan" data-atur="ukuran" data-nilai="normal">Normal</button>
+              <button type="button" class="pilihan-tampilan" data-atur="ukuran" data-nilai="besar">Besar</button>
+            </div>
+          </div>
+          <button type="button" id="resetTampilanRaiki" class="text-[11px] font-bold text-rose-600">Kembalikan Tampilan Awal</button>
+          </div>
+        </details>
+
+        <details class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+          <summary class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+            <i class="fa-solid fa-folder-open text-blue-600"></i> Rumah SRP
+          </summary>
+          <div class="pt-3 space-y-1 text-xs font-bold text-slate-700">
+            <a href="/" class="block py-2 border-b border-slate-200">Beranda SRP</a>
+            <a href="/profil/kebijakan-privasi.html" class="block py-2">Kebijakan Privasi</a>
+          </div>
+        </details>
+
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <h2 class="text-xs font-bold text-slate-800 border-b pb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-sliders text-blue-600"></i> Identitas Usaha dan Jabatan
+          </h2>
+
+          <form @submit.prevent="saveConfig()" class="space-y-2.5 text-xs">
+            <div class="border p-2.5 rounded-lg bg-slate-50 space-y-1.5">
+              <label class="block font-bold text-slate-800">Logo Usaha</label>
+              <div class="flex items-center gap-3">
+                <template x-if="config.logoBase64">
+                  <img :src="config.logoBase64" class="h-10 w-10 object-contain border bg-white p-1 rounded" alt="Logo usaha">
+                </template>
+                <input type="file" accept="image/*" @change="uploadLogo($event)" class="w-full text-[10px] text-slate-500">
+                <template x-if="config.logoBase64"><button type="button" @click="config.logoBase64 = ''; saveConfig()" class="text-[10px] font-bold text-rose-600">Hapus Logo, Kembali ke Logo RAIKI</button></template>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-0.5">Nama Usaha / Perusahaan</label>
+              <input type="text" x-model="config.namaUsaha" class="w-full border rounded-lg px-2.5 py-1.5 font-bold">
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-0.5">Nama Pengguna</label>
+                <input type="text" x-model="config.namaPengguna" placeholder="Nama Pengguna..." class="w-full border rounded-lg px-2.5 py-1.5 font-bold">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-0.5">Jabatan (Bebas)</label>
+                <input type="text" x-model="config.jabatan" placeholder="Direktur / Manager / Penanggung Jawab..." class="w-full border rounded-lg px-2.5 py-1.5 font-semibold text-blue-900">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-0.5">No. WhatsApp</label>
+                <input type="tel" inputmode="numeric" autocomplete="tel" pattern="[0-9]*" @input="filterNumberInput($event, config, 'noTelepon')" x-model="config.noTelepon" placeholder="08123456789" class="w-full border rounded-lg px-2.5 py-1.5 font-bold text-emerald-800">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-0.5">Kota Usaha</label>
+                <input type="text" x-model="config.kotaUsaha" class="w-full border rounded-lg px-2.5 py-1.5">
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-0.5">Alamat Lengkap</label>
+              <input type="text" x-model="config.alamatUsaha" class="w-full border rounded-lg px-2.5 py-1.5">
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-0.5">Rekening Bank Pembayaran</label>
+              <input type="text" x-model="config.rekeningBank" placeholder="Contoh Bank 1234567890 a/n Nama Pemilik Rekening" class="w-full border rounded-lg px-2.5 py-1.5 font-semibold text-blue-900">
+            </div>
+
+
+            <button type="submit" class="w-full bg-blue-700 text-white py-2 rounded-lg font-bold shadow">Simpan Pengaturan</button>
+          </form>
+        </div>
+
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+          <h2 class="text-xs font-bold text-slate-800 border-b pb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-database text-blue-600"></i> Cadangan dan Pemulihan Data
+          </h2>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button @click="downloadBackup()" class="bg-slate-800 text-white py-2 rounded-lg font-semibold flex items-center justify-center gap-1">
+              <i class="fa-solid fa-download"></i> Unduh Cadangan
+            </button>
+            <button @click="shareBackup()" class="bg-emerald-700 text-white py-2 rounded-lg font-semibold flex items-center justify-center gap-1">
+              <i class="fa-solid fa-share-nodes"></i> Bagikan
+            </button>
+          </div>
+          <label class="w-full bg-amber-600 text-white py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer">
+            <i class="fa-solid fa-upload"></i> Pulihkan Data
+            <input type="file" accept=".json,.txt" @change="restoreDatabase($event)" class="hidden">
+          </label>
+          <div class="border-t border-slate-200 pt-2.5 space-y-1.5">
+            <button @click="resetDataRaiki()" class="w-full bg-white border border-rose-300 text-rose-700 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1">
+              <i class="fa-solid fa-rotate-left"></i> Reset Data RAIKI
+            </button>
+            <p class="text-[10px] text-slate-500 text-center">Mengosongkan identitas, logo, master, penawaran, dan invoice. Unduh Cadangan dulu bila data masih diperlukan.</p>
+          </div>
+        </div>
+
+        <details class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+          <summary class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+            <i class="fa-solid fa-clock-rotate-left text-blue-600"></i> Riwayat pembaruan RAIKI
+          </summary>
+          <div class="space-y-2 text-[11px] leading-relaxed text-slate-600 pt-3">
+            <p><strong class="text-slate-900">Versi 1.6.0</strong> — Alur persetujuan RAB, Invoice bertahap dari SPH, ketentuan penawaran otomatis, dan penyempurnaan tampilan desktop/mobile.</p>
+            <p><strong class="text-slate-900">Versi 1.4.2</strong> — Kartu Simpan di Layar Utama cukup di Dashboard dan hilang sesudah terpasang, mengikuti RAKA.</p>
+            <p><strong class="text-slate-900">Versi 1.4.1</strong> — Dashboard ditambah, header hanya di Dashboard, menu rumah pindah ke Pengaturan buka-tutup, nomor WhatsApp angka saja, edit master langsung ke atas.</p>
+            <p><strong class="text-slate-900">Versi 1.4.0</strong> — RAIKI mandiri tanpa internet untuk tampil dan bekerja. Tampilan, ikon, dan QR verifikasi ada di dalam aplikasi.</p>
+            <p><strong class="text-slate-900">Versi 1.3.5</strong> — Pengaturan tampilan dan menu Beranda SRP serta Kebijakan Privasi ditambahkan.</p>
+            <p><strong class="text-slate-900">Versi 1.3.4</strong> — Reset Data dan Riwayat pembaruan ditambahkan di Pengaturan.</p>
+            <p><strong class="text-slate-900">Versi 1.3.3</strong> — Tombol modul diperbaiki dan bisa ditekan kembali.</p>
+            <p><strong class="text-slate-900">Versi 1.3.2</strong> — Nomor telepon, volume desimal, terbilang, kwitansi, dan keamanan data diperbaiki. Rekening bawaan menjadi contoh karangan.</p>
+            <p><strong class="text-slate-900">Versi 1.3.1</strong> — Pesan aplikasi memakai panel SRP.</p>
+            <p><strong class="text-slate-900">Versi 1.3.0</strong> — Tampilan dan kelengkapan awal disesuaikan dengan standar SRP.</p>
+          </div>
+        </details>
+      </div>
+
+    </main>
+
+    <!-- FOOTER APLIKASI RESMI TERKUNCI -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 text-[10px] p-3 no-print mt-auto text-center space-y-0.5">
+      <div class="font-black tracking-wider text-sky-300 uppercase">SURABAYA RUMAH PAHLAWAN</div>
+      <div class="text-slate-400 font-medium">© 2026–2027 Adzendin • RAIKI Versi 1.6.0</div>
+    </footer>
+
+  </div>
+
+
+  <!-- PANEL PESAN RAIKI -->
+  <style>
+    #srpPanelLatar{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,23,.62)}
+    #srpPanelLatar.tampil{display:flex}
+    .srp-panel{width:100%;max-width:360px;background:#fff;color:#0f172a;border-radius:20px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+    .srp-panel h2{margin:0 0 8px;font-size:18px;font-weight:900}
+    .srp-panel p{margin:0;color:#334155;line-height:1.55;font-size:15px;white-space:pre-line}
+    .srp-panel-tombol{display:flex;gap:10px;margin-top:20px}
+    .srp-panel button{flex:1;border:0;border-radius:999px;padding:12px 14px;font-weight:800;cursor:pointer}
+    #srpPanelBatal{background:#e2e8f0;color:#0f172a}
+    #srpPanelYa{background:#047857;color:#fff}
+    #srpPanelYa.bahaya{background:#b91c1c}
+    @media(prefers-color-scheme:dark){.srp-panel{background:#1e293b;color:#f8fafc}.srp-panel p{color:#e2e8f0}#srpPanelBatal{background:#334155;color:#f8fafc}}
+  </style>
+  <div id="srpPanelLatar" class="no-print" role="dialog" aria-modal="true" aria-labelledby="srpPanelJudul">
+    <div class="srp-panel">
+      <h2 id="srpPanelJudul">RAIKI</h2>
+      <p id="srpPanelIsi"></p>
+      <div class="srp-panel-tombol">
+        <button type="button" id="srpPanelBatal">Batal</button>
+        <button type="button" id="srpPanelYa">Mengerti</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const latar=document.getElementById('srpPanelLatar');
+      const isi=document.getElementById('srpPanelIsi');
+      const batal=document.getElementById('srpPanelBatal');
+      const ya=document.getElementById('srpPanelYa');
+      const antre=[]; let aktif=null;
+      function tampilBerikut(){
+        if(aktif||!antre.length)return;
+        aktif=antre.shift();
+        isi.textContent=aktif.pesan;
+        batal.style.display=aktif.konfirmasi?'':'none';
+        ya.textContent=aktif.konfirmasi?'Ya, Lanjutkan':'Mengerti';
+        ya.className=/hapus/i.test(aktif.pesan)?'bahaya':'';
+        latar.classList.add('tampil');
+        setTimeout(()=>ya.focus(),30);
+      }
+      function tutup(hasil){
+        if(!aktif)return;
+        const selesai=aktif.selesai; aktif=null;
+        latar.classList.remove('tampil');
+        selesai(hasil); tampilBerikut();
+      }
+      batal.onclick=()=>tutup(false);
+      ya.onclick=()=>tutup(true);
+      latar.addEventListener('click',e=>{if(e.target===latar)tutup(false)});
+      document.addEventListener('keydown',e=>{if(aktif&&e.key==='Escape')tutup(false)});
+      window.srpPesan=pesan=>new Promise(selesai=>{antre.push({pesan:String(pesan),konfirmasi:false,selesai});tampilBerikut()});
+      window.srpKonfirmasi=pesan=>new Promise(selesai=>{antre.push({pesan:String(pesan),konfirmasi:true,selesai});tampilBerikut()});
+    })();
+  </script>
+
+  <!-- SCRIPT LOGIKA APLIKASI RAIKI (CENTRALIZED STORAGE SYNC) -->
+  <script>
+    document.addEventListener('alpine:init', () => {
+      Alpine.data('raikiApp', () => ({
+        activeTab: 'dashboard',
+
+        config: {
+          namaUsaha: '',
+          namaPengguna: '',
+          jabatan: 'Penanggung Jawab',
+          noTelepon: '',
+          kotaUsaha: 'Surabaya',
+          alamatUsaha: '',
+          rekeningBank: 'Contoh Bank 1234567890 a/n Nama Pemilik Rekening',
+          syaratKetentuan: '',
+          logoBase64: ''
+        },
+
+        masterList: [],
+        penawaranList: [],
+        invoiceList: [],
+
+        showPenawaranForm: false,
+        showInvoiceForm: false,
+
+        selectedPenawaranIds: [],
+        selectedInvoiceIds: [],
+        selectedMasterIds: [],
+        selectedKwitansiInvoiceId: '',
+
+        searchArsipPenawaranQuery: '',
+        searchArsipInvoiceQuery: '',
+        searchMasterQuery: '',
+        masterSearchQuery: '',
+        invoiceMasterSearchQuery: '',
+        showMasterDropdown: false,
+        showInvoiceMasterDropdown: false,
+
+        isDrawing: false,
+        terakhirPeringatanSimpan: 0,
+
+        formMaster: { id: null, kode: '', nama: '', tipe: 'Barang', satuan: 'Unit', harga: '' },
+
+        activePenawaran: {
+          id: null,
+          noPenawaran: 'SPH-' + new Date().getFullYear() + '-001',
+          namaKlien: '',
+          alamat: '',
+          perihal: 'Penawaran Biaya Pengadaan dan Instalasi',
+          tanggal: new Date().toLocaleDateString('en-CA'),
+          masaBerlakuHari: 14, dpPersen: 50, statusPersetujuan: 'Draft',
+          items: [],
+          ttdBase64: ''
+        },
+
+        activeInvoice: {
+          id: null,
+          noInvoice: 'INV-' + new Date().getFullYear() + '-001',
+          namaKlien: '',
+          tanggal: new Date().toLocaleDateString('en-CA'),
+          statusBayar: 'Belum Bayar',
+          items: [],
+          ttdBase64: ''
+        },
+
+        init() {
+          const STORAGE_KEY = 'RAIKI_RAHAYU_DB_V127';
+          const bacaLegacy = (kunci) => { try { const v=localStorage.getItem(kunci); return v ? JSON.parse(v) : null; } catch(e) { return null; } };
+          const legacyCfg = bacaLegacy('RAIKI_DB_CONFIG_V126') || bacaLegacy('SRP_RAIKI_CONFIG_V126');
+          const legacyMst = bacaLegacy('RAIKI_DB_MASTER_V126') || bacaLegacy('SRP_RAIKI_MASTER_V126');
+          const legacyPnw = bacaLegacy('RAIKI_DB_PENAWARAN_V126') || bacaLegacy('SRP_RAIKI_PENAWARAN_V126');
+          const legacyInv = bacaLegacy('RAIKI_DB_INVOICE_V126') || bacaLegacy('SRP_RAIKI_INVOICE_V126');
+          const savedData = localStorage.getItem(STORAGE_KEY);
+          let dataRusak = false;
+          if (savedData) {
+            try {
+              const parsed = JSON.parse(savedData);
+              if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('bentuk data salah');
+              if (parsed.config && (typeof parsed.config !== 'object' || Array.isArray(parsed.config))) throw new Error('config salah');
+              for (const k of ['masterList','penawaranList','invoiceList']) if (parsed[k] && !Array.isArray(parsed[k])) throw new Error(k+' salah');
+              if (parsed.config) this.config = { ...this.config, ...parsed.config };
+              if (parsed.masterList) this.masterList = parsed.masterList;
+              if (parsed.penawaranList) this.penawaranList = parsed.penawaranList;
+              if (parsed.invoiceList) this.invoiceList = parsed.invoiceList;
+              this.penawaranList = this.penawaranList.map(p => ({ masaBerlakuHari: 14, dpPersen: 50, statusPersetujuan: 'Draft', ...p }));
+              this.invoiceList = this.invoiceList.map(i => ({ ...i }));
+            } catch (err) {
+              dataRusak = true;
+              try { if (!localStorage.getItem(STORAGE_KEY+'_CADANGAN_RUSAK')) localStorage.setItem(STORAGE_KEY+'_CADANGAN_RUSAK', savedData); } catch(e) {}
+              setTimeout(() => srpPesan('Data tersimpan tidak terbaca. Salinan aslinya disimpan terpisah dan tidak ditimpa. Pulihkan dari file cadangan bila ada.'), 300);
+            }
+          } else {
+            if (legacyCfg && typeof legacyCfg === 'object' && !Array.isArray(legacyCfg)) this.config = { ...this.config, ...legacyCfg };
+            if (Array.isArray(legacyMst)) this.masterList = legacyMst;
+            if (Array.isArray(legacyPnw)) this.penawaranList = legacyPnw;
+            if (Array.isArray(legacyInv)) this.invoiceList = legacyInv;
+          }
+          this.penawaranList = this.penawaranList.map(p => ({ masaBerlakuHari: 14, dpPersen: 50, statusPersetujuan: 'Draft', ...p }));
+          if (String(this.config.rekeningBank || '').startsWith('BCA 123456789')) this.config.rekeningBank = 'Contoh Bank 1234567890 a/n Nama Pemilik Rekening';
+          if (this.penawaranList.length > 0) this.activePenawaran = JSON.parse(JSON.stringify(this.penawaranList[0]));
+          else this.activePenawaran.noPenawaran = this.nomorDokumenBaru('SPH', this.penawaranList, 'noPenawaran');
+          if (this.invoiceList.length > 0) this.activeInvoice = JSON.parse(JSON.stringify(this.invoiceList[0]));
+          else this.activeInvoice.noInvoice = this.nomorDokumenBaru('INV', this.invoiceList, 'noInvoice');
+          if (!dataRusak) this.saveAllData();
+          this.$watch('config', () => { this.saveAllData(); this.generateQR(); }, { deep: true });
+          this.$watch('masterList', () => { this.saveAllData(); }, { deep: true });
+          this.$watch('penawaranList', () => { this.saveAllData(); }, { deep: true });
+          this.$watch('invoiceList', () => { this.saveAllData(); }, { deep: true });
+          this.$watch('activePenawaran', () => this.generateQR(), { deep: true });
+          this.$watch('activeInvoice', () => this.generateQR(), { deep: true });
+          setTimeout(() => this.generateQR(), 500);
+        },
+
+        filterNumberInput(e, targetObj, key) {
+          const val = e.target.value.replace(/[^0-9]/g, '');
+          targetObj[key] = val ? Number(val) : '';
+          e.target.value = val;
+        },
+
+        filterDecimalInput(e, targetObj, key) {
+          let val = e.target.value.replace(/[^0-9.,]/g, '').replace(',', '.');
+          const bagian = val.split('.');
+          if (bagian.length > 2) val = bagian[0] + '.' + bagian.slice(1).join('');
+          targetObj[key] = val === '' || val === '.' ? '' : Number(val);
+          e.target.value = val.replace('.', ',');
+        },
+
+        nomorDokumenBaru(prefix, daftar, kunci) {
+          const tahun = new Date().getFullYear();
+          let terbesar = 0;
+          (daftar || []).forEach(d => {
+            const cocok = String(d[kunci] || '').match(new RegExp('^' + prefix + '-' + tahun + '-(\\d+)$'));
+            if (cocok) terbesar = Math.max(terbesar, Number(cocok[1]));
+          });
+          return prefix + '-' + tahun + '-' + String(terbesar + 1).padStart(3, '0');
+        },
+
+        // FUNGSI PENYIMPANAN TERPUSAT (CENTRALIZED LOCALSTORAGE SYNC)
+        saveAllData() {
+          const payload = {
+            config: this.config,
+            masterList: this.masterList,
+            penawaranList: this.penawaranList,
+            invoiceList: this.invoiceList,
+            version: '1.6.0'
+          };
+          try{localStorage.setItem('RAIKI_RAHAYU_DB_V127',JSON.stringify(payload));return true}catch(e){const kini=Date.now();if(kini-this.terakhirPeringatanSimpan>10000){this.terakhirPeringatanSimpan=kini;srpPesan('Penyimpanan perangkat penuh atau tidak tersedia. Unduh Cadangan, lalu kosongkan ruang sebelum melanjutkan.')}return false}
+        },
+
+        saveConfig() {
+          this.config.noTelepon = String(this.config.noTelepon || '').replace(/[^0-9]/g, '');
+          if(this.saveAllData()) srpPesan('Identitas usaha dan nama pengguna berhasil disimpan!');
+          this.generateQR();
+        },
+
+        uploadLogo(e) {
+          const file = e.target.files[0];
+          e.target.value = '';
+          if (!file) return;
+          if (!file.type.startsWith('image/')) { srpPesan('File logo harus berupa gambar.'); return; }
+          if (file.size > 8 * 1024 * 1024) { srpPesan('Gambar logo terlalu besar. Pilih gambar di bawah 8 MB.'); return; }
+          const reader = new FileReader();
+          reader.onload = (evt) => {
+            const img = new Image();
+            img.onload = () => {
+              const skala = Math.min(1, 512 / Math.max(img.width, img.height));
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round(img.width * skala));
+              canvas.height = Math.max(1, Math.round(img.height * skala));
+              canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+              this.config.logoBase64 = canvas.toDataURL('image/png');
+              this.saveConfig();
+            };
+            img.onerror = () => srpPesan('Gambar logo tidak terbaca.');
+            img.src = evt.target.result;
+          };
+          reader.readAsDataURL(file);
+        },
+
+        initCanvasPad(type) {
+          setTimeout(() => {
+            const canvas = document.getElementById(type === 'penawaran' ? 'signatureCanvasPenawaran' : 'signatureCanvasInvoice');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#0f172a';
+            const ttdLama = type === 'penawaran' ? this.activePenawaran.ttdBase64 : this.activeInvoice.ttdBase64;
+            if (ttdLama) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height); img.src = ttdLama; }
+
+            const getPos = (e) => {
+              const rect = canvas.getBoundingClientRect();
+              const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+              const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+              return { x: clientX - rect.left, y: clientY - rect.top };
+            };
+
+            const startDraw = (e) => {
+              this.isDrawing = true;
+              const pos = getPos(e);
+              ctx.beginPath();
+              ctx.moveTo(pos.x, pos.y);
+            };
+
+            const draw = (e) => {
+              if (!this.isDrawing) return;
+              e.preventDefault();
+              const pos = getPos(e);
+              ctx.lineTo(pos.x, pos.y);
+              ctx.stroke();
+            };
+
+            const stopDraw = () => {
+              if (this.isDrawing) {
+                this.isDrawing = false;
+                if (type === 'penawaran') this.activePenawaran.ttdBase64 = canvas.toDataURL();
+                else this.activeInvoice.ttdBase64 = canvas.toDataURL();
+              }
+            };
+
+            canvas.onmousedown = startDraw;
+            canvas.onmousemove = draw;
+            canvas.onmouseup = stopDraw;
+
+            canvas.ontouchstart = startDraw;
+            canvas.ontouchmove = draw;
+            canvas.ontouchend = stopDraw;
+          }, 200);
+        },
+
+        clearSignature(type) {
+          const canvas = document.getElementById(type === 'penawaran' ? 'signatureCanvasPenawaran' : 'signatureCanvasInvoice');
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          if (type === 'penawaran') this.activePenawaran.ttdBase64 = '';
+          else this.activeInvoice.ttdBase64 = '';
+        },
+
+        bukaFormPenawaranBaru() {
+          this.activePenawaran = {
+            id: null,
+            noPenawaran: this.nomorDokumenBaru('SPH', this.penawaranList, 'noPenawaran'),
+            namaKlien: '',
+            alamat: '',
+            perihal: 'Penawaran Biaya Pengadaan dan Instalasi',
+            tanggal: new Date().toLocaleDateString('en-CA'),
+            masaBerlakuHari: 14, dpPersen: 50, statusPersetujuan: 'Draft',
+            items: [],
+            ttdBase64: ''
+          };
+          this.showPenawaranForm = true;
+          this.initCanvasPad('penawaran');
+          setTimeout(() => this.generateQR(), 100);
+        },
+
+        penawaranKedaluwarsa(pnw) {
+          if (!pnw || !pnw.tanggal) return false;
+          const tanggal = new Date(pnw.tanggal + 'T00:00:00');
+          if (Number.isNaN(tanggal.getTime())) return false;
+          tanggal.setDate(tanggal.getDate() + Math.max(1, Number(pnw.masaBerlakuHari) || 14));
+          const hariIni = new Date(); hariIni.setHours(0,0,0,0);
+          return hariIni > tanggal;
+        },
+
+        editPenawaran(pnw) {
+          this.activePenawaran = JSON.parse(JSON.stringify(pnw));
+          this.activePenawaran.statusPersetujuan = 'Draft';
+          this.showPenawaranForm = true;
+          this.initCanvasPad('penawaran');
+          setTimeout(() => this.generateQR(), 100);
+        },
+
+        tampilkanPenawaran(pnw) {
+          this.activePenawaran = JSON.parse(JSON.stringify(pnw));
+          setTimeout(() => {
+            this.generateQR();
+            window.print();
+          }, 200);
+        },
+
+        async deletePenawaran(id) {
+          if (await srpKonfirmasi('Hapus arsip penawaran ini?')) {
+            this.penawaranList = this.penawaranList.filter(p => p.id !== id);
+            this.selectedPenawaranIds = this.selectedPenawaranIds.filter(x => x !== id);
+            this.saveAllData();
+          }
+        },
+
+        async hapusPenawaranTerpilih() {
+          if (await srpKonfirmasi(`Hapus ${this.selectedPenawaranIds.length} arsip yang dipilih?`)) {
+            this.penawaranList = this.penawaranList.filter(p => !this.selectedPenawaranIds.includes(p.id));
+            this.selectedPenawaranIds = [];
+            this.saveAllData();
+          }
+        },
+
+        async hapusSemuaPenawaran() {
+          if (await srpKonfirmasi('Hapus SELURUH arsip penawaran?')) {
+            this.penawaranList = [];
+            this.selectedPenawaranIds = [];
+            this.saveAllData();
+          }
+        },
+
+        get filteredPenawaranList() {
+          if (!this.searchArsipPenawaranQuery.trim()) return this.penawaranList;
+          const q = this.searchArsipPenawaranQuery.toLowerCase();
+          return this.penawaranList.filter(p => p.noPenawaran.toLowerCase().includes(q) || p.namaKlien.toLowerCase().includes(q));
+        },
+
+        get filteredMasterList() {
+          if (!this.searchMasterQuery.trim()) return this.masterList;
+          const q = this.searchMasterQuery.toLowerCase();
+          return this.masterList.filter(m => m.nama.toLowerCase().includes(q) || m.kode.toLowerCase().includes(q) || m.tipe.toLowerCase().includes(q));
+        },
+
+        get autocompleteMasterList() {
+          if (!this.masterSearchQuery.trim()) return this.masterList;
+          const q = this.masterSearchQuery.toLowerCase();
+          return this.masterList.filter(m => m.nama.toLowerCase().includes(q) || m.kode.toLowerCase().includes(q) || m.tipe.toLowerCase().includes(q));
+        },
+
+        pilihMasterItem(m) {
+          this.activePenawaran.items.push({
+            nama: '[' + m.kode + '] ' + m.nama,
+            qty: 1,
+            satuan: m.satuan,
+            harga: m.harga
+          });
+          this.masterSearchQuery = '';
+          this.showMasterDropdown = false;
+        },
+
+        get autocompleteInvoiceMasterList() {
+          if (!this.invoiceMasterSearchQuery.trim()) return this.masterList;
+          const q = this.invoiceMasterSearchQuery.toLowerCase();
+          return this.masterList.filter(m => m.nama.toLowerCase().includes(q) || m.kode.toLowerCase().includes(q) || m.tipe.toLowerCase().includes(q));
+        },
+
+        pilihMasterItemInvoice(m) {
+          this.activeInvoice.items.push({
+            nama: '[' + m.kode + '] ' + m.nama,
+            qty: 1,
+            satuan: m.satuan,
+            harga: m.harga
+          });
+          this.invoiceMasterSearchQuery = '';
+          this.showInvoiceMasterDropdown = false;
+        },
+
+        saveMasterItem() {
+          if (!String(this.formMaster.nama || '').trim()) { srpPesan('Nama barang atau jasa harus diisi!'); return; }
+          if (!String(this.formMaster.satuan || '').trim()) { srpPesan('Satuan harus diisi!'); return; }
+          if (!(Number(this.formMaster.harga) > 0)) { srpPesan('Harga acuan harus lebih dari 0.'); return; }
+          if (!this.formMaster.kode) {
+            const prefix = this.formMaster.tipe === 'Jasa' ? 'J-' : 'B-';
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            this.formMaster.kode = prefix + randomNum;
+          }
+
+          if (this.masterList.some(m => m.id !== this.formMaster.id && String(m.kode || '').trim().toLowerCase() === String(this.formMaster.kode).trim().toLowerCase())) { srpPesan('Kode master sudah dipakai item lain.'); return; }
+          if (this.formMaster.id) {
+            const idx = this.masterList.findIndex(m => m.id === this.formMaster.id);
+            if (idx === -1) { srpPesan('Item master yang diedit sudah tidak ada.'); return; }
+            this.masterList[idx] = { ...this.formMaster };
+          } else {
+            this.masterList.push({
+              id: crypto.randomUUID(),
+              ...this.formMaster
+            });
+          }
+          if (!this.saveAllData()) return;
+          this.resetFormMaster();
+          srpPesan('Item master berhasil disimpan!');
+        },
+
+        editMaster(m) {
+          this.formMaster = JSON.parse(JSON.stringify(m));
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        },
+
+        resetFormMaster() {
+          this.formMaster = { id: null, kode: '', nama: '', tipe: 'Barang', satuan: 'Unit', harga: '' };
+        },
+
+        async deleteMaster(id) {
+          if (await srpKonfirmasi('Hapus item master data ini?')) {
+            this.masterList = this.masterList.filter(m => m.id !== id);
+            this.selectedMasterIds = this.selectedMasterIds.filter(x => x !== id);
+            this.saveAllData();
+          }
+        },
+
+        async hapusMasterTerpilih() {
+          if (await srpKonfirmasi(`Hapus ${this.selectedMasterIds.length} item master yang dipilih?`)) {
+            this.masterList = this.masterList.filter(m => !this.selectedMasterIds.includes(m.id));
+            this.selectedMasterIds = [];
+            this.saveAllData();
+          }
+        },
+
+        async hapusSemuaMaster() {
+          if (await srpKonfirmasi('Hapus SELURUH database master data?')) {
+            this.masterList = [];
+            this.selectedMasterIds = [];
+            this.saveAllData();
+          }
+        },
+
+        downloadCsvTemplate() {
+          const header = "kode,nama,tipe,satuan,harga\n";
+          const sample = "B-9901,Contoh Nama Barang,Barang,Unit,150000\nJ-9902,Contoh Jasa Instalasi,Jasa,LS,500000\n";
+          const blob = new Blob([header + sample], { type: 'text/csv;charset=utf-8;' });
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.setAttribute('download', 'Template_Master_Barang_Jasa.csv');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        },
+
+        exportMasterCsv() {
+          let csv = "kode,nama,tipe,satuan,harga\n";
+          const sel = (v) => { let t = String(v ?? ''); if (/^[=+\-@]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+          this.masterList.forEach(m => {
+            csv += [sel(m.kode), sel(m.nama), sel(m.tipe), sel(m.satuan), Number(m.harga) || 0].join(',') + '\n';
+          });
+          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.setAttribute('download', `Master_Barang_Jasa_${new Date().toLocaleDateString('en-CA')}.csv`);
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        },
+
+        importMasterCsv(event) {
+          const file = event.target.files[0];
+          event.target.value = '';
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const teks = String(e.target.result).replace(/^\uFEFF/, '');
+            const lines = teks.split(/\r?\n/);
+            const pemisah = (lines[0] || '').includes(';') ? ';' : ',';
+            const pola = pemisah === ';' ? /;(?=(?:(?:[^"]*"){2})*[^"]*$)/ : /,(?=(?:(?:[^"]*"){2})*[^"]*$)/;
+            const kodeAda = new Set(this.masterList.map(m => String(m.kode || '').trim().toLowerCase()));
+            let addedCount = 0, skippedCount = 0;
+            for (let i = 1; i < lines.length; i++) {
+              const line = lines[i].trim();
+              if (!line) continue;
+              const parts = line.split(pola).map(x => x.trim().replace(/^"|"$/g, '').replace(/""/g, '"').trim());
+              if (parts.length < 5 || !parts[1]) { skippedCount++; continue; }
+              const kode = parts[0] || ('B-' + Math.floor(1000 + Math.random() * 9000));
+              if (kodeAda.has(kode.toLowerCase())) { skippedCount++; continue; }
+              let hargaTeks = parts[4].replace(/rp/gi, '').trim();
+              if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(hargaTeks)) hargaTeks = hargaTeks.replace(/\./g, '').replace(',', '.');
+              else hargaTeks = hargaTeks.replace(',', '.');
+              const harga = Number(hargaTeks) || 0;
+              if (!(harga > 0)) { skippedCount++; continue; }
+              this.masterList.push({ id: crypto.randomUUID(), kode, nama: parts[1], tipe: parts[2] || 'Barang', satuan: parts[3] || 'Unit', harga });
+              kodeAda.add(kode.toLowerCase());
+              addedCount++;
+            }
+            if (!this.saveAllData()) return;
+            srpPesan(`Berhasil mengimpor ${addedCount} item ke Master Data.` + (skippedCount ? ` ${skippedCount} baris dilewati karena dobel atau tidak lengkap.` : ''));
+          };
+          reader.readAsText(file);
+        },
+
+        hapusItemPenawaran(idx) {
+          this.activePenawaran.items.splice(idx, 1);
+        },
+
+        get ringkasanKeuangan() {
+          const totalDok = (dok) => (dok.items || []).reduce((sum, item) => sum + ((Number(item.qty) || 0) * (Number(item.harga) || 0)), 0);
+          let diterima = 0, piutang = 0;
+          this.invoiceList.forEach(inv => {
+            const total = totalDok(inv);
+            if (inv.statusBayar === 'Lunas') diterima += total;
+            else if (String(inv.statusBayar || '').startsWith('DP ')) { const cocok = String(inv.statusBayar).match(/(\d+(?:[.,]\d+)?)%/); const persen = Math.min(100, Math.max(0, Number(inv.persenDP ?? (cocok ? cocok[1].replace(',', '.') : 50)))); diterima += total * persen / 100; piutang += total * (100 - persen) / 100; }
+            else piutang += total;
+          });
+          return {
+            nilaiRab: this.penawaranList.reduce((sum, dok) => sum + totalDok(dok), 0),
+            tagihan: diterima + piutang,
+            diterima,
+            piutang
+          };
+        },
+
+        get totalPenawaranActive() {
+          return (this.activePenawaran.items || []).reduce((sum, item) => sum + ((Number(item.qty) || 0) * (Number(item.harga) || 0)), 0);
+        },
+
+        periksaDokumen(dok, nomor, daftar, kunciNomor, namaDokumen) {
+          if (!String(dok.namaKlien || '').trim()) { srpPesan('Nama pemesan harus diisi!'); return false; }
+          if (!String(nomor || '').trim()) { srpPesan('Nomor ' + namaDokumen + ' harus diisi!'); return false; }
+          if (!dok.tanggal) { srpPesan('Tanggal ' + namaDokumen + ' harus diisi!'); return false; }
+          if (daftar.some(d => d.id !== dok.id && String(d[kunciNomor] || '').trim().toLowerCase() === String(nomor).trim().toLowerCase())) { srpPesan('Nomor ' + namaDokumen + ' sudah dipakai arsip lain.'); return false; }
+          if (!Array.isArray(dok.items) || dok.items.length === 0) { srpPesan('Rincian barang dan jasa belum diisi!'); return false; }
+          for (const item of dok.items) {
+            if (!String(item.nama || '').trim()) { srpPesan('Nama item rincian harus diisi!'); return false; }
+            if (!(Number(item.qty) > 0)) { srpPesan('Volume item harus lebih dari 0.'); return false; }
+            if (!String(item.satuan || '').trim()) { srpPesan('Satuan item harus diisi!'); return false; }
+            if (!(Number(item.harga) >= 0) || item.harga === '') { srpPesan('Harga item harus diisi.'); return false; }
+          }
+          return true;
+        },
+
+        savePenawaran() {
+          this.activePenawaran.masaBerlakuHari = Math.min(365, Math.max(1, Number(this.activePenawaran.masaBerlakuHari) || 14));
+          this.activePenawaran.dpPersen = Math.min(100, Math.max(0, Number(this.activePenawaran.dpPersen ?? 50)));
+          if (!this.periksaDokumen(this.activePenawaran, this.activePenawaran.noPenawaran, this.penawaranList, 'noPenawaran', 'SPH')) return false;
+          const idx = this.penawaranList.findIndex(p => p.id === this.activePenawaran.id);
+          if (idx !== -1) {
+            this.activePenawaran.statusPersetujuan = 'Draft';
+            this.penawaranList[idx] = JSON.parse(JSON.stringify(this.activePenawaran));
+          } else {
+            if (!this.activePenawaran.id) this.activePenawaran.id = crypto.randomUUID();
+            this.penawaranList.unshift(JSON.parse(JSON.stringify(this.activePenawaran)));
+          }
+          if (!this.saveAllData()) return false;
+          srpPesan('Surat Penawaran Harga (RAB) berhasil disimpan!');
+          setTimeout(() => this.generateQR(), 200);
+          return true;
+        },
+
+        async ubahStatusPenawaran(pnw) {
+          if (pnw.statusPersetujuan === 'Final') {
+            if (!(await srpKonfirmasi('Kembalikan RAB ini ke Draft? Invoice baru tidak dapat dibuat sampai RAB disetujui kembali.'))) return;
+            pnw.statusPersetujuan = 'Draft';
+          } else {
+            const pesanFinal = this.penawaranKedaluwarsa(pnw)
+              ? 'Masa berlaku RAB sudah terlewati. Pastikan harga dan ketersediaan telah dikonfirmasi ulang kepada penyedia serta disetujui pemesan. Tetap tandai Final?'
+              : 'Tandai RAB ini sebagai Final/Disetujui pemesan? Setelah Final, RAB dapat menjadi sumber beberapa Invoice.';
+            if (!(await srpKonfirmasi(pesanFinal))) return;
+            pnw.statusPersetujuan = 'Final';
+            pnw.tanggalPersetujuan = new Date().toLocaleDateString('en-CA');
+          }
+          this.saveAllData();
+        },
+
+        buatInvoiceDariPenawaran(pnw) {
+          if (pnw.statusPersetujuan !== 'Final') { srpPesan('RAB harus berstatus Final/Disetujui sebelum membuat Invoice.'); return; }
+          this.activeInvoice = {
+            id: null,
+            noInvoice: this.nomorDokumenBaru('INV', this.invoiceList, 'noInvoice'),
+            noPenawaranRef: pnw.noPenawaran,
+            penawaranIdRef: pnw.id,
+            persenDP: Number(pnw.dpPersen ?? 50),
+            namaKlien: pnw.namaKlien,
+            tanggal: new Date().toLocaleDateString('en-CA'),
+            statusBayar: 'Belum Bayar',
+            items: JSON.parse(JSON.stringify(pnw.items)),
+            ttdBase64: pnw.ttdBase64 || ''
+          };
+          this.activeTab = 'invoice';
+          this.showInvoiceForm = true;
+          this.initCanvasPad('invoice');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          setTimeout(() => this.generateQR(), 200);
+        },
+
+        bukaFormInvoiceBaru() {
+          this.activeInvoice = {
+            id: null,
+            noInvoice: this.nomorDokumenBaru('INV', this.invoiceList, 'noInvoice'),
+            noPenawaranRef: '', penawaranIdRef: '', persenDP: 50,
+            namaKlien: '',
+            tanggal: new Date().toLocaleDateString('en-CA'),
+            statusBayar: 'Belum Bayar',
+            items: [],
+            ttdBase64: ''
+          };
+          this.showInvoiceForm = true;
+          this.initCanvasPad('invoice');
+          setTimeout(() => this.generateQR(), 100);
+        },
+
+        editInvoice(inv) {
+          this.activeInvoice = JSON.parse(JSON.stringify(inv));
+          this.showInvoiceForm = true;
+          this.initCanvasPad('invoice');
+          setTimeout(() => this.generateQR(), 100);
+        },
+
+        hapusItemInvoice(idx) {
+          this.activeInvoice.items.splice(idx, 1);
+        },
+
+        saveInvoice() {
+          if (!this.periksaDokumen(this.activeInvoice, this.activeInvoice.noInvoice, this.invoiceList, 'noInvoice', 'Invoice')) return false;
+          const idx = this.invoiceList.findIndex(i => i.id === this.activeInvoice.id);
+          if (idx !== -1) {
+            this.invoiceList[idx] = JSON.parse(JSON.stringify(this.activeInvoice));
+          } else {
+            if (!this.activeInvoice.id) this.activeInvoice.id = crypto.randomUUID();
+            this.invoiceList.unshift(JSON.parse(JSON.stringify(this.activeInvoice)));
+          }
+          if (!this.saveAllData()) return false;
+          srpPesan('Data invoice tagihan berhasil disimpan!');
+          setTimeout(() => this.generateQR(), 200);
+          return true;
+        },
+
+        get filteredInvoiceList() {
+          if (!this.searchArsipInvoiceQuery.trim()) return this.invoiceList;
+          const q = this.searchArsipInvoiceQuery.toLowerCase();
+          return this.invoiceList.filter(i => i.noInvoice.toLowerCase().includes(q) || i.namaKlien.toLowerCase().includes(q));
+        },
+
+        async hapusInvoiceTerpilih() {
+          if (await srpKonfirmasi(`Hapus ${this.selectedInvoiceIds.length} invoice yang dipilih?`)) {
+            this.invoiceList = this.invoiceList.filter(i => !this.selectedInvoiceIds.includes(i.id));
+            this.selectedInvoiceIds = [];
+            this.saveAllData();
+          }
+        },
+
+        async hapusSemuaInvoice() {
+          if (await srpKonfirmasi('Hapus SELURUH arsip invoice tagihan?')) {
+            this.invoiceList = [];
+            this.selectedInvoiceIds = [];
+            this.saveAllData();
+          }
+        },
+
+        hitungTotalInvoice(inv) {
+          return (inv.items || []).reduce((sum, item) => sum + ((Number(item.qty) || 0) * (Number(item.harga) || 0)), 0);
+        },
+
+        updateStatusInvoice(inv) {
+          this.saveAllData();
+        },
+
+        tampilkanInvoice(inv) {
+          this.activeInvoice = JSON.parse(JSON.stringify(inv));
+          setTimeout(() => {
+            this.generateQR();
+            window.print();
+          }, 200);
+        },
+
+        bukaKwitansiMurni(inv) {
+          this.activeInvoice = JSON.parse(JSON.stringify(inv));
+          this.selectedKwitansiInvoiceId = inv.id;
+          this.activeTab = 'kwitansi';
+          setTimeout(() => this.generateQR(), 200);
+        },
+
+        pilihKwitansiDariDropdown(e) {
+          const id = e.target.value;
+          const inv = this.invoiceList.find(i => i.id === id);
+          if (inv) {
+            this.activeInvoice = JSON.parse(JSON.stringify(inv));
+            setTimeout(() => this.generateQR(), 200);
+          }
+        },
+
+        printKwitansiMurni() {
+          if (this.activeInvoice.statusBayar !== 'Lunas') { srpPesan('Kwitansi pelunasan hanya untuk invoice berstatus Lunas.'); return; }
+          setTimeout(() => {
+            this.generateQR();
+            window.print();
+          }, 200);
+        },
+
+        async deleteInvoice(id) {
+          if (await srpKonfirmasi('Hapus invoice tagihan ini?')) {
+            this.invoiceList = this.invoiceList.filter(i => i.id !== id);
+            this.selectedInvoiceIds = this.selectedInvoiceIds.filter(x => x !== id);
+            this.saveAllData();
+          }
+        },
+
+        formatRupiah(val) {
+          return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(val || 0);
+        },
+
+        formatDate(dateStr) {
+          if (!dateStr) return '-';
+          const parts = dateStr.split('-');
+          return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        },
+
+        terbilang(val) {
+          const angka = Math.round(Math.abs(Number(val) || 0));
+          if (angka === 0) return 'Nol';
+          const satuan = ['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh', 'Sebelas'];
+          const sebut = (n) => {
+            if (n < 12) return satuan[n];
+            if (n < 20) return sebut(n - 10) + ' Belas';
+            if (n < 100) return sebut(Math.floor(n / 10)) + ' Puluh' + (n % 10 ? ' ' + sebut(n % 10) : '');
+            if (n < 200) return 'Seratus' + (n % 100 ? ' ' + sebut(n % 100) : '');
+            if (n < 1000) return sebut(Math.floor(n / 100)) + ' Ratus' + (n % 100 ? ' ' + sebut(n % 100) : '');
+            const skala = [[1000000000000, 'Triliun'], [1000000000, 'Miliar'], [1000000, 'Juta'], [1000, 'Ribu']];
+            for (const [nilai, nama] of skala) {
+              if (n >= nilai) {
+                const depan = Math.floor(n / nilai);
+                const kepala = nilai === 1000 && depan === 1 ? 'Seribu' : sebut(depan) + ' ' + nama;
+                return kepala + (n % nilai ? ' ' + sebut(n % nilai) : '');
+              }
+            }
+            return '';
+          };
+          return (Number(val) < 0 ? 'Minus ' : '') + sebut(angka);
+        },
+
+        downloadBackup() {
+          const data = {
+            config: this.config,
+            masterList: this.masterList,
+            penawaranList: this.penawaranList,
+            invoiceList: this.invoiceList,
+            version: '1.6.0',
+            appName: 'RAIKI',
+            date: new Date().toISOString()
+          };
+          const fileName = `cadangan-raiki-${new Date().toLocaleDateString('en-CA')}.json`;
+          const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.setAttribute('download', fileName);
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        },
+
+        async shareBackup() {
+          const data = {
+            config: this.config,
+            masterList: this.masterList,
+            penawaranList: this.penawaranList,
+            invoiceList: this.invoiceList,
+            version: '1.6.0',
+            appName: 'RAIKI',
+            date: new Date().toISOString()
+          };
+          const fileName = `cadangan-raiki-${new Date().toLocaleDateString('en-CA')}.txt`;
+          const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+
+          if (navigator.share) {
+            try {
+              const file = new File([blob], fileName, { type: 'text/plain' });
+              if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({ title: 'Cadangan RAIKI', files: [file] });
+                return;
+              }
+            } catch (err) { if (err && err.name === 'AbortError') return; }
+          }
+          this.downloadBackup();
+        },
+
+        async resetDataRaiki() {
+          if (!(await srpKonfirmasi('Hapus seluruh data RAIKI dan kembali ke bawaan contoh? Identitas, logo, master, penawaran, dan invoice akan kosong. Unduh Cadangan dulu bila masih diperlukan.'))) return;
+          const lama = { config: this.config, masterList: this.masterList, penawaranList: this.penawaranList, invoiceList: this.invoiceList };
+          this.config = {
+            namaUsaha: '',
+            namaPengguna: '',
+            jabatan: 'Penanggung Jawab',
+            noTelepon: '',
+            kotaUsaha: 'Surabaya',
+            alamatUsaha: '',
+            rekeningBank: 'Contoh Bank 1234567890 a/n Nama Pemilik Rekening',
+            syaratKetentuan: '',
+            logoBase64: ''
+          };
+          this.masterList = [];
+          this.penawaranList = [];
+          this.invoiceList = [];
+          this.selectedPenawaranIds = [];
+          this.selectedInvoiceIds = [];
+          this.selectedMasterIds = [];
+          this.selectedKwitansiInvoiceId = '';
+          this.resetFormMaster();
+          this.activePenawaran = { id: null, noPenawaran: this.nomorDokumenBaru('SPH', [], 'noPenawaran'), namaKlien: '', alamat: '', perihal: 'Penawaran Biaya Pengadaan dan Instalasi', tanggal: new Date().toLocaleDateString('en-CA'), masaBerlakuHari: 14, dpPersen: 50, statusPersetujuan: 'Draft', items: [], ttdBase64: '' };
+          this.activeInvoice = { id: null, noInvoice: this.nomorDokumenBaru('INV', [], 'noInvoice'), namaKlien: '', tanggal: new Date().toLocaleDateString('en-CA'), statusBayar: 'Belum Bayar', items: [], ttdBase64: '' };
+          if (!this.saveAllData()) {
+            this.config = lama.config; this.masterList = lama.masterList; this.penawaranList = lama.penawaranList; this.invoiceList = lama.invoiceList;
+            return;
+          }
+          this.generateQR();
+          srpPesan('Data RAIKI sudah direset ke bawaan contoh.');
+        },
+
+        restoreDatabase(event) {
+          const file = event.target.files[0];
+          event.target.value = '';
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async (e) => {
+            try {
+              const data = JSON.parse(e.target.result);
+              const objek = (v) => v && typeof v === 'object' && !Array.isArray(v);
+              if (!objek(data) || !objek(data.config) || !Array.isArray(data.masterList) || !Array.isArray(data.penawaranList) || !Array.isArray(data.invoiceList)) {
+                srpPesan('File cadangan tidak lengkap atau bukan cadangan RAIKI. Data tidak diubah.'); return;
+              }
+              const arsipSah = (daftar, kunciNomor) => daftar.every(d => objek(d) && typeof d[kunciNomor] === 'string' && typeof d.namaKlien === 'string' && Array.isArray(d.items) && d.items.every(it => objek(it) && typeof it.nama === 'string'));
+              const masterSah = data.masterList.every(m => objek(m) && typeof m.nama === 'string' && typeof m.kode === 'string');
+              if (!masterSah || !arsipSah(data.penawaranList, 'noPenawaran') || !arsipSah(data.invoiceList, 'noInvoice')) {
+                srpPesan('Isi file cadangan rusak, data tidak diubah.'); return;
+              }
+              if (!(await srpKonfirmasi('Pulihkan seluruh data dari file cadangan RAIKI? Data sekarang akan diganti.'))) return;
+              const lama = { config: this.config, masterList: this.masterList, penawaranList: this.penawaranList, invoiceList: this.invoiceList };
+              this.config = { ...this.config, ...data.config };
+              this.masterList = data.masterList;
+              this.penawaranList = data.penawaranList;
+              this.invoiceList = data.invoiceList;
+              if (!this.saveAllData()) {
+                this.config = lama.config; this.masterList = lama.masterList; this.penawaranList = lama.penawaranList; this.invoiceList = lama.invoiceList;
+                return;
+              }
+              if (this.penawaranList.length) this.activePenawaran = JSON.parse(JSON.stringify(this.penawaranList[0]));
+              if (this.invoiceList.length) this.activeInvoice = JSON.parse(JSON.stringify(this.invoiceList[0]));
+              srpPesan('Data RAIKI berhasil dipulihkan!');
+            } catch (err) { srpPesan('File cadangan tidak terbaca. Data tidak diubah.'); }
+          };
+          reader.readAsText(file);
+        },
+
+        generateQR() {
+          if (typeof QRious === 'undefined') return;
+          const canvasP = document.getElementById('qrCanvasPenawaran');
+          if (canvasP) {
+            const textP = `VERIFIKASI RAB: ${this.activePenawaran.noPenawaran || 'SPH-001'} - ${this.config.namaUsaha || 'RAIKI'}`;
+            new QRious({ element: canvasP, value: textP, size: 80 });
+          }
+
+          const canvasI = document.getElementById('qrCanvasInvoice');
+          if (canvasI) {
+            const textI = `VERIFIKASI INVOICE: ${this.activeInvoice.noInvoice || 'INV-001'} - STATUS: ${this.activeInvoice.statusBayar || 'Belum Bayar'}`;
+            new QRious({ element: canvasI, value: textI, size: 80 });
+          }
+
+          const canvasK = document.getElementById('qrCanvasKwitansi');
+          if (canvasK) {
+            const textK = `VERIFIKASI KWITANSI LUNAS: KW-${this.activeInvoice.noInvoice || 'INV-001'} - ${this.config.namaUsaha || 'RAIKI'}`;
+            new QRious({ element: canvasK, value: textK, size: 80 });
+          }
+        }
+      }));
+    });
+  </script>
+<script>
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,select'))e.preventDefault()});
+const thn=new Date().getFullYear();if(thn>2026)document.getElementById('tahunKaki').textContent='2026–'+thn;
+let promptPasang=null;const kartu=document.getElementById('pasangRaiki');
+function modeTerpasang(){return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true||localStorage.getItem('raiki-terpasang')==='1'}
+function terapkanPasang(){kartu.style.display=modeTerpasang()?'none':'block'}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptPasang=e;terapkanPasang()});
+window.addEventListener('appinstalled',()=>{localStorage.setItem('raiki-terpasang','1');promptPasang=null;terapkanPasang()});
+document.getElementById('tombolPasangRaiki').onclick=async()=>{if(promptPasang){promptPasang.prompt();const hasil=await promptPasang.userChoice;if(hasil.outcome==='accepted'){localStorage.setItem('raiki-terpasang','1');promptPasang=null;terapkanPasang()}}};
+terapkanPasang();
+const KUNCI_TAMPILAN='srp-pengaturan';
+let tampilan={tema:'ikut',font:'sistem',ukuran:'normal'};
+try{const tersimpan=JSON.parse(localStorage.getItem(KUNCI_TAMPILAN)||'{}');if(tersimpan&&typeof tersimpan==='object')tampilan={...tampilan,...tersimpan}}catch(e){}
+const mediaGelap=matchMedia('(prefers-color-scheme: dark)');
+function terapkanTampilan(){
+  const akar=document.documentElement;
+  const gelap=tampilan.tema==='gelap'||(tampilan.tema==='ikut'&&mediaGelap.matches);
+  akar.classList.toggle('tema-gelap',gelap);
+  akar.classList.toggle('tema-terang',!gelap);
+  akar.classList.toggle('font-serif',tampilan.font==='serif');
+  akar.classList.toggle('font-mono',tampilan.font==='mono');
+  akar.classList.toggle('ukuran-kecil',tampilan.ukuran==='kecil');
+  akar.classList.toggle('ukuran-besar',tampilan.ukuran==='besar');
+  document.querySelectorAll('[data-atur]').forEach(t=>{const aktif=tampilan[t.dataset.atur]===t.dataset.nilai;t.classList.toggle('pilihan-aktif',aktif);t.setAttribute('aria-pressed',aktif)});
+}
+document.querySelectorAll('[data-atur]').forEach(t=>t.addEventListener('click',()=>{
+  tampilan[t.dataset.atur]=t.dataset.nilai;
+  try{localStorage.setItem(KUNCI_TAMPILAN,JSON.stringify(tampilan))}catch(e){}
+  terapkanTampilan();
+}));
+document.getElementById('resetTampilanRaiki').addEventListener('click',()=>{
+  tampilan={tema:'ikut',font:'sistem',ukuran:'normal'};
+  try{localStorage.removeItem(KUNCI_TAMPILAN)}catch(e){}
+  terapkanTampilan();
+});
+if(mediaGelap.addEventListener)mediaGelap.addEventListener('change',terapkanTampilan);
+terapkanTampilan();
+// Pembaruan RAIKI: pengguna diberi pilihan sebelum versi baru mengambil alih.
+(function(){
+  if(!('serviceWorker' in navigator)) return;
+  let registration=null, sudahMuatUlang=false;
+  const buatPemberitahuan=()=>{
+    let panel=document.getElementById('raiki-update-panel');
+    if(panel) return panel;
+    panel=document.createElement('section');
+    panel.id='raiki-update-panel';
+    panel.setAttribute('role','status');
+    panel.setAttribute('aria-live','polite');
+    Object.assign(panel.style,{position:'fixed',left:'12px',right:'12px',bottom:'12px',zIndex:'99999',maxWidth:'560px',margin:'0 auto',padding:'14px 16px',border:'1px solid #315f85',borderRadius:'14px',background:'#172f49',color:'#fff',boxShadow:'0 8px 28px rgba(0,0,0,.24)',fontFamily:'system-ui,sans-serif',display:'none'});
+    const judul=document.createElement('strong'); judul.textContent='Pembaruan RAIKI tersedia'; judul.style.display='block'; judul.style.marginBottom='4px';
+    const isi=document.createElement('p'); isi.textContent='Simpan pekerjaan yang sedang dibuka terlebih dahulu. Setelah itu, perbarui RAIKI untuk menggunakan versi terbaru.'; isi.style.cssText='font-size:13px;line-height:1.45;margin:0 0 10px';
+    const baris=document.createElement('div'); baris.style.cssText='display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap';
+    const nanti=document.createElement('button'); nanti.type='button'; nanti.textContent='Nanti'; nanti.style.cssText='padding:8px 13px;border:1px solid #9db4c9;border-radius:9px;color:#fff;font-size:13px';
+    const perbarui=document.createElement('button'); perbarui.type='button'; perbarui.textContent='Perbarui'; perbarui.style.cssText='padding:8px 14px;border:1px solid #fff;border-radius:9px;background:#fff;color:#172f49;font-weight:700;font-size:13px';
+    nanti.addEventListener('click',()=>{panel.style.display='none'});
+    perbarui.addEventListener('click',()=>{
+      if(!registration||!registration.waiting) return;
+      perbarui.disabled=true; perbarui.textContent='Memperbarui…';
+      registration.waiting.postMessage({type:'SKIP_WAITING'});
+    });
+    baris.append(nanti,perbarui); panel.append(judul,isi,baris); document.body.append(panel); return panel;
+  };
+  const tampilkanPembaruan=()=>{buatPemberitahuan().style.display='block'};
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(sudahMuatUlang) return;
+    sudahMuatUlang=true;
+    window.location.reload();
+  });
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+    registration=reg;
+    if(reg.waiting && navigator.serviceWorker.controller) tampilkanPembaruan();
+    reg.addEventListener('updatefound',()=>{
+      const worker=reg.installing;
+      if(!worker) return;
+      worker.addEventListener('statechange',()=>{
+        if(worker.state==='installed' && navigator.serviceWorker.controller) tampilkanPembaruan();
+      });
+    });
+    // Memeriksa pembaruan saat aplikasi dibuka; browser tetap mengatur siklus SW.
+    if(navigator.onLine) reg.update().catch(()=>{});
+  }).catch(()=>{});
+})();
+</script>
+</body>
+</html>
