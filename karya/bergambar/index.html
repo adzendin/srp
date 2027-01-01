@@ -241,14 +241,60 @@ footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
  .filter-dinding{top:132px}
 }
 </style>
+<style id="srp-header-230">
+/* SRP Karya Bergambar 2.3.0: header mengikuti beranda, pengaturan komputer dan HP, tema dan ukuran huruf */
+.srp-group{position:relative}
+.srp-group-btn{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:8px 11px;border:0;border-radius:999px;background:transparent;color:var(--srp-navy);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.srp-group-btn:hover{background:rgba(23,42,67,.07)}
+.srp-drop{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:210px;padding:8px;background:#FFFDF9;border:1px solid rgba(23,42,67,.14);border-radius:16px;box-shadow:0 18px 40px rgba(23,42,67,.18);z-index:10000}
+.srp-drop a{display:flex;border-radius:10px}
+.srp-group:hover .srp-drop,.srp-group:focus-within .srp-drop,.srp-group.open .srp-drop{display:block}
+.srp-nav>.srp-group:last-child .srp-drop{left:auto;right:0}
+.srp-settings{padding:6px 8px 8px;min-width:230px}
+.srp-settings h3{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#776c5d}
+.srp-settings p{margin:10px 0 6px;font-size:13px;font-weight:700;color:var(--srp-navy)}
+.srp-set-row{display:flex;gap:6px;flex-wrap:wrap}
+.srp-set-row button{flex:1;min-height:40px;padding:8px 6px;border:1px solid rgba(23,42,67,.2);border-radius:999px;background:transparent;color:var(--srp-navy);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.srp-set-row button.aktif{background:var(--srp-navy);color:#F5F0E6}
+html[data-srp-font="small"]{font-size:14px}
+html[data-srp-font="large"]{font-size:18px}
+html[data-srp-theme="dark"]{--paper:#1E1711;--ink:#FAF6F0;--muted:#C8B9AA;--line:#4A3A2C}
+html[data-srp-theme="dark"] .srp-site-header{background:rgba(30,23,17,.97);border-bottom-color:rgba(250,246,240,.14);color:#FAF6F0}
+html[data-srp-theme="dark"] .srp-brand,html[data-srp-theme="dark"] .srp-nav a,html[data-srp-theme="dark"] .srp-group-btn{color:#FAF6F0}
+html[data-srp-theme="dark"] .srp-brand-copy small{color:#C8B9AA}
+html[data-srp-theme="dark"] .srp-drop{background:#2A2018;border-color:rgba(250,246,240,.16)}
+html[data-srp-theme="dark"] .srp-settings p{color:#FAF6F0}
+html[data-srp-theme="dark"] .srp-set-row button{border-color:rgba(250,246,240,.3);color:#FAF6F0}
+html[data-srp-theme="dark"] .srp-set-row button.aktif{background:#F5F0E6;color:#172A43}
+html[data-srp-theme="dark"] .srp-menu-toggle{background:#2A2018;color:#FAF6F0;border-color:rgba(250,246,240,.3)}
+html[data-srp-theme="dark"] h1,html[data-srp-theme="dark"] h2,html[data-srp-theme="dark"] .card h3,html[data-srp-theme="dark"] .galeri h3,html[data-srp-theme="dark"] .pajangan span,html[data-srp-theme="dark"] .topics strong,html[data-srp-theme="dark"] .card .meta strong,html[data-srp-theme="dark"] .kelengkapan{color:#F0D9B5}
+html[data-srp-theme="dark"] .lead,html[data-srp-theme="dark"] .card p,html[data-srp-theme="dark"] .alat ul,html[data-srp-theme="dark"] .status{color:#E8DCCB}
+html[data-srp-theme="dark"] .panel,html[data-srp-theme="dark"] .galeri,html[data-srp-theme="dark"] .card,html[data-srp-theme="dark"] .pajangan,html[data-srp-theme="dark"] .topics li,html[data-srp-theme="dark"] .status,html[data-srp-theme="dark"] #cari-pajangan,html[data-srp-theme="dark"] .filter button,html[data-srp-theme="dark"] .filter-dinding button,html[data-srp-theme="dark"] .kartu-afs,html[data-srp-theme="dark"] .sampul-rak,html[data-srp-theme="dark"] .card .tag{background:#2A2018;color:#FAF6F0}
+html[data-srp-theme="dark"] .filter-dinding,html[data-srp-theme="dark"] .alat-cari{background:var(--paper)}
+html[data-srp-theme="dark"] .srp-breadcrumb{color:#C8B9AA}
+html[data-srp-theme="dark"] .srp-breadcrumb a{color:#E8DCCB}
+@media(max-width:760px){
+ .srp-group{width:100%}
+ .srp-group-btn{width:100%;justify-content:space-between;min-height:44px;padding:11px 13px;border-radius:10px;background:rgba(23,42,67,.045);font-size:14px}
+ .srp-drop{position:static;min-width:0;margin:3px 0 6px 12px;padding:4px;box-shadow:none;border-radius:12px}
+ .srp-group:hover .srp-drop{display:none}
+ .srp-group.open .srp-drop{display:block}
+ .srp-nav{background:rgba(245,240,230,.98)}
+ html[data-srp-theme="dark"] .srp-nav{background:rgba(30,23,17,.98)}
+ html[data-srp-theme="dark"] .srp-group-btn{background:rgba(250,246,240,.08)}
+}
+</style>
 </head>
 <body><a class="srp-skip" href="#srp-main-content">Lewati navigasi</a>
 <header class="srp-site-header" id="srp-site-header"><div class="srp-header-inner">
-<a class="srp-brand" href="/" aria-label="Surabaya Rumah Pahlawan — Beranda utama"><img class="srp-brand-mark" src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span class="srp-brand-copy">SURABAYA RUMAH PAHLAWAN<small>DARI SURABAYA, BERKARYA UNTUK INDONESIA</small></span></a>
+<a class="srp-brand" href="/" aria-label="Surabaya Rumah Pahlawan — Beranda utama"><img class="srp-brand-mark" src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span class="srp-brand-copy">SURABAYA RUMAH PAHLAWAN<small>Berkarya Untuk Indonesia</small></span></a>
 <button class="srp-menu-toggle" type="button" aria-expanded="false" aria-controls="srp-main-nav"><span aria-hidden="true">☰</span> Menu</button>
-<nav class="srp-nav" id="srp-main-nav" aria-label="Navigasi utama"><a href="/karya/">Karya</a><a href="/ujian/">Ujian Mandiri</a><a href="/aplikasi-bantu/">Aplikasi Bantu</a><a href="/tentang-srp.html">Tentang SRP</a><a href="/asaran.html">Kotak Saran</a><a class="srp-nav-contact" href="mailto:admin@surabayarp.my.id">Kontak</a></nav>
+<nav class="srp-nav" id="srp-main-nav" aria-label="Navigasi utama"><div class="srp-group"><button class="srp-group-btn" type="button" aria-expanded="false">Karya ▾</button><div class="srp-drop"><a href="/karya/novella/">Novella</a><a href="/karya/bergambar/" aria-current="page">Karya Bergambar</a></div></div><a href="/ujian/">Ujian Mandiri</a><div class="srp-group"><button class="srp-group-btn" type="button" aria-expanded="false">Aplikasi Bantu ▾</button><div class="srp-drop"><a href="/aplikasi-bantu/raka/">RAKA</a><a href="/aplikasi-bantu/raiki/">RAIKI</a><a href="/aplikasi-bantu/rt-terpadu/">RT Terpadu</a><a href="/aplikasi-bantu/bendahara-rt-terpadu/">Bendahara RT</a></div></div><div class="srp-group"><button class="srp-group-btn" type="button" aria-expanded="false">Profil ▾</button><div class="srp-drop"><a href="/profil/tentang-srp.html">Tentang SRP</a><a href="/profil/arsip-saran.html">Arsip Saran</a><a href="/profil/kebijakan-privasi.html">Kebijakan Privasi</a><a href="mailto:admin@surabayarp.my.id">Kontak</a></div></div><div class="srp-group"><button class="srp-group-btn" type="button" aria-expanded="false" aria-label="Pengaturan">⚙</button><div class="srp-drop"><div class="srp-settings"><h3>Pengaturan</h3><p>Tema</p><div class="srp-set-row"><button type="button" data-srp-set-theme="light">Terang</button><button type="button" data-srp-set-theme="dark">Gelap</button><button type="button" data-srp-set-theme="auto">Ikuti HP</button></div><p>Ukuran huruf</p><div class="srp-set-row"><button type="button" data-srp-set-font="small">Kecil</button><button type="button" data-srp-set-font="normal">Normal</button><button type="button" data-srp-set-font="large">Besar</button></div></div></div></div></nav>
 </div><div class="srp-breadcrumb-wrap"><nav class="srp-breadcrumb" id="srp-breadcrumb" aria-label="Lokasi halaman"></nav></div></header>
 <script id="srp-universal-header-script">(function(){const btn=document.querySelector('.srp-menu-toggle'),nav=document.getElementById('srp-main-nav');if(btn&&nav){btn.addEventListener('click',function(){const open=nav.classList.toggle('is-open');btn.setAttribute('aria-expanded',String(open));btn.innerHTML=(open?'✕':'☰')+' Menu';});}
+document.querySelectorAll('.srp-group-btn').forEach(function(b){b.addEventListener('click',function(){var g=b.parentElement,was=g.classList.contains('open');document.querySelectorAll('.srp-group.open').forEach(function(x){x.classList.remove('open');x.querySelector('.srp-group-btn').setAttribute('aria-expanded','false');});if(!was){g.classList.add('open');b.setAttribute('aria-expanded','true');}});});
+function srpApply(key,val){var attr=key==='theme'?'data-srp-theme':'data-srp-font';if(val==='auto'){val=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(key==='font'&&val==='normal'){document.documentElement.removeAttribute(attr);}else{document.documentElement.setAttribute(attr,val);}try{localStorage.setItem('srp-'+key,arguments[1]);}catch(e){}document.querySelectorAll('[data-srp-set-'+key+']').forEach(function(b){b.classList.toggle('aktif',b.getAttribute('data-srp-set-'+key)===arguments[1]);});}
+['theme','font'].forEach(function(key){var saved='';try{saved=localStorage.getItem('srp-'+key)||'';}catch(e){}srpApply(key,saved||(key==='theme'?'auto':'normal'));document.querySelectorAll('[data-srp-set-'+key+']').forEach(function(b){b.addEventListener('click',function(){srpApply(key,b.getAttribute('data-srp-set-'+key));});});});
 const routes=[{p:'/',n:'Beranda',parent:null},{p:'/karya/',n:'Karya SRP',parent:'/'},{p:'/karya/novella/',n:'Novella',parent:'/karya/'},{p:'/karya/bergambar/',n:'Karya Bergambar',parent:'/karya/'},{p:'/ujian/',n:'Ujian Mandiri',parent:'/'},{p:'/aplikasi-bantu/',n:'Aplikasi Bantu',parent:'/'},{p:'/aplikasi-bantu/raka/',n:'RAKA',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/raiki/',n:'RAIKI',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/rt-terpadu/',n:'RT Terpadu',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/bendahara-rt-terpadu/',n:'Bendahara RT',parent:'/aplikasi-bantu/'},{p:'/utility/kangmas-sabdo/',n:'Kangmas Sabdo',parent:'/'}];
 let path=location.pathname.replace('index.html','');if(!path.endsWith('/'))path+='/';const current=routes.find(x=>x.p===path),crumb=document.getElementById('srp-breadcrumb');if(current&&crumb&&path!=='/'){const chain=[];let item=current;while(item){chain.unshift(item);item=routes.find(x=>x.p===item.parent);}crumb.innerHTML=chain.map((x,i)=>i===chain.length-1?'<span class="srp-current" aria-current="page">'+x.n+'</span>':'<a href="'+x.p+'">'+x.n+'</a><span aria-hidden="true">/</span>').join('');}else if(crumb){crumb.style.display='none';}
 document.addEventListener('DOMContentLoaded',function(){const main=document.querySelector('#root main, body main, main');if(main&&!main.id)main.id='srp-main-content';});})();</script>
@@ -587,7 +633,7 @@ tombolSemua.addEventListener('click',()=>{
       </div>
       <div class="footer-tengah">
         <p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
-        <p>@adzendin · Versi 2.2.0</p>
+        <p>© 2026–2027 Adzendin • Karya Bergambar Versi 2.3.0</p>
       </div>
       <div></div>
     </div>
