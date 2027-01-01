@@ -1,231 +1,8 @@
-# Referensi Pajangan SRP
-# Format: KODE | nama referensi dari tool | jalur berkas
-# Berkas ini hanya untuk kata kunci pencarian. Tampilan etalase tetap dari daftar-pajangan.js.
-# Tambah Pajangan baru: tambah satu baris dengan format yang sama.
-RAS-01 | Bintang | pajangan/alam-sketsa/RAS-01.jpg
-RAS-02 | Bulan | pajangan/alam-sketsa/RAS-02.jpg
-RAS-03 | Danau | pajangan/alam-sketsa/RAS-03.jpg
-RAS-04 | Gunung | pajangan/alam-sketsa/RAS-04.jpg
-RAS-05 | Hutan | pajangan/alam-sketsa/RAS-05.jpg
-RAS-06 | Kebun | pajangan/alam-sketsa/RAS-06.jpg
-RAS-07 | Ladang | pajangan/alam-sketsa/RAS-07.jpg
-RAS-08 | Laut | pajangan/alam-sketsa/RAS-08.jpg
-RAS-09 | Matahari | pajangan/alam-sketsa/RAS-09.jpg
-RAS-10 | Pantai | pajangan/alam-sketsa/RAS-10.jpg
-RAS-11 | Pelangi | pajangan/alam-sketsa/RAS-11.jpg
-RAS-12 | Pohon | pajangan/alam-sketsa/RAS-12.jpg
-RAS-13 | Sawah | pajangan/alam-sketsa/RAS-13.jpg
-RAS-14 | Sungai | pajangan/alam-sketsa/RAS-14.jpg
-RAS-15 | Taman | pajangan/alam-sketsa/RAS-15.jpg
-RAS-16 | Telaga | pajangan/alam-sketsa/RAS-16.jpg
-RAS-17 | Matahari Terbit | pajangan/alam-sketsa/RAS-17.jpg
-RAS-18 | Matahari Terbenam | pajangan/alam-sketsa/RAS-18.jpg
-RAS-19 | Ombak | pajangan/alam-sketsa/RAS-19.jpg
-RAS-20 | Pasir | pajangan/alam-sketsa/RAS-20.jpg
-RAS-21 | Pulau | pajangan/alam-sketsa/RAS-21.jpg
-RAS-22 | Rawa | pajangan/alam-sketsa/RAS-22.jpg
-RAS-23 | Salju | pajangan/alam-sketsa/RAS-23.jpg
-RAS-24 | Samudra | pajangan/alam-sketsa/RAS-24.jpg
-RAS-25 | Tanah | pajangan/alam-sketsa/RAS-25.jpg
-RAS-26 | Tebing | pajangan/alam-sketsa/RAS-26.jpg
-RAS-27 | Udara | pajangan/alam-sketsa/RAS-27.jpg
-RAS-28 | Waduk | pajangan/alam-sketsa/RAS-28.jpg
-RAS-29 | Air Terjun | pajangan/alam-sketsa/RAS-29.jpg
-RAS-30 | Awan | pajangan/alam-sketsa/RAS-30.jpg
-RAS-31 | Batu | pajangan/alam-sketsa/RAS-31.jpg
-RAS-32 | Embun | pajangan/alam-sketsa/RAS-32.jpg
-RAS-33 | Karang | pajangan/alam-sketsa/RAS-33.jpg
-RAS-34 | Bukit | pajangan/alam-sketsa/RAS-34.jpg
-RAS-35 | Hujan | pajangan/alam-sketsa/RAS-35.jpg
-RAS-36 | Lembah | pajangan/alam-sketsa/RAS-36.jpg
-RAS-37 | Kawah | pajangan/alam-sketsa/RAS-37.jpg
-RAS-38 | Kabut | pajangan/alam-sketsa/RAS-38.jpg
-RAS-39 | Bendungan | pajangan/alam-sketsa/RAS-39.jpg
-RAS-40 | Gua Hitam | pajangan/alam-sketsa/RAS-40.jpg
-RHP-01 | Anak Laki-Laki Memegang Mainan Bambu Runcing | pajangan/hari-pahlawan/RHP-01.jpg
-RHP-02 | Anak Laki-Laki Melukis Pahlawan | pajangan/hari-pahlawan/RHP-02.jpg
-RHP-03 | Anak Mencium Tangan Guru | pajangan/hari-pahlawan/RHP-03.jpg
-RHP-04 | Anak Perempuan Memanjat Tiang Bendera | pajangan/hari-pahlawan/RHP-04.jpg
-RHP-05 | Anak Perempuan Menari untuk Guru | pajangan/hari-pahlawan/RHP-05.jpg
-RHP-06 | Anak Perempuan Memberi Makan Burung Kecil | pajangan/hari-pahlawan/RHP-06.jpg
-RHP-07 | Anak Perempuan Memberi Bunga kepada Guru | pajangan/hari-pahlawan/RHP-07.jpg
-RHP-08 | Anak Perempuan Membantu Nenek Menyeberang Jalan | pajangan/hari-pahlawan/RHP-08.jpg
-RHP-09 | Anak Perempuan Membantu Adik Memakai Sepatu | pajangan/hari-pahlawan/RHP-09.jpg
-RHP-10 | Anak Perempuan Memegang Bingkai Foto Kosong | pajangan/hari-pahlawan/RHP-10.jpg
-RHP-11 | Anak Perempuan Memegang Obor | pajangan/hari-pahlawan/RHP-11.jpg
-RHP-12 | Anak Perempuan Memegang Mainan Bambu Runcing | pajangan/hari-pahlawan/RHP-12.jpg
-RHP-13 | Anak Perempuan Berkostum Memakai Teropong | pajangan/hari-pahlawan/RHP-13.jpg
-RHP-14 | Anak Perempuan Menawarkan Kursi kepada Nenek | pajangan/hari-pahlawan/RHP-14.jpg
-RHP-15 | Anak Perempuan Menanam Pohon Kecil | pajangan/hari-pahlawan/RHP-15.jpg
-RHP-16 | Anak Perempuan Mendorong Gerobak | pajangan/hari-pahlawan/RHP-16.jpg
-RHP-17 | Anak Perempuan Membaca Buku | pajangan/hari-pahlawan/RHP-17.jpg
-RHP-18 | Anak Perempuan Membacakan Buku untuk Teman | pajangan/hari-pahlawan/RHP-18.jpg
-RHP-19 | Anak Perempuan Mendamaikan Teman Bertengkar | pajangan/hari-pahlawan/RHP-19.jpg
-RHP-20 | Anak Perempuan Naik Mainan Tank | pajangan/hari-pahlawan/RHP-20.jpg
-RHP-21 | Anak Perempuan Berlari Membawa Pesan | pajangan/hari-pahlawan/RHP-21.jpg
-RHP-22 | Anak Perempuan Hormat Berseragam Pramuka | pajangan/hari-pahlawan/RHP-22.jpg
-RHP-23 | Anak Perempuan Berbagi Roti dengan Teman | pajangan/hari-pahlawan/RHP-23.jpg
-RHP-24 | Anak Perempuan Berbagi Krayon dengan Teman | pajangan/hari-pahlawan/RHP-24.jpg
-RHP-25 | Anak Perempuan Berbagi Bekal Makanan | pajangan/hari-pahlawan/RHP-25.jpg
-RHP-26 | Anak Perempuan Menyapu Daun | pajangan/hari-pahlawan/RHP-26.jpg
-RHP-27 | Anak Perempuan Menulis Surat untuk Pahlawan | pajangan/hari-pahlawan/RHP-27.jpg
-RHP-28 | Anak Laki-Laki Memegang Bendera | pajangan/hari-pahlawan/RHP-28.jpg
-RHP-29 | Anak Laki-Laki Melukis Pahlawan | pajangan/hari-pahlawan/RHP-29.jpg
-RHP-30 | Anak Laki-Laki Mematikan Keran Air | pajangan/hari-pahlawan/RHP-30.jpg
-RHP-31 | Anak Laki-Laki Membawa Bunga Batik | pajangan/hari-pahlawan/RHP-31.jpg
-RHP-32 | Anak Laki-Laki Memberi Kartu kepada Guru | pajangan/hari-pahlawan/RHP-32.jpg
-RHP-33 | Anak Laki-Laki Memberi Makan Kucing | pajangan/hari-pahlawan/RHP-33.jpg
-RHP-34 | Anak Laki-Laki Membuat Bendera Merah Putih | pajangan/hari-pahlawan/RHP-34.jpg
-RHP-35 | Anak Laki-Laki Mencium Tangan Guru | pajangan/hari-pahlawan/RHP-35.jpg
-RHP-36 | Anak Laki-Laki Menolong Teman | pajangan/hari-pahlawan/RHP-36.jpg
-RHP-37 | Anak Laki-Laki Menolong Teman | pajangan/hari-pahlawan/RHP-37.jpg
-RHP-38 | Anak Laki-Laki Menyusun Balok Tugu | pajangan/hari-pahlawan/RHP-38.jpg
-RHP-39 | Anak Membawa Tas Belanjaan Ibu | pajangan/hari-pahlawan/RHP-39.jpg
-RHP-40 | Anak Mengaji Membaca Buku | pajangan/hari-pahlawan/RHP-40.jpg
-RHP-41 | Anak Mengembalikan Dompet | pajangan/hari-pahlawan/RHP-41.jpg
-RHP-42 | Anak Merawat Tanaman Bunga | pajangan/hari-pahlawan/RHP-42.jpg
-RHP-43 | Anak Perempuan Berbagi Bekal Roti | pajangan/hari-pahlawan/RHP-43.jpg
-RHP-44 | Anak Perempuan Hormat Bendera | pajangan/hari-pahlawan/RHP-44.jpg
-RHP-45 | Anak Perempuan Membawa Radio Perjuangan | pajangan/hari-pahlawan/RHP-45.jpg
-RHP-46 | Anak Perempuan Memberi Kartu kepada Guru | pajangan/hari-pahlawan/RHP-46.jpg
-RHP-47 | Anak Perempuan Membuat Layang-Layang | pajangan/hari-pahlawan/RHP-47.jpg
-RHP-48 | Anak Perempuan Menanam Pohon | pajangan/hari-pahlawan/RHP-48.jpg
-RHP-49 | Anak Perempuan Menanam Pohon | pajangan/hari-pahlawan/RHP-49.jpg
-RHP-50 | Anak Perempuan Menuntun Nenek | pajangan/hari-pahlawan/RHP-50.jpg
-RHP-51 | Anak Perempuan Menyapu Daun Kering | pajangan/hari-pahlawan/RHP-51.jpg
-RHP-52 | Anak TK Berhijab Antre Tertib | pajangan/hari-pahlawan/RHP-52.jpg
-RHP-53 | Anak TK Bernyanyi dengan Mikrofon | pajangan/hari-pahlawan/RHP-53.jpg
-RHP-54 | Anak TK Memanjat Tiang Bendera | pajangan/hari-pahlawan/RHP-54.jpg
-RHP-55 | Anak TK Membaca Buku Pahlawan | pajangan/hari-pahlawan/RHP-55.jpg
-RHP-56 | Anak TK Membawa Bambu Runcing | pajangan/hari-pahlawan/RHP-56.jpg
-RHP-57 | Anak TK Membawa Bendera Merah Putih | pajangan/hari-pahlawan/RHP-57.jpg
-RHP-58 | Anak TK Membawa Buket Bunga | pajangan/hari-pahlawan/RHP-58.jpg
-RHP-59 | Anak TK Membawa Bunga Batik | pajangan/hari-pahlawan/RHP-59.jpg
-RHP-60 | Anak TK Membawa Kotak P3K | pajangan/hari-pahlawan/RHP-60.jpg
-RHP-61 | Anak TK Membawa Pesan Perjuangan | pajangan/hari-pahlawan/RHP-61.jpg
-RHP-62 | Anak TK Memegang Bendera | pajangan/hari-pahlawan/RHP-62.jpg
-RHP-63 | Anak TK Memegang Bendera Merah Putih | pajangan/hari-pahlawan/RHP-63.jpg
-RHP-64 | Anak TK Memeluk Guru | pajangan/hari-pahlawan/RHP-64.jpg
-RHP-65 | Anak TK Menyapu Halaman Sekolah | pajangan/hari-pahlawan/RHP-65.jpg
-RHP-66 | Anak Laki-Laki Membawa Kue untuk Guru | pajangan/hari-pahlawan/RHP-66.jpg
-RHP-67 | Anak Laki-Laki Membawa Radio | pajangan/hari-pahlawan/RHP-67.jpg
-RHP-68 | Anak Laki-Laki Membawa Tas Belanjaan | pajangan/hari-pahlawan/RHP-68.jpg
-RHP-69 | Anak Laki-Laki Memberi Makan Kucing Liar | pajangan/hari-pahlawan/RHP-69.jpg
-RHP-70 | Anak Laki-Laki Memberi Makan Kucing Liar | pajangan/hari-pahlawan/RHP-70.jpg
-RHP-71 | Anak Laki-Laki Memberi Bunga kepada Guru | pajangan/hari-pahlawan/RHP-71.jpg
-RHP-72 | Anak Laki-Laki Menjaga Bayi di Kereta Dorong | pajangan/hari-pahlawan/RHP-72.jpg
-RHP-73 | Anak Laki-Laki Menolong Teman Jatuh | pajangan/hari-pahlawan/RHP-73.jpg
-RHP-74 | Anak Laki-Laki Membantu Guru Membawa Buku | pajangan/hari-pahlawan/RHP-74.jpg
-RHP-75 | Anak Laki-Laki Membantu Membawa Belanjaan | pajangan/hari-pahlawan/RHP-75.jpg
-RHP-76 | Anak Laki-Laki Memegang Kotak P3K | pajangan/hari-pahlawan/RHP-76.jpg
-RHP-77 | Anak Laki-Laki Memegang Buket Bunga | pajangan/hari-pahlawan/RHP-77.jpg
-RHP-78 | Anak Laki-Laki Memegang Obor | pajangan/hari-pahlawan/RHP-78.jpg
-RHP-79 | Anak Laki-Laki Hormat Berseragam Pramuka | pajangan/hari-pahlawan/RHP-79.jpg
-RHP-80 | Anak Laki-Laki Melihat dengan Teropong | pajangan/hari-pahlawan/RHP-80.jpg
-RHP-81 | Anak Laki-Laki Mendorong Gerobak Dorong | pajangan/hari-pahlawan/RHP-81.jpg
-RHP-82 | Anak Laki-Laki Naik Mainan Tank | pajangan/hari-pahlawan/RHP-82.jpg
-RHP-83 | Anak Laki-Laki Melindungi Teman dari Hujan | pajangan/hari-pahlawan/RHP-83.jpg
-RHP-84 | Anak Laki-Laki Bernyanyi untuk Guru | pajangan/hari-pahlawan/RHP-84.jpg
-RHP-85 | Anak Laki-Laki Bernyanyi dengan Mikrofon | pajangan/hari-pahlawan/RHP-85.jpg
-RHP-86 | Anak Laki-Laki Bernyanyi dengan Mikrofon | pajangan/hari-pahlawan/RHP-86.jpg
-RHP-87 | Anak Laki-Laki Membuang Sampah | pajangan/hari-pahlawan/RHP-87.jpg
-RHP-88 | Anak Laki-Laki Membuang Botol ke Tempat Sampah | pajangan/hari-pahlawan/RHP-88.jpg
-RHP-89 | Anak Laki-Laki Membuang Botol Plastik ke Tempat Sampah | pajangan/hari-pahlawan/RHP-89.jpg
-RHP-90 | Anak Laki-Laki Berseragam Pramuka | pajangan/hari-pahlawan/RHP-90.jpg
-RWGT-01 | Jeruk | pajangan/warnai-gunting-tempel/RWGT-01.jpg
-RWGT-02 | Alpukat | pajangan/warnai-gunting-tempel/RWGT-02.jpg
-RWGT-03 | Anggur | pajangan/warnai-gunting-tempel/RWGT-03.jpg
-RWGT-04 | Apel | pajangan/warnai-gunting-tempel/RWGT-04.jpg
-RWGT-05 | Api Unggun | pajangan/warnai-gunting-tempel/RWGT-05.jpg
-RWGT-06 | Awan | pajangan/warnai-gunting-tempel/RWGT-06.jpg
-RWGT-07 | Ayam | pajangan/warnai-gunting-tempel/RWGT-07.jpg
-RWGT-08 | Babi | pajangan/warnai-gunting-tempel/RWGT-08.jpg
-RWGT-09 | Badak | pajangan/warnai-gunting-tempel/RWGT-09.jpg
-RWGT-10 | Balon Udara | pajangan/warnai-gunting-tempel/RWGT-10.jpg
-RWGT-11 | Bebek | pajangan/warnai-gunting-tempel/RWGT-11.jpg
-RWGT-12 | Becak | pajangan/warnai-gunting-tempel/RWGT-12.jpg
-RWGT-13 | Bintang | pajangan/warnai-gunting-tempel/RWGT-13.jpg
-RWGT-14 | Buaya | pajangan/warnai-gunting-tempel/RWGT-14.jpg
-RWGT-15 | Bulan | pajangan/warnai-gunting-tempel/RWGT-15.jpg
-RWGT-16 | Bunga | pajangan/warnai-gunting-tempel/RWGT-16.jpg
-RWGT-17 | Burung Hantu | pajangan/warnai-gunting-tempel/RWGT-17.jpg
-RWGT-18 | Burung | pajangan/warnai-gunting-tempel/RWGT-18.jpg
-RWGT-19 | Bus | pajangan/warnai-gunting-tempel/RWGT-19.jpg
-RWGT-20 | Capung | pajangan/warnai-gunting-tempel/RWGT-20.jpg
-RWGT-21 | Daun | pajangan/warnai-gunting-tempel/RWGT-21.jpg
-RWGT-22 | Delman | pajangan/warnai-gunting-tempel/RWGT-22.jpg
-RWGT-23 | Drum | pajangan/warnai-gunting-tempel/RWGT-23.jpg
-RWGT-24 | Eskavator | pajangan/warnai-gunting-tempel/RWGT-24.jpg
-RWGT-25 | Flamingo | pajangan/warnai-gunting-tempel/RWGT-25.jpg
-RWGT-26 | Gajah | pajangan/warnai-gunting-tempel/RWGT-26.jpg
-RWGT-27 | Gitar | pajangan/warnai-gunting-tempel/RWGT-27.jpg
-RWGT-28 | Gunung | pajangan/warnai-gunting-tempel/RWGT-28.jpg
-RWGT-29 | Gurita | pajangan/warnai-gunting-tempel/RWGT-29.jpg
-RWGT-30 | Harimau | pajangan/warnai-gunting-tempel/RWGT-30.jpg
-RWGT-31 | Helikopter | pajangan/warnai-gunting-tempel/RWGT-31.jpg
-RWGT-32 | Hiu | pajangan/warnai-gunting-tempel/RWGT-32.jpg
-RWGT-33 | Ikan | pajangan/warnai-gunting-tempel/RWGT-33.jpg
-RWGT-34 | Jagung | pajangan/warnai-gunting-tempel/RWGT-34.jpg
-RWGT-35 | Jam Dinding | pajangan/warnai-gunting-tempel/RWGT-35.jpg
-RWGT-36 | Jamur | pajangan/warnai-gunting-tempel/RWGT-36.jpg
-RWGT-37 | Jembatan | pajangan/warnai-gunting-tempel/RWGT-37.jpg
-RWGT-38 | Jerapah | pajangan/warnai-gunting-tempel/RWGT-38.jpg
-RWGT-39 | Kanguru | pajangan/warnai-gunting-tempel/RWGT-39.jpg
-RWGT-40 | Kapal Selam | pajangan/warnai-gunting-tempel/RWGT-40.jpg
-RWGT-41 | Kelelawar | pajangan/warnai-gunting-tempel/RWGT-41.jpg
-RWGT-42 | Kepiting | pajangan/warnai-gunting-tempel/RWGT-42.jpg
-RWGT-43 | Kereta | pajangan/warnai-gunting-tempel/RWGT-43.jpg
-RWGT-44 | Koala | pajangan/warnai-gunting-tempel/RWGT-44.jpg
-RWGT-45 | Kodok | pajangan/warnai-gunting-tempel/RWGT-45.jpg
-RWGT-46 | Kucing | pajangan/warnai-gunting-tempel/RWGT-46.jpg
-RWGT-47 | Kuda Nil | pajangan/warnai-gunting-tempel/RWGT-47.jpg
-RWGT-48 | Kuda | pajangan/warnai-gunting-tempel/RWGT-48.jpg
-RWGT-49 | Kupu Kupu | pajangan/warnai-gunting-tempel/RWGT-49.jpg
-RWGT-50 | Kura Kura | pajangan/warnai-gunting-tempel/RWGT-50.jpg
-RWGT-51 | Laba Laba | pajangan/warnai-gunting-tempel/RWGT-51.jpg
-RWGT-52 | Labu | pajangan/warnai-gunting-tempel/RWGT-52.jpg
-RWGT-53 | Landak | pajangan/warnai-gunting-tempel/RWGT-53.jpg
-RWGT-54 | Lebah | pajangan/warnai-gunting-tempel/RWGT-54.jpg
-RWGT-55 | Lumba Lumba | pajangan/warnai-gunting-tempel/RWGT-55.jpg
-RWGT-56 | Mangga | pajangan/warnai-gunting-tempel/RWGT-56.jpg
-RWGT-57 | Merak | pajangan/warnai-gunting-tempel/RWGT-57.jpg
-RWGT-58 | Mercusuar | pajangan/warnai-gunting-tempel/RWGT-58.jpg
-RWGT-59 | Mobil | pajangan/warnai-gunting-tempel/RWGT-59.jpg
-RWGT-60 | Monyet | pajangan/warnai-gunting-tempel/RWGT-60.jpg
-RWGT-61 | Nanas | pajangan/warnai-gunting-tempel/RWGT-61.jpg
-RWGT-62 | Ombak | pajangan/warnai-gunting-tempel/RWGT-62.jpg
-RWGT-63 | Panda | pajangan/warnai-gunting-tempel/RWGT-63.jpg
-RWGT-64 | Paus | pajangan/warnai-gunting-tempel/RWGT-64.jpg
-RWGT-65 | Payung | pajangan/warnai-gunting-tempel/RWGT-65.jpg
-RWGT-66 | Pelangi | pajangan/warnai-gunting-tempel/RWGT-66.jpg
-RWGT-67 | Penguin | pajangan/warnai-gunting-tempel/RWGT-67.jpg
-RWGT-68 | Pepaya | pajangan/warnai-gunting-tempel/RWGT-68.jpg
-RWGT-69 | Perahu | pajangan/warnai-gunting-tempel/RWGT-69.jpg
-RWGT-70 | Pesawat | pajangan/warnai-gunting-tempel/RWGT-70.jpg
-RWGT-71 | Pisang | pajangan/warnai-gunting-tempel/RWGT-71.jpg
-RWGT-72 | Roket | pajangan/warnai-gunting-tempel/RWGT-72.jpg
-RWGT-73 | Rumah | pajangan/warnai-gunting-tempel/RWGT-73.jpg
-RWGT-74 | Sapi | pajangan/warnai-gunting-tempel/RWGT-74.jpg
-RWGT-75 | Semangka | pajangan/warnai-gunting-tempel/RWGT-75.jpg
-RWGT-76 | Semut | pajangan/warnai-gunting-tempel/RWGT-76.jpg
-RWGT-77 | Sepatu | pajangan/warnai-gunting-tempel/RWGT-77.jpg
-RWGT-78 | Sepeda | pajangan/warnai-gunting-tempel/RWGT-78.jpg
-RWGT-79 | Singa | pajangan/warnai-gunting-tempel/RWGT-79.jpg
-RWGT-80 | Siput | pajangan/warnai-gunting-tempel/RWGT-80.jpg
-RWGT-81 | Stroberi | pajangan/warnai-gunting-tempel/RWGT-81.jpg
-RWGT-82 | Tas Sekolah | pajangan/warnai-gunting-tempel/RWGT-82.jpg
-RWGT-83 | Tenda | pajangan/warnai-gunting-tempel/RWGT-83.jpg
-RWGT-84 | Terompet | pajangan/warnai-gunting-tempel/RWGT-84.jpg
-RWGT-85 | Terong | pajangan/warnai-gunting-tempel/RWGT-85.jpg
-RWGT-86 | Tomat | pajangan/warnai-gunting-tempel/RWGT-86.jpg
-RWGT-87 | Topi | pajangan/warnai-gunting-tempel/RWGT-87.jpg
-RWGT-88 | Traktor | pajangan/warnai-gunting-tempel/RWGT-88.jpg
-RWGT-89 | Tupai | pajangan/warnai-gunting-tempel/RWGT-89.jpg
-RWGT-90 | Udang | pajangan/warnai-gunting-tempel/RWGT-90.jpg
-RWGT-91 | Ulat | pajangan/warnai-gunting-tempel/RWGT-91.jpg
-RWGT-92 | Unta | pajangan/warnai-gunting-tempel/RWGT-92.jpg
-RWGT-93 | Wortel | pajangan/warnai-gunting-tempel/RWGT-93.jpg
-RWGT-94 | Zebra | pajangan/warnai-gunting-tempel/RWGT-94.jpg
+# RKMH KM - Karya Mewarnai Hewan
+RKMH-01 | Lembar Edukasi Cari Bayangan Hewan | pajangan/km-karya-mewarnai-hewan/RKMH-01.jpg
+RKMH-02 | Alpukat | pajangan/km-karya-mewarnai-hewan/RKMH-02.jpg
+
+# RPC Profesi & Cita-Cita
 RPC-01 | Apoteker Pria | pajangan/profesi-cita-cita/RPC-01.jpg
 RPC-02 | Apoteker Wanita | pajangan/profesi-cita-cita/RPC-02.jpg
 RPC-03 | Arsitek Pria | pajangan/profesi-cita-cita/RPC-03.jpg
@@ -328,66 +105,8 @@ RPC-99 | Wartawan Pria | pajangan/profesi-cita-cita/RPC-99.jpg
 RPC-100 | Wartawan Wanita | pajangan/profesi-cita-cita/RPC-100.jpg
 RPC-101 | Wasit Pria | pajangan/profesi-cita-cita/RPC-101.jpg
 RPC-102 | Wasit Wanita | pajangan/profesi-cita-cita/RPC-102.jpg
-RAB-01 | Air Terjun | pajangan/alam-berwarna/RAB-01.jpg
-RAB-02 | Awan | pajangan/alam-berwarna/RAB-02.jpg
-RAB-03 | Batu | pajangan/alam-berwarna/RAB-03.jpg
-RAB-04 | Bendungan | pajangan/alam-berwarna/RAB-04.jpg
-RAB-05 | Bintang | pajangan/alam-berwarna/RAB-05.jpg
-RAB-06 | Bukit | pajangan/alam-berwarna/RAB-06.jpg
-RAB-07 | Bulan | pajangan/alam-berwarna/RAB-07.jpg
-RAB-08 | Danau | pajangan/alam-berwarna/RAB-08.jpg
-RAB-09 | Embun | pajangan/alam-berwarna/RAB-09.jpg
-RAB-10 | Goa | pajangan/alam-berwarna/RAB-10.jpg
-RAB-11 | Gunung | pajangan/alam-berwarna/RAB-11.jpg
-RAB-12 | Hujan | pajangan/alam-berwarna/RAB-12.jpg
-RAB-13 | Hutan | pajangan/alam-berwarna/RAB-13.jpg
-RAB-14 | Kabut | pajangan/alam-berwarna/RAB-14.jpg
-RAB-15 | Karang | pajangan/alam-berwarna/RAB-15.jpg
-RAB-16 | Kawah | pajangan/alam-berwarna/RAB-16.jpg
-RAB-17 | Kebun | pajangan/alam-berwarna/RAB-17.jpg
-RAB-18 | Ladang | pajangan/alam-berwarna/RAB-18.jpg
-RAB-19 | Laut | pajangan/alam-berwarna/RAB-19.jpg
-RAB-20 | Lembah | pajangan/alam-berwarna/RAB-20.jpg
-RAB-21 | Matahari Terbenam | pajangan/alam-berwarna/RAB-21.jpg
-RAB-22 | Matahari Terbit | pajangan/alam-berwarna/RAB-22.jpg
-RAB-23 | Matahari | pajangan/alam-berwarna/RAB-23.jpg
-RAB-24 | Ombak | pajangan/alam-berwarna/RAB-24.jpg
-RAB-25 | Pantai | pajangan/alam-berwarna/RAB-25.jpg
-RAB-26 | Pasir | pajangan/alam-berwarna/RAB-26.jpg
-RAB-27 | Pelangi | pajangan/alam-berwarna/RAB-27.jpg
-RAB-28 | Pohon | pajangan/alam-berwarna/RAB-28.jpg
-RAB-29 | Pulau | pajangan/alam-berwarna/RAB-29.jpg
-RAB-30 | Rawa | pajangan/alam-berwarna/RAB-30.jpg
-RAB-31 | Salju | pajangan/alam-berwarna/RAB-31.jpg
-RAB-32 | Samudra | pajangan/alam-berwarna/RAB-32.jpg
-RAB-33 | Sawah | pajangan/alam-berwarna/RAB-33.jpg
-RAB-34 | Sungai | pajangan/alam-berwarna/RAB-34.jpg
-RAB-35 | Taman | pajangan/alam-berwarna/RAB-35.jpg
-RAB-36 | Tanah | pajangan/alam-berwarna/RAB-36.jpg
-RAB-37 | Tebing | pajangan/alam-berwarna/RAB-37.jpg
-RAB-38 | Telaga | pajangan/alam-berwarna/RAB-38.jpg
-RAB-39 | Udara | pajangan/alam-berwarna/RAB-39.jpg
-RAB-40 | Waduk | pajangan/alam-berwarna/RAB-40.jpg
-RBH-01 | Botol Lem | pajangan/benda-sehari-hari/RBH-01.jpg
-RBH-02 | Buku | pajangan/benda-sehari-hari/RBH-02.jpg
-RBH-03 | Gunting | pajangan/benda-sehari-hari/RBH-03.jpg
-RBH-04 | Jam Dinding | pajangan/benda-sehari-hari/RBH-04.jpg
-RBH-05 | Kapur Tulis | pajangan/benda-sehari-hari/RBH-05.jpg
-RBH-06 | Krayon | pajangan/benda-sehari-hari/RBH-06.jpg
-RBH-07 | Kursi | pajangan/benda-sehari-hari/RBH-07.jpg
-RBH-08 | Meja | pajangan/benda-sehari-hari/RBH-08.jpg
-RBH-09 | Papan Tulis | pajangan/benda-sehari-hari/RBH-09.jpg
-RBH-10 | Penggaris | pajangan/benda-sehari-hari/RBH-10.jpg
-RBH-11 | Penghapus | pajangan/benda-sehari-hari/RBH-11.jpg
-RBH-12 | Pensil Warna | pajangan/benda-sehari-hari/RBH-12.jpg
-RBH-13 | Pensil | pajangan/benda-sehari-hari/RBH-13.jpg
-RBH-14 | Peta Indonesia | pajangan/benda-sehari-hari/RBH-14.jpg
-RBH-15 | Rak Buku | pajangan/benda-sehari-hari/RBH-15.jpg
-RBH-16 | Sapu | pajangan/benda-sehari-hari/RBH-16.jpg
-RBH-17 | Tas | pajangan/benda-sehari-hari/RBH-17.jpg
-RBH-18 | Tempat Pensil | pajangan/benda-sehari-hari/RBH-18.jpg
-RBH-19 | Tempat Sampah | pajangan/benda-sehari-hari/RBH-19.jpg
-RBH-20 | Topi Berlogo | pajangan/benda-sehari-hari/RBH-20.jpg
+
+# RBS Buah dan Sayur
 RBS-01 | Buncis | pajangan/buah-dan-sayur/RBS-01.jpg
 RBS-02 | Cabai | pajangan/buah-dan-sayur/RBS-02.jpg
 RBS-03 | Ceri | pajangan/buah-dan-sayur/RBS-03.jpg
@@ -428,7 +147,166 @@ RBS-37 | Bawang Merah | pajangan/buah-dan-sayur/RBS-37.jpg
 RBS-38 | Bayam | pajangan/buah-dan-sayur/RBS-38.jpg
 RBS-39 | Belimbing | pajangan/buah-dan-sayur/RBS-39.jpg
 RBS-40 | Brokoli | pajangan/buah-dan-sayur/RBS-40.jpg
-RKMH-02 | Alpukat | pajangan/km-karya-mewarnai-hewan/RKMH-02.jpg
+
+# RBH Benda Sehari-hari
+RBH-01 | Botol Lem | pajangan/benda-sehari-hari/RBH-01.jpg
+RBH-02 | Buku | pajangan/benda-sehari-hari/RBH-02.jpg
+RBH-03 | Gunting | pajangan/benda-sehari-hari/RBH-03.jpg
+RBH-04 | Jam Dinding | pajangan/benda-sehari-hari/RBH-04.jpg
+RBH-05 | Kapur Tulis | pajangan/benda-sehari-hari/RBH-05.jpg
+RBH-06 | Krayon | pajangan/benda-sehari-hari/RBH-06.jpg
+RBH-07 | Kursi | pajangan/benda-sehari-hari/RBH-07.jpg
+RBH-08 | Meja | pajangan/benda-sehari-hari/RBH-08.jpg
+RBH-09 | Papan Tulis | pajangan/benda-sehari-hari/RBH-09.jpg
+RBH-10 | Penggaris | pajangan/benda-sehari-hari/RBH-10.jpg
+RBH-11 | Penghapus | pajangan/benda-sehari-hari/RBH-11.jpg
+RBH-12 | Pensil Warna | pajangan/benda-sehari-hari/RBH-12.jpg
+RBH-13 | Pensil | pajangan/benda-sehari-hari/RBH-13.jpg
+RBH-14 | Peta Indonesia | pajangan/benda-sehari-hari/RBH-14.jpg
+RBH-15 | Rak Buku | pajangan/benda-sehari-hari/RBH-15.jpg
+RBH-16 | Sapu | pajangan/benda-sehari-hari/RBH-16.jpg
+RBH-17 | Tas | pajangan/benda-sehari-hari/RBH-17.jpg
+RBH-18 | Tempat Pensil | pajangan/benda-sehari-hari/RBH-18.jpg
+RBH-19 | Tempat Sampah | pajangan/benda-sehari-hari/RBH-19.jpg
+RBH-20 | Topi Berlogo | pajangan/benda-sehari-hari/RBH-20.jpg
+
+# RAS Alam Sketsa
+RAS-01 | Bintang | pajangan/alam-sketsa/RAS-01.jpg
+RAS-02 | Bulan | pajangan/alam-sketsa/RAS-02.jpg
+RAS-03 | Danau | pajangan/alam-sketsa/RAS-03.jpg
+RAS-04 | Gunung | pajangan/alam-sketsa/RAS-04.jpg
+RAS-05 | Hutan | pajangan/alam-sketsa/RAS-05.jpg
+RAS-06 | Kebun | pajangan/alam-sketsa/RAS-06.jpg
+RAS-07 | Ladang | pajangan/alam-sketsa/RAS-07.jpg
+RAS-08 | Laut | pajangan/alam-sketsa/RAS-08.jpg
+RAS-09 | Matahari | pajangan/alam-sketsa/RAS-09.jpg
+RAS-10 | Pantai | pajangan/alam-sketsa/RAS-10.jpg
+RAS-11 | Pelangi | pajangan/alam-sketsa/RAS-11.jpg
+RAS-12 | Pohon | pajangan/alam-sketsa/RAS-12.jpg
+RAS-13 | Sawah | pajangan/alam-sketsa/RAS-13.jpg
+RAS-14 | Sungai | pajangan/alam-sketsa/RAS-14.jpg
+RAS-15 | Taman | pajangan/alam-sketsa/RAS-15.jpg
+RAS-16 | Telaga | pajangan/alam-sketsa/RAS-16.jpg
+RAS-17 | Matahari Terbit | pajangan/alam-sketsa/RAS-17.jpg
+RAS-18 | Matahari Terbenam | pajangan/alam-sketsa/RAS-18.jpg
+RAS-19 | Ombak | pajangan/alam-sketsa/RAS-19.jpg
+RAS-20 | Pasir | pajangan/alam-sketsa/RAS-20.jpg
+RAS-21 | Pulau | pajangan/alam-sketsa/RAS-21.jpg
+RAS-22 | Rawa | pajangan/alam-sketsa/RAS-22.jpg
+RAS-23 | Salju | pajangan/alam-sketsa/RAS-23.jpg
+RAS-24 | Samudra | pajangan/alam-sketsa/RAS-24.jpg
+RAS-25 | Tanah | pajangan/alam-sketsa/RAS-25.jpg
+RAS-26 | Tebing | pajangan/alam-sketsa/RAS-26.jpg
+RAS-27 | Udara | pajangan/alam-sketsa/RAS-27.jpg
+RAS-28 | Waduk | pajangan/alam-sketsa/RAS-28.jpg
+RAS-29 | Air Terjun | pajangan/alam-sketsa/RAS-29.jpg
+RAS-30 | Awan | pajangan/alam-sketsa/RAS-30.jpg
+RAS-31 | Batu | pajangan/alam-sketsa/RAS-31.jpg
+RAS-32 | Embun | pajangan/alam-sketsa/RAS-32.jpg
+RAS-33 | Karang | pajangan/alam-sketsa/RAS-33.jpg
+RAS-34 | Bukit | pajangan/alam-sketsa/RAS-34.jpg
+RAS-35 | Hujan | pajangan/alam-sketsa/RAS-35.jpg
+RAS-36 | Lembah | pajangan/alam-sketsa/RAS-36.jpg
+RAS-37 | Kawah | pajangan/alam-sketsa/RAS-37.jpg
+RAS-38 | Kabut | pajangan/alam-sketsa/RAS-38.jpg
+RAS-39 | Bendungan | pajangan/alam-sketsa/RAS-39.jpg
+RAS-40 | Gua Hitam | pajangan/alam-sketsa/RAS-40.jpg
+
+# RWGT Warnai Gunting Tempel
+RWGT-01 | Jeruk | pajangan/warnai-gunting-tempel/RWGT-01.jpg
+RWGT-02 | Alpukat | pajangan/warnai-gunting-tempel/RWGT-02.jpg
+RWGT-03 | Anggur | pajangan/warnai-gunting-tempel/RWGT-03.jpg
+RWGT-04 | Apel | pajangan/warnai-gunting-tempel/RWGT-04.jpg
+RWGT-05 | Api Unggun | pajangan/warnai-gunting-tempel/RWGT-05.jpg
+RWGT-06 | Awan | pajangan/warnai-gunting-tempel/RWGT-06.jpg
+RWGT-07 | Ayam | pajangan/warnai-gunting-tempel/RWGT-07.jpg
+RWGT-08 | Babi | pajangan/warnai-gunting-tempel/RWGT-08.jpg
+RWGT-09 | Badak | pajangan/warnai-gunting-tempel/RWGT-09.jpg
+RWGT-10 | Balon Udara | pajangan/warnai-gunting-tempel/RWGT-10.jpg
+RWGT-11 | Bebek | pajangan/warnai-gunting-tempel/RWGT-11.jpg
+RWGT-12 | Becak | pajangan/warnai-gunting-tempel/RWGT-12.jpg
+RWGT-13 | Bintang | pajangan/warnai-gunting-tempel/RWGT-13.jpg
+RWGT-14 | Buaya | pajangan/warnai-gunting-tempel/RWGT-14.jpg
+RWGT-15 | Bulan | pajangan/warnai-gunting-tempel/RWGT-15.jpg
+RWGT-16 | Bunga | pajangan/warnai-gunting-tempel/RWGT-16.jpg
+RWGT-17 | Burung Hantu | pajangan/warnai-gunting-tempel/RWGT-17.jpg
+RWGT-18 | Burung | pajangan/warnai-gunting-tempel/RWGT-18.jpg
+RWGT-19 | Bus | pajangan/warnai-gunting-tempel/RWGT-19.jpg
+RWGT-20 | Capung | pajangan/warnai-gunting-tempel/RWGT-20.jpg
+RWGT-21 | Daun | pajangan/warnai-gunting-tempel/RWGT-21.jpg
+RWGT-22 | Delman | pajangan/warnai-gunting-tempel/RWGT-22.jpg
+RWGT-23 | Drum | pajangan/warnai-gunting-tempel/RWGT-23.jpg
+RWGT-24 | Eskavator | pajangan/warnai-gunting-tempel/RWGT-24.jpg
+RWGT-25 | Flamingo | pajangan/warnai-gunting-tempel/RWGT-25.jpg
+RWGT-26 | Gajah | pajangan/warnai-gunting-tempel/RWGT-26.jpg
+RWGT-27 | Gitar | pajangan/warnai-gunting-tempel/RWGT-27.jpg
+RWGT-28 | Gunung | pajangan/warnai-gunting-tempel/RWGT-28.jpg
+RWGT-29 | Gurita | pajangan/warnai-gunting-tempel/RWGT-29.jpg
+RWGT-30 | Harimau | pajangan/warnai-gunting-tempel/RWGT-30.jpg
+RWGT-31 | Helikopter | pajangan/warnai-gunting-tempel/RWGT-31.jpg
+RWGT-32 | Hiu | pajangan/warnai-gunting-tempel/RWGT-32.jpg
+RWGT-33 | Ikan | pajangan/warnai-gunting-tempel/RWGT-33.jpg
+RWGT-34 | Jagung | pajangan/warnai-gunting-tempel/RWGT-34.jpg
+RWGT-35 | Jam Dinding | pajangan/warnai-gunting-tempel/RWGT-35.jpg
+RWGT-36 | Jamur | pajangan/warnai-gunting-tempel/RWGT-36.jpg
+RWGT-37 | Jembatan | pajangan/warnai-gunting-tempel/RWGT-37.jpg
+RWGT-38 | Jerapah | pajangan/warnai-gunting-tempel/RWGT-38.jpg
+RWGT-39 | Kanguru | pajangan/warnai-gunting-tempel/RWGT-39.jpg
+RWGT-40 | Kapal Selam | pajangan/warnai-gunting-tempel/RWGT-40.jpg
+RWGT-41 | Kelelawar | pajangan/warnai-gunting-tempel/RWGT-41.jpg
+RWGT-42 | Kepiting | pajangan/warnai-gunting-tempel/RWGT-42.jpg
+RWGT-43 | Kereta | pajangan/warnai-gunting-tempel/RWGT-43.jpg
+RWGT-44 | Koala | pajangan/warnai-gunting-tempel/RWGT-44.jpg
+RWGT-45 | Kodok | pajangan/warnai-gunting-tempel/RWGT-45.jpg
+RWGT-46 | Kucing | pajangan/warnai-gunting-tempel/RWGT-46.jpg
+RWGT-47 | Kuda Nil | pajangan/warnai-gunting-tempel/RWGT-47.jpg
+RWGT-48 | Kuda | pajangan/warnai-gunting-tempel/RWGT-48.jpg
+RWGT-49 | Kupu Kupu | pajangan/warnai-gunting-tempel/RWGT-49.jpg
+RWGT-50 | Kura Kura | pajangan/warnai-gunting-tempel/RWGT-50.jpg
+RWGT-51 | Laba Laba | pajangan/warnai-gunting-tempel/RWGT-51.jpg
+RWGT-52 | Labu | pajangan/warnai-gunting-tempel/RWGT-52.jpg
+RWGT-53 | Landak | pajangan/warnai-gunting-tempel/RWGT-53.jpg
+RWGT-54 | Lebah | pajangan/warnai-gunting-tempel/RWGT-54.jpg
+RWGT-55 | Lumba Lumba | pajangan/warnai-gunting-tempel/RWGT-55.jpg
+RWGT-56 | Mangga | pajangan/warnai-gunting-tempel/RWGT-56.jpg
+RWGT-57 | Merak | pajangan/warnai-gunting-tempel/RWGT-57.jpg
+RWGT-58 | Mercusuar | pajangan/warnai-gunting-tempel/RWGT-58.jpg
+RWGT-59 | Mobil | pajangan/warnai-gunting-tempel/RWGT-59.jpg
+RWGT-60 | Monyet | pajangan/warnai-gunting-tempel/RWGT-60.jpg
+RWGT-61 | Nanas | pajangan/warnai-gunting-tempel/RWGT-61.jpg
+RWGT-62 | Ombak | pajangan/warnai-gunting-tempel/RWGT-62.jpg
+RWGT-63 | Panda | pajangan/warnai-gunting-tempel/RWGT-63.jpg
+RWGT-64 | Paus | pajangan/warnai-gunting-tempel/RWGT-64.jpg
+RWGT-65 | Payung | pajangan/warnai-gunting-tempel/RWGT-65.jpg
+RWGT-66 | Pelangi | pajangan/warnai-gunting-tempel/RWGT-66.jpg
+RWGT-67 | Penguin | pajangan/warnai-gunting-tempel/RWGT-67.jpg
+RWGT-68 | Pepaya | pajangan/warnai-gunting-tempel/RWGT-68.jpg
+RWGT-69 | Perahu | pajangan/warnai-gunting-tempel/RWGT-69.jpg
+RWGT-70 | Pesawat | pajangan/warnai-gunting-tempel/RWGT-70.jpg
+RWGT-71 | Pisang | pajangan/warnai-gunting-tempel/RWGT-71.jpg
+RWGT-72 | Roket | pajangan/warnai-gunting-tempel/RWGT-72.jpg
+RWGT-73 | Rumah | pajangan/warnai-gunting-tempel/RWGT-73.jpg
+RWGT-74 | Sapi | pajangan/warnai-gunting-tempel/RWGT-74.jpg
+RWGT-75 | Semangka | pajangan/warnai-gunting-tempel/RWGT-75.jpg
+RWGT-76 | Semut | pajangan/warnai-gunting-tempel/RWGT-76.jpg
+RWGT-77 | Sepatu | pajangan/warnai-gunting-tempel/RWGT-77.jpg
+RWGT-78 | Sepeda | pajangan/warnai-gunting-tempel/RWGT-78.jpg
+RWGT-79 | Singa | pajangan/warnai-gunting-tempel/RWGT-79.jpg
+RWGT-80 | Siput | pajangan/warnai-gunting-tempel/RWGT-80.jpg
+RWGT-81 | Stroberi | pajangan/warnai-gunting-tempel/RWGT-81.jpg
+RWGT-82 | Tas Sekolah | pajangan/warnai-gunting-tempel/RWGT-82.jpg
+RWGT-83 | Tenda | pajangan/warnai-gunting-tempel/RWGT-83.jpg
+RWGT-84 | Terompet | pajangan/warnai-gunting-tempel/RWGT-84.jpg
+RWGT-85 | Terong | pajangan/warnai-gunting-tempel/RWGT-85.jpg
+RWGT-86 | Tomat | pajangan/warnai-gunting-tempel/RWGT-86.jpg
+RWGT-87 | Topi | pajangan/warnai-gunting-tempel/RWGT-87.jpg
+RWGT-88 | Traktor | pajangan/warnai-gunting-tempel/RWGT-88.jpg
+RWGT-89 | Tupai | pajangan/warnai-gunting-tempel/RWGT-89.jpg
+RWGT-90 | Udang | pajangan/warnai-gunting-tempel/RWGT-90.jpg
+RWGT-91 | Ulat | pajangan/warnai-gunting-tempel/RWGT-91.jpg
+RWGT-92 | Unta | pajangan/warnai-gunting-tempel/RWGT-92.jpg
+RWGT-93 | Wortel | pajangan/warnai-gunting-tempel/RWGT-93.jpg
+RWGT-94 | Zebra | pajangan/warnai-gunting-tempel/RWGT-94.jpg
 RWGT-95 | Botol Minum Dan Tas Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-95.jpg
 RWGT-96 | Botol Minum Dan Tas Warna Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-96.jpg
 RWGT-97 | Buku Dan Pensil Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-97.jpg
@@ -529,3 +407,137 @@ RWGT-191 | Mobil Dan Motor Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT
 RWGT-192 | Mobil Dan Motor Warna Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-192.jpg
 RWGT-193 | Perahu Dan Skuter Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-193.jpg
 RWGT-194 | Perahu Dan Skuter Warna Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-194.jpg
+
+# RAB Alam Berwarna
+RAB-01 | Air Terjun | pajangan/alam-berwarna/RAB-01.jpg
+RAB-02 | Awan | pajangan/alam-berwarna/RAB-02.jpg
+RAB-03 | Batu | pajangan/alam-berwarna/RAB-03.jpg
+RAB-04 | Bendungan | pajangan/alam-berwarna/RAB-04.jpg
+RAB-05 | Bintang | pajangan/alam-berwarna/RAB-05.jpg
+RAB-06 | Bukit | pajangan/alam-berwarna/RAB-06.jpg
+RAB-07 | Bulan | pajangan/alam-berwarna/RAB-07.jpg
+RAB-08 | Danau | pajangan/alam-berwarna/RAB-08.jpg
+RAB-09 | Embun | pajangan/alam-berwarna/RAB-09.jpg
+RAB-10 | Goa | pajangan/alam-berwarna/RAB-10.jpg
+RAB-11 | Gunung | pajangan/alam-berwarna/RAB-11.jpg
+RAB-12 | Hujan | pajangan/alam-berwarna/RAB-12.jpg
+RAB-13 | Hutan | pajangan/alam-berwarna/RAB-13.jpg
+RAB-14 | Kabut | pajangan/alam-berwarna/RAB-14.jpg
+RAB-15 | Karang | pajangan/alam-berwarna/RAB-15.jpg
+RAB-16 | Kawah | pajangan/alam-berwarna/RAB-16.jpg
+RAB-17 | Kebun | pajangan/alam-berwarna/RAB-17.jpg
+RAB-18 | Ladang | pajangan/alam-berwarna/RAB-18.jpg
+RAB-19 | Laut | pajangan/alam-berwarna/RAB-19.jpg
+RAB-20 | Lembah | pajangan/alam-berwarna/RAB-20.jpg
+RAB-21 | Matahari Terbenam | pajangan/alam-berwarna/RAB-21.jpg
+RAB-22 | Matahari Terbit | pajangan/alam-berwarna/RAB-22.jpg
+RAB-23 | Matahari | pajangan/alam-berwarna/RAB-23.jpg
+RAB-24 | Ombak | pajangan/alam-berwarna/RAB-24.jpg
+RAB-25 | Pantai | pajangan/alam-berwarna/RAB-25.jpg
+RAB-26 | Pasir | pajangan/alam-berwarna/RAB-26.jpg
+RAB-27 | Pelangi | pajangan/alam-berwarna/RAB-27.jpg
+RAB-28 | Pohon | pajangan/alam-berwarna/RAB-28.jpg
+RAB-29 | Pulau | pajangan/alam-berwarna/RAB-29.jpg
+RAB-30 | Rawa | pajangan/alam-berwarna/RAB-30.jpg
+RAB-31 | Salju | pajangan/alam-berwarna/RAB-31.jpg
+RAB-32 | Samudra | pajangan/alam-berwarna/RAB-32.jpg
+RAB-33 | Sawah | pajangan/alam-berwarna/RAB-33.jpg
+RAB-34 | Sungai | pajangan/alam-berwarna/RAB-34.jpg
+RAB-35 | Taman | pajangan/alam-berwarna/RAB-35.jpg
+RAB-36 | Tanah | pajangan/alam-berwarna/RAB-36.jpg
+RAB-37 | Tebing | pajangan/alam-berwarna/RAB-37.jpg
+RAB-38 | Telaga | pajangan/alam-berwarna/RAB-38.jpg
+RAB-39 | Udara | pajangan/alam-berwarna/RAB-39.jpg
+RAB-40 | Waduk | pajangan/alam-berwarna/RAB-40.jpg
+
+# RHP Hari Pahlawan
+RHP-01 | Anak Laki-Laki Memegang Mainan Bambu Runcing | pajangan/hari-pahlawan/RHP-01.jpg
+RHP-02 | Anak Laki-Laki Melukis Pahlawan | pajangan/hari-pahlawan/RHP-02.jpg
+RHP-03 | Anak Mencium Tangan Guru | pajangan/hari-pahlawan/RHP-03.jpg
+RHP-04 | Anak Perempuan Memanjat Tiang Bendera | pajangan/hari-pahlawan/RHP-04.jpg
+RHP-05 | Anak Perempuan Menari untuk Guru | pajangan/hari-pahlawan/RHP-05.jpg
+RHP-06 | Anak Perempuan Memberi Makan Burung Kecil | pajangan/hari-pahlawan/RHP-06.jpg
+RHP-07 | Anak Perempuan Memberi Bunga kepada Guru | pajangan/hari-pahlawan/RHP-07.jpg
+RHP-08 | Anak Perempuan Membantu Nenek Menyeberang Jalan | pajangan/hari-pahlawan/RHP-08.jpg
+RHP-09 | Anak Perempuan Membantu Adik Memakai Sepatu | pajangan/hari-pahlawan/RHP-09.jpg
+RHP-10 | Anak Perempuan Memegang Bingkai Foto Kosong | pajangan/hari-pahlawan/RHP-10.jpg
+RHP-11 | Anak Perempuan Memegang Obor | pajangan/hari-pahlawan/RHP-11.jpg
+RHP-12 | Anak Perempuan Memegang Mainan Bambu Runcing | pajangan/hari-pahlawan/RHP-12.jpg
+RHP-13 | Anak Perempuan Berkostum Memakai Teropong | pajangan/hari-pahlawan/RHP-13.jpg
+RHP-14 | Anak Perempuan Menawarkan Kursi kepada Nenek | pajangan/hari-pahlawan/RHP-14.jpg
+RHP-15 | Anak Perempuan Menanam Pohon Kecil | pajangan/hari-pahlawan/RHP-15.jpg
+RHP-16 | Anak Perempuan Mendorong Gerobak | pajangan/hari-pahlawan/RHP-16.jpg
+RHP-17 | Anak Perempuan Membaca Buku | pajangan/hari-pahlawan/RHP-17.jpg
+RHP-18 | Anak Perempuan Membacakan Buku untuk Teman | pajangan/hari-pahlawan/RHP-18.jpg
+RHP-19 | Anak Perempuan Mendamaikan Teman Bertengkar | pajangan/hari-pahlawan/RHP-19.jpg
+RHP-20 | Anak Perempuan Naik Mainan Tank | pajangan/hari-pahlawan/RHP-20.jpg
+RHP-21 | Anak Perempuan Berlari Membawa Pesan | pajangan/hari-pahlawan/RHP-21.jpg
+RHP-22 | Anak Perempuan Hormat Berseragam Pramuka | pajangan/hari-pahlawan/RHP-22.jpg
+RHP-23 | Anak Perempuan Berbagi Roti dengan Teman | pajangan/hari-pahlawan/RHP-23.jpg
+RHP-24 | Anak Perempuan Berbagi Krayon dengan Teman | pajangan/hari-pahlawan/RHP-24.jpg
+RHP-25 | Anak Perempuan Berbagi Bekal Makanan | pajangan/hari-pahlawan/RHP-25.jpg
+RHP-26 | Anak Perempuan Menyapu Daun | pajangan/hari-pahlawan/RHP-26.jpg
+RHP-27 | Anak Perempuan Menulis Surat untuk Pahlawan | pajangan/hari-pahlawan/RHP-27.jpg
+RHP-28 | Anak Laki-Laki Memegang Bendera | pajangan/hari-pahlawan/RHP-28.jpg
+RHP-29 | Anak Laki-Laki Melukis Pahlawan | pajangan/hari-pahlawan/RHP-29.jpg
+RHP-30 | Anak Laki-Laki Mematikan Keran Air | pajangan/hari-pahlawan/RHP-30.jpg
+RHP-31 | Anak Laki-Laki Membawa Bunga Batik | pajangan/hari-pahlawan/RHP-31.jpg
+RHP-32 | Anak Laki-Laki Memberi Kartu kepada Guru | pajangan/hari-pahlawan/RHP-32.jpg
+RHP-33 | Anak Laki-Laki Memberi Makan Kucing | pajangan/hari-pahlawan/RHP-33.jpg
+RHP-34 | Anak Laki-Laki Membuat Bendera Merah Putih | pajangan/hari-pahlawan/RHP-34.jpg
+RHP-35 | Anak Laki-Laki Mencium Tangan Guru | pajangan/hari-pahlawan/RHP-35.jpg
+RHP-36 | Anak Laki-Laki Menolong Teman | pajangan/hari-pahlawan/RHP-36.jpg
+RHP-37 | Anak Laki-Laki Menolong Teman | pajangan/hari-pahlawan/RHP-37.jpg
+RHP-38 | Anak Laki-Laki Menyusun Balok Tugu | pajangan/hari-pahlawan/RHP-38.jpg
+RHP-39 | Anak Membawa Tas Belanjaan Ibu | pajangan/hari-pahlawan/RHP-39.jpg
+RHP-40 | Anak Mengaji Membaca Buku | pajangan/hari-pahlawan/RHP-40.jpg
+RHP-41 | Anak Mengembalikan Dompet | pajangan/hari-pahlawan/RHP-41.jpg
+RHP-42 | Anak Merawat Tanaman Bunga | pajangan/hari-pahlawan/RHP-42.jpg
+RHP-43 | Anak Perempuan Berbagi Bekal Roti | pajangan/hari-pahlawan/RHP-43.jpg
+RHP-44 | Anak Perempuan Hormat Bendera | pajangan/hari-pahlawan/RHP-44.jpg
+RHP-45 | Anak Perempuan Membawa Radio Perjuangan | pajangan/hari-pahlawan/RHP-45.jpg
+RHP-46 | Anak Perempuan Memberi Kartu kepada Guru | pajangan/hari-pahlawan/RHP-46.jpg
+RHP-47 | Anak Perempuan Membuat Layang-Layang | pajangan/hari-pahlawan/RHP-47.jpg
+RHP-48 | Anak Perempuan Menanam Pohon | pajangan/hari-pahlawan/RHP-48.jpg
+RHP-49 | Anak Perempuan Menanam Pohon | pajangan/hari-pahlawan/RHP-49.jpg
+RHP-50 | Anak Perempuan Menuntun Nenek | pajangan/hari-pahlawan/RHP-50.jpg
+RHP-51 | Anak Perempuan Menyapu Daun Kering | pajangan/hari-pahlawan/RHP-51.jpg
+RHP-52 | Anak TK Berhijab Antre Tertib | pajangan/hari-pahlawan/RHP-52.jpg
+RHP-53 | Anak TK Bernyanyi dengan Mikrofon | pajangan/hari-pahlawan/RHP-53.jpg
+RHP-54 | Anak TK Memanjat Tiang Bendera | pajangan/hari-pahlawan/RHP-54.jpg
+RHP-55 | Anak TK Membaca Buku Pahlawan | pajangan/hari-pahlawan/RHP-55.jpg
+RHP-56 | Anak TK Membawa Bambu Runcing | pajangan/hari-pahlawan/RHP-56.jpg
+RHP-57 | Anak TK Membawa Bendera Merah Putih | pajangan/hari-pahlawan/RHP-57.jpg
+RHP-58 | Anak TK Membawa Buket Bunga | pajangan/hari-pahlawan/RHP-58.jpg
+RHP-59 | Anak TK Membawa Bunga Batik | pajangan/hari-pahlawan/RHP-59.jpg
+RHP-60 | Anak TK Membawa Kotak P3K | pajangan/hari-pahlawan/RHP-60.jpg
+RHP-61 | Anak TK Membawa Pesan Perjuangan | pajangan/hari-pahlawan/RHP-61.jpg
+RHP-62 | Anak TK Memegang Bendera | pajangan/hari-pahlawan/RHP-62.jpg
+RHP-63 | Anak TK Memegang Bendera Merah Putih | pajangan/hari-pahlawan/RHP-63.jpg
+RHP-64 | Anak TK Memeluk Guru | pajangan/hari-pahlawan/RHP-64.jpg
+RHP-65 | Anak TK Menyapu Halaman Sekolah | pajangan/hari-pahlawan/RHP-65.jpg
+RHP-66 | Anak Laki-Laki Membawa Kue untuk Guru | pajangan/hari-pahlawan/RHP-66.jpg
+RHP-67 | Anak Laki-Laki Membawa Radio | pajangan/hari-pahlawan/RHP-67.jpg
+RHP-68 | Anak Laki-Laki Membawa Tas Belanjaan | pajangan/hari-pahlawan/RHP-68.jpg
+RHP-69 | Anak Laki-Laki Memberi Makan Kucing Liar | pajangan/hari-pahlawan/RHP-69.jpg
+RHP-70 | Anak Laki-Laki Memberi Makan Kucing Liar | pajangan/hari-pahlawan/RHP-70.jpg
+RHP-71 | Anak Laki-Laki Memberi Bunga kepada Guru | pajangan/hari-pahlawan/RHP-71.jpg
+RHP-72 | Anak Laki-Laki Menjaga Bayi di Kereta Dorong | pajangan/hari-pahlawan/RHP-72.jpg
+RHP-73 | Anak Laki-Laki Menolong Teman Jatuh | pajangan/hari-pahlawan/RHP-73.jpg
+RHP-74 | Anak Laki-Laki Membantu Guru Membawa Buku | pajangan/hari-pahlawan/RHP-74.jpg
+RHP-75 | Anak Laki-Laki Membantu Membawa Belanjaan | pajangan/hari-pahlawan/RHP-75.jpg
+RHP-76 | Anak Laki-Laki Memegang Kotak P3K | pajangan/hari-pahlawan/RHP-76.jpg
+RHP-77 | Anak Laki-Laki Memegang Buket Bunga | pajangan/hari-pahlawan/RHP-77.jpg
+RHP-78 | Anak Laki-Laki Memegang Obor | pajangan/hari-pahlawan/RHP-78.jpg
+RHP-79 | Anak Laki-Laki Hormat Berseragam Pramuka | pajangan/hari-pahlawan/RHP-79.jpg
+RHP-80 | Anak Laki-Laki Melihat dengan Teropong | pajangan/hari-pahlawan/RHP-80.jpg
+RHP-81 | Anak Laki-Laki Mendorong Gerobak Dorong | pajangan/hari-pahlawan/RHP-81.jpg
+RHP-82 | Anak Laki-Laki Naik Mainan Tank | pajangan/hari-pahlawan/RHP-82.jpg
+RHP-83 | Anak Laki-Laki Melindungi Teman dari Hujan | pajangan/hari-pahlawan/RHP-83.jpg
+RHP-84 | Anak Laki-Laki Bernyanyi untuk Guru | pajangan/hari-pahlawan/RHP-84.jpg
+RHP-85 | Anak Laki-Laki Bernyanyi dengan Mikrofon | pajangan/hari-pahlawan/RHP-85.jpg
+RHP-86 | Anak Laki-Laki Bernyanyi dengan Mikrofon | pajangan/hari-pahlawan/RHP-86.jpg
+RHP-87 | Anak Laki-Laki Membuang Sampah | pajangan/hari-pahlawan/RHP-87.jpg
+RHP-88 | Anak Laki-Laki Membuang Botol ke Tempat Sampah | pajangan/hari-pahlawan/RHP-88.jpg
+RHP-89 | Anak Laki-Laki Membuang Botol Plastik ke Tempat Sampah | pajangan/hari-pahlawan/RHP-89.jpg
+RHP-90 | Anak Laki-Laki Berseragam Pramuka | pajangan/hari-pahlawan/RHP-90.jpg
