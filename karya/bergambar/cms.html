@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>CMS Pajangan SRP v1.8.3</title>
+<title>CMS Pajangan SRP v1.8.4</title>
 <style>
 :root{--navy:#172A43;--gold:#C49A50;--ivory:#F5F0E6;--red:#963F38;--line:#ddd3bd}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--ivory);color:var(--navy)}
@@ -65,7 +65,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 #kotak-konfirmasi .aksi{justify-content:center}
 .tombol-merah{background:var(--red);color:#fff}
 
-/* CMS 1.8.3 laporan tahap pertama Karya Bergambar */
+/* CMS 1.8.4 laporan tahap pertama Karya Bergambar */
 #proyeksi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
 .ringkasan-laporan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 6px}
 .angka-besar{background:var(--ivory);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:14px;text-align:center}
@@ -80,13 +80,21 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 .tabel-laporan td:first-child{font-weight:800}
 .laporan-kosong{color:#667;margin:6px 0}
 @media(max-width:650px){.ringkasan-laporan{grid-template-columns:1fr}.angka-besar strong{font-size:1.6rem}}
+
+/* CMS 1.8.4 fungsi utama di atas, laporan pendukung buka tutup di bawah, link beranda */
+#link-beranda{display:inline-block;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 14px;font-weight:800;text-decoration:none;white-space:nowrap}
+#link-beranda:hover{background:rgba(255,255,255,.14)}
+.kepala-kanan{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#proyeksi{margin-top:18px}
+#tombol-laporan{width:100%;display:flex;justify-content:space-between;align-items:center;background:transparent;color:var(--navy);padding:4px 0;font-size:1rem;text-align:left}
+#isi-laporan{margin-top:8px}
 </style>
 </head>
 <body>
 <header>
 <div><h1>CMS Pajangan SRP</h1>
 <p>Ruang kerja satu pintu. Antrean borongan, rename, kompres, referensi, publish berkunci.</p></div>
-<div id="lencana-versi">v1.8.3</div>
+<div class="kepala-kanan"><a id="link-beranda" href="https://surabayarp.my.id/">← Beranda SRP</a><div id="lencana-versi">v1.8.4</div></div>
 </header>
 <main>
 <section class="panel" id="gerbang">
@@ -103,15 +111,6 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 <div class="aksi"><button type="button" class="tombol-emas" id="segarkan">Segarkan Laporan</button>
 <button type="button" class="tombol-utama" id="sinkron-daftar">Sinkronkan Daftar</button></div>
 </section>
-<div id="proyeksi" style="margin-top:18px"><label>Proyeksi Karya Bergambar</label>
-<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0">
-<span>Dari</span><input type="date" id="proy-dari"><span>sampai</span><input type="date" id="proy-sampai">
-<button type="button" id="proy-lihat">Lihat</button>
-<button type="button" class="proy-cepat" data-hari="7">7 hari</button>
-<button type="button" class="proy-cepat" data-hari="30">30 hari</button>
-<button type="button" class="proy-cepat" data-hari="90">90 hari</button>
-<button type="button" class="tombol-emas" id="proy-excel">Unduh Excel</button></div>
-<div id="isi-proyeksi">Memuat...</div></div>
 <div id="ruang-kerja" class="pasif">
 <section class="panel">
 <div class="baris">
@@ -147,6 +146,15 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 </div>
 </section>
 </div>
+<div id="proyeksi"><button type="button" id="tombol-laporan" aria-expanded="false"><span>Laporan Proyeksi Karya Bergambar</span><span id="panah-laporan">▸</span></button><div id="isi-laporan" hidden>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0">
+<span>Dari</span><input type="date" id="proy-dari"><span>sampai</span><input type="date" id="proy-sampai">
+<button type="button" id="proy-lihat">Lihat</button>
+<button type="button" class="proy-cepat" data-hari="7">7 hari</button>
+<button type="button" class="proy-cepat" data-hari="30">30 hari</button>
+<button type="button" class="proy-cepat" data-hari="90">90 hari</button>
+<button type="button" class="tombol-emas" id="proy-excel">Unduh Excel</button></div>
+<div id="isi-proyeksi">Memuat...</div></div></div>
 </main>
 <div id="lapis-konfirmasi"><div id="kotak-konfirmasi">
 <div>Publish ke Rak ini?</div>
@@ -156,7 +164,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 <button type="button" id="konfirmasi-batal">Batal</button>
 <button type="button" class="tombol-utama" id="konfirmasi-ya">Ya, Publish ke Rak Ini</button>
 </div></div></div>
-<div id="bilah-status"><div id="putaran"></div><p id="status">Belum ada antrean.</p><span id="versi-bilah">CMS v1.8.3</span></div>
+<div id="bilah-status"><div id="putaran"></div><p id="status">Belum ada antrean.</p><span id="versi-bilah">CMS v1.8.4</span></div>
 
 <script>
 const RAK=[
@@ -625,8 +633,14 @@ async function bukaCMS(){
 }
 document.getElementById('buka-cms').addEventListener('click',bukaCMS);
 document.getElementById('kunci').addEventListener('keydown',e=>{if(e.key==='Enter')bukaCMS();});
+document.getElementById('tombol-laporan').addEventListener('click',()=>{
+ const isi=document.getElementById('isi-laporan'),buka=isi.hidden;
+ isi.hidden=!buka;
+ document.getElementById('tombol-laporan').setAttribute('aria-expanded',String(buka));
+ document.getElementById('panah-laporan').textContent=buka?'▾':'▸';
+});
 gambarUlang();
 </script>
 </body>
 </html>
-<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.8.3 -->
+<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.8.4 -->
