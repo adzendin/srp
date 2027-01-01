@@ -2,6 +2,9 @@
 // Dibangun otomatis oleh CMS lewat Worker, jangan sunting manual.
 window.DAFTAR_PAJANGAN = {
   "km-karya-mewarnai-hewan": [
+    { nama: "RKMH-01",
+      kecil: "pajangan/km-karya-mewarnai-hewan/RKMH-01-kecil.jpg",
+      penuh: "https://unduh.surabayarp.my.id/RKMH-01.jpg" },
     { nama: "RKMH-02",
       kecil: "pajangan/km-karya-mewarnai-hewan/RKMH-02-kecil.jpg",
       penuh: "https://unduh.surabayarp.my.id/RKMH-02.jpg" }
