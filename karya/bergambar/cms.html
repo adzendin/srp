@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>CMS Pajangan SRP v1.8.4</title>
+<title>CMS Pajangan SRP v1.8.5</title>
 <style>
 :root{--navy:#172A43;--gold:#C49A50;--ivory:#F5F0E6;--red:#963F38;--line:#ddd3bd}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--ivory);color:var(--navy)}
@@ -65,7 +65,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 #kotak-konfirmasi .aksi{justify-content:center}
 .tombol-merah{background:var(--red);color:#fff}
 
-/* CMS 1.8.4 laporan tahap pertama Karya Bergambar */
+/* CMS 1.8.5 laporan tahap pertama Karya Bergambar */
 #proyeksi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
 .ringkasan-laporan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 6px}
 .angka-besar{background:var(--ivory);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:14px;text-align:center}
@@ -81,7 +81,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 .laporan-kosong{color:#667;margin:6px 0}
 @media(max-width:650px){.ringkasan-laporan{grid-template-columns:1fr}.angka-besar strong{font-size:1.6rem}}
 
-/* CMS 1.8.4 fungsi utama di atas, laporan pendukung buka tutup di bawah, link beranda */
+/* CMS 1.8.5 fungsi utama di atas, laporan pendukung buka tutup di bawah, link beranda */
 #link-beranda{display:inline-block;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 14px;font-weight:800;text-decoration:none;white-space:nowrap}
 #link-beranda:hover{background:rgba(255,255,255,.14)}
 .kepala-kanan{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -94,7 +94,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 <header>
 <div><h1>CMS Pajangan SRP</h1>
 <p>Ruang kerja satu pintu. Antrean borongan, rename, kompres, referensi, publish berkunci.</p></div>
-<div class="kepala-kanan"><a id="link-beranda" href="https://surabayarp.my.id/">← Beranda SRP</a><div id="lencana-versi">v1.8.4</div></div>
+<div class="kepala-kanan"><a id="link-beranda" href="https://surabayarp.my.id/">← Beranda SRP</a><div id="lencana-versi">v1.8.5</div></div>
 </header>
 <main>
 <section class="panel" id="gerbang">
@@ -164,7 +164,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:14p
 <button type="button" id="konfirmasi-batal">Batal</button>
 <button type="button" class="tombol-utama" id="konfirmasi-ya">Ya, Publish ke Rak Ini</button>
 </div></div></div>
-<div id="bilah-status"><div id="putaran"></div><p id="status">Belum ada antrean.</p><span id="versi-bilah">CMS v1.8.4</span></div>
+<div id="bilah-status"><div id="putaran"></div><p id="status">Belum ada antrean.</p><span id="versi-bilah">CMS v1.8.5</span></div>
 
 <script>
 const RAK=[
@@ -537,12 +537,17 @@ function aturRentangProyeksi(hari){
 }
 let dataProyeksi=null;
 document.getElementById('proy-excel').addEventListener('click',()=>{
- if(!dataProyeksi||!dataProyeksi.perHari){alert('Data laporan belum siap. Muat laporan dulu, dan pastikan Worker sudah 2.5.0.');return;}
- const baris=[['Tanggal','Pengunjung','Unduh','Klik AFS']].concat(dataProyeksi.perHari.map(x=>[x.hari,x.pengunjung||0,x.unduh||0,x.afs||0]));
+ if(!dataProyeksi||!dataProyeksi.perHari){alert('Data laporan belum siap. Muat laporan dulu, dan pastikan Worker sudah 2.6.0.');return;}
+ const namaHalaman={'beranda':'Beranda SRP','karya-bergambar':'Karya Bergambar','ujian':'Ujian Mandiri','aplikasi-bantu':'Beranda Aplikasi Bantu'};
+ const karyaPerHari={};dataProyeksi.perHari.forEach(x=>{karyaPerHari[x.hari]=x;});
+ const rincian=(dataProyeksi.perHariHalaman||[]).map(x=>[x.hari,namaHalaman[x.halaman]||x.halaman,x.pengunjung||0,
+  x.halaman==='karya-bergambar'?(karyaPerHari[x.hari].unduh||0):'',
+  x.halaman==='karya-bergambar'?(karyaPerHari[x.hari].afs||0):'']);
+ const baris=[['Tanggal','Halaman','Pengunjung','Unduh','Klik AFS']].concat(rincian);
  const csv='\uFEFF'+baris.map(r=>r.join(';')).join('\r\n');
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
- a.download='laporan-karya-bergambar-'+dataProyeksi.dari+'_'+dataProyeksi.sampai+'.csv';
+ a.download='laporan-srp-'+dataProyeksi.dari+'_'+dataProyeksi.sampai+'.csv';
  a.click();URL.revokeObjectURL(a.href);
 });
 async function muatProyeksi(){
@@ -562,14 +567,16 @@ async function muatProyeksi(){
    ?'<table class="tabel-laporan"><thead><tr>'+kolom.map((k,i)=>'<th'+(i?' class="angka"':'')+'>'+k+'</th>').join('')+'</tr></thead><tbody>'
     +baris.map(r=>'<tr>'+r.map((sel,i)=>'<td'+(i?' class="angka"':'')+'>'+sel+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
    :'<p class="laporan-kosong">Belum ada data pada jangka ini.</p>');
+  const namaHalaman={'beranda':'Beranda SRP','karya-bergambar':'Karya Bergambar','ujian':'Ujian Mandiri','aplikasi-bantu':'Beranda Aplikasi Bantu'};
   wadah.innerHTML='<div class="ringkasan-laporan">'
-   +'<div class="angka-besar"><strong>'+angka(h.total.pengunjung)+'</strong><span>Pengunjung</span></div>'
+   +'<div class="angka-besar"><strong>'+angka(h.total.pengunjung)+'</strong><span>Pengunjung SRP</span></div>'
    +'<div class="angka-besar"><strong>'+angka(h.total.unduh)+'</strong><span>Unduh</span></div>'
    +'<div class="angka-besar"><strong>'+angka(h.total.afs)+'</strong><span>Klik AFS</span></div></div>'
+   +tabel('Pengunjung per Halaman',['Halaman','Pengunjung'],(h.perHalaman||[]).map(x=>[aman(namaHalaman[x.halaman]||x.halaman),angka(x.pengunjung)]))
    +tabel('Per Rak',['Rak','Unduh','Klik AFS'],(h.perRak||[]).map(x=>[aman(x.rak),angka(x.unduh),angka(x.afs)]))
    +tabel('Karya Teratas',['Kode','Rak','Unduh'],(h.perKode||[]).map(x=>[aman(x.kode),aman(x.rak),angka(x.unduh)]))
    +tabel('Produk AFS',['Produk','Klik'],(h.perProduk||[]).map(x=>[aman(x.produk),angka(x.klik)]))
-   +(h.perHari?'':'<p class="laporan-kosong">Rincian per hari belum ada, Worker perlu naik ke 2.5.0.</p>');
+   +(h.perHari?'':'<p class="laporan-kosong">Rincian per hari belum ada, Worker perlu naik ke 2.6.0.</p>');
  }catch(e){wadah.textContent='Proyeksi belum tampil: '+e.message;}
 }
 document.getElementById('proy-lihat').addEventListener('click',muatProyeksi);
@@ -643,4 +650,4 @@ gambarUlang();
 </script>
 </body>
 </html>
-<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.8.4 -->
+<!-- SURABAYA RUMAH PAHLAWAN @adzendin CMS Pajangan v1.8.5 -->
