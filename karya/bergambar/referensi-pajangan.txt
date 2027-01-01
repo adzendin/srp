@@ -429,3 +429,103 @@ RBS-38 | Bayam | pajangan/buah-dan-sayur/RBS-38.jpg
 RBS-39 | Belimbing | pajangan/buah-dan-sayur/RBS-39.jpg
 RBS-40 | Brokoli | pajangan/buah-dan-sayur/RBS-40.jpg
 RKMH-02 | Alpukat | pajangan/km-karya-mewarnai-hewan/RKMH-02.jpg
+RWGT-95 | Botol Minum Dan Tas Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-95.jpg
+RWGT-96 | Botol Minum Dan Tas Warna Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-96.jpg
+RWGT-97 | Buku Dan Pensil Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-97.jpg
+RWGT-98 | Buku Dan Pensil Warna Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-98.jpg
+RWGT-99 | Dan Lem Stik Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-99.jpg
+RWGT-100 | Dan Lem Stik Warna Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-100.jpg
+RWGT-101 | Kertas Dan Krayon Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-101.jpg
+RWGT-102 | Kertas Dan Krayon Warna Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-102.jpg
+RWGT-103 | Papan Tulis Dan Kapur Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-103.jpg
+RWGT-104 | Papan Tulis Dan Kapur Warna Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-104.jpg
+RWGT-105 | Penghapus Dan Penggaris Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-105.jpg
+RWGT-106 | Penghapus Dan Penggaris Warna Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-106.jpg
+RWGT-107 | Pensil Warna Dan Spidol Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-107.jpg
+RWGT-108 | Pensil Warna Dan Spidol Warna Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-108.jpg
+RWGT-109 | Rautan Dan Kotak Pensil Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-109.jpg
+RWGT-110 | Rautan Dan Kotak Pensil Warna Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-110.jpg
+RWGT-111 | Sepatu Dan Kaos Kaki Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-111.jpg
+RWGT-112 | Sepatu Dan Kaos Kaki Warna Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-112.jpg
+RWGT-113 | Topi Dan Seragam Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-113.jpg
+RWGT-114 | Topi Dan Seragam Warna Tw Gt Benda Sekolah | pajangan/warnai-gunting-tempel/RWGT-114.jpg
+RWGT-115 | Belah Ketupat Dan Trapesium Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-115.jpg
+RWGT-116 | Belah Ketupat Dan Trapesium Warna Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-116.jpg
+RWGT-117 | Bintang Dan Hati Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-117.jpg
+RWGT-118 | Bintang Dan Hati Warna Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-118.jpg
+RWGT-119 | Hati Dan Bulan Sabit Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-119.jpg
+RWGT-120 | Hati Dan Bulan Sabit Warna Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-120.jpg
+RWGT-121 | Kotak Dan Oval Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-121.jpg
+RWGT-122 | Kotak Dan Oval Warna Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-122.jpg
+RWGT-123 | Lingkaran Dan Kotak Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-123.jpg
+RWGT-124 | Lingkaran Dan Kotak Warna Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-124.jpg
+RWGT-125 | Lingkaran Dan Segitiga Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-125.jpg
+RWGT-126 | Lingkaran Dan Segitiga Warna Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-126.jpg
+RWGT-127 | Oval Dan Bintang Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-127.jpg
+RWGT-128 | Oval Dan Bintang Warna Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-128.jpg
+RWGT-129 | Segi Lima Dan Segi Enam Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-129.jpg
+RWGT-130 | Segi Lima Dan Segi Enam Warna Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-130.jpg
+RWGT-131 | Segitiga Dan Persegi Panjang Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-131.jpg
+RWGT-132 | Segitiga Dan Persegi Panjang Warna Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-132.jpg
+RWGT-133 | Setengah Lingkaran Dan Panah Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-133.jpg
+RWGT-134 | Setengah Lingkaran Dan Panah Warna Tw Gt Bentuk | pajangan/warnai-gunting-tempel/RWGT-134.jpg
+RWGT-135 | Alpukat Dan Mangga Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-135.jpg
+RWGT-136 | Alpukat Dan Mangga Warna Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-136.jpg
+RWGT-137 | Anggur Dan Ceri Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-137.jpg
+RWGT-138 | Anggur Dan Ceri Warna Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-138.jpg
+RWGT-139 | Apel Dan Pir Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-139.jpg
+RWGT-140 | Apel Dan Pir Warna Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-140.jpg
+RWGT-141 | Belimbing Dan Jambu Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-141.jpg
+RWGT-142 | Belimbing Dan Jambu Warna Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-142.jpg
+RWGT-143 | Durian Dan Rambutan Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-143.jpg
+RWGT-144 | Durian Dan Rambutan Warna Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-144.jpg
+RWGT-145 | Jeruk Dan Melon Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-145.jpg
+RWGT-146 | Jeruk Dan Melon Warna Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-146.jpg
+RWGT-147 | Kelapa Dan Nanas Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-147.jpg
+RWGT-148 | Kelapa Dan Nanas Warna Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-148.jpg
+RWGT-149 | Manggis Dan Salak Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-149.jpg
+RWGT-150 | Manggis Dan Salak Warna Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-150.jpg
+RWGT-151 | Pepaya Dan Semangka Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-151.jpg
+RWGT-152 | Pepaya Dan Semangka Warna Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-152.jpg
+RWGT-153 | Pisang Dan Stroberi Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-153.jpg
+RWGT-154 | Pisang Dan Stroberi Warna Tw Gt Buah | pajangan/warnai-gunting-tempel/RWGT-154.jpg
+RWGT-155 | Ikan Dan Penguin Warna Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-155.jpg
+RWGT-156 | Kambing Dan Sapi Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-156.jpg
+RWGT-157 | Kambing Dan Sapi Warna Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-157.jpg
+RWGT-158 | Kelinci Dan Panda Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-158.jpg
+RWGT-159 | Kelinci Dan Panda Warna Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-159.jpg
+RWGT-160 | Kerbau Dan Kuda Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-160.jpg
+RWGT-161 | Kerbau Dan Kuda Warna Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-161.jpg
+RWGT-162 | Kucing Dan Anjing Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-162.jpg
+RWGT-163 | Kucing Dan Anjing Warna Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-163.jpg
+RWGT-164 | Lebah Dan Semut Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-164.jpg
+RWGT-165 | Lebah Dan Semut Warna Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-165.jpg
+RWGT-166 | Monyet Dan Ular Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-166.jpg
+RWGT-167 | Monyet Dan Ular Warna Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-167.jpg
+RWGT-168 | Ayam Dan Bebek Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-168.jpg
+RWGT-169 | Ayam Dan Bebek Warna Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-169.jpg
+RWGT-170 | Burung Dan Kupu Kupu Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-170.jpg
+RWGT-171 | Burung Dan Kupu Kupu Warna Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-171.jpg
+RWGT-172 | Gajah Dan Singa Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-172.jpg
+RWGT-173 | Gajah Dan Singa Warna Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-173.jpg
+RWGT-174 | Ikan Dan Penguin Tw Gt Hewan | pajangan/warnai-gunting-tempel/RWGT-174.jpg
+RWGT-175 | Ambulans Dan Truk Pemadam Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-175.jpg
+RWGT-176 | Ambulans Dan Truk Pemadam Warna Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-176.jpg
+RWGT-177 | Bajaj Dan Becak Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-177.jpg
+RWGT-178 | Bajaj Dan Becak Warna Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-178.jpg
+RWGT-179 | Balon Udara Dan Roket Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-179.jpg
+RWGT-180 | Balon Udara Dan Roket Warna Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-180.jpg
+RWGT-181 | Bis Dan Taksi Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-181.jpg
+RWGT-182 | Bis Dan Taksi Warna Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-182.jpg
+RWGT-183 | Delman Dan Sepeda Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-183.jpg
+RWGT-184 | Delman Dan Sepeda Warna Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-184.jpg
+RWGT-185 | Helikopter Dan Pesawat Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-185.jpg
+RWGT-186 | Helikopter Dan Pesawat Warna Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-186.jpg
+RWGT-187 | Kapal Dan Kapal Selam Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-187.jpg
+RWGT-188 | Kapal Dan Kapal Selam Warna Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-188.jpg
+RWGT-189 | Kereta Api Dan Truk Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-189.jpg
+RWGT-190 | Kereta Api Dan Truk Warna Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-190.jpg
+RWGT-191 | Mobil Dan Motor Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-191.jpg
+RWGT-192 | Mobil Dan Motor Warna Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-192.jpg
+RWGT-193 | Perahu Dan Skuter Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-193.jpg
+RWGT-194 | Perahu Dan Skuter Warna Tw Gt Kendaraan | pajangan/warnai-gunting-tempel/RWGT-194.jpg
