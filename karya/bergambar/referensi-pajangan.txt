@@ -1,6 +1,6 @@
 # RKMH KM - Karya Mewarnai Hewan
 RKMH-01 | Lembar Edukasi Cari Bayangan Hewan | pajangan/km-karya-mewarnai-hewan/RKMH-01.jpg
-RKMH-02 | Alpukat | pajangan/km-karya-mewarnai-hewan/RKMH-02.jpg
+RKMH-02 | Lembar Edukasi Cari Bayangan Hewan | pajangan/km-karya-mewarnai-hewan/RKMH-02.jpg
 
 # RPC Profesi & Cita-Cita
 RPC-01 | Apoteker Pria | pajangan/profesi-cita-cita/RPC-01.jpg
