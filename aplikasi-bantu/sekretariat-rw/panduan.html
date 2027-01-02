@@ -1,145 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panduan Pengguna Sekretariat RW Terpadu | Surabaya Rumah Pahlawan</title>
-<meta name="description" content="Panduan tulisan Sekretariat RW Terpadu: pasang di HP dan komputer, persuratan, notulen, inventaris, backup, dan pemecahan masalah.">
-<meta name="theme-color" content="#7f1d1d">
-<link rel="icon" href="icon-192.png">
-<style>
-:root{color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.65}
-header{background:#7f1d1d;color:#fff;padding:20px 16px}
-header h1{margin:0;font-size:22px;line-height:1.3}
-header p{margin:6px 0 0;opacity:.9;font-size:14px}
-main{max-width:760px;margin:0 auto;padding:16px}
-section{background:#fff;border-radius:14px;padding:18px;margin:0 0 14px}
-h2{margin:0 0 10px;font-size:18px;color:#7f1d1d}
-h3{margin:16px 0 6px;font-size:16px}
-p,li{font-size:15px}
-ol,ul{margin:6px 0;padding-left:22px}
-li{margin:4px 0}
-.ingat{background:#fef9c3;border-radius:10px;padding:10px 14px}
-a{color:#7f1d1d}
-footer{text-align:center;padding:18px 16px 28px;font-size:13px;color:#64748b}
-@media print{body{background:#fff}section{border:1px solid #cbd5e1;break-inside:avoid}header{background:#fff;color:#000;border-bottom:2px solid #7f1d1d}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1e40af">
+  <meta name="description" content="Panduan penggunaan Sekretariat RW Terpadu versi 1.1.6.">
+  <title>Panduan Sekretariat RW Terpadu 1.1.6</title>
+  <style>
+    :root{color-scheme:light;--ink:#172033;--muted:#586579;--line:#dce3ec;--blue:#1e40af;--pale:#eff6ff;--bg:#f5f7fb}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+    header{background:linear-gradient(135deg,#173b91,#2563eb);color:#fff;padding:30px 18px}
+    .wrap{width:min(920px,100% - 28px);margin:auto}h1{font-size:clamp(25px,5vw,36px);line-height:1.2;margin:0 0 8px}header p{margin:0;color:#e5edff}
+    main{padding:22px 0 36px}.intro,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 14px;box-shadow:0 3px 14px #17203308}
+    h2{font-size:20px;margin:0 0 8px;color:#173b91}h3{font-size:16px;margin:15px 0 4px}p{margin:7px 0}ul,ol{padding-left:22px;margin:7px 0}li{margin:4px 0}
+    .note{background:var(--pale);border-left:4px solid #3b82f6;padding:11px 13px;border-radius:8px;margin-top:10px}
+    nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}nav a{color:#173b91;text-decoration:none;background:#eff6ff;border:1px solid #dbeafe;border-radius:999px;padding:5px 10px;font-size:13px}
+    a{color:#1d4ed8}footer{text-align:center;padding:18px 12px 24px;color:var(--muted);font-size:13px}footer strong{display:block;color:#173b91;letter-spacing:.03em}
+    @media(min-width:700px){.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two .panel{margin:0}}
+  </style>
 </head>
 <body>
-<header>
-<h1>Panduan Pengguna Sekretariat RW Terpadu</h1>
-<p>Administrasi persuratan, informasi, notulen, inventaris, dan arsip RW. Data tersimpan di Perangkat Pengguna.</p>
-</header>
-<main>
-
-<section>
-<h2>1. Pasang Dulu di HP atau Komputer</h2>
-<p>Aplikasi ini bisa dipasang seperti aplikasi biasa dan dipakai tanpa internet sesudah terpasang.</p>
-<h3>HP Android</h3>
-<ol>
-<li>Buka alamat aplikasi di Chrome.</li>
-<li>Ketuk tombol pasang yang muncul, atau menu titik tiga lalu <strong>Instal aplikasi</strong>.</li>
-<li>Ikon Sekretariat RW muncul di Layar Utama.</li>
-</ol>
-<h3>iPhone</h3>
-<ol>
-<li>Buka alamat aplikasi di Safari.</li>
-<li>Ketuk tombol <strong>Bagikan</strong>, lalu <strong>Tambah ke Layar Utama</strong>.</li>
-</ol>
-<h3>Komputer</h3>
-<ol>
-<li>Buka alamat aplikasi di Chrome atau Edge.</li>
-<li>Klik ikon pasang di ujung kanan kolom alamat, atau menu lalu <strong>Instal Sekretariat RW Terpadu</strong>.</li>
-</ol>
-<p class="ingat">Data di HP dan di komputer tidak menyatu sendiri. Pindah perangkat lewat Backup dan Restore, dijelaskan di bagian 6.</p>
-</section>
-
-<section>
-<h2>2. Isi Pengaturan Sebelum Menulis Surat</h2>
-<p>Buka menu <strong>Pengaturan &amp; Backup</strong>, isi sekali di awal:</p>
-<ol>
-<li>Nama RW, kelurahan, kecamatan, dan alamat sekretariat untuk kop surat.</li>
-<li>Nama Ketua RW dan Sekretaris.</li>
-<li>Tanda tangan Ketua dan Sekretaris. Di HP tegak, miringkan HP sampai nama terbaca lurus. Di komputer, tanda tangan lurus seperti biasa.</li>
-</ol>
-<p>Sesudah itu kop dan tanda tangan muncul sendiri di setiap cetakan.</p>
-</section>
-
-<section>
-<h2>3. Menu Persuratan</h2>
-<h3>Surat Keluar</h3>
-<ol>
-<li>Isi tujuan dan perihal, tulis isi suratnya.</li>
-<li>Nomor surat berjalan sendiri, tidak perlu dihafal.</li>
-<li>Simpan, lalu cetak atau bagikan. Surat yang sudah tersimpan bisa dicari lagi lewat kolom pencarian nomor, tujuan, atau perihal.</li>
-</ol>
-<h3>Surat Masuk</h3>
-<ol>
-<li>Catat nomor surat, pengirim, perihal, dan tanggal terima.</li>
-<li>Isi catatan tindak lanjut supaya tidak lupa sudah sampai mana.</li>
-</ol>
-<h3>SK</h3>
-<ol>
-<li>Isi perihal pengangkatan atau penetapan.</li>
-<li>Tulis Menimbang, Mengingat, dan Memutuskan mengikuti contoh tulisan di kolomnya.</li>
-<li>Simpan dan cetak, tanda tangan Ketua sudah ikut.</li>
-</ol>
-</section>
-
-<section>
-<h2>4. Menu Lainnya</h2>
-<ul>
-<li><strong>Dashboard</strong>: ringkasan keadaan RW, surat dan kegiatan terakhir.</li>
-<li><strong>Informasi</strong>: pengumuman dan undangan warga.</li>
-<li><strong>Notulen &amp; Berita Acara</strong>: catatan rapat dan berita acara resmi.</li>
-<li><strong>Susunan Organisasi</strong>: pengurus RW dan seksi-seksinya.</li>
-<li><strong>Inventaris</strong>: barang milik RW, jumlah dan keadaannya.</li>
-<li><strong>Data RT</strong>: daftar RT di wilayah RW beserta pengurusnya.</li>
-</ul>
-</section>
-
-<section>
-<h2>5. Cetak</h2>
-<ol>
-<li>Buka surat atau dokumennya, ketuk tombol cetak.</li>
-<li>Periksa pratinjau: kop di atas, isi di tengah, tanda tangan di bawah.</li>
-<li>Di komputer langsung ke printer. Di HP lewat pratinjau cetak bawaan HP.</li>
-</ol>
-</section>
-
-<section>
-<h2>6. Backup dan Pindah Perangkat</h2>
-<p>Semua data tinggal di perangkat ini. Kalau HP hilang atau ganti komputer, data ikut hilang kalau tidak pernah di-backup.</p>
-<ol>
-<li>Buka <strong>Pengaturan &amp; Backup</strong>.</li>
-<li><strong>Ekspor Full Backup</strong> mengunduh satu file JSON berisi seluruh data.</li>
-<li><strong>Bagikan / Share Backup</strong> mengirim file itu lewat WhatsApp atau aplikasi lain.</li>
-<li>Di perangkat tujuan, buka menu yang sama lalu <strong>Restore</strong> dan pilih file JSON tadi. Data di perangkat tujuan tertimpa isi backup.</li>
-</ol>
-<p class="ingat">Biasakan backup sesudah menulis surat penting, dan simpan filenya di tempat lain, misalnya dikirim ke WhatsApp sendiri atau disimpan di Drive.</p>
-</section>
-
-<section>
-<h2>7. Kalau Ada Masalah</h2>
-<h3>Versi lama masih tampil</h3>
-<p>Tutup aplikasinya lalu buka lagi. Di komputer tekan <strong>Ctrl+Shift+R</strong>. Versi baru biasanya masuk sesudah itu.</p>
-<h3>Data tidak ketemu</h3>
-<p>Periksa dulu perangkatnya. Data yang ditulis di HP tidak otomatis ada di komputer. Pindahkan lewat Backup dan Restore.</p>
-<h3>Tanda tangan miring</h3>
-<p>Di HP tegak memang panduan namanya berdiri, miringkan HP-nya sampai nama terbaca lurus baru tanda tangan. Di komputer panduannya lurus mendatar.</p>
-<h3>Mau mulai bersih dari nol</h3>
-<p>Export Backup dulu kalau datanya masih perlu. Sesudah itu hapus data situs lewat setelan browser, atau pakai menu reset di Pengaturan.</p>
-</section>
-
-<section>
-<h2>8. Privasi</h2>
-<p>Data diproses dan tersimpan di Perangkat Pengguna. Tidak dikirim ke server mana pun. Yang bisa membaca data hanya orang yang memegang perangkat ini dan file backup-nya, jadi jaga file backup seperti menjaga arsip kertas.</p>
-<p><a href="./">Kembali ke Sekretariat RW Terpadu</a></p>
-</section>
-
+<header><div class="wrap">
+  <h1>Panduan Sekretariat RW Terpadu</h1>
+  <p>Panduan penggunaan aplikasi</p>
+  <nav aria-label="Daftar isi">
+    <a href="#mulai">Mulai</a><a href="#dashboard">Dashboard</a><a href="#surat">Persuratan</a><a href="#informasi">Informasi</a><a href="#rapat">Rapat & BA</a><a href="#lainnya">Modul lainnya</a><a href="#pengaturan">Pengaturan & Backup</a><a href="#privasi">Data & privasi</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="intro" id="mulai">
+    <h2>1. Sebelum menggunakan</h2>
+    <p>Sekretariat RW Terpadu membantu pencatatan administrasi dan arsip RW melalui satu aplikasi. Aplikasi dirancang agar dapat dipasang pada perangkat dan digunakan tanpa internet setelah kebutuhan aplikasi berhasil dimuat atau dipasang.</p>
+    <ol><li>Buka aplikasi Sekretariat RW Terpadu.</li><li>Masuk ke menu <b>Pengaturan</b> untuk melengkapi identitas wilayah dan pengurus RW.</li><li>Simpan pengaturan kop RW sebelum membuat dokumen resmi.</li><li>Isi data sesuai keadaan sebenarnya dan periksa kembali sebelum mencetak atau membagikan dokumen.</li></ol>
+    <div class="note"><b>Catatan:</b> Panduan ini disusun berdasarkan tampilan dan fitur yang tersedia pada versi 1.1.6. Susunan menu atau rincian fitur dapat berubah pada versi berikutnya.</div>
+  </section>
+  <section class="panel" id="dashboard"><h2>2. Dashboard</h2>
+    <p>Dashboard menjadi halaman ringkasan dan pintasan ke beberapa pekerjaan utama. Dari sini pengguna dapat melihat ringkasan data yang ditampilkan aplikasi serta membuka modul terkait.</p>
+    <p>Tersedia pintasan untuk membuat surat keluar, undangan, notulen, membuka pengaturan, dan mengelola Data RT. Tombol <b>Print Laporan Berkop</b> digunakan untuk membuka laporan dashboard dalam format siap cetak.</p>
+  </section>
+  <section class="panel" id="surat"><h2>3. Administrasi Persuratan</h2>
+    <p>Modul Persuratan memiliki empat tab:</p>
+    <ul><li><b>Surat Keluar (SP / ST / SE):</b> membuat Surat Permohonan, Surat Teguran, atau Surat Edaran. Nomor urut surat diisi secara manual dengan angka; periksa nomor agar tidak bertabrakan dengan arsip yang sudah ada.</li>
+    <li><b>Surat Keputusan (SK):</b> membuat dan mengarsipkan surat keputusan.</li>
+    <li><b>Surat Masuk (Manual):</b> mencatat surat masuk berdasarkan nomor dan informasi pada surat aslinya.</li>
+    <li><b>Contoh Surat (Panduan):</b> melihat contoh format surat yang tersedia sebelum membuat dokumen.</li></ul>
+    <p>Lengkapi kolom wajib, periksa tanggal, nomor, tujuan, dan isi surat. Simpan dokumen, lalu gunakan fasilitas pratinjau/cetak yang tersedia pada daftar arsip. Dokumen resmi mengikuti identitas kop dan tanda tangan yang disimpan pada Pengaturan.</p>
+  </section>
+  <section class="panel" id="informasi"><h2>4. Pusat Informasi & Undangan</h2>
+    <ul><li><b>Surat Undangan (SU):</b> membuat undangan warga dengan tanggal terbit dan tanggal acara.</li>
+    <li><b>Papan Informasi:</b> mencatat informasi atau warta lingkungan untuk kebutuhan warga.</li>
+    <li><b>Arsip Terpadu:</b> melihat arsip informasi yang tersimpan pada aplikasi.</li></ul>
+    <p>Pastikan waktu, tempat, agenda, dan keterangan undangan sudah benar sebelum dokumen dibagikan.</p>
+  </section>
+  <section class="panel" id="rapat"><h2>5. Notulen Rapat & Berita Acara</h2>
+    <p>Modul ini menyediakan dua jenis dokumen, yaitu <b>Notulen Rapat</b> dan <b>Berita Acara (BA)</b>. Isi judul atau topik, tanggal, uraian kegiatan, serta daftar peserta atau saksi sesuai kebutuhan. Peserta dapat ditambahkan melalui pilihan yang tersedia, termasuk tombol <b>+ Ketik</b> untuk memasukkan nama secara manual.</p>
+    <p>Periksa kembali isi dan daftar hadir sebelum menyimpan. Dokumen dapat dicetak dengan kop RW dan lampiran daftar hadir sesuai fitur aplikasi.</p>
+  </section>
+  <div class="two" id="lainnya">
+    <section class="panel"><h2>6. Susunan Organisasi</h2><p>Gunakan modul ini untuk mencatat susunan pengurus atau organisasi RW. Setelah data diperbarui, simpan perubahan. Daftar dapat dicetak melalui tombol <b>Print Berkop</b>. Tersedia juga fasilitas <b>Salin Prompt AI Poster</b> untuk menyalin prompt terkait pembuatan poster susunan organisasi.</p></section>
+    <section class="panel"><h2>7. Inventaris</h2><p>Catat barang inventaris melalui formulir tambah/edit, lalu tekan <b>Simpan Barang</b>. Periksa daftar inventaris setelah penyimpanan. Daftar dapat dicetak menggunakan tombol <b>Print Berkop</b>.</p></section>
+  </div>
+  <section class="panel"><h2>8. Data RT</h2>
+    <p>Data RT dibagi menjadi tiga tab:</p>
+    <ul><li><b>Daftar RT:</b> masukkan nomor RT dua digit dan nama ketua RT. Nomor RT tidak boleh ganda.</li>
+    <li><b>Pendataan RT:</b> pilih RT, kemudian isi jumlah KK, warga tetap, warga kost, jenis kelamin, kelompok desil, dan kelompok usia. Total warga dihitung otomatis. Total desil harus sama dengan jumlah KK, sedangkan total kelompok usia harus sama dengan total warga.</li>
+    <li><b>Rekapitulasi:</b> menampilkan gabungan data penduduk dari RT yang sudah didata dan menyediakan tombol <b>Print Laporan</b>.</li></ul>
+    <div class="note">Satu RT memiliki satu data pendataan aktif. Jika RT yang sama diisi kembali, data sebelumnya diperbarui, bukan dibuat sebagai entri RT baru. Pastikan angka sudah benar sebelum menyimpan.</div>
+  </section>
+  <section class="panel" id="pengaturan"><h2>9. Pengaturan, tanda tangan, dan backup</h2>
+    <h3>Identitas dan kop RW</h3><p>Lengkapi jenis wilayah, alamat sekretariat, nama Ketua RW, nama Sekretaris RW, serta nomor WhatsApp Ketua RW bila diperlukan. Logo kop bersifat opsional. Tekan <b>Simpan Pengaturan Kop RW</b> setelah selesai.</p>
+    <h3>Tanda tangan digital</h3><p>Tanda tangan Sekretaris dan Ketua RW dapat dibuat melalui tombol <b>Buka Canvas TTD Layar Penuh</b>. Gunakan <b>Simpan TTD</b> pada layar tanda tangan untuk menyimpan hasilnya. Tanda tangan dapat dihapus melalui tombol <b>Hapus TTD</b> masing-masing.</p>
+    <h3>Backup dan pemulihan</h3><p>Gunakan <b>Ekspor Full Backup (.json)</b> secara berkala untuk menyimpan salinan data. Tombol <b>Bagikan / Share Backup (.json)</b> membuka pilihan berbagi yang tersedia pada perangkat. Simpan file backup di lokasi aman yang terpisah dari perangkat utama.</p>
+    <p>Untuk memulihkan data, gunakan fasilitas impor/restore yang tersedia pada bagian Pengaturan dan pilih file backup yang benar. Jangan menutup aplikasi saat proses pemulihan berlangsung. Pastikan file berasal dari Sekretariat RW Terpadu dan periksa hasil pemulihan setelah selesai.</p>
+    <h3>Data contoh dan reset</h3><p><b>Impor Data Contoh</b> mengisi arsip dengan data simulasi untuk uji coba. Jangan gunakan data contoh sebagai data administrasi sebenarnya. <b>Reset Pabrik</b> adalah tindakan berisiko karena menghapus data aplikasi lokal sesuai cakupan fungsi reset. Lakukan backup terlebih dahulu dan baca konfirmasi sebelum melanjutkan.</p>
+  </section>
+  <section class="panel" id="privasi"><h2>10. Penyimpanan data dan privasi</h2>
+    <ul><li>Data administrasi yang dimasukkan disimpan pada perangkat pengguna.</li><li>Aplikasi tidak mengirim data administrasi secara otomatis ke server SRP.</li><li>Jika pengguna memilih membagikan teks atau file melalui WhatsApp atau aplikasi lain, data yang dipilih akan dikirim melalui layanan tersebut. Periksa isi dan penerima sebelum mengirim.</li><li>Backup merupakan tanggung jawab pengguna. Kehilangan atau kerusakan perangkat dapat menyebabkan data lokal tidak dapat dipulihkan jika tidak ada salinan cadangan.</li></ul>
+    <p>Jaga perangkat dan file backup agar tidak diakses pihak yang tidak berwenang. Hindari memasukkan informasi yang tidak diperlukan.</p>
+  </section>
+  <section class="panel"><h2>11. Penggunaan tanpa internet</h2><p>Setelah aplikasi terpasang dan berkas inti berhasil tersimpan di perangkat, aplikasi dapat dibuka kembali secara offline. Ketersediaan offline bergantung pada keberhasilan pemasangan dan cache browser/perangkat. Jika aplikasi tidak dapat dibuka saat offline, sambungkan internet, buka aplikasi sekali lagi, lalu pastikan proses pemuatan selesai.</p></section>
 </main>
-<footer>SURABAYA RUMAH PAHLAWAN © 2026 Adzendin • Sekretariat RW Terpadu</footer>
+<footer><strong>SURABAYA RUMAH PAHLAWAN</strong><span>© 2026 Adzendin • Sekretariat RW Terpadu</span></footer>
 </body>
 </html>
