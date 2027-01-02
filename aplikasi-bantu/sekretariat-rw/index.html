@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sekretariat RW Terpadu Versi 1.1.8 | Surabaya Rumah Pahlawan</title>
+  <title>Sekretariat RW Terpadu Versi 1.1.11 | Surabaya Rumah Pahlawan</title>
   <link rel="canonical" href="https://surabayarp.my.id/aplikasi-bantu/sekretariat-rw/">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
@@ -24,45 +24,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Sekretariat RW">
-  <!-- v1.1.2 RW CSK Master Prabu: TAB CONTOH SURAT - 6 contoh statis (SP/ST/SE/SK/SU/Surat Masuk) sebagai panduan mengisi. Hanya tombol LIHAT CONTOH, tanpa tombol Pakai/Salin. Contoh BUKAN data: tidak masuk arsip, tidak hitung Dashboard, tidak ikut Backup/Restore, nomor tertulis CONTOH. SK contoh 1 saja (Pengangkatan). Isi contoh umum RW 02 Dukuh Pakis. Footer version 1.1.2. -->
-<!-- v1.1.1 RW CSK Master Prabu: SK JADI SUB MODUL BARU - Persuratan 3 tab: Surat Keluar (SP/ST/SE), Surat Keputusan (SK, form sendiri: NIK+Nama+Alamat 1 orang + Perihal + Menimbang/Mengingat/Memutuskan, 1 SK = 1 orang, 3 orang = 3 SK), Surat Masuk. SK lama di Surat Keluar DIHAPUS (Opsi 1 JBF, mulai kosong). Cetak SK: tabel data orang DI ATAS Menimbang. Footer version 1.1.1. -->
-<!-- v1.1.0 RW CSK Master Prabu: ROMBAK SURAT KELUAR RW - 4 jenis saja: SP=Permohonan, ST=Teguran, SK=Keputusan, SE=Edaran. Template perorangan (menerangkan/NIK/domisi) DIHAPUS. Pengantar RW DIHAPUS. SUKET tidak dipakai. Nomor per jenis per bulan, reset 001 tiap ganti bulan (001/SE != 001/SK). Cek bentrok hanya nomor persis sama, bukan urut. Data Surat Keluar lama DIHAPUS otomatis saat migrasi (item lama berfield nama/nik). Surat Masuk tambah Asal RT 01-05/Kelurahan/Kecamatan/Instansi. Footer version 1.1.0. -->
-<!-- v1.0.15 RW CSK Master Prabu: PERBAIKAN KOP (dari patch JBF): (1) Urutan Kec/Kel dibalik jadi KELURAHAN • KECAMATAN di 4 kop (surat, organisasi, rekap, inventaris). (2) Ukuran kop standar: judul 18->22px, baris Pemkot 11->13px, alamat 11->12.5px. (3) Center sejati: logo jadi absolute kiri, .kop-text center terhadap lebar kertas penuh, sejajar SURAT KETERANGAN; judul surat 15->16px + letter-spacing, margin kop 18->14px. Isi surat, TTD, @media print v1.0.14 tidak diubah. Footer version 1.0.15. -->
-<!-- v1.0.14 RW CSK Master Prabu: PERBAIKI CETAK MAKSA 2 HALAMAN - @media print: body jadi display:block + min-height:0 (sebelumnya flex + 100vh meluber ke halaman 2), body > *:not(#printModal) disembunyikan total, .print-modal-box margin:0 + overflow:visible, elemen terakhir dokumen margin-bottom:0. Isi dokumen tidak diubah. Footer version 1.0.14. -->
-<!-- v1.0.13 RW CSK Master Prabu: PERBAIKI BUG CETAK - Hapus 4 komentar kode v1.0.3 yang bocor ke hasil cetak / layar: (1) TTD Dashboard kiri "Sekretaris RW 02, /* v1.0.3: RT dihapus */", (2) TTD Dashboard kanan "Ketua RW 02 /* v1.0.3: RT dihapus */", (3) Isi surat "Ketua RW 02 /* v1.0.3: RT dihapus */ Kelurahan", (4) Teks Pengaturan "/* v1.0.3: kalimat Ketua kosong dihapus */". Komentar JS yang aman (bukan di output) tidak diubah. Footer version 1.0.13. -->
-<!-- v1.0.12 RW CSK Master Prabu: BATALKAN DATA CONTOH DI DALAM APP - Default DB balik kosong seperti v1.0.10, Master Prabu impor database manual via Pengaturan > Impor/Restore. Perbaikan Reset Pabrik v1.0.11 TETAP dipakai (tulis DB kosong lalu reload, tidak balik ke contoh). Footer version 1.0.12. -->
-<!-- v1.0.11 RW CSK Master Prabu: DATA CONTOH QC DITANAM DI DALAM APP - File baru langsung tampil 5 Pendataan RT (KK 190 / Warga 573 / 5/5), 2 Surat Keluar, 1 Surat Masuk, 1 Undangan, 1 Pengumuman, 1 Notulen, 1 BA, 2 Inventaris, 8 Organisasi. Reset Pabrik diubah: sekarang tulis DB kosong lalu reload, jadi tidak balik lagi ke data contoh. Footer version 1.0.11. -->
-<!-- v1.0.10 RW CSK Master Prabu: HAPUS STICKY BOTTOM BAR + SAMAKAN FOOTER - (1) Footer version 1.0.6 -> 1.0.10 samakan dengan app, (2) Hapus kalimat "Siap melayani administrasi RW" di atas footer, (3) Hapus pintasan TTD Sekretaris + "+ Surat Baru" di atas footer (hapus 1 bar sticky-bottom-bar utuh). Fitur TTD Sekretaris tetap via Pengaturan, fitur Buat Surat tetap via Persuratan / Pintasan Dashboard. -->
-<!-- v1.0.9 RW CSK Kang Prabu: SEJAJARKAN KARTU DASHBOARD - 6 kartu (Surat Keluar, Surat Masuk, Rapat & BA, Total KK, Total Warga, RT Sudah Didata) jadi 1 grid 2 kolom, 3 baris penuh, tidak ada lagi kotak sendirian + bolong kanan. Print TTD tidak diubah. -->
-<!-- v1.0.8 RW CSK Kang Prabu: PERBAIKI BUG v1.0.7 - (1) Tombol Lihat di tabel mini Dashboard sekarang langsung buka Pendataan RT itu (editPendataanRT), bukan cuma ke Modul Data RT, (2) Grid 3 kartu Data RT jadi 3 kolom sejajar, tidak lagi jomplang. Print TTD tidak diubah. -->
-<!-- v1.0.7 RW CSK Kang Prabu: DASHBOARD DATA RT + RAPIKAN TANGGAL DASHBOARD + BADGE HEADER CENTER - (1) Dashboard: 3 kartu Data RT (Total KK, Total Warga, RT Sudah Didata) + tabel mini per RT + tombol + Pendataan RT + Print Laporan Dashboard ikut baris Data RT, (2) Badge tanggal Dashboard diturunkan sejajar tengah tombol Print, (3) Badge Header RW 02 / Kel. Dukuh Pakis di-center-kan (teks + kotak). Print TTD tidak diubah. -->
-<!-- v1.0.6 RW CSK Kang Prabu: MODUL BARU DATA RT - (1) Daftar RT default RT 01-05 + Tambah/Edit/Hapus + badge Sudah/Belum Didata, (2) Pendataan RT per RT: KK, Warga Tetap, Warga Kost, Laki, Perempuan, Desil 1-10 + Tidak Terdata (per KK), Demografi Usia 5 kelompok, validasi Total Warga = Tetap+Kost, L+P = Total Warga, Usia = Total Warga, Desil = Total KK, 1 RT = 1 data (isi lagi = timpa), arsip di bawah, (3) Rekapitulasi: tabel per RT + TOTAL RW + Print Laporan Berkop. Tanpa arsip surat. -->
-<!-- v1.0.5 RW CSK Kang Prabu: PERBAIKAN TTD - (1) Warna goresan canvas maroon #7f1d1d -> hitam pekat #111111, TTD tidak boleh merah. (2) Arah putar hasil simpan dibalik +90 derajat -> -90 derajat, TTD yang digores sambil ngikutin panduan nama tidak terbalik lagi di dokumen. Panduan nama tetap +90 derajat, cara miringkan HP tidak berubah. Berlaku Sekretaris + Ketua RW. -->
-<!-- v1.0.4 RW CSK Kang Prabu: PANDUAN NAMA TTD LANDSCAPE - Panduan nama di canvas diputar 90 derajat, sekretaris miringkan HP sampai nama terbaca lurus lalu gores, hasil goresan diputar balik 90 derajat otomatis saat Simpan supaya TTD lurus landscape di dokumen. Berlaku Sekretaris + Ketua RW. TTD lama tidak hilang. -->
-<!-- v1.0.3 RW CSK Kang Prabu: PENYESUAIAN - (4) Footer diperkecil ramping, (5) Kolom RT di Pengaturan dihapus + RT dibersihkan dari nomor/TTD/nama file Backup, nomor baru cuma RW, (6) Tambah Canvas TTD Ketua RW di Pengaturan. -->
-<!-- v1.0.2 RW CSK Kang Prabu: PENYESUAIAN HEADER - Judul RT->RW, maroon jadi gradasi elegan (header + tombol, biru dibuang), judul header warna EMAS. Isi/fungsi lain tidak berubah dari v1.0.1. -->
-<!-- v1.0.1 RW CSK Kang Prabu: HAPUS MODUL DATA WARGA TOTAL - RW tidak pegang warga per orang. Dashboard warga, form warga, CSV warga, autocomplete warga, data contoh warga dibuang. Surat/Notulen/BA jadi ketik manual. -->
-<!-- v1.0.0 RW CSK Kang Prabu: KLON dari SRT v1.9.15 (terkunci) - Warna B Maroon + Krem, label RT->RW, storage key baru, default RW 02 Dukuh Pakis. Fitur sama 100%, tanpa QR. -->
-<!-- v1.9.15 CSK Kang Prabu: HAPUS FITUR QR CODE TOTAL - Ketua RW polosan, posisi Sekretaris balik normal (flex-end). -->
-<!-- v1.9.14 CSK Kang Prabu: CETAK QR SEJAJAR - QR masuk slot TTD Ketua RW, TTD Sekretaris sejajar QR (ada QR) / sejajar RW (tanpa QR). -->
-<!-- v1.9.13 CSK Kang Prabu: NOMOR TEMPLAT - urut manual, sisanya otomatis (kode/RT/RW/Kel/bln/thn). -->
-<!-- v1.9.12 CSK Kang Prabu: NOMOR SATU RUMPUN - cek duplikat urut nomor lintas SP/SU/BA, tetap manual. -->
-<!-- v1.9.11 CSK Kang Prabu: NOMOR SURAT MANUAL SEMUA - tidak ada lagi nomor otomatis, biar diisi/di-edit sendiri. -->
-<!-- v1.9.10 CSK Kang Prabu: AUDIT FIX minimal-change (nomor surat, save gagal, backup versi, CSV quoted-newline). QR v1.9.9 dipertahankan. -->
-<!-- v1.9.9 CSK Kang Prabu: QR Kode DIPERBAIKI - sekarang muncul dan bisa di-scan. Mesin QR asli offline (Byte, EC L). Centang di Print Preview -> QR muncul di kolom Ketua RW. -->
-<!-- v1.9.8 CSK Kang Prabu: Perbaiki akar masalah kolom No. WA tidak seragam - CSS belum atur input[type="tel"], jadi WA pakai gaya bawaan browser. Tambah tel ke CSS yang sama. -->
-<!-- v1.9.7 CSK Kang Prabu: Tanggal Lahir balik ke pilih tanggal (date picker) seperti dulu, bukan ketik manual. Input No. WA dibersihkan, samakan gaya. -->
-<!-- v1.9.6 CSK Kang Prabu: BERSIH tanpa tempelan. Buang bar tempelan 4 tombol di Data Warga. QR pindah ke Print Preview. WA Ketua jadi input asli di Pengaturan, kotak samakan. HP Warga full baris tapi gaya samakan. Fokus tidak loncat. -->
-<!-- v1.9.5 CSK Kang Prabu, dari SRT_v1.9.3: Tanggal Lahir disesuaikan standar Indo DD-MM-YYYY. Input jadi teks DD-MM-YYYY (bukan date picker ISO), tampil di tabel + laporan + CSV pakai DD-MM-YYYY, simpan internal tetap ISO YYYY-MM-DD biar hitung Usia tetap jalan, impor terima DD-MM-YYYY dan YYYY-MM-DD. Isi lain tidak diubah. Nama file SRT_v1.9.5, nama aplikasi tetap SEKRETARIAT RW TERPADU. -->
-  <!-- v1.9.3 CSK Kang Prabu, dari SRT_v1.9.2: (A) Data Warga tambah Hapus yang Dicentang (0): hapus hanya warga yang tampil sesuai Cari + Filter Hunian, 2x konfirmasi modal + hitung jumlah + backupBeforeDestructive dulu. (B) Tambah Tempat Lahir + Tanggal Lahir (boleh kosong), tabel + laporan tampil Usia otomatis ("N th" / "-"). (C) CSV BARU: header tambah Tempat_Lahir,Tanggal_Lahir, CSV lama dihiraukan / tidak didukung. Template, ekspor, share, impor disesuaikan. Nama file SRT_v1.9.3, nama aplikasi tetap SEKRETARIAT RW TERPADU. -->
-  <!-- v1.9.2 CSK Kang Prabu, dari SRT_v1.9.1: Revisi 1+2 saja, Point 5 BATAL. (1) Viewport buka kunci zoom: hapus maximum-scale=1.0, user-scalable=no, jadi width=device-width, initial-scale=1.0. (2) Audit confirm(): 0x confirm() native tersisa, semua sudah pakai showConfirmModal sejak v1.5, jadi tidak ada kode yang diubah untuk Point 2. Point 5 Pengingat Backup BATAL, tidak dibuat. Isi lain tidak diubah. Nama file SRT_v1.9.2, nama aplikasi tetap SEKRETARIAT RW TERPADU. -->
-  <!-- v1.9.1 CSK Kang Prabu, dari SRT_v1.9: Perbaikan HEADER saja. Judul 2 baris (SEKRETARIAT / RW TERPADU) 14px, subjudul boleh turun baris, badge RW/Kel diperkecil. Isi lain tidak diubah. Nama file SRT_v1.9.1, nama aplikasi tetap SEKRETARIAT RW TERPADU. -->
-  <!-- v1.9 CSK Kang Prabu, dari SRT_v1.8: Modul Data Warga tambah Cetak Laporan Data Warga Keseluruhan. Tanpa kop, hanya judul LAPORAN DATA WARGA, tabel semua warga, print landscape biar kolom muat, TTD tanpa kop pakai RW. Nama file SRT_v1.9, nama aplikasi tetap SEKRETARIAT RW TERPADU. -->
-  <!-- v1.8 CSK Kang Prabu, dari SRT_v1.7: Pilih nama warga jadi auto (ketik-cari). Ketik pra -> Prabu, Prasetyo, Prahadi. Berlaku di Surat Keluar, Daftar Hadir Notulen, Saksi BA. Dropdown ratusan nama dihapus. Nama file SRT_v1.8, nama aplikasi tetap SEKRETARIAT RW TERPADU. -->
-  <!-- v1.7 AUDIT CSK Kang Prabu, dari SRT V1.6: 9 point audit. Nama file SRT V1.7, nama aplikasi tetap SEKRETARIAT RW TERPADU. -->
-  <!-- v1.6 CHANGELOG (CSK Kang Prabu, dari SRT V1.5, bukan file baru): 1) NIK double tetap ditolak; 2) Share File Warga CSV + Backup JSON via Share Sheet; 3) Dashboard Print Laporan rekap; 4) Kop Surat RUKUN WARGA 02 di atas, Pemerintah Kota/Kabupaten subjudul kecil; 5) Modul baru Susunan Organisasi + Inventaris. Nama file SRT V1.6, nama aplikasi tetap SEKRETARIAT RW TERPADU. -->
-  <!-- v1.5 CHANGELOG: C1+C2+C3 + CSK Kang Prabu: HP tel+validasi, Hold-with-Add, ID aman, skema loadDatabase, RT/RW/NIK/KK, modal konfirmasi, backup otomatis, Romawi=kode surat ngikut tanggal surat, tanggal mundur bebas, tanggal depan hanya warning. Dari v1.4, bukan file baru. -->
-  
   <style>
     /* ==========================================================================
        DESIGN TOKENS & RESET (SLATE & NAVY BLUE THEME - 100% OFFLINE CSS)
@@ -2061,12 +2022,15 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
         </details>
         <details>
           <summary class="card-title" style="cursor:pointer">Riwayat Pembaruan Sekretariat RW Terpadu</summary>
-          <p><strong>1.1.8</strong> — Cache hanya aset SRW sendiri, jenis wilayah tidak lagi terisi Kota otomatis, validasi backup memeriksa tanggal kalender, daftar hadir, dan total pendataan RT.</p>
-          <p><strong>1.1.7</strong> — Perbaikan audit: validasi backup diperketat, reset dijelaskan cakupannya, database awal benar-benar kosong, salin teks memeriksa hasil, footer tahun tetap.</p>
-          <p><strong>1.1.6</strong> — Tekan lama pada banner dan kartu dikunci, saran Google tidak muncul. Kolom isian tetap bisa dipilih dan disalin, tombol Salin yang sudah ada tetap jalan.</p>
-          <p><strong>1.1.5</strong> — Data awal dan reset kosong bersih. Tombol Impor Data Contoh di Pengaturan, 2 isi semua arsip untuk uji coba. Restore diperiksa lebih ketat, database rusak diberi peringatan dan tidak ditimpa, cache tidak lagi menghapus aplikasi lain.</p>
-          <p><strong>1.1.4</strong> — Export dan Share Backup diperbaiki. Tanda tangan mengikuti arah layar HP dan komputer, disimpan lebih hemat tempat. Persetujuan privasi ikut Backup.</p>
-          <p><strong>1.1.3</strong> — Bisa dipasang di Layar Utama dan dipakai tanpa internet. Persetujuan Kebijakan Privasi di awal. Pengaturan pencahayaan, font, dan ukuran tulisan.</p>
+          <p><strong>1.1.11</strong> — Perubahan keterangan pembaruan agar lebih mudah dipahami.</p>
+          <p><strong>1.1.10</strong> — Perbaikan kecil, tidak ada perubahan cara pakai.</p>
+          <p><strong>1.1.9</strong> — Hasil cetak Rekapitulasi Data RT kini berbentuk tabel yang rapi.</p>
+          <p><strong>1.1.8</strong> — Jenis wilayah kini dipilih sendiri. Pemeriksaan file backup lebih teliti.</p>
+          <p><strong>1.1.7</strong> — Perbaikan keamanan data dan penjelasan reset.</p>
+          <p><strong>1.1.6</strong> — Tekan lama pada banner tidak lagi memunculkan saran Google. Kolom isian tetap bisa dipilih dan disalin.</p>
+          <p><strong>1.1.5</strong> — Penambahan Impor Data Contoh di Pengaturan untuk uji coba. Data awal kosong.</p>
+          <p><strong>1.1.4</strong> — Perbaikan ekspor dan berbagi backup. Tanda tangan mengikuti arah layar HP dan komputer.</p>
+          <p><strong>1.1.3</strong> — Penambahan pasang di Layar Utama, bisa dipakai tanpa internet. Pengaturan pencahayaan dan ukuran tulisan.</p>
         </details>
       </div>
 </section>
@@ -2318,7 +2282,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 <!-- MANDATORY FOOTER (DUA BARIS TEPAT) -->
   <footer class="app-footer">
     <div class="footer-line-1">SURABAYA RUMAH PAHLAWAN</div>
-    <div class="footer-line-2">© 2026–2027 Adzendin • Sekretariat RW Terpadu Versi 1.1.8</div>
+    <div class="footer-line-2">© 2026–2027 Adzendin • Sekretariat RW Terpadu Versi 1.1.11</div>
   </footer>
 
   <!-- ========================================================================
@@ -2344,7 +2308,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
        2. STATE MANAGEMENT & STORAGE KEYS (VERSI 1.4)
        ======================================================================== */
     const STORAGE_KEY = 'SEKRETARIAT_RW_TERPADU_V1_0_DB';
-    const VERSI_APP = '1.1.8';
+    const VERSI_APP = '1.1.11';
 
     let selectedWargaIds = new Set();
     let db = {
@@ -4300,8 +4264,11 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
         ${sorted.map(d => { const rt = getRTById(d.rtId); const tw = (d.tetap||0)+(d.kost||0); return `<tr><td>RT ${escapeHTML(String(d.rtNomor).padStart(2,'0'))}</td><td>${escapeHTML((rt&&rt.ketua)||'-')}</td><td>${d.kk}</td><td>${d.tetap}</td><td>${d.kost}</td><td style="font-weight:700;">${tw}</td><td>${d.laki}</td><td>${d.perempuan}</td></tr>`; }).join('')}
         <tr><td colspan="2" style="font-weight:800;">TOTAL RW</td><td style="font-weight:800;">${total.kk}</td><td style="font-weight:800;">${total.tetap}</td><td style="font-weight:800;">${total.kost}</td><td style="font-weight:800;">${total.warga}</td><td style="font-weight:800;">${total.laki}</td><td style="font-weight:800;">${total.perempuan}</td></tr>
         </tbody></table>
-        <div style="font-weight:800; font-size:12px; margin:12px 0 4px;">Desil (per KK) — Total RW: ${total.desil.map((v,i)=> (i===10?'Tidak Terdata':'Desil '+(i+1)) + ' ' + v).join(' • ')}</div>
-        <div style="font-weight:800; font-size:12px; margin:4px 0;">Demografi Usia (per Jiwa) — Total RW: ${usiaLabels.map((l,i)=> l + ' ' + total.usia[i]).join(' • ')}</div>`;
+        <div style="font-weight:800; font-size:12px; margin:14px 0 4px;">Desil (per KK) — Total RW</div>
+        <table class="doc-grid-table" style="margin:0; text-align:center;"><thead><tr><th style="text-align:center;">Desil 1</th><th style="text-align:center;">Desil 2</th><th style="text-align:center;">Desil 3</th><th style="text-align:center;">Desil 4</th><th style="text-align:center;">Desil 5</th><th style="text-align:center;">Desil 6</th></tr></thead><tbody><tr>${total.desil.slice(0,6).map(v=>`<td style="text-align:center;">${v}</td>`).join('')}</tr></tbody></table>
+        <table class="doc-grid-table" style="margin:6px 0 0; text-align:center;"><thead><tr><th style="text-align:center;">Desil 7</th><th style="text-align:center;">Desil 8</th><th style="text-align:center;">Desil 9</th><th style="text-align:center;">Desil 10</th><th style="text-align:center;">Tidak Terdata</th><th style="text-align:center;">Total KK</th></tr></thead><tbody><tr>${total.desil.slice(6,11).map(v=>`<td style="text-align:center;">${v}</td>`).join('')}<td style="text-align:center; font-weight:800;">${total.desil.reduce((a,b)=>a+b,0)}</td></tr></tbody></table>
+        <div style="font-weight:800; font-size:12px; margin:14px 0 4px;">Demografi Usia (per Jiwa) — Total RW</div>
+        <table class="doc-grid-table" style="margin:0; text-align:center;"><thead><tr>${usiaLabels.map(l=>`<th style="text-align:center;">${l}</th>`).join('')}<th style="text-align:center;">Total Warga</th></tr></thead><tbody><tr>${total.usia.map(v=>`<td style="text-align:center;">${v}</td>`).join('')}<td style="text-align:center; font-weight:800;">${total.usia.reduce((a,b)=>a+b,0)}</td></tr></tbody></table>`;
       const ttdSek = db.config.ttdSekretarisBase64 ? `<img src="${db.config.ttdSekretarisBase64}" alt="TTD Sekretaris">` : `<div style="height:64px;"></div>`;
       const ttdKetua = db.config.ttdKetuaBase64 ? `<img src="${db.config.ttdKetuaBase64}" alt="TTD Ketua RW">` : `<div style="height:64px;"></div>`;
       const ttd = `<div class="doc-signatures"><div class="sig-col-left"><div style="font-size:11px; color:#333;">Sekretaris,</div><div class="ttd-img-box">${ttdSek}</div><div style="font-weight:700; text-decoration:underline;">${escapeHTML(db.config.namaSekretaris)}</div></div><div class="sig-col-right"><div>${escapeHTML(db.config.kota)}, ${formatDateIndo(getTodayISO())}</div><div style="font-weight:700;">Ketua RW</div><div class="ttd-img-box">${ttdKetua}</div><div style="font-weight:700; text-decoration:underline;">${escapeHTML(db.config.namaKetua)}</div></div></div>`;
