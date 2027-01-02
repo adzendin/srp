@@ -1,25 +1,39 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-  <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
-  <link rel="manifest" href="/manifest.json">
-<title>Aplikasi Bantu | Surabaya Rumah Pahlawan</title><meta name="description" content="Pusat akses aplikasi bantu Surabaya Rumah Pahlawan untuk administrasi dan pelayanan warga.">
-<link rel="canonical" href="https://surabayarp.my.id/aplikasi-bantu/"><style>
-:root{color-scheme:light;--bg:#f7f4ef;--card:#fff;--ink:#27231f;--muted:#746b62;--line:#e7dfd5;--accent:#82552f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:inherit}.wrap{max-width:1050px;margin:auto;padding:28px 18px 42px}
-.brand{font-family:Georgia,serif;font-weight:700;letter-spacing:.04em;font-size:clamp(23px,4vw,34px);line-height:1.15}
-.credit{font-size:12px;color:var(--muted);margin-top:7px}.intro{color:var(--muted);margin:10px 0 24px}
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
+<link rel="manifest" href="/manifest.json">
+<title>Pusat Aplikasi Bantu | Surabaya Rumah Pahlawan</title>
+<meta name="description" content="Pusat Aplikasi Bantu Surabaya Rumah Pahlawan: RTT RT Terpadu, RAKA, RAIKI, SRW Sekretariat RW Terpadu, RAGA, RANA, SERA, PURI, SEKAR Sistem Keuangan RT, SRT Sekretariat RT Terpadu, SISA Sistem Informasi Sampah Warga, SERAMBI Sistem Rekap Administrasi Masjid Bendahara dan Informasi, Mandala Warga dan Mandala Wira.">
+<link rel="canonical" href="https://surabayarp.my.id/aplikasi-bantu/">
+<meta property="og:type" content="website"><meta property="og:title" content="Pusat Aplikasi Bantu | Surabaya Rumah Pahlawan">
+<meta property="og:description" content="Aplikasi gratis administrasi RT RW, RAB invoice kwitansi, kompres gambar, rename file, watermark, dan PDF. Diproses di Perangkat Pengguna, bisa tanpa internet.">
+<meta property="og:url" content="https://surabayarp.my.id/aplikasi-bantu/"><meta name="robots" content="index,follow">
+<style>:root{--navy:#17263b;--red:#9d4038;--gold:#c69a4b;--paper:#f7f3ea;--ink:#263244;--muted:#667085;--line:#e7dfd1;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+.wrap{width:min(100% - 36px,1050px);margin:auto}main.wrap{padding:28px 0 42px}
+h1{font-family:Georgia,serif;color:var(--navy);font-size:clamp(25px,4vw,36px);margin:0}
+.intro{color:var(--muted);margin:10px 0 24px;max-width:720px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 18px #30201008}
-.card h2{font-size:18px;margin:0 0 5px}.card p{font-size:13px;color:var(--muted);margin:0 0 14px}
-.actions{display:flex;flex-wrap:wrap;gap:8px}.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:8px 13px;text-decoration:none;font-size:13px;font-weight:650;background:#fff}.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
-.status{font-size:11px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
-footer{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;text-align:center;color:var(--muted);font-size:12px}
-footer a{margin:0 7px;text-decoration:none;border-bottom:1px solid #c8b9a8}
-@media(max-width:480px){.wrap{padding:22px 14px 32px}.card{padding:16px}}
+.card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--warna,#82552f);border-radius:18px;padding:18px;box-shadow:0 5px 18px #30201008;display:flex;flex-direction:column}
+.card .atas{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.ikon{position:relative;width:48px;height:48px;flex:none;border-radius:12px;background:var(--warna,#82552f);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:20px;overflow:hidden}
+.ikon img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.card h2{font-size:18px;margin:0}.card p{font-size:13px;color:var(--muted);margin:0 0 14px}
+.status{font-size:11px;color:#82552f;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:8px 13px;text-decoration:none;font-size:13px;font-weight:650;background:var(--card);color:var(--ink)}
+.btn.primary{background:var(--warna,#27231f);color:#fff;border-color:var(--warna,#27231f)}
+.kaki-kartu{border-top:1px dashed var(--line);margin-top:auto;padding-top:10px}
+.kaki-kartu{margin-top:14px}.card .spacer{flex:1}
+.kategori{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+footer{padding:24px 0;background:#111d2e;color:#d9dfeb;text-align:center;font-size:.86rem}
+footer a{color:#f4dcae;text-decoration:none}
+footer .footer-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:16px;text-align:left}
+footer .footer-kiri{justify-self:start}footer .footer-tengah{justify-self:center;text-align:center}
+footer .footer-grid p{margin:0;line-height:1.55}footer .footer-merek{font-weight:800;letter-spacing:.04em;color:#fff}
+@media(max-width:650px){footer .footer-grid{grid-template-columns:1fr}footer .footer-kiri,footer .footer-tengah{justify-self:center;text-align:center}}
+html[data-srp-theme="dark"]{--paper:#1E1711;--ink:#FAF6F0;--muted:#C8B9AA;--line:#4A3A2C;--card:#2A2018;--navy:#FAF6F0}
+html[data-srp-theme="dark"] .status{color:#E8C98A}
 </style><style id="srp-universal-header-style">
 :root{--srp-navy:#172A43;--srp-red:#963F38;--srp-gold:#C49A50;--srp-ivory:#F5F0E6}
 .srp-site-header{position:sticky;top:0;z-index:9999;background:rgba(245,240,230,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(23,42,67,.12);box-shadow:0 5px 22px rgba(23,42,67,.07);color:var(--srp-navy);font:inherit}
@@ -41,30 +55,86 @@ footer a{margin:0 7px;text-decoration:none;border-bottom:1px solid #c8b9a8}
 .srp-skip{position:absolute;left:-9999px;top:auto}.srp-skip:focus{left:12px;top:12px;z-index:10001;background:white;padding:10px;border-radius:8px}
 @media(max-width:760px){.srp-header-inner{padding:10px 14px;flex-wrap:wrap}.srp-brand-mark{width:40px;height:40px}.srp-brand-copy{font-size:11px}.srp-brand-copy small{font-size:9px}.srp-menu-toggle{display:inline-flex}.srp-nav{display:none;width:100%;padding:8px 0 3px;align-items:stretch;flex-direction:column;gap:3px}.srp-nav.is-open{display:flex}.srp-nav a{border-radius:10px;padding:11px 13px;background:rgba(23,42,67,.045)}.srp-nav a.srp-nav-contact{background:var(--srp-red)}.srp-breadcrumb-wrap{padding:0 14px 9px}}
 @media(prefers-reduced-motion:reduce){.srp-nav a{transition:none}}
-</style></head><body><a class="srp-skip" href="#srp-main-content">Lewati navigasi</a>
+</style><style id="srp-header-230">
+/* SRP Karya Bergambar 2.3.0: header mengikuti beranda, pengaturan komputer dan HP, tema dan ukuran huruf */
+.srp-group{position:relative}
+.srp-group-btn{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:8px 11px;border:0;border-radius:999px;background:transparent;color:var(--srp-navy);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.srp-group-btn:hover{background:rgba(23,42,67,.07)}
+.srp-drop{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:210px;padding:8px;background:#FFFDF9;border:1px solid rgba(23,42,67,.14);border-radius:16px;box-shadow:0 18px 40px rgba(23,42,67,.18);z-index:10000}
+.srp-drop a{display:flex;border-radius:10px}
+.srp-group:hover .srp-drop,.srp-group:focus-within .srp-drop,.srp-group.open .srp-drop{display:block}
+.srp-nav>.srp-group:last-child .srp-drop{left:auto;right:0}
+.srp-settings{padding:6px 8px 8px;min-width:230px}
+.srp-settings h3{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#776c5d}
+.srp-settings p{margin:10px 0 6px;font-size:13px;font-weight:700;color:var(--srp-navy)}
+.srp-set-row{display:flex;gap:6px;flex-wrap:wrap}
+.srp-set-row button{flex:1;min-height:40px;padding:8px 6px;border:1px solid rgba(23,42,67,.2);border-radius:999px;background:transparent;color:var(--srp-navy);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.srp-set-row button.aktif{background:var(--srp-navy);color:#F5F0E6}
+html[data-srp-font="small"]{font-size:14px}
+html[data-srp-font="large"]{font-size:18px}
+html[data-srp-theme="dark"]{--paper:#1E1711;--ink:#FAF6F0;--muted:#C8B9AA;--line:#4A3A2C}
+html[data-srp-theme="dark"] .srp-site-header{background:rgba(30,23,17,.97);border-bottom-color:rgba(250,246,240,.14);color:#FAF6F0}
+html[data-srp-theme="dark"] .srp-brand,html[data-srp-theme="dark"] .srp-nav a,html[data-srp-theme="dark"] .srp-group-btn{color:#FAF6F0}
+html[data-srp-theme="dark"] .srp-brand-copy small{color:#C8B9AA}
+html[data-srp-theme="dark"] .srp-drop{background:#2A2018;border-color:rgba(250,246,240,.16)}
+html[data-srp-theme="dark"] .srp-settings p{color:#FAF6F0}
+html[data-srp-theme="dark"] .srp-set-row button{border-color:rgba(250,246,240,.3);color:#FAF6F0}
+html[data-srp-theme="dark"] .srp-set-row button.aktif{background:#F5F0E6;color:#172A43}
+html[data-srp-theme="dark"] .srp-menu-toggle{background:#2A2018;color:#FAF6F0;border-color:rgba(250,246,240,.3)}
+html[data-srp-theme="dark"] h1,html[data-srp-theme="dark"] h2,html[data-srp-theme="dark"] .card h3,html[data-srp-theme="dark"] .galeri h3,html[data-srp-theme="dark"] .pajangan span,html[data-srp-theme="dark"] .topics strong,html[data-srp-theme="dark"] .card .meta strong,html[data-srp-theme="dark"] .kelengkapan{color:#F0D9B5}
+html[data-srp-theme="dark"] .lead,html[data-srp-theme="dark"] .card p,html[data-srp-theme="dark"] .alat ul,html[data-srp-theme="dark"] .status{color:#E8DCCB}
+html[data-srp-theme="dark"] .panel,html[data-srp-theme="dark"] .galeri,html[data-srp-theme="dark"] .card,html[data-srp-theme="dark"] .pajangan,html[data-srp-theme="dark"] .topics li,html[data-srp-theme="dark"] .status,html[data-srp-theme="dark"] #cari-pajangan,html[data-srp-theme="dark"] .filter button,html[data-srp-theme="dark"] .filter-dinding button,html[data-srp-theme="dark"] .kartu-afs,html[data-srp-theme="dark"] .sampul-rak,html[data-srp-theme="dark"] .card .tag{background:#2A2018;color:#FAF6F0}
+html[data-srp-theme="dark"] .filter-dinding,html[data-srp-theme="dark"] .alat-cari{background:var(--paper)}
+html[data-srp-theme="dark"] .srp-breadcrumb{color:#C8B9AA}
+html[data-srp-theme="dark"] .srp-breadcrumb a{color:#E8DCCB}
+@media(max-width:760px){
+ .srp-group{width:100%}
+ .srp-group-btn{width:100%;justify-content:space-between;min-height:44px;padding:11px 13px;border-radius:10px;background:rgba(23,42,67,.045);font-size:14px}
+ .srp-drop{position:static;min-width:0;margin:3px 0 6px 12px;padding:4px;box-shadow:none;border-radius:12px}
+ .srp-group:hover .srp-drop{display:none}
+ .srp-group.open .srp-drop{display:block}
+ .srp-nav{background:rgba(245,240,230,.98)}
+ html[data-srp-theme="dark"] .srp-nav{background:rgba(30,23,17,.98)}
+ html[data-srp-theme="dark"] .srp-group-btn{background:rgba(250,246,240,.08)}
+}
+</style>
+</head><body><a class="srp-skip" href="#srp-main-content">Lewati navigasi</a>
 <header class="srp-site-header" id="srp-site-header"><div class="srp-header-inner">
-<a class="srp-brand" href="/" aria-label="Surabaya Rumah Pahlawan — Beranda utama"><img class="srp-brand-mark" src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span class="srp-brand-copy">SURABAYA RUMAH PAHLAWAN<small>DARI SURABAYA, BERKARYA UNTUK INDONESIA</small></span></a>
+<a class="srp-brand" href="/" aria-label="Surabaya Rumah Pahlawan — Beranda utama"><img class="srp-brand-mark" src="/utility/iconsrp/logo-header.png" alt="Logo Surabaya Rumah Pahlawan"><span class="srp-brand-copy">SURABAYA RUMAH PAHLAWAN<small>Berkarya Untuk Indonesia</small></span></a>
 <button class="srp-menu-toggle" type="button" aria-expanded="false" aria-controls="srp-main-nav"><span aria-hidden="true">☰</span> Menu</button>
-<nav class="srp-nav" id="srp-main-nav" aria-label="Navigasi utama"><a href="/karya/">Karya</a><a href="/ujian/">Ujian Mandiri</a><a href="/aplikasi-bantu/">Aplikasi Bantu</a><a href="/tentang-srp.html">Tentang SRP</a><a href="/asaran.html">Kotak Saran</a><a class="srp-nav-contact" href="mailto:admin@surabayarp.my.id">Kontak</a></nav>
+<nav class="srp-nav" id="srp-main-nav" aria-label="Navigasi utama"><div class="srp-group"><button class="srp-group-btn" type="button" aria-expanded="false">Karya ▾</button><div class="srp-drop"><a href="/karya/novella/">Novella</a><a href="/karya/bergambar/">Karya Bergambar</a></div></div><a href="/ujian/">Ujian Mandiri</a><a href="/aplikasi-bantu/" aria-current="page">Aplikasi Bantu</a><div class="srp-group"><button class="srp-group-btn" type="button" aria-expanded="false">Profil ▾</button><div class="srp-drop"><a href="/profil/tentang-srp.html">Tentang SRP</a><a href="/profil/arsip-saran.html">Arsip Saran</a><a href="/profil/kebijakan-privasi.html">Kebijakan Privasi</a><a href="mailto:admin@surabayarp.my.id">Kontak</a></div></div><div class="srp-group"><button class="srp-group-btn" type="button" aria-expanded="false" aria-label="Pengaturan">⚙</button><div class="srp-drop"><div class="srp-settings"><h3>Pengaturan</h3><p>Tema</p><div class="srp-set-row"><button type="button" data-srp-set-theme="light">Terang</button><button type="button" data-srp-set-theme="dark">Gelap</button><button type="button" data-srp-set-theme="auto">Ikuti HP</button></div><p>Ukuran huruf</p><div class="srp-set-row"><button type="button" data-srp-set-font="small">Kecil</button><button type="button" data-srp-set-font="normal">Normal</button><button type="button" data-srp-set-font="large">Besar</button></div></div></div></div></nav>
 </div><div class="srp-breadcrumb-wrap"><nav class="srp-breadcrumb" id="srp-breadcrumb" aria-label="Lokasi halaman"></nav></div></header>
 <script id="srp-universal-header-script">(function(){const btn=document.querySelector('.srp-menu-toggle'),nav=document.getElementById('srp-main-nav');if(btn&&nav){btn.addEventListener('click',function(){const open=nav.classList.toggle('is-open');btn.setAttribute('aria-expanded',String(open));btn.innerHTML=(open?'✕':'☰')+' Menu';});}
-const routes=[{p:'/',n:'Beranda',parent:null},{p:'/karya/',n:'Karya SRP',parent:'/'},{p:'/karya/novella/',n:'Novella',parent:'/karya/'},{p:'/karya/bergambar/',n:'Karya Bergambar',parent:'/karya/'},{p:'/ujian/',n:'Ujian Mandiri',parent:'/'},{p:'/aplikasi-bantu/',n:'Aplikasi Bantu',parent:'/'},{p:'/aplikasi-bantu/raka/',n:'RAKA',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/raiki/',n:'RAIKI',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/rt-terpadu/',n:'RT Terpadu',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/bendahara-rt-terpadu/',n:'Bendahara RT',parent:'/aplikasi-bantu/'},{p:'/utility/kangmas-sabdo/',n:'Kangmas Sabdo',parent:'/'}];
+document.querySelectorAll('.srp-group-btn').forEach(function(b){b.addEventListener('click',function(){var g=b.parentElement,was=g.classList.contains('open');document.querySelectorAll('.srp-group.open').forEach(function(x){x.classList.remove('open');x.querySelector('.srp-group-btn').setAttribute('aria-expanded','false');});if(!was){g.classList.add('open');b.setAttribute('aria-expanded','true');}});});
+function srpApply(key,val){var attr=key==='theme'?'data-srp-theme':'data-srp-font';if(val==='auto'){val=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(key==='font'&&val==='normal'){document.documentElement.removeAttribute(attr);}else{document.documentElement.setAttribute(attr,val);}try{localStorage.setItem('srp-'+key,arguments[1]);}catch(e){}document.querySelectorAll('[data-srp-set-'+key+']').forEach(function(b){b.classList.toggle('aktif',b.getAttribute('data-srp-set-'+key)===arguments[1]);});}
+['theme','font'].forEach(function(key){var saved='';try{saved=localStorage.getItem('srp-'+key)||'';}catch(e){}srpApply(key,saved||(key==='theme'?'auto':'normal'));document.querySelectorAll('[data-srp-set-'+key+']').forEach(function(b){b.addEventListener('click',function(){srpApply(key,b.getAttribute('data-srp-set-'+key));});});});
+const routes=[{p:'/',n:'Beranda',parent:null},{p:'/karya/',n:'Karya SRP',parent:'/'},{p:'/karya/novella/',n:'Novella',parent:'/karya/'},{p:'/karya/bergambar/',n:'Karya Bergambar',parent:'/karya/'},{p:'/ujian/',n:'Ujian Mandiri',parent:'/'},{p:'/aplikasi-bantu/',n:'Aplikasi Bantu',parent:'/'},{p:'/aplikasi-bantu/raka/',n:'RAKA',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/raiki/',n:'RAIKI',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/rt-terpadu/',n:'RT Terpadu',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/bendahara-rt-terpadu/',n:'Bendahara RT',parent:'/aplikasi-bantu/'},{p:'/aplikasi-bantu/sekretariat-rw/',n:'SRW',parent:'/aplikasi-bantu/'},{p:'/utility/kangmas-sabdo/',n:'Kangmas Sabdo',parent:'/'}];
 let path=location.pathname.replace('index.html','');if(!path.endsWith('/'))path+='/';const current=routes.find(x=>x.p===path),crumb=document.getElementById('srp-breadcrumb');if(current&&crumb&&path!=='/'){const chain=[];let item=current;while(item){chain.unshift(item);item=routes.find(x=>x.p===item.parent);}crumb.innerHTML=chain.map((x,i)=>i===chain.length-1?'<span class="srp-current" aria-current="page">'+x.n+'</span>':'<a href="'+x.p+'">'+x.n+'</a><span aria-hidden="true">/</span>').join('');}else if(crumb){crumb.style.display='none';}
-document.addEventListener('DOMContentLoaded',function(){const main=document.querySelector('#root main, body main, main');if(main&&!main.id)main.id='srp-main-content';});})();</script><main class="wrap">
-<section class="page-intro" aria-labelledby="page-title"><h1 id="page-title" style="font-size:clamp(25px,4vw,36px);margin:28px 0 0">Pusat Aplikasi Bantu</h1><p class="intro">Temukan aplikasi SRP untuk membantu pekerjaan administrasi dan kegiatan lingkungan. Pilih aplikasi untuk membaca panduan atau mengunduh berkas yang tersedia.</p></section>
+document.addEventListener('DOMContentLoaded',function(){const main=document.querySelector('#root main, body main, main');if(main&&!main.id)main.id='srp-main-content';});})();</script>
+<main class="wrap" id="srp-main-content"><h1>Pusat Aplikasi Bantu</h1>
+<p class="intro">Aplikasi gratis dari Surabaya Rumah Pahlawan untuk administrasi RT dan RW, keuangan, pekerjaan lapangan, dan pengarsipan. Semua diproses di perangkat pengguna, dapat digunakan tanpa internet setelah terpasang.</p>
 <section class="grid" aria-label="Daftar aplikasi">
-<article class="card"><div class="status">● Tersedia</div><h2>RAKA</h2><p>Survey lapangan — catat material.</p><div class="actions"><a class="btn primary" href="raka/RAKA.apk">↓ Unduh APK</a><a class="btn" href="raka/panduan.html">▤ Panduan</a></div></article>
-<article class="card"><div class="status">● Tersedia</div><h2>RAIKI</h2><p>RAB, invoice, dan kwitansi.</p><div class="actions"><a class="btn primary" href="raiki/raiki.apk">↓ Unduh APK</a><a class="btn" href="raiki/panduan.html">▤ Panduan</a></div></article>
-<article class="card"><div class="status">● Tersedia</div><h2>RT Terpadu</h2><p>Aplikasi administrasi RT.</p><div class="actions"><a class="btn primary" href="rt-terpadu/RT-TERPADU.apk">↓ Unduh APK</a><a class="btn" href="rt-terpadu/panduan.html">▤ Panduan</a></div></article>
-<article class="card"><div class="status">● Tersedia</div><h2>Bendahara RT Terpadu</h2><p>Pengelolaan administrasi bendahara RT.</p><div class="actions"><a class="btn primary" href="bendahara-rt-terpadu/Bendahara-RT-Terpadu.apk">↓ Unduh APK</a><a class="btn" href="bendahara-rt-terpadu/panduan.html">▤ Panduan</a></div></article>
-<article class="card"><div class="status">Dalam pengembangan</div><h2>Sekretariat RT Terpadu</h2><p>Administrasi sekretariat RT.</p></article>
-<article class="card"><div class="status">Dalam pengembangan</div><h2>Sekretariat RW Terpadu</h2><p>Administrasi sekretariat RW.</p></article>
-<article class="card"><div class="status">Dalam pengembangan</div><h2>Bank Sampah</h2><p>Pencatatan bank sampah lingkungan.</p></article>
-<article class="card"><div class="status">Dalam pengembangan</div><h2>Takmir & Bendahara Masjid</h2><p>Pengelolaan administrasi masjid.</p></article>
-<article class="card"><div class="status">Dalam pengembangan</div><h2>Mandala Wira & Mandala Warga</h2><p>Platform digital Wira dan Warga.</p></article>
-</section><footer><strong>SURABAYA RUMAH PAHLAWAN @adzendin · Version 1.1.7</strong><br><a href="../index.html">Beranda SRP</a><a href="https://whatsapp.com/channel/0029Vb93MmmI7BeBgyVbtM0p" target="_blank" rel="noopener">◉ Kanal WhatsApp</a><a href="https://id.pinterest.com/adzendin/" target="_blank" rel="noopener">P Pinterest</a></footer></main>
-<script>
-(function(){
+<article class="card" style="--warna:#2F5233"><div class="status">● Tersedia</div><div class="atas"><span class="ikon" aria-hidden="true">R<img src="rt-terpadu/icon-192.png" alt="Ikon RTT" loading="lazy" onerror="this.remove()"></span><h2>RTT</h2></div><p><strong>RT Terpadu.</strong> Aplikasi administrasi RT, data warga dan kegiatan RT dikelola dalam satu tempat.</p><div class="actions"><a class="btn primary" href="rt-terpadu/RT-TERPADU.apk">↓ Unduh APK</a><a class="btn" href="rt-terpadu/panduan.html">▤ Panduan</a></div><div class="spacer"></div><div class="kaki-kartu"><span class="kategori">Kategori: Administrasi</span></div></article>
+<article class="card" style="--warna:#047857"><div class="status">● Tersedia</div><div class="atas"><span class="ikon" aria-hidden="true">R<img src="raka/icon-192.png" alt="Ikon RAKA" loading="lazy" onerror="this.remove()"></span><h2>RAKA</h2></div><p><strong>Rekam dan Analisis Kebutuhan Awal.</strong> Survey lapangan, catat material dan kebutuhan langsung di lokasi.</p><div class="actions"><a class="btn primary" href="raka/">Buka RAKA</a><a class="btn" href="raka/panduan.html">▤ Panduan</a></div><div class="spacer"></div><div class="kaki-kartu"><span class="kategori">Kategori: Pekerjaan</span></div></article>
+<article class="card" style="--warna:#0F172A"><div class="status">● Tersedia</div><div class="atas"><span class="ikon" aria-hidden="true">R<img src="raiki/icon-192.png" alt="Ikon RAIKI" loading="lazy" onerror="this.remove()"></span><h2>RAIKI</h2></div><p><strong>RAB, Invoice, dan Kwitansi.</strong> Susun RAB, terbitkan invoice, dan cetak kwitansi dari satu aplikasi.</p><div class="actions"><a class="btn primary" href="raiki/">Buka RAIKI</a><a class="btn" href="raiki/panduan.html">▤ Panduan</a></div><div class="spacer"></div><div class="kaki-kartu"><span class="kategori">Kategori: Keuangan</span></div></article>
+<article class="card" style="--warna:#7f1d1d"><div class="status">● Tersedia</div><div class="atas"><span class="ikon" aria-hidden="true">S<img src="sekretariat-rw/icon-192.png" alt="Ikon SRW" loading="lazy" onerror="this.remove()"></span><h2>SRW</h2></div><p><strong>Sekretariat RW Terpadu.</strong> Administrasi sekretariat RW, arsip dan rekapitulasi dikelola rapi dalam satu tempat.</p><div class="actions"><a class="btn primary" href="sekretariat-rw/">Buka SRW</a><a class="btn" href="sekretariat-rw/panduan.html">▤ Panduan</a></div><div class="spacer"></div><div class="kaki-kartu"><span class="kategori">Kategori: Administrasi</span></div></article>
+<article class="card" style="--warna:#3F1A07"><div class="status">● Tersedia</div><div class="atas"><span class="ikon" aria-hidden="true">R<img src="raga/icon-192.png" alt="Ikon RAGA" loading="lazy" onerror="this.remove()"></span><h2>RAGA</h2></div><p><strong>Rampingkan Gambar Arsip.</strong> Kompres, resize, dan convert format gambar sekaligus, hasilnya langsung download.</p><div class="actions"><a class="btn primary" href="raga/">Buka RAGA</a></div><div class="spacer"></div><div class="kaki-kartu"><span class="kategori">Kategori: Gambar &amp; Media</span></div></article>
+<article class="card" style="--warna:#58345c"><div class="status">● Tersedia</div><div class="atas"><span class="ikon" aria-hidden="true">R<img src="rana/icon-192.png" alt="Ikon RANA" loading="lazy" onerror="this.remove()"></span><h2>RANA</h2></div><p><strong>Rapikan Nama Arsip.</strong> Rename banyak file sekaligus dengan nomor urut yang bisa diatur, ganti ekstensi, dan rapikan tulisan.</p><div class="actions"><a class="btn primary" href="rana/">Buka RANA</a></div><div class="spacer"></div><div class="kaki-kartu"><span class="kategori">Kategori: Produktivitas</span></div></article>
+<article class="card" style="--warna:#9AA50F"><div class="status">● Tersedia</div><div class="atas"><span class="ikon" aria-hidden="true">S<img src="sera/icon-192.png" alt="Ikon SERA" loading="lazy" onerror="this.remove()"></span><h2>SERA</h2></div><p><strong>Segel Gambar Arsip.</strong> Pasang watermark tulisan atau logo ke banyak gambar sekaligus, pengaturannya lengkap.</p><div class="actions"><a class="btn primary" href="sera/">Buka SERA</a></div><div class="spacer"></div><div class="kaki-kartu"><span class="kategori">Kategori: Gambar &amp; Media</span></div></article>
+<article class="card" style="--warna:#7A1E2B"><div class="status">● Tersedia</div><div class="atas"><span class="ikon" aria-hidden="true">P<img src="puri/icon-192.png" alt="Ikon PURI" loading="lazy" onerror="this.remove()"></span><h2>PURI</h2></div><p><strong>PDF Untuk Arsip Rapi.</strong> Susun gambar di canvas jadi PDF rapi, urutan halaman, footer, dan nomor halaman bisa diatur.</p><div class="actions"><a class="btn primary" href="puri/">Buka PURI</a></div><div class="spacer"></div><div class="kaki-kartu"><span class="kategori">Kategori: Gambar &amp; Media</span></div></article>
+<article class="card" style="--warna:#7C4A12"><div class="status">Dalam pengembangan</div><div class="atas"><span class="ikon" aria-hidden="true">S<img src="bendahara-rt-terpadu/icon-192.png" alt="Ikon SEKAR" loading="lazy" onerror="this.remove()"></span><h2>SEKAR</h2></div><p><strong>Sistem Keuangan RT.</strong> Pencatatan keuangan untuk bendahara RT, pemasukan dan pengeluaran tercatat rapi.</p><div class="actions"><a class="btn primary" href="bendahara-rt-terpadu/panduan.html">▤ Panduan</a></div><div class="spacer"></div><div class="kaki-kartu"><span class="kategori">Kategori: Keuangan</span></div></article>
+<article class="card" style="--warna:#5B6B4F"><div class="status">Dalam pengembangan</div><div class="atas"><span class="ikon" aria-hidden="true">S<img src="sekretariat-rt/icon-192.png" alt="Ikon SRT" loading="lazy" onerror="this.remove()"></span><h2>SRT</h2></div><p><strong>Sekretariat RT Terpadu.</strong> Administrasi sekretariat RT, surat dan arsip RT dikelola dalam satu tempat.</p><div class="spacer"></div><div class="kaki-kartu"><span class="kategori">Kategori: Administrasi</span></div></article>
+<article class="card" style="--warna:#3E7C4F"><div class="status">Dalam pengembangan</div><div class="atas"><span class="ikon" aria-hidden="true">S<img src="bank-sampah/icon-192.png" alt="Ikon SISA" loading="lazy" onerror="this.remove()"></span><h2>SISA</h2></div><p><strong>Sistem Informasi Sampah Warga.</strong> Pencatatan bank sampah lingkungan, setoran dan saldo warga tercatat rapi.</p><div class="spacer"></div><div class="kaki-kartu"><span class="kategori">Kategori: Lingkungan</span></div></article>
+<article class="card" style="--warna:#14532D"><div class="status">Dalam pengembangan</div><div class="atas"><span class="ikon" aria-hidden="true">S<img src="takmir-masjid/icon-192.png" alt="Ikon SERAMBI" loading="lazy" onerror="this.remove()"></span><h2>SERAMBI</h2></div><p><strong>Sistem Rekap Administrasi Masjid, Bendahara dan Informasi.</strong> Pengelolaan administrasi masjid, keuangan dan kegiatan masjid tercatat rapi.</p><div class="spacer"></div><div class="kaki-kartu"><span class="kategori">Kategori: Administrasi</span></div></article>
+<article class="card" style="--warna:#6D28D9"><div class="status">Dalam pengembangan</div><div class="atas"><span class="ikon" aria-hidden="true">M<img src="mandala/icon-192.png" alt="Ikon Mandala Warga &amp; Mandala Wira" loading="lazy" onerror="this.remove()"></span><h2>Mandala Warga &amp; Mandala Wira</h2></div><p>Platform digital Warga dan Wira.</p><div class="spacer"></div><div class="kaki-kartu"><span class="kategori">Kategori: Platform</span></div></article>
+</section></main>
+<footer><div class="wrap footer-grid">
+<div class="footer-kiri"><p><a href="https://www.whatsapp.com/channel/0029Vb93MmmI7BeBgyVbtM0p">Ikuti Saluran WhatsApp SRP</a></p>
+<p>Kontak: <a href="mailto:admin@surabayarp.my.id">admin@surabayarp.my.id</a></p></div>
+<div class="footer-tengah"><p class="footer-merek">SURABAYA RUMAH PAHLAWAN</p>
+<p>© <span id="tahunFooter">2026</span> Adzendin • Pusat Aplikasi Bantu Versi 1.2.0</p></div><div></div></div></footer>
+<script>(function(){var awal=2026,skrg=new Date().getFullYear(),el=document.getElementById('tahunFooter');if(el)el.textContent=skrg>awal?awal+' - '+skrg:String(awal);})();</script>
+<script>(function(){
   var halaman='aplikasi-bantu';
   try{
     var hari=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(new Date());
@@ -75,7 +145,6 @@ document.addEventListener('DOMContentLoaded',function(){const main=document.quer
     fetch('https://unduh.surabayarp.my.id/catatan',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
       body:JSON.stringify({jenis:'kunjung',pengunjung:id,halaman:halaman})}).catch(function(){});
   }catch(e){}
-})();
-</script>
+})();</script>
 </body>
 </html>
