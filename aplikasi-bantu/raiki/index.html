@@ -299,6 +299,8 @@
       nav button span{font-size:9px!important}
     }
     @media print{.tabel-gulir{overflow:visible}.tabel-gulir>table{min-width:0}}
+
+    .status-draf{background:#dc2626}
 </style>
   <script>
 /* Mesin tampilan RAIKI: mendukung ekspresi tunggal dan rangkaian perintah pada event. */
@@ -821,7 +823,7 @@ window.__matriksQR=matriksQR;
                   <div class="flex items-center gap-1">
                     <button @click="editPenawaran(pnw)" class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px] font-bold" aria-label="Edit penawaran" title="Edit penawaran"><i class="fa-solid fa-pen"></i></button>
                     <button @click="tampilkanPenawaran(pnw)" class="bg-slate-800 text-white px-2 py-0.5 rounded text-[10px] font-bold"><i class="fa-solid fa-print"></i> Cetak</button>
-                    <button @click="ubahStatusPenawaran(pnw)" :class="pnw.statusPersetujuan === 'Final' ? 'bg-emerald-700' : 'bg-slate-500'" class="text-white px-2 py-0.5 rounded text-[10px] font-bold" x-text="pnw.statusPersetujuan === 'Final' ? 'Final' : 'Draft'"></button>
+                    <button @click="ubahStatusPenawaran(pnw)" :class="pnw.statusPersetujuan === 'Final' ? 'bg-emerald-700' : 'status-draf'" class="text-white px-2 py-0.5 rounded text-[10px] font-bold" x-text="pnw.statusPersetujuan === 'Final' ? 'Final' : 'Draft'"></button>
                     <button @click="buatInvoiceDariPenawaran(pnw)" :disabled="pnw.statusPersetujuan !== 'Final'" :class="pnw.statusPersetujuan !== 'Final' ? 'opacity-30 cursor-not-allowed' : ''" class="bg-amber-600 text-white px-2 py-0.5 rounded text-[10px] font-bold" aria-label="Buat invoice dari penawaran final" title="Buat invoice dari penawaran final"><i class="fa-solid fa-file-export"></i></button>
                     <button @click="deletePenawaran(pnw.id)" class="text-rose-600 px-1 text-xs" aria-label="Hapus penawaran" title="Hapus penawaran"><i class="fa-solid fa-trash"></i></button>
                   </div>
@@ -1621,6 +1623,7 @@ window.__matriksQR=matriksQR;
             <i class="fa-solid fa-clock-rotate-left text-blue-600"></i> Riwayat pembaruan RAIKI
           </summary>
           <div class="space-y-2 text-[11px] leading-relaxed text-slate-600 pt-3">
+            <p><strong class="text-slate-900">Versi 1.6.3</strong> — Status Draft RAB berwarna merah, sebelumnya kotak putih tidak terbaca. Final tetap hijau.</p>
             <p><strong class="text-slate-900">Versi 1.6.2</strong> — Layar HP dikunci selebar perangkat, tabel RAB dan Invoice bergulir di dalam kotaknya, menu atas pas tanpa gulir.</p>
             <p><strong class="text-slate-900">Versi 1.6.1</strong> — Peringatan masuk Kebijakan Privasi sekali tampil, favicon dan ikon transparan kecuali maskable.</p>
             <p><strong class="text-slate-900">Versi 1.6.0</strong> — Alur persetujuan RAB, Invoice bertahap dari SPH, ketentuan penawaran otomatis, dan penyempurnaan tampilan desktop/mobile.</p>
@@ -1642,7 +1645,7 @@ window.__matriksQR=matriksQR;
     <!-- FOOTER APLIKASI RESMI TERKUNCI -->
     <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 text-[10px] p-3 no-print mt-auto text-center space-y-0.5">
       <div class="font-black tracking-wider text-sky-300 uppercase">SURABAYA RUMAH PAHLAWAN</div>
-      <div class="text-slate-400 font-medium">© <span id="tahunKaki">2026–2027</span> Adzendin • RAIKI Versi 1.6.2</div>
+      <div class="text-slate-400 font-medium">© <span id="tahunKaki">2026–2027</span> Adzendin • RAIKI Versi 1.6.3</div>
     </footer>
 
   </div>
@@ -1856,7 +1859,7 @@ window.__matriksQR=matriksQR;
             masterList: this.masterList,
             penawaranList: this.penawaranList,
             invoiceList: this.invoiceList,
-            version: '1.6.2'
+            version: '1.6.3'
           };
           try{localStorage.setItem('RAIKI_RAHAYU_DB_V127',JSON.stringify(payload));return true}catch(e){const kini=Date.now();if(kini-this.terakhirPeringatanSimpan>10000){this.terakhirPeringatanSimpan=kini;srpPesan('Penyimpanan perangkat penuh atau tidak tersedia. Unduh Cadangan, lalu kosongkan ruang sebelum melanjutkan.')}return false}
         },
@@ -2431,7 +2434,7 @@ window.__matriksQR=matriksQR;
             masterList: this.masterList,
             penawaranList: this.penawaranList,
             invoiceList: this.invoiceList,
-            version: '1.6.2',
+            version: '1.6.3',
             appName: 'RAIKI',
             date: new Date().toISOString()
           };
@@ -2451,7 +2454,7 @@ window.__matriksQR=matriksQR;
             masterList: this.masterList,
             penawaranList: this.penawaranList,
             invoiceList: this.invoiceList,
-            version: '1.6.2',
+            version: '1.6.3',
             appName: 'RAIKI',
             date: new Date().toISOString()
           };
