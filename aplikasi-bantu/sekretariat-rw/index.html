@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sekretariat RW Terpadu Versi 1.1.4 | Surabaya Rumah Pahlawan</title>
+  <title>Sekretariat RW Terpadu Versi 1.1.8 | Surabaya Rumah Pahlawan</title>
   <link rel="canonical" href="https://surabayarp.my.id/aplikasi-bantu/sekretariat-rw/">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
@@ -1168,6 +1168,10 @@ html[data-ukuran="sangat"] body{font-size:19px}
 @media(orientation:landscape){
   .sig-guide-line{width:65vw;transform:translate(-50%,-50%)}
 }
+
+/* v1.1.6 Kunci tekan lama standar SRP: tampilan terkunci, kolom isian bebas */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
 </style>
 </head>
 <body>
@@ -1927,6 +1931,7 @@ html[data-ukuran="sangat"] body{font-size:19px}
             <div class="form-group">
               <label>Jenis Wilayah *</label>
               <select id="cfgJenisWilayah">
+                <option value="">Pilih Kota / Kabupaten</option>
                 <option value="Kota">Kota</option>
                 <option value="Kabupaten">Kabupaten</option>
               </select>
@@ -2030,8 +2035,11 @@ html[data-ukuran="sangat"] body{font-size:19px}
               </label>
             </div>
             <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border-soft);">
+              <button type="button" class="btn btn-outline btn-block btn-sm" style="margin-bottom:8px;" onclick="imporDataContohSRW()">
+                Impor Data Contoh (2 Isi Semua Arsip, untuk Uji Coba)
+              </button>
               <button type="button" class="btn btn-danger btn-block btn-sm" onclick="resetFactoryData()">
-                Reset Pabrik (Hapus Semua Data Lokal)
+                Reset Data Aplikasi (Database Kembali Kosong)
               </button>
             </div>
           </div>
@@ -2053,6 +2061,10 @@ html[data-ukuran="sangat"] body{font-size:19px}
         </details>
         <details>
           <summary class="card-title" style="cursor:pointer">Riwayat Pembaruan Sekretariat RW Terpadu</summary>
+          <p><strong>1.1.8</strong> — Cache hanya aset SRW sendiri, jenis wilayah tidak lagi terisi Kota otomatis, validasi backup memeriksa tanggal kalender, daftar hadir, dan total pendataan RT.</p>
+          <p><strong>1.1.7</strong> — Perbaikan audit: validasi backup diperketat, reset dijelaskan cakupannya, database awal benar-benar kosong, salin teks memeriksa hasil, footer tahun tetap.</p>
+          <p><strong>1.1.6</strong> — Tekan lama pada banner dan kartu dikunci, saran Google tidak muncul. Kolom isian tetap bisa dipilih dan disalin, tombol Salin yang sudah ada tetap jalan.</p>
+          <p><strong>1.1.5</strong> — Data awal dan reset kosong bersih. Tombol Impor Data Contoh di Pengaturan, 2 isi semua arsip untuk uji coba. Restore diperiksa lebih ketat, database rusak diberi peringatan dan tidak ditimpa, cache tidak lagi menghapus aplikasi lain.</p>
           <p><strong>1.1.4</strong> — Export dan Share Backup diperbaiki. Tanda tangan mengikuti arah layar HP dan komputer, disimpan lebih hemat tempat. Persetujuan privasi ikut Backup.</p>
           <p><strong>1.1.3</strong> — Bisa dipasang di Layar Utama dan dipakai tanpa internet. Persetujuan Kebijakan Privasi di awal. Pengaturan pencahayaan, font, dan ukuran tulisan.</p>
         </details>
@@ -2146,7 +2158,7 @@ html[data-ukuran="sangat"] body{font-size:19px}
             <button type="button" class="btn btn-primary" onclick="saveRT()">Simpan RT</button>
             <button type="button" class="btn btn-outline" onclick="resetRTForm()">Batal / Reset</button>
           </div>
-          <p style="font-size:11px; color:var(--text-muted); margin-top:8px;">Default sudah ada RT 01 – RT 05. Tambah RT 06, 07, dst. lewat tombol di atas. Nomor RT tidak boleh dobel.</p>
+          <p style="font-size:11px; color:var(--text-muted); margin-top:8px;">Tambah RT satu-satu lewat tombol di atas, atau isi cepat lewat Pengaturan, Impor Data Contoh. Nomor RT tidak boleh dobel.</p>
         </div>
         <div class="card">
           <div class="card-title">Daftar RT di Wilayah RW <span id="daftarRTCount" class="badge badge-blue"></span></div>
@@ -2293,7 +2305,7 @@ html[data-ukuran="sangat"] body{font-size:19px}
 <div id="panelSetuju" role="dialog" aria-modal="true" aria-label="Persetujuan Kebijakan Privasi">
   <div class="kotakSetuju">
     <h2>Selamat datang di Sekretariat RW Terpadu</h2>
-    <p>Data yang Bapak/Ibu catat tersimpan di perangkat ini, tidak dikirim ke mana-mana. Cadangan data tanggung jawab pengurus, buat Backup berkala di Pengaturan.</p>
+    <p>Data yang Bapak/Ibu catat tersimpan di perangkat ini dan tidak dikirim otomatis. Jika Bapak/Ibu memilih kirim WhatsApp, teks yang dipilih diteruskan ke WhatsApp. Cadangan data tanggung jawab pengurus, buat Backup berkala di Pengaturan.</p>
     <p>Dengan melanjutkan, Bapak/Ibu setuju pada <a href="/profil/kebijakan-privasi.html" target="_blank" rel="noopener">Kebijakan Privasi</a> Surabaya Rumah Pahlawan.</p>
     <button id="tombolSetuju">Saya Setuju, Mulai</button>
   </div>
@@ -2306,7 +2318,7 @@ html[data-ukuran="sangat"] body{font-size:19px}
 <!-- MANDATORY FOOTER (DUA BARIS TEPAT) -->
   <footer class="app-footer">
     <div class="footer-line-1">SURABAYA RUMAH PAHLAWAN</div>
-    <div class="footer-line-2">© <span id="tahunFooter">2026</span> Adzendin • Sekretariat RW Terpadu Versi 1.1.4</div>
+    <div class="footer-line-2">© 2026–2027 Adzendin • Sekretariat RW Terpadu Versi 1.1.8</div>
   </footer>
 
   <!-- ========================================================================
@@ -2332,20 +2344,21 @@ html[data-ukuran="sangat"] body{font-size:19px}
        2. STATE MANAGEMENT & STORAGE KEYS (VERSI 1.4)
        ======================================================================== */
     const STORAGE_KEY = 'SEKRETARIAT_RW_TERPADU_V1_0_DB';
+    const VERSI_APP = '1.1.8';
 
     let selectedWargaIds = new Set();
     let db = {
       "config": {
-            "rt": "05",
-            "rw": "02",
-            "kodeKelurahan": "DP",
-            "kelurahan": "Dukuh Pakis",
-            "kecamatan": "Dukuh Pakis",
-            "kota": "Surabaya",
-            "jenisWilayah": "Kota",
-            "alamatSekretariat": "Jl. Dukuh Pakis Indah No. 10, Surabaya",
-            "namaKetua": "H. Bambang Sutrisno",
-            "namaSekretaris": "Rina Marlina, S.E.",
+            "rt": "",
+            "rw": "",
+            "kodeKelurahan": "",
+            "kelurahan": "",
+            "kecamatan": "",
+            "kota": "",
+            "jenisWilayah": "",
+            "alamatSekretariat": "",
+            "namaKetua": "",
+            "namaSekretaris": "",
             "logoBase64": "",
             "ttdSekretarisBase64": "",
             "ttdKetuaBase64": "",
@@ -2364,7 +2377,7 @@ html[data-ukuran="sangat"] body{font-size:19px}
             {
                   "id": 9001,
                   "jabatan": "Ketua RW",
-                  "nama": "H. Bambang Sutrisno"
+                  "nama": ""
             },
             {
                   "id": 9002,
@@ -2374,7 +2387,7 @@ html[data-ukuran="sangat"] body{font-size:19px}
             {
                   "id": 9003,
                   "jabatan": "Sekretaris",
-                  "nama": "Rina Marlina, S.E."
+                  "nama": ""
             },
             {
                   "id": 9004,
@@ -2403,33 +2416,7 @@ html[data-ukuran="sangat"] body{font-size:19px}
             }
       ],
       "inventarisList": [],
-      "rtList": [
-            {
-                  "id": 9101,
-                  "nomor": "01",
-                  "ketua": ""
-            },
-            {
-                  "id": 9102,
-                  "nomor": "02",
-                  "ketua": ""
-            },
-            {
-                  "id": 9103,
-                  "nomor": "03",
-                  "ketua": ""
-            },
-            {
-                  "id": 9104,
-                  "nomor": "04",
-                  "ketua": ""
-            },
-            {
-                  "id": 9105,
-                  "nomor": "05",
-                  "ketua": ""
-            }
-      ],
+      "rtList": [],
       "rtDataList": []
 };
 
@@ -2511,11 +2498,9 @@ html[data-ukuran="sangat"] body{font-size:19px}
       if(Array.isArray(db.suratMasukList)){ db.suratMasukList.forEach(x => { if(x && typeof x==='object' && !('asal' in x)) x.asal = ''; }); }
       if(!Array.isArray(db.rtList)) db.rtList=[];
       if(!Array.isArray(db.rtDataList)) db.rtDataList=[];
-      if(!db.rtList.length){
-        db.rtList = ['01','02','03','04','05'].map((n,i)=>({ id: 9101+i, nomor: n, ketua: '' }));
-      }
+      /* v1.1.5: RT tidak ditanam otomatis, pengguna menambah sendiri atau Impor Data Contoh. */
       if(!db.config || typeof db.config!=='object') db.config={};
-      db.config=Object.assign({rw:'02', /* v1.0.3: rt dihapus */kodeKelurahan:'DP',kelurahan:'Dukuh Pakis',kecamatan:'Dukuh Pakis',kota:'Surabaya',jenisWilayah:'Kota',alamatSekretariat:'',namaKetua:'',namaSekretaris:'',waKetua:'',logoBase64:'',ttdSekretarisBase64:'', ttdKetuaBase64:'' /* v1.0.3: TTD Ketua RW */}, db.config);
+      db.config=Object.assign({rw:'',kodeKelurahan:'',kelurahan:'',kecamatan:'',kota:'',jenisWilayah:'',alamatSekretariat:'',namaKetua:'',namaSekretaris:'',waKetua:'',logoBase64:'',ttdSekretarisBase64:'', ttdKetuaBase64:'' /* v1.0.3: TTD Ketua RW */}, db.config);
     }
     document.addEventListener('DOMContentLoaded', ()=>{ const c=document.getElementById('confirmCancelBtn'); if(c) c.addEventListener('click', ()=>closeConfirmModal(false)); const o=document.getElementById('confirmOkBtn'); if(o) o.addEventListener('click', ()=>closeConfirmModal(true)); const ov=document.getElementById('confirmOverlay'); if(ov) ov.addEventListener('click', (e)=>{ if(e.target===ov) closeConfirmModal(false); }); });
     function backupBeforeDestructive(label){
@@ -2554,6 +2539,7 @@ html[data-ukuran="sangat"] body{font-size:19px}
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
+          if(!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Database bukan objek');
           db = { ...db, ...parsed };
           normalizeDatabase();
           if (Object.keys(db.counters).length===0) db.counters = { [new Date().getFullYear()]: 1 };
@@ -2564,7 +2550,8 @@ html[data-ukuran="sangat"] body{font-size:19px}
           if(!saveDatabase()) return;
         }
       } catch (e) {
-        /* v1.0.1: wargaList tidak ada lagi */
+        try{ const rawRusak = localStorage.getItem(STORAGE_KEY); if(rawRusak) localStorage.setItem(STORAGE_KEY + '_RUSAK', rawRusak); }catch(_){}
+        setTimeout(()=>{ showConfirmModal('Database Tidak Terbaca','Data tersimpan gagal dibaca dan TIDAK ditimpa. Salinannya diamankan di perangkat. Pulihkan lewat Pengaturan, Impor / Restore dari file Backup terakhir.','Mengerti'); }, 600);
       }
     }
     /* v1.0.1: muatDataContoh + hapusDataContoh DIHAPUS - data contoh warga tidak ada lagi di RW. */
@@ -3476,14 +3463,19 @@ html[data-ukuran="sangat"] body{font-size:19px}
       container.innerHTML = html;
     }
 
-    function copyTextFallback(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast('Berhasil Disalin', 'Teks telah disalin ke clipboard, siap ditempel ke WhatsApp.');
+    async function copyTextFallback(text) {
+      let berhasil=false;
+      try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); berhasil=true; } }catch(e){}
+      if(!berhasil){
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        try{ berhasil=document.execCommand('copy')===true; }catch(e){ berhasil=false; }
+        document.body.removeChild(ta);
+      }
+      if(berhasil) showToast('Berhasil Disalin', 'Teks telah disalin ke clipboard, siap ditempel ke WhatsApp.');
+      else showToast('Gagal Menyalin', 'Perangkat menolak penyalinan. Salin manual dari kolom isian.', true);
+      return berhasil;
     }
 
     /* ========================================================================
@@ -3692,7 +3684,7 @@ html[data-ukuran="sangat"] body{font-size:19px}
       document.getElementById('cfgKelurahan').value = db.config.kelurahan || '';
       document.getElementById('cfgKecamatan').value = db.config.kecamatan || '';
       document.getElementById('cfgKota').value = db.config.kota || '';
-      const _jw = document.getElementById('cfgJenisWilayah'); if(_jw) _jw.value = db.config.jenisWilayah || 'Kota';
+      const _jw = document.getElementById('cfgJenisWilayah'); if(_jw) _jw.value = db.config.jenisWilayah || '';
       document.getElementById('cfgAlamat').value = db.config.alamatSekretariat || '';
       document.getElementById('cfgKetua').value = db.config.namaKetua || '';
       document.getElementById('cfgSekretaris').value = db.config.namaSekretaris || '';
@@ -3734,7 +3726,7 @@ html[data-ukuran="sangat"] body{font-size:19px}
       const kel = document.getElementById('cfgKelurahan').value.trim();
       const kec = document.getElementById('cfgKecamatan').value.trim();
       const kota = document.getElementById('cfgKota').value.trim();
-      const jenisWilayah = (document.getElementById('cfgJenisWilayah') ? document.getElementById('cfgJenisWilayah').value : 'Kota') || 'Kota';
+      const jenisWilayah = (document.getElementById('cfgJenisWilayah') ? document.getElementById('cfgJenisWilayah').value : '') || '';
       const alamat = document.getElementById('cfgAlamat').value.trim();
       const ketua = document.getElementById('cfgKetua').value.trim();
       const sekretaris = document.getElementById('cfgSekretaris').value.trim();
@@ -3922,7 +3914,7 @@ html[data-ukuran="sangat"] body{font-size:19px}
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
     function buildBackupJSONText(){
-      let _setuju=null; try{_setuju=JSON.parse(localStorage.getItem('srp-setuju-privasi-srw'))}catch(e){} return JSON.stringify({ app: 'SEKRETARIAT RW TERPADU', version: '1.1.4', exportedAt: new Date().toISOString(), persetujuan: _setuju, data: db }, null, 2);
+      let _setuju=null; try{_setuju=JSON.parse(localStorage.getItem('srp-setuju-privasi-srw'))}catch(e){} return JSON.stringify({ app: 'SEKRETARIAT RW TERPADU', version: VERSI_APP, exportedAt: new Date().toISOString(), persetujuan: _setuju, data: db }, null, 2);
     }
     async function shareFile(filename, content, mime){
       try{
@@ -3944,7 +3936,7 @@ html[data-ukuran="sangat"] body{font-size:19px}
         function exportFullBackupJSON() {
       const backupPayload = {
         app: 'SEKRETARIAT RW TERPADU',
-        version: '1.1.4',
+        version: VERSI_APP,
         exportedAt: new Date().toISOString(),
         persetujuan: (() => { try { return JSON.parse(localStorage.getItem('srp-setuju-privasi-srw')); } catch(e){ return null; } })(),
         data: db
@@ -3966,18 +3958,16 @@ html[data-ukuran="sangat"] body{font-size:19px}
         try {
           const parsed = JSON.parse(e.target.result);
           const restoredDb = parsed.data ? parsed.data : parsed;
-          if (!restoredDb.config || (restoredDb.counters && typeof restoredDb.counters!=='object')) { /* v1.0.1: wargaList tidak lagi disyaratkan */
-            throw new Error('Struktur JSON tidak valid');
-          }
+          validasiBackupSRW(parsed, restoredDb); validasiIsiBackupSRW(restoredDb);
           backupBeforeDestructive('BEFORE_RESTORE');
-          db = { ...db, ...restoredDb }; normalizeDatabase(); if (parsed.persetujuan) { try { localStorage.setItem('srp-setuju-privasi-srw', JSON.stringify(parsed.persetujuan)); } catch(e){} }
+          db = { ...dbKosongSRW(), ...restoredDb }; normalizeDatabase(); if (parsed.persetujuan) { try { localStorage.setItem('srp-setuju-privasi-srw', JSON.stringify(parsed.persetujuan)); } catch(e){} }
           if(!saveDatabase()) return;
           syncConfigToUI();
           refreshNomorPreview();
           renderAllViews();
           showToast('Restore Berhasil', 'Seluruh database lintas modul berhasil dipulihkan!');
         } catch (err) {
-          showToast('Restore Gagal', 'File JSON tidak valid atau rusak.', true);
+          showToast('Restore Gagal', (err && err.message) ? err.message + '. Data lama tidak berubah.' : 'File JSON tidak valid atau rusak. Data lama tidak berubah.', true);
         } finally {
           event.target.value = '';
         }
@@ -3985,14 +3975,113 @@ html[data-ukuran="sangat"] body{font-size:19px}
       reader.readAsText(file);
     }
 
+
+    /* v1.1.5 AUDIT: database kosong, validasi restore, data contoh */
+    function dbKosongSRW(){
+      return { config:{rt:'',rw:'',kodeKelurahan:'',kelurahan:'',kecamatan:'',kota:'',jenisWilayah:'',alamatSekretariat:'',namaKetua:'',namaSekretaris:'',logoBase64:'',ttdSekretarisBase64:'',ttdKetuaBase64:'',waKetua:''},
+        counters:{}, suratKeluarList:[], suratKeputusanList:[], suratMasukList:[], undanganList:[], infoList:[], notulenList:[], beritaAcaraList:[],
+        organisasiList:['Ketua RW','Wakil Ketua','Sekretaris','Bendahara','Seksi Keamanan','Seksi Kebersihan','Seksi Sosial','Seksi Pembangunan'].map((j,i)=>({id:9001+i,jabatan:j,nama:''})),
+        inventarisList:[], rtList:[], rtDataList:[] };
+    }
+    function validasiBackupSRW(parsed, restoredDb){
+      if(!restoredDb || typeof restoredDb!=='object' || Array.isArray(restoredDb)) throw new Error('Struktur backup tidak valid');
+      if(parsed && parsed.app && String(parsed.app).trim().toUpperCase() !== 'SEKRETARIAT RW TERPADU') throw new Error('File ini bukan backup Sekretariat RW');
+      if(parsed && parsed.data){
+        if(!parsed.app) throw new Error('Backup tidak memuat identitas aplikasi');
+        if(!/^\d+\.\d+\.\d+$/.test(String(parsed.version||''))) throw new Error('Versi backup tidak terbaca');
+        const v=String(parsed.version).split('.').map(Number), kini=VERSI_APP.split('.').map(Number);
+        if(v[0]>kini[0] || (v[0]===kini[0] && (v[1]>kini[1] || (v[1]===kini[1] && v[2]>kini[2])))) throw new Error('Backup dari versi lebih baru ('+parsed.version+'), perbarui aplikasi dulu');
+      }
+      const kunciSah=['config','counters','suratKeluarList','suratKeputusanList','suratMasukList','undanganList','infoList','notulenList','beritaAcaraList','organisasiList','inventarisList','rtList','rtDataList'];
+      for(const k of Object.keys(restoredDb)) if(!kunciSah.includes(k)) throw new Error('Backup memuat bagian tidak dikenal: '+k);
+      if(!restoredDb.config || typeof restoredDb.config!=='object' || Array.isArray(restoredDb.config)) throw new Error('Backup tidak memuat pengaturan wilayah');
+      for(const k of ['logoBase64','ttdSekretarisBase64','ttdKetuaBase64']){
+        const v=restoredDb.config[k];
+        if(v && !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(String(v))) throw new Error('Gambar pada backup tidak valid');
+      }
+      if(restoredDb.counters && (typeof restoredDb.counters!=='object' || Array.isArray(restoredDb.counters))) throw new Error('Penomoran backup tidak valid');
+      const daftar=['suratKeluarList','suratKeputusanList','suratMasukList','undanganList','infoList','notulenList','beritaAcaraList','organisasiList','inventarisList','rtList','rtDataList'];
+      for(const k of daftar){
+        if(restoredDb[k]===undefined) continue;
+        if(!Array.isArray(restoredDb[k])) throw new Error('Daftar '+k+' pada backup tidak valid');
+        const ids=new Set();
+        for(const item of restoredDb[k]){
+          if(!item || typeof item!=='object' || Array.isArray(item)) throw new Error('Isi '+k+' pada backup tidak valid');
+          if(item.id!==undefined){
+            if(!/^\d+$/.test(String(item.id))) throw new Error('ID data pada backup tidak valid');
+            if(ids.has(String(item.id))) throw new Error('ID data ganda pada backup');
+            ids.add(String(item.id));
+          }
+        }
+      }
+    }
+    function validasiIsiBackupSRW(d){
+      for(const [k,v] of Object.entries(d.config)) if(v!==null && typeof v!=='string') throw new Error('Pengaturan '+k+' pada backup tidak valid');
+      if(d.counters) for(const v of Object.values(d.counters)) if(!Number.isFinite(Number(v)) || Number(v)<0) throw new Error('Penomoran backup tidak valid');
+      const tgl=/^\d{4}-\d{2}-\d{2}$/;
+      const cekTanggal=(list,field)=>{ for(const x of (d[list]||[])) if(x[field] && (!tgl.test(String(x[field])) || !parseDateLocal(String(x[field])))) throw new Error('Tanggal pada '+list+' bukan tanggal kalender yang sah'); };
+      cekTanggal('suratKeluarList','tanggal'); cekTanggal('suratKeputusanList','tanggal'); cekTanggal('suratMasukList','tanggal');
+      cekTanggal('undanganList','tanggalSurat'); cekTanggal('undanganList','tanggalAcara'); cekTanggal('infoList','tanggal');
+      cekTanggal('notulenList','tanggal'); cekTanggal('beritaAcaraList','tanggal');
+      for(const list of ['notulenList','beritaAcaraList']) for(const x of (d[list]||[]))
+        if(x.attendees!==undefined && (!Array.isArray(x.attendees) || x.attendees.some(a=>!a||typeof a!=='object'||Array.isArray(a)||typeof a.nama!=='string'||!a.nama.trim()||(a.keterangan!==undefined&&typeof a.keterangan!=='string')))) throw new Error('Isi daftar hadir pada backup tidak valid');
+      for(const x of (d.rtDataList||[])){
+        if(!Array.isArray(x.desil) || x.desil.length!==11 || !Array.isArray(x.usia) || x.usia.length!==5) throw new Error('Pendataan RT pada backup tidak lengkap');
+        if([...x.desil,...x.usia,x.kk,x.tetap,x.kost,x.laki,x.perempuan].some(v=>!Number.isFinite(Number(v))||Number(v)<0)) throw new Error('Angka pendataan RT tidak valid');
+        if(x.desil.reduce((a,v)=>a+Number(v),0)!==Number(x.kk)) throw new Error('Total desil pendataan RT tidak sama dengan KK');
+        if(x.usia.reduce((a,v)=>a+Number(v),0)!==Number(x.tetap)+Number(x.kost)) throw new Error('Total usia pendataan RT tidak sama dengan total warga');
+        if(Number(x.laki)+Number(x.perempuan)!==Number(x.tetap)+Number(x.kost)) throw new Error('Total laki-laki dan perempuan tidak sama dengan total warga');
+      }
+    }
+    async function imporDataContohSRW(){
+      const ok = await showConfirmModal('Impor Data Contoh','Data saat ini diganti data CONTOH: 2 isi di semua arsip, untuk uji coba. Cadangan data sekarang dibuat otomatis di perangkat. Lanjutkan?','Ya, Impor Contoh');
+      if(!ok) return;
+      backupBeforeDestructive('BEFORE_CONTOH');
+      const t='2027-01-02', had=[{nama:'Ketua RW Contoh',keterangan:'Ketua RW'},{nama:'Sekretaris Contoh',keterangan:'Sekretaris'}];
+      const d=dbKosongSRW();
+      d.config={...d.config,rw:'02',kodeKelurahan:'CTH',kelurahan:'Kelurahan Contoh',kecamatan:'Kecamatan Contoh',kota:'Kota Contoh',alamatSekretariat:'Jl. Contoh No. 1',namaKetua:'Ketua RW Contoh',namaSekretaris:'Sekretaris Contoh'};
+      d.suratKeluarList=[
+        {id:101,nomorSurat:'CONTOH-001/SP/RW.02/I/2027',kodeJenis:'SP',tanggal:t,kepada:'Lurah Contoh',perihal:'CONTOH Permohonan Perbaikan Jalan',isi:'Ini surat contoh untuk uji coba. Ganti dengan isi surat sebenarnya.'},
+        {id:102,nomorSurat:'CONTOH-002/SE/RW.02/I/2027',kodeJenis:'SE',tanggal:t,kepada:'Seluruh Warga Contoh',perihal:'CONTOH Edaran Kerja Bakti',isi:'Ini edaran contoh untuk uji coba cetak dan kirim WhatsApp.'}];
+      d.suratKeputusanList=[
+        {id:111,nomorSurat:'CONTOH-001/SK/RW.02/I/2027',kodeJenis:'SK',tanggal:t,nik:'0000000000000001',nama:'Warga Contoh Satu',alamat:'Jl. Contoh No. 2',perihal:'CONTOH Pengangkatan Seksi Keamanan',menimbang:'Bahwa jabatan perlu diisi.',mengingat:'Hasil musyawarah contoh.',memutuskan:'KESATU: Mengangkat Warga Contoh Satu.'},
+        {id:112,nomorSurat:'CONTOH-002/SK/RW.02/I/2027',kodeJenis:'SK',tanggal:t,nik:'0000000000000002',nama:'Warga Contoh Dua',alamat:'Jl. Contoh No. 3',perihal:'CONTOH Pengangkatan Seksi Kebersihan',menimbang:'Bahwa jabatan perlu diisi.',mengingat:'Hasil musyawarah contoh.',memutuskan:'KESATU: Mengangkat Warga Contoh Dua.'}];
+      d.suratMasukList=[
+        {id:121,nomorSurat:'CONTOH-MASUK-001',pengirim:'Kelurahan Contoh',asal:'Kelurahan',tanggal:t,perihal:'CONTOH Undangan Koordinasi',ringkasan:'Contoh disposisi: diteruskan ke pengurus.'},
+        {id:122,nomorSurat:'CONTOH-MASUK-002',pengirim:'Ketua RT 01 Contoh',asal:'RT 01',tanggal:t,perihal:'CONTOH Surat Keterangan Domisili',ringkasan:'Contoh catatan surat masuk dari RT.'}];
+      d.undanganList=[
+        {id:131,nomorSurat:'CONTOH-001/SU/RW.02/I/2027',tanggalSurat:t,tanggalAcara:'2027-01-09',acara:'CONTOH Rapat Pengurus RW',kepada:'Seluruh Pengurus Contoh',waktu:'19.30 WIB - Selesai',tempat:'Balai RW Contoh',agenda:'1. Pembukaan\n2. Laporan kegiatan'},
+        {id:132,nomorSurat:'CONTOH-002/SU/RW.02/I/2027',tanggalSurat:t,tanggalAcara:'2027-01-16',acara:'CONTOH Kerja Bakti Warga',kepada:'Seluruh Warga Contoh',waktu:'06.00 WIB - Selesai',tempat:'Balai RW Contoh',agenda:'1. Pembersihan saluran\n2. Penataan balai'}];
+      d.infoList=[
+        {id:141,kategori:'Kerja Bakti',tanggal:t,judul:'CONTOH Jadwal Kerja Bakti',isi:'Pengumuman contoh untuk uji coba papan informasi.',status:'Aktif'},
+        {id:142,kategori:'Pengumuman Umum',tanggal:t,judul:'CONTOH Jam Layanan Sekretariat',isi:'Pengumuman contoh kedua, bisa diarsipkan untuk uji coba.',status:'Aktif'}];
+      d.notulenList=[
+        {id:151,judul:'CONTOH Rapat Pengurus Bulanan',tanggal:t,waktu:'19.30 - 21.30 WIB',tempat:'Balai RW Contoh',pimpinan:'Ketua RW Contoh',agenda:'Laporan kegiatan',keputusan:'Kegiatan contoh disetujui.',attendees:had},
+        {id:152,judul:'CONTOH Musyawarah Warga',tanggal:t,waktu:'19.30 - 21.30 WIB',tempat:'Balai RW Contoh',pimpinan:'Ketua RW Contoh',agenda:'Rencana kerja bakti',keputusan:'Kerja bakti contoh disepakati.',attendees:had}];
+      d.beritaAcaraList=[
+        {id:161,nomorBA:'CONTOH-001/BA/RW.02/I/2027',jenis:'Serah Terima Jabatan / Inventaris',tanggal:t,judul:'CONTOH Serah Terima Inventaris',waktu:'20.00 WIB',lokasi:'Balai RW Contoh',pihak1:'Pihak Pertama Contoh',pihak2:'Pihak Kedua Contoh',kronologi:'Pada hari ini dilakukan serah terima contoh.',attendees:had},
+        {id:162,nomorBA:'CONTOH-002/BA/RW.02/I/2027',jenis:'Rapat Musyawarah Warga',tanggal:t,judul:'CONTOH Kesepakatan Warga',waktu:'20.00 WIB',lokasi:'Balai RW Contoh',pihak1:'Warga Contoh Satu',pihak2:'Warga Contoh Dua',kronologi:'Kedua pihak menyepakati hal contoh.',attendees:had}];
+      d.organisasiList[0].nama='Ketua RW Contoh'; d.organisasiList[2].nama='Sekretaris Contoh';
+      d.inventarisList=[
+        {id:171,namaBarang:'Kursi Plastik Contoh',jumlah:'20',kondisi:'Baik',keterangan:'Disimpan di Balai RW Contoh'},
+        {id:172,namaBarang:'Tenda Contoh',jumlah:'2',kondisi:'Rusak Ringan',keterangan:'Contoh barang perlu perbaikan'}];
+      d.rtList=[{id:181,nomor:'01',ketua:'Ketua RT 01 Contoh'},{id:182,nomor:'02',ketua:'Ketua RT 02 Contoh'}];
+      d.rtDataList=[
+        {id:191,rtId:181,rtNomor:'01',kk:40,tetap:120,kost:10,laki:65,perempuan:65,desil:[2,3,5,8,8,6,4,2,1,0,1],usia:[10,20,30,55,15],updatedAt:new Date().toISOString()},
+        {id:192,rtId:182,rtNomor:'02',kk:35,tetap:100,kost:5,laki:52,perempuan:53,desil:[1,2,4,7,7,6,4,2,1,0,1],usia:[8,16,25,44,12],updatedAt:new Date().toISOString()}];
+      db=d; normalizeDatabase();
+      if(!saveDatabase()) return;
+      syncConfigToUI(); refreshNomorPreview(); renderAllViews();
+      showToast('Data Contoh Masuk','2 contoh di semua arsip siap diuji. Reset Pabrik untuk kembali kosong.');
+    }
+
     async function resetFactoryData() {
-      { const _ok = await showConfirmModal('Konfirmasi', `PERINGATAN KERAS: Semua data persuratan, undangan, notulen, dan pengaturan akan dihapus permanen. Lanjutkan?`, 'Ya, Lanjutkan'); if(!_ok) return; }
+      { const _ok = await showConfirmModal('Konfirmasi', `PERINGATAN: Database aplikasi (persuratan, undangan, notulen, organisasi, inventaris, data RT, identitas wilayah, logo, tanda tangan) dikosongkan. Yang TETAP disimpan: cadangan otomatis sebelum reset, persetujuan privasi, dan pengaturan tampilan. Data aplikasi SRP lain tidak disentuh. Lanjutkan?`, 'Ya, Lanjutkan'); if(!_ok) return; }
       { const _ok2 = await showConfirmModal('Konfirmasi Terakhir', 'Apakah Anda benar-benar yakin ingin mereset aplikasi?', 'Ya, Reset'); if(!_ok2) return; }
       backupBeforeDestructive('BEFORE_RESET');
       /* v1.0.11: Reset tulis DB KOSONG lalu reload - biar tidak balik lagi ke data contoh QC */
       try{
-        const _emptyDb = { config: { rt: '05', rw: '02', kodeKelurahan: 'DP', kelurahan: 'Dukuh Pakis', kecamatan: 'Dukuh Pakis', kota: 'Surabaya', jenisWilayah: 'Kota', alamatSekretariat: 'Jl. Dukuh Pakis Indah No. 10, Surabaya', namaKetua: 'H. Bambang Sutrisno', namaSekretaris: 'Rina Marlina, S.E.', logoBase64: '', ttdSekretarisBase64: '', ttdKetuaBase64: '', waKetua: '' }, counters: { [new Date().getFullYear()]: 1 }, suratKeluarList: [], suratKeputusanList: [], suratMasukList: [], undanganList: [], infoList: [], notulenList: [], beritaAcaraList: [], organisasiList: [ { id: 9001, jabatan: 'Ketua RW', nama: 'H. Bambang Sutrisno' }, { id: 9002, jabatan: 'Wakil Ketua', nama: '' }, { id: 9003, jabatan: 'Sekretaris', nama: 'Rina Marlina, S.E.' }, { id: 9004, jabatan: 'Bendahara', nama: '' }, { id: 9005, jabatan: 'Seksi Keamanan', nama: '' }, { id: 9006, jabatan: 'Seksi Kebersihan', nama: '' }, { id: 9007, jabatan: 'Seksi Sosial', nama: '' }, { id: 9008, jabatan: 'Seksi Pembangunan', nama: '' } ], inventarisList: [], rtList: ['01','02','03','04','05'].map((n,i)=>({ id: 9101+i, nomor: n, ketua: '' })), rtDataList: [] };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(_emptyDb));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dbKosongSRW()));
       }catch(e){ localStorage.removeItem(STORAGE_KEY); }
       location.reload();
     }
@@ -4026,9 +4115,12 @@ html[data-ukuran="sangat"] body{font-size:19px}
     }
     async function copyPromptAIOrganisasi(){
       const prompt = buildPromptAIOrganisasi();
-      try{ if(navigator.clipboard) await navigator.clipboard.writeText(prompt); }catch(e){}
-      try{ if(navigator.share) await navigator.share({ title: 'Prompt AI Poster Struktur Organisasi', text: prompt }); showToast('Prompt Dibagikan', 'Prompt AI poster berhasil dibagikan.'); return; }catch(e){}
-      showToast('Prompt AI Disalin', 'Prompt AI poster disalin. Tempel ke aplikasi AI gambar.');
+      let tersalin=false;
+      try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(prompt); tersalin=true; } }catch(e){}
+      if(!tersalin){ const ta=document.createElement('textarea'); ta.value=prompt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.focus(); ta.select(); try{ tersalin=document.execCommand('copy')===true; }catch(e){} document.body.removeChild(ta); }
+      try{ if(navigator.share){ await navigator.share({ title: 'Prompt AI Poster Struktur Organisasi', text: prompt }); showToast('Prompt Dibagikan', 'Prompt AI poster berhasil dibagikan.'); return; } }catch(e){ if(e && e.name==='AbortError'){ if(tersalin) showToast('Prompt AI Disalin','Prompt AI poster disalin. Tempel ke aplikasi AI gambar.'); return; } }
+      if(tersalin) showToast('Prompt AI Disalin', 'Prompt AI poster disalin. Tempel ke aplikasi AI gambar.');
+      else showToast('Gagal Menyalin', 'Prompt AI gagal disalin dan dibagikan di perangkat ini.', true);
     }
     function openPrintOrganisasi(){
       const kop = `<div class="kop-surat"><div class="kop-text"><div class="rt-title">RUKUN WARGA ${escapeHTML(db.config.rw)}</div><div class="pemkot">KELURAHAN ${escapeHTML(db.config.kelurahan)} • KECAMATAN ${escapeHTML(db.config.kecamatan)}</div><div class="pemkot">PEMERINTAH ${(db.config.jenisWilayah || 'Kota').toUpperCase()} ${escapeHTML(db.config.kota)}</div></div></div>`;
@@ -4703,7 +4795,7 @@ html[data-ukuran="sangat"] body{font-size:19px}
 <script>
 (function(){
   var ambil=function(id){return document.getElementById(id)};
-  ambil('tahunFooter').textContent=new Date().getFullYear();
+  /* Footer tahun tetap 2026–2027, tidak mengikuti tahun perangkat. */
   // Pengaturan tampilan, kunci sama antaraplikasi
   var KUNCI='srp-pengaturan', atur={};
   try{atur=JSON.parse(localStorage.getItem(KUNCI))||{}}catch(e){}
