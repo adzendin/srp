@@ -1462,5 +1462,20 @@ Error generating stack: `+u.message+`
 
 
 <script src="/utility/kangmas-sabdo/kangmas-sabdo-widget.js?v=v1.0.9"></script>
-<script>(function(){var y=new Date().getFullYear();if(y>2026){document.querySelectorAll("p").forEach(function(e){if(e.textContent.indexOf("© 2026 Adzendin")===0){e.textContent=e.textContent.replace("© 2026","© 2026 - "+y);}});}})();</script></body>
+<script>(function(){var y=new Date().getFullYear();if(y>2026){document.querySelectorAll("p").forEach(function(e){if(e.textContent.indexOf("© 2026 Adzendin")===0){e.textContent=e.textContent.replace("© 2026","© 2026 - "+y);}});}})();</script>
+<script>
+(function(){
+  var halaman='beranda';
+  try{
+    var hari=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(new Date());
+    if(localStorage.getItem('srp-kunjung-'+halaman)===hari)return;
+    var id=localStorage.getItem('srp-pengunjung');
+    if(!id){id=(crypto.randomUUID?crypto.randomUUID():'p'+Date.now()+Math.random().toString(16).slice(2));localStorage.setItem('srp-pengunjung',id);}
+    localStorage.setItem('srp-kunjung-'+halaman,hari);
+    fetch('https://unduh.surabayarp.my.id/catatan',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
+      body:JSON.stringify({jenis:'kunjung',pengunjung:id,halaman:halaman})}).catch(function(){});
+  }catch(e){}
+})();
+</script>
+</body>
 </html>
