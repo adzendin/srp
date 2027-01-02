@@ -157,4 +157,19 @@ if(found) found.scrollIntoView({behavior:'smooth',block:'start'});
 btn.addEventListener('click', jalan);
 })();
 </script>
-</body></html>
+  <script>
+(function(){
+  var halaman='ujian';
+  try{
+    var hari=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(new Date());
+    if(localStorage.getItem('srp-kunjung-'+halaman)===hari)return;
+    var id=localStorage.getItem('srp-pengunjung');
+    if(!id){id=(crypto.randomUUID?crypto.randomUUID():'p'+Date.now()+Math.random().toString(16).slice(2));localStorage.setItem('srp-pengunjung',id);}
+    localStorage.setItem('srp-kunjung-'+halaman,hari);
+    fetch('https://unduh.surabayarp.my.id/catatan',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
+      body:JSON.stringify({jenis:'kunjung',pengunjung:id,halaman:halaman})}).catch(function(){});
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
